@@ -380,18 +380,18 @@ rbind(
     unordered = criterion(d),
     ordered = criterion(d, o)
 )
-#>               2SUM AR_deviations AR_events       BAR Gradient_raw
-#> unordered 1132.228     25.248456       109 11.518294           22
-#> ordered   1010.628      2.533581        22  7.107991          196
-#>           Gradient_weighted   Inertia       LS Lazy_path_length Least_squares
-#> unordered          6.883682  821.8416 157.8410         19.79595      1358.307
-#> ordered           55.140573 1080.5100 190.0122         13.01644      1293.965
-#>           MDS_stress       ME Moore_stress Neumann_stress Path_length
-#> unordered  0.6428636 97.18996    22.694707      11.697180    3.717250
-#> ordered    0.2631493 99.49022     9.243974       4.726517    2.181144
-#>                 RGAR        Rho
-#> unordered 0.45416667 0.04355907
-#> ordered   0.09166667 0.82049576
+#>                2SUM AR_deviations AR_events       BAR Gradient_raw
+#> unordered 1139.0580     49.414100       139 15.420569          -38
+#> ordered    943.6202      5.937198        44  9.253008          152
+#>           Gradient_weighted  Inertia       LS Lazy_path_length Least_squares
+#> unordered         -18.87875  835.668 182.3659         27.86805      1323.688
+#> ordered            57.63598 1290.565 233.3757         12.81311      1221.668
+#>           MDS_stress       ME Moore_stress Neumann_stress Path_length      RGAR
+#> unordered  0.7425496 83.69770     29.57614      17.344932    5.141160 0.5791667
+#> ordered    0.2974866 87.76351     14.83732       7.159365    2.698719 0.1833333
+#>                 Rho
+#> unordered 0.1622476
+#> ordered   0.7079349
 
 ## compare RGAR by window size (from local to global)
 w <- 2:(nrow(m)-1)

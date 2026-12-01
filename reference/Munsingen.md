@@ -95,6 +95,6 @@ rbind(
    )
 #>                 Cor_R  ME Moore_stress Neumann_stress
 #> random    -0.01319356 143         3484           1556
-#> reordered -0.93086430 229         2700           1246
+#> reordered -0.42388085 226         2726           1258
 #> Hodson     0.94236369 239         2574           1206
 ```

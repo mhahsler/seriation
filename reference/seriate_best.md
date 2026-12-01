@@ -199,14 +199,14 @@ o <- seriate_best(d_supreme, criterion = "AR_events", rep = 5)
 #> 
 #> Results (first was chosen):
 #>        method criterion  secs
-#> 1    spectral         5 0.306
-#> 3    QAP_2SUM         5 1.640
-#> 5      QAP_LS         5 1.622
-#> 6 QAP_Inertia         5 1.479
-#> 4     QAP_BAR         7 1.479
-#> 7         TSP         7 1.476
-#> 8 OLO_average         7 0.302
-#> 2         MDS        10 0.298
+#> 1    spectral         5 0.296
+#> 3    QAP_2SUM         5 1.453
+#> 5      QAP_LS         5 1.454
+#> 6 QAP_Inertia         5 1.445
+#> 4     QAP_BAR         7 1.425
+#> 7         TSP         7 1.452
+#> 8 OLO_average         7 0.292
+#> 2         MDS        10 0.292
 #> 
 o
 #> object of class ‘ser_permutation’, ‘list’

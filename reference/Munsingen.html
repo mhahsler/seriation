@@ -11,7 +11,7 @@ and published by Kendall 1971."><meta property="og:image" content="https://micha
 
     <a class="navbar-brand me-2" href="../index.html">seriation</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.6.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.6.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -126,10 +126,10 @@ Edinburgh, 215–232.</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## find order using a TSP</span></span></span>
 <span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st"><a href="https://github.com/mhahsler/TSP" class="external-link">"TSP"</a></span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">tour</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/TSP/man/solve_TSP.html" class="external-link">solve_TSP</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/TSP/man/insert_dummy.html" class="external-link">insert_dummy</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/TSP/man/TSP.html" class="external-link">TSP</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a></span><span class="op">(</span><span class="va">mds</span><span class="op">)</span><span class="op">)</span>, label <span class="op">=</span> <span class="st">"cut"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span><span class="va">tour</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://michael.hahsler.net/TSP/reference/solve_TSP.html" class="external-link">solve_TSP</a></span><span class="op">(</span><span class="fu"><a href="https://michael.hahsler.net/TSP/reference/insert_dummy.html" class="external-link">insert_dummy</a></span><span class="op">(</span><span class="fu"><a href="https://michael.hahsler.net/TSP/reference/TSP.html" class="external-link">TSP</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a></span><span class="op">(</span><span class="va">mds</span><span class="op">)</span><span class="op">)</span>, label <span class="op">=</span> <span class="st">"cut"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>    method <span class="op">=</span> <span class="st">"2-opt"</span>, control <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>rep <span class="op">=</span> <span class="fl">15</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>executing %dopar% sequentially: no parallel backend registered</span>
-<span class="r-in"><span><span class="va">tour</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/TSP/man/cut_tour.html" class="external-link">cut_tour</a></span><span class="op">(</span><span class="va">tour</span>, <span class="st">"cut"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">tour</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://michael.hahsler.net/TSP/reference/cut_tour.html" class="external-link">cut_tour</a></span><span class="op">(</span><span class="va">tour</span>, <span class="st">"cut"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/lines.html" class="external-link">lines</a></span><span class="op">(</span><span class="va">mds</span><span class="op">[</span><span class="va">tour</span>,<span class="op">]</span>, col <span class="op">=</span> <span class="st">"red"</span>, lwd <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="Munsingen-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
@@ -148,7 +148,7 @@ Edinburgh, 215–232.</p>
 <span class="r-in"><span>   <span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                 Cor_R  ME Moore_stress Neumann_stress</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> random    -0.01319356 143         3484           1556</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> reordered -0.93086430 229         2700           1246</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> reordered -0.42388085 226         2726           1258</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Hodson     0.94236369 239         2574           1206</span>
 </code></pre></div>
     </div>

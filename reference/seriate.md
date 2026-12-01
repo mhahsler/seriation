@@ -363,8 +363,8 @@ using a heuristic approach.
 
   Uses a traveling salesperson problem solver to minimize the
   **Hamiltonian path length**. The solvers in TSP are used (see
-  [`TSP::solve_TSP()`](https://rdrr.io/pkg/TSP/man/solve_TSP.html)). The
-  solver method can be passed on via the `control` argument, e.g.,
+  [`TSP::solve_TSP()`](https://michael.hahsler.net/TSP/reference/solve_TSP.html)).
+  The solver method can be passed on via the `control` argument, e.g.,
   `control = list(method = "two_opt")`. Default is the est of 10 runs of
   arbitrary insertion heuristic with 2-opt improvement.
 
@@ -504,7 +504,7 @@ Row and column order influence each other.
   `control` parameter:
 
   - `"method"`: a TSP solver method (see
-    [`TSP::solve_TSP()`](https://rdrr.io/pkg/TSP/man/solve_TSP.html)).
+    [`TSP::solve_TSP()`](https://michael.hahsler.net/TSP/reference/solve_TSP.html)).
 
 - **Unconstrained Brower and Kyle seriation**: `"BK_unconstrained"`
   (Brower and Kyle 1988).

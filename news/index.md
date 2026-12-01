@@ -1,6 +1,17 @@
 # Changelog
 
-## seriation 1.6.0 (10/06-2026)
+## seriation 1.6.1 (unreleased)
+
+### Changes
+
+- Improved description of VAT.
+
+### Bug Fixes
+
+- stress.c: Use `R_xlen_t` to prevent integer overflows in large
+  distance matrices.
+
+## seriation 1.6.0 (10/06/2026)
 
 CRAN release: 2026-10-07
 

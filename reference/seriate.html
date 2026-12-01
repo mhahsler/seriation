@@ -15,7 +15,7 @@ permute()."><meta property="og:image" content="https://michael.hahsler.net/seria
 
     <a class="navbar-brand me-2" href="../index.html">seriation</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.6.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.6.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -325,7 +325,7 @@ and scalability (see Hahsler, 2017).</p></li>
 <li><p><strong>Traveling salesperson problem solver:</strong> <code>"TSP"</code></p>
 <p>Uses a traveling salesperson problem solver to minimize the
 <strong>Hamiltonian path length</strong>. The solvers in <span class="pkg">TSP</span> are used (see
-<code><a href="https://rdrr.io/pkg/TSP/man/solve_TSP.html" class="external-link">TSP::solve_TSP()</a></code>). The solver method can be passed on via the <code>control</code>
+<code><a href="https://michael.hahsler.net/TSP/reference/solve_TSP.html" class="external-link">TSP::solve_TSP()</a></code>). The solver method can be passed on via the <code>control</code>
 argument, e.g., <code>control = list(method = "two_opt")</code>. Default is the est
 of 10 runs of arbitrary insertion heuristic with 2-opt improvement.</p>
 <p>Since a tour returned by a TSP solver is a connected circle and we are
@@ -423,7 +423,7 @@ between columns are calculated the same way from the transposed data matrix.</p>
 <p>Solving the two TSP using these distances optimizes the measure of
 effectiveness. With an exact TSP solver, the optimal solution
 can be found.</p>
-<p><code>control</code> parameter:</p><ul><li><p><code>"method"</code>: a TSP solver method (see <code><a href="https://rdrr.io/pkg/TSP/man/solve_TSP.html" class="external-link">TSP::solve_TSP()</a></code>).</p></li>
+<p><code>control</code> parameter:</p><ul><li><p><code>"method"</code>: a TSP solver method (see <code><a href="https://michael.hahsler.net/TSP/reference/solve_TSP.html" class="external-link">TSP::solve_TSP()</a></code>).</p></li>
 </ul></li>
 <li><p><strong>Unconstrained Brower and Kyle seriation</strong>: <code>"BK_unconstrained"</code> (Brower and Kyle 1988).</p>
 <p>Reorders 0-1 matrices to create a block structure along the diagonal. It iteratively

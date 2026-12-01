@@ -103,8 +103,8 @@ Michael Hahsler
 x <- structure(1:10, names = paste0("X", 1:10))
 o <- sample(x)
 o
-#>  X4  X2  X7  X9  X1  X6  X3  X5  X8 X10 
-#>   4   2   7   9   1   6   3   5   8  10 
+#>  X2  X7  X4  X6  X1  X8 X10  X3  X5  X9 
+#>   2   7   4   6   1   8  10   3   5   9 
 
 p <- ser_permutation_vector(o)
 p
@@ -113,35 +113,35 @@ p
 #> used seriation method: 'unknown'
 
 get_order(p)
-#>  X4  X2  X7  X9  X1  X6  X3  X5  X8 X10 
-#>   4   2   7   9   1   6   3   5   8  10 
+#>  X2  X7  X4  X6  X1  X8 X10  X3  X5  X9 
+#>   2   7   4   6   1   8  10   3   5   9 
 get_rank(p)
 #>  X1  X2  X3  X4  X5  X6  X7  X8  X9 X10 
-#>   5   2   7   1   8   6   3   9   4  10 
+#>   5   1   8   3   9   4   2   6  10   7 
 get_permutation_matrix(p)
-#>     X4 X2 X7 X9 X1 X6 X3 X5 X8 X10
-#> X4   0  0  0  1  0  0  0  0  0   0
-#> X2   0  1  0  0  0  0  0  0  0   0
-#> X7   0  0  0  0  0  0  1  0  0   0
-#> X9   0  0  0  0  0  0  0  0  1   0
-#> X1   1  0  0  0  0  0  0  0  0   0
-#> X6   0  0  0  0  0  1  0  0  0   0
-#> X3   0  0  1  0  0  0  0  0  0   0
-#> X5   0  0  0  0  1  0  0  0  0   0
-#> X8   0  0  0  0  0  0  0  1  0   0
-#> X10  0  0  0  0  0  0  0  0  0   1
+#>     X2 X7 X4 X6 X1 X8 X10 X3 X5 X9
+#> X2   0  1  0  0  0  0   0  0  0  0
+#> X7   0  0  0  0  0  0   1  0  0  0
+#> X4   0  0  0  1  0  0   0  0  0  0
+#> X6   0  0  0  0  0  1   0  0  0  0
+#> X1   1  0  0  0  0  0   0  0  0  0
+#> X8   0  0  0  0  0  0   0  1  0  0
+#> X10  0  0  0  0  0  0   0  0  0  1
+#> X3   0  0  1  0  0  0   0  0  0  0
+#> X5   0  0  0  0  1  0   0  0  0  0
+#> X9   0  0  0  0  0  0   0  0  1  0
 
 ## reorder objects using subsetting, the provided permute function or by
 ## multiplying the with the permutation matrix. We use here
 x[get_order(p)]
-#>  X4  X2  X7  X9  X1  X6  X3  X5  X8 X10 
-#>   4   2   7   9   1   6   3   5   8  10 
+#>  X2  X7  X4  X6  X1  X8 X10  X3  X5  X9 
+#>   2   7   4   6   1   8  10   3   5   9 
 permute(x, p)
-#>  X4  X2  X7  X9  X1  X6  X3  X5  X8 X10 
-#>   4   2   7   9   1   6   3   5   8  10 
+#>  X2  X7  X4  X6  X1  X8 X10  X3  X5  X9 
+#>   2   7   4   6   1   8  10   3   5   9 
 drop(get_permutation_matrix(p) %*%  x)
-#>  X4  X2  X7  X9  X1  X6  X3  X5  X8 X10 
-#>   4   2   7   9   1   6   3   5   8  10 
+#>  X2  X7  X4  X6  X1  X8 X10  X3  X5  X9 
+#>   2   7   4   6   1   8  10   3   5   9 
 
 ## ser_permutation contains one permutation vector for each dimension
 p2 <- ser_permutation(p, sample(5))
@@ -154,14 +154,14 @@ p2
 #> 2             5          unknown
 
 get_order(p2, dim = 2)
-#> [1] 3 4 5 1 2
+#> [1] 3 1 2 5 4
 get_rank(p2, dim = 2)
-#> [1] 4 5 1 2 3
+#> [1] 2 3 1 5 4
 get_permutation_matrix(p2, dim = 2)
 #>      [,1] [,2] [,3] [,4] [,5]
 #> [1,]    0    0    1    0    0
-#> [2,]    0    0    0    1    0
-#> [3,]    0    0    0    0    1
-#> [4,]    1    0    0    0    0
-#> [5,]    0    1    0    0    0
+#> [2,]    1    0    0    0    0
+#> [3,]    0    1    0    0    0
+#> [4,]    0    0    0    0    1
+#> [5,]    0    0    0    1    0
 ```
