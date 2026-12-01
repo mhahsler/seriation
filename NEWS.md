@@ -1,4 +1,9 @@
-# seriation 1.6.0 (10/06-2026)
+# seriation 1.6.1 (unreleased)
+
+## Changes
+* Improved description of VAT.
+
+# seriation 1.6.0 (10/06/2026)
 
 ## Changes
 * Methods from vegan need now to be registered before use.

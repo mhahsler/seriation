@@ -22,8 +22,10 @@
 
 #include "lt.h"
 
-/* Calculate the path distance for iVAT */
-/* Note this changes A! */
+/* Calculate the path distance for iVAT                                                               */
+/* path distance is defined as as the maximum edge weight along the shortest path between two points. */
+/* This uses the using the Floyd-Warshall shortest-path algorithm                                     */
+/* Note this changes A!                                                                               */
 
 /* FIXME: INF and NA */
 SEXP pathdist_floyd(SEXP R_x) {

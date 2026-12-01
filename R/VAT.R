@@ -21,11 +21,17 @@
 #' Implements Visual Analysis for Cluster Tendency Assessment (VAT; Bezdek and
 #' Hathaway, 2002) and Improved Visual Analysis for Cluster Tendency Assessment
 #' (iVAT; Wang et al, 2010).
-#'
-#' `path_dist()` redefines the distance between two objects as the minimum
-#' over the largest distances in all possible paths between the objects as used
-#' for iVAT.
-#'
+#' 
+#' VAT sorts a dissimilarity matrix using a Prim’s minimum spanning tree (MST) 
+#' algorithm and reorders points (rows and columns) using the 
+#' order in which data points are added to the tree. VAT groups nearby points 
+#' together so clusters appear as dark square blocks along the main diagonal
+#' when the reordered distance matrix is plotted.
+#' 
+#' iVAT uses `path_dist()` to redefine the distance between two objects as 
+#' the maximum edge weight along the shortest path between two points.
+#' This makes the separation of clusters more pronounced.
+
 #' @family plots
 #'
 #' @param x a \code{dist} object.

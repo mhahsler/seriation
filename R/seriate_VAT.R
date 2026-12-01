@@ -22,6 +22,11 @@
 ## Bezdek, J.C., Hathaway, R.J.
 ## Proceedings of the 2002 International Joint Conference on
 ## Neural Networks, 2002. IJCNN '02. (Volume:3)
+##
+## sorts points in a dissimilarity matrix using a modified version 
+## of Prim’s minimum spanning tree (MST) algorithm using the order 
+## in which data points are added to the tree. 
+
 seriate_dist_VAT <- function(x, control = NULL) {
   #param <- .get_parameters(control, NULL)
   .get_parameters(control, NULL)
@@ -36,6 +41,7 @@ seriate_dist_VAT <- function(x, control = NULL) {
   P[1] <- i
   I[i] <- TRUE
 
+  # Prim's Algorithm
   for (r in 2:N) {
     D2 <- D[I, !I, drop = FALSE]
     j <- which(D2 == min(D2, na.rm = TRUE), arr.ind = TRUE)[1, 2]
