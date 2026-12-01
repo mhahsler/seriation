@@ -44,10 +44,10 @@ double stressMoore(double *x, int *r, int *c, int nr, int nc, int nrx)
   for (i = 0; i < nr - 1; i++)
   {
     ll = r[i + 1];
-    k = c[0] * nrx;
+    k = (R_xlen_t) c[0] * nrx;
     for (j = 0; j < nc - 1; j++)
     {
-      kk = c[j + 1] * nrx;
+      kk = (R_xlen_t) c[j + 1] * nrx;
       v = x[l + k];
       if (!ISNAN(v))
       {
@@ -72,10 +72,10 @@ double stressMoore(double *x, int *r, int *c, int nr, int nc, int nrx)
       z += d * d;
     R_CheckUserInterrupt();
   }
-  k = c[0] * nrx;
+  k = (R_xlen_t) c[0] * nrx;
   for (j = 0; j < nc - 1; j++)
   {
-    kk = c[j + 1] * nrx;
+    kk = (R_xlen_t) c[j + 1] * nrx;
     d = x[l + k] - x[l + kk];
     k = kk;
     if (!ISNAN(d))
@@ -100,10 +100,10 @@ double stressNeumann(double *x, int *r, int *c, int nr, int nc, int nrx)
   for (i = 0; i < nr - 1; i++)
   {
     ll = r[i + 1];
-    k = c[0] * nrx;
+    k = (R_xlen_t) c[0] * nrx;
     for (j = 0; j < nc - 1; j++)
     {
-      kk = c[j + 1] * nrx;
+      kk = (R_xlen_t) c[j + 1] * nrx;
       v = x[l + k];
       if (!ISNAN(v))
       {
@@ -122,10 +122,10 @@ double stressNeumann(double *x, int *r, int *c, int nr, int nc, int nrx)
       z += d * d;
     R_CheckUserInterrupt();
   }
-  k = c[0] * nrx;
+  k = (R_xlen_t) c[0] * nrx;
   for (j = 0; j < nc - 1; j++)
   {
-    kk = c[j + 1] * nrx;
+    kk = (R_xlen_t) c[j + 1] * nrx;
     d = x[l + k] - x[l + kk];
     k = kk;
     if (!ISNAN(d))
@@ -227,17 +227,17 @@ void distMoore(double *x, int *r, int *c, int nr, int nc, int nrx, int ncx,
   double v, w, z;
   R_xlen_t i, ii, j, jj, k, kk, kkk, l;
 
-  for (k = 0; k < nr * (nr - 1) / 2; k++) /* initialize distances */
+  for (k = 0; k < (R_xlen_t) nr * (nr - 1) / 2; k++) /* initialize distances */
     d[k] = 0;
 
   for (i = 0; i < nr; i++)
   {
     z = 0;
-    ii = r[i] * ncx;
-    kk = c[0] * nrx;
+    ii = (R_xlen_t) r[i] * ncx;
+    kk = (R_xlen_t) c[0] * nrx;
     for (k = 0; k < nc - 1; k++)
     {
-      kkk = c[k + 1] * nrx;
+      kkk = (R_xlen_t) c[k + 1] * nrx;
       w = x[ii + kk] - x[ii + kkk];
       if (!ISNAN(w))
         z += w * w;
@@ -249,15 +249,15 @@ void distMoore(double *x, int *r, int *c, int nr, int nc, int nrx, int ncx,
   l = 0;
   for (i = 0; i < nr - 1; i++)
   {
-    ii = r[i] * ncx;
+    ii = (R_xlen_t) r[i] * ncx;
     for (j = i + 1; j < nr; j++)
     {
       z = t[i] + t[j];
-      jj = r[j] * ncx;
-      kk = c[0] * nrx;
+      jj = (R_xlen_t) r[j] * ncx;
+      kk = (R_xlen_t) c[0] * nrx;
       for (k = 0; k < nc - 1; k++)
       {
-        kkk = c[k + 1] * nrx;
+        kkk = (R_xlen_t) c[k + 1] * nrx;
         v = x[ii + kk];
         if (!ISNAN(v))
         {
@@ -296,17 +296,17 @@ void distNeumann(double *x, int *r, int *c, int nr, int nc, int nrx, int ncx,
   double w, z;
   R_xlen_t i, ii, j, jj, k, kk, kkk, l;
 
-  for (k = 0; k < nr * (nr - 1) / 2; k++) /* initialize distances */
+  for (k = 0; k < (R_xlen_t) nr * (nr - 1) / 2; k++) /* initialize distances */
     d[k] = 0;
 
   for (i = 0; i < nr; i++)
   {
     z = 0;
-    ii = r[i] * ncx;
-    kk = c[0] * nrx;
+    ii = (R_xlen_t) r[i] * ncx;
+    kk = (R_xlen_t) c[0] * nrx;
     for (k = 0; k < nc - 1; k++)
     {
-      kkk = c[k + 1] * nrx;
+      kkk = (R_xlen_t) c[k + 1] * nrx;
       w = x[ii + kk] - x[ii + kkk];
       if (!ISNAN(w))
         z += w * w;
@@ -318,19 +318,19 @@ void distNeumann(double *x, int *r, int *c, int nr, int nc, int nrx, int ncx,
   l = 0;
   for (i = 0; i < nr - 1; i++)
   {
-    ii = r[i] * ncx;
+    ii = (R_xlen_t) r[i] * ncx;
     for (j = i + 1; j < nr; j++)
     {
       z = t[i] + t[j];
-      jj = r[j] * ncx;
+      jj = (R_xlen_t) r[j] * ncx;
       for (k = 0; k < nc - 1; k++)
       {
-        kk = c[k] * nrx;
+        kk = (R_xlen_t) c[k] * nrx;
         w = x[ii + kk] - x[jj + kk];
         if (!ISNAN(w))
           z += w * w;
       }
-      kk = c[k] * nrx;
+      kk = (R_xlen_t) c[k] * nrx;
       w = x[ii + kk] - x[jj + kk];
       if (!ISNAN(w))
         z += w * w;
@@ -385,7 +385,7 @@ SEXP stress_dist(SEXP R_x, SEXP R_r, SEXP R_c, SEXP R_bycol, SEXP R_type)
   switch (LOGICAL(R_bycol)[0])
   {
   case 0:
-    PROTECT(R_obj = NEW_NUMERIC(nr * (nr - 1) / 2));
+    PROTECT(R_obj = NEW_NUMERIC((R_xlen_t) nr * (nr - 1) / 2));
 
     d = REAL(R_obj);
     t = R_Calloc(nr, double);
@@ -407,7 +407,7 @@ SEXP stress_dist(SEXP R_x, SEXP R_r, SEXP R_c, SEXP R_bycol, SEXP R_type)
     R_Free(t);
     break;
   case 1:
-    PROTECT(R_obj = NEW_NUMERIC(nc * (nc - 1) / 2));
+    PROTECT(R_obj = NEW_NUMERIC((R_xlen_t) nc * (nc - 1) / 2));
 
     d = REAL(R_obj);
     t = R_Calloc(nc, double);

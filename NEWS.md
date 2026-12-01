@@ -3,6 +3,10 @@
 ## Changes
 * Improved description of VAT.
 
+## Bug Fixes
+* stress.c: Use `R_xlen_t` to prevent integer overflows in large distance matrices.
+
+
 # seriation 1.6.0 (10/06/2026)
 
 ## Changes
