@@ -42,3 +42,16 @@ test_that("map_int returns integer values", {
     as.integer(seq(-100, 100, length.out = length(v)))
   )
 })
+
+test_that(".map_color keeps dimensions and maps values to colors", {
+  m <- matrix(c(0, 0.5, 1, NA, 0.25, 0.75), nrow = 2,
+    dimnames = list(c("a", "b"), NULL))
+  col <- c("red", "green", "blue")
+  r <- seriation:::.map_color(m, col, c(0, 1))
+  expect_type(r, "character")
+  expect_identical(dim(r), dim(m))
+  expect_identical(dimnames(r), dimnames(m))
+  expect_identical(unname(r[1, 1]), "red")
+  expect_identical(unname(r[1, 2]), "blue")
+  expect_true(is.na(r[2, 2]))
+})
