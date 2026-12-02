@@ -31,24 +31,11 @@ seriate_dist_VAT <- function(x, control = NULL) {
   #param <- .get_parameters(control, NULL)
   .get_parameters(control, NULL)
 
-  D <- as.matrix(x)
-  N <- nrow(D)
-  P <- rep(NA_integer_, N)
-  I <- rep(FALSE, N)
-  ### J is !I
+  x <- as.dist(x)
+  storage.mode(x) <- "double"
 
-  i <- which(D == max(D, na.rm = TRUE), arr.ind = TRUE)[1, 1]
-  P[1] <- i
-  I[i] <- TRUE
-
-  # Prim's Algorithm
-  for (r in 2:N) {
-    D2 <- D[I, !I, drop = FALSE]
-    j <- which(D2 == min(D2, na.rm = TRUE), arr.ind = TRUE)[1, 2]
-    j <- which(!I)[j]
-    P[r] <- j
-    I[j] <- TRUE
-  }
+  # Prim's algorithm in C (O(N^2), works directly on the dist vector)
+  P <- .Call("vat_prim", x, attr(x, "Size"), PACKAGE = "seriation")
 
   P
 }

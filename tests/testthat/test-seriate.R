@@ -459,3 +459,66 @@ test_that("test if optimizes in registry is a valid criterion", {
           get_criterion_method(kind, name = m$optimizes)
   })
 })
+
+test_that("VAT matches the straightforward Prim implementation", {
+  vat_ref <- function(x) {
+    D <- as.matrix(x)
+    N <- nrow(D)
+    P <- rep(NA_integer_, N)
+    I <- rep(FALSE, N)
+    i <- which(D == max(D, na.rm = TRUE), arr.ind = TRUE)[1, 1]
+    P[1] <- i
+    I[i] <- TRUE
+    for (r in 2:N) {
+      D2 <- D[I, !I, drop = FALSE]
+      j <- which(D2 == min(D2, na.rm = TRUE), arr.ind = TRUE)[1, 2]
+      j <- which(!I)[j]
+      P[r] <- j
+      I[j] <- TRUE
+    }
+    P
+  }
+
+  set.seed(1234)
+  d <- dist(matrix(rnorm(200), ncol = 2))
+  expect_identical(get_order(seriate(d, "VAT")), vat_ref(d))
+
+  # ties
+  d <- dist(matrix(sample(1:4, 60, replace = TRUE), ncol = 2))
+  expect_identical(get_order(seriate(d, "VAT")), vat_ref(d))
+
+  # all distances are zero
+  d <- dist(matrix(0, nrow = 5, ncol = 2))
+  expect_identical(get_order(seriate(d, "VAT")), vat_ref(d))
+
+  # two objects
+  d <- dist(matrix(c(0, 1), ncol = 1))
+  expect_identical(get_order(seriate(d, "VAT")), vat_ref(d))
+})
+
+test_that("SPIN_NH and SPIN_STS give the same results as the matrix-product implementation", {
+  # expected orders were created with the original implementation
+  # (full matrix products for energy and permutation matrices) using the same seeds.
+  set.seed(1)
+  d <- dist(create_lines_data(30))
+
+  set.seed(42)
+  expect_identical(
+    as.integer(get_order(seriate(d, "SPIN_NH"))),
+    c(23L, 12L, 5L, 1L, 2L, 26L, 6L, 13L, 22L, 29L, 30L, 17L, 14L, 19L, 10L,
+      21L, 8L, 25L, 20L, 3L, 18L, 4L, 11L, 24L, 15L, 28L, 9L, 27L, 16L, 7L)
+  )
+
+  set.seed(42)
+  expect_identical(
+    as.integer(get_order(seriate(d, "SPIN_STS"))),
+    c(18L, 20L, 4L, 8L, 21L, 25L, 11L, 15L, 10L, 3L, 28L, 24L, 16L, 19L, 9L,
+      27L, 7L, 29L, 26L, 2L, 17L, 22L, 14L, 6L, 13L, 30L, 1L, 12L, 23L, 5L)
+  )
+})
+
+test_that("create_W creates a doubly stochastic matrix", {
+  W <- seriation:::create_W(40, 5)
+  expect_equal(rowSums(W), rep(1, 40), tolerance = 1e-5)
+  expect_equal(colSums(W), rep(1, 40), tolerance = 1e-5)
+})
