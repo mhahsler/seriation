@@ -153,8 +153,12 @@ grays <- greys
 
 # translate all data to a color
 .map_color <- function(x, col, from.range = NA) {
-  x[] <- col[map_int(x, length(col), from.range)]
-  x
+  # build the color matrix directly. Assigning colors into the numeric x
+  # would first coerce all values to character which is very slow.
+  r <- col[map_int(x, length(col), from.range)]
+  dim(r) <- dim(x)
+  dimnames(r) <- dimnames(x)
+  r
 }
 
 ## define default colors
