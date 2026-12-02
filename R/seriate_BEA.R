@@ -59,9 +59,9 @@ seriate_matrix_bea_tsp <-
 seriate_matrix_bea <- function(x, control = NULL, margin = NULL) {
   control <- .get_parameters(control, list())
 
-  ### BEA is just cheapest insertion
+  ### BEA is just cheapest insertion (opt = NULL == opt = "none")
   control <- list(method = "cheapest_insertion",
-                  two_opt = FALSE, rep = 1,
+                  opt = NULL, rep = 1,
                   verbose = control$verbose)
 
   seriate_matrix_bea_tsp(x, control = control, margin = margin)
