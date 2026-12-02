@@ -19,7 +19,7 @@ set.seed(1234)
 library("seriation")
 
 data("iris")
-x <- as.matrix(iris[sample(nrow(iris), 30), -5])
+x <- as.matrix(iris[sample(nrow(iris), 150), -5])
 d <- dist(x)
 ```
 
@@ -92,7 +92,7 @@ library(DT)
 datatable(round(criterion, 2), extensions = "FixedColumns",
     options = list(paging = TRUE, searching = TRUE, info = FALSE,
       sort = TRUE, scrollX = TRUE, fixedColumns = list(leftColumns = 1))) %>%
-    formatRound(columns = colnames(criterion) , mark = "", digits=1)
+    formatRound(columns = colnames(criterion) , mark = "", digits=2)
 ```
 
 ## Visualize the results

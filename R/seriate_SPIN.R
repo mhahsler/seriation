@@ -31,12 +31,15 @@ create_W <- function(n, sigma, verbose = FALSE) {
     sigma = sigma)
 
   ## make doubly stochastic
+  ## (Sinkhorn scaling: divide rows by row sums and columns by column sums)
+  ## After scaling the columns, the column sums are 1 (up to rounding error),
+  ## so only the row sums need to be checked. They are reused in the next round.
+  rs <- rowSums(W)
   for (i in 1:1000) {
-    #cat(i, ".")
-    W <- sweep(W, MARGIN = 1, STATS = rowSums(W), "/")
-    W <- sweep(W, MARGIN = 2, STATS = colSums(W), "/")
-    if (all(round(rowSums(W), 5) == 1) &&
-        all(round(colSums(W), 5) == 1))
+    W <- W / rs                              # scale rows
+    W <- W / rep(colSums(W), each = n)       # scale columns
+    rs <- rowSums(W)
+    if (all(round(rs, 5) == 1))
       break
   }
 
@@ -90,10 +93,12 @@ seriate_dist_SPIN <- function(x, control = NULL) {
 
     ## heuristic for the linear assignment problem
     ## (second argument to order breaks ties randomly)
-    P <- permutation_vector2matrix(order(apply(M, MARGIN = 1, which.min), sample(1:n)))
-    #if(verbose) print(table(apply(M, MARGIN = 1, which.min)))
+    ## P is the permutation matrix with P[i, o[i]] = 1. We keep only the
+    ## permutation vector o and avoid n x n matrix products with P.
+    o <- order(apply(M, MARGIN = 1, which.min), sample(1:n))
 
-    energy_new <- sum(diag(P %*% M))
+    ## energy: sum(diag(P %*% M)) = sum(M[o[i], i])
+    energy_new <- sum(M[cbind(o, seq_len(n))])
     if (verbose)
       cat("best energy:", energy_best,
         "new energy: ", energy_new, "\n")
@@ -101,7 +106,7 @@ seriate_dist_SPIN <- function(x, control = NULL) {
     ## was energy improved?
     if (energy_new < energy_best) {
       energy_best <- energy_new
-      P_best <- P
+      o_best <- o
     }
 
     ## adapt sigma
@@ -114,20 +119,19 @@ seriate_dist_SPIN <- function(x, control = NULL) {
 
 
       ## recalculate best energy
-      W <- crossprod(P, W_orig) ### t(P) %*% W
+      W <- W_orig[order(o), , drop = FALSE] ### crossprod(P, W_orig) = t(P) %*% W_orig
       M <- D %*% W
-      energy_best <- sum(diag(P %*% M))
+      energy_best <- sum(M[cbind(o, seq_len(n))])
       if (verbose)
         cat("best energy is now:", energy_best, "\n\n")
     } else {
-      W <- crossprod(P, W_orig) ### t(P) %*% W
+      W <- W_orig[order(o), , drop = FALSE] ### t(P) %*% W_orig
     }
   }
 
   if (verbose)
     cat("Best Energy:", energy_best, "\n")
-  o <- permutation_matrix2vector(P_best)
-  o
+  o_best
 }
 
 ## SPIN: Side-to-Side algorithm
@@ -163,7 +167,14 @@ seriate_dist_SPIN_STS <- function(x, control = NULL) {
   if (!is.numeric(X) ||
       length(X) != n)
     stop("Invalid weight vector X.")
-  W <- tcrossprod(X) ## X %*% t(X)
+  ## The weight matrix is W = tcrossprod(X) (rank 1). The energy
+  ## sum(diag(D[o, o] %*% W)) = t(X) %*% D[o, o] %*% X is calculated
+  ## without creating W or D[o, o]: with z[o] = X it is t(z) %*% D %*% z.
+  .energy <- function(o) {
+    z <- numeric(n)
+    z[o] <- X
+    sum(z * (D %*% z))
+  }
 
   .STS_run <- function() {
     if (verbose)
@@ -174,8 +185,7 @@ seriate_dist_SPIN_STS <- function(x, control = NULL) {
     #P_best <- P <- permutation_vector2matrix(o)
     #X_current <- crossprod(P, X)
     X_current <- X[o]
-    #energy_best <- sum(diag(P %*% D %*% t(P) %*% W))
-    energy_best <- sum(diag(D[o, o] %*% W))
+    energy_best <- .energy(o)
 
     for (i in 1:step) {
       if (verbose)
@@ -189,8 +199,7 @@ seriate_dist_SPIN_STS <- function(x, control = NULL) {
       X_current <- X[o] ## t(P) %*% X
 
       ## calculate energy F(P)
-      #energy_new <- sum(diag(P %*% D %*% t(P) %*% W))
-      energy_new <- sum(diag(D[o, o] %*% W))
+      energy_new <- .energy(o)
       if (verbose)
         cat("best energy:", energy_best,
           "new energy: ", energy_new)
