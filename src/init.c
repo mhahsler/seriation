@@ -17,6 +17,7 @@ extern SEXP pathdist_floyd(SEXP);
 extern SEXP reorder_dist(SEXP, SEXP);
 extern SEXP rgar(SEXP, SEXP, SEXP, SEXP);
 extern SEXP stress(SEXP, SEXP, SEXP, SEXP);
+extern SEXP vat_prim(SEXP, SEXP);
 extern void isMon(void *, void *, void *, void *);
 extern void permNext(void *, void *);
 
@@ -40,6 +41,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"reorder_dist",            (DL_FUNC) &reorder_dist,            2},
     {"rgar",                    (DL_FUNC) &rgar,                    4},
     {"stress",                  (DL_FUNC) &stress,                  4},
+    {"vat_prim",                (DL_FUNC) &vat_prim,                2},
     {NULL, NULL, 0}
 };
 
