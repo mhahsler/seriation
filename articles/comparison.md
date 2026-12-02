@@ -2,9 +2,20 @@
 
 ## Introduction
 
+Seriation is a combinatorial optimization problem which leads to methods
+that are typically quite expensive and slow. The methods vary
+significantly in terms of runtime and quality of the resulting order. A
+detailed comparison of several popular methods can be found in Hahsler
+(2017).
+
 This document compares the seriation methods available in the package
-`seriation` using a sample of 30 flowers from the popular Iris dataset
-and randomizes the order of the objects.
+`seriation` using the 150 flowers from the Iris data set that contains
+three different subspecies of iris flowers. We first shuffle the flowers
+which are originally in the order of subspecies. A limitation of the
+presentation here is that to make this vignette run fast, only a single
+dataset and a single run is used for the comparison. However, the
+results will give some general idea about how the methods compare in
+practice.
 
 ``` r
 
@@ -12,7 +23,7 @@ set.seed(1234)
 library("seriation")
 
 data("iris")
-x <- as.matrix(iris[sample(nrow(iris), 30), -5])
+x <- as.matrix(iris[sample(nrow(iris), size = 150), -5])
 d <- dist(x)
 ```
 
@@ -28,26 +39,30 @@ register_optics()
 register_smacof()
 ```
 
-The following methods will be used (a few slow methods are skipped).
+The following methods will be used (a few slow methods and method names
+that are alias are skipped).
 
 ``` r
 
 methods <- sort(list_seriation_methods("dist"))
-methods <- setdiff(methods, c("BBURCG", "BBWRCG", "Enumerate", "GSA", "SGD", "SGLS"))
+skip <- c("BBURCG", "BBWRCG", "Enumerate", "GSA", "SGD", 
+          "SGLS", "SPIN_STS", "SPIN_NH",
+          "HC", "GW", "OLO", "DendSer"
+          )
+
+methods <- setdiff(methods, skip)
 methods 
 ```
 
-    ##  [1] "ARSA"           "DendSer"        "DendSer_ARc"    "DendSer_BAR"   
-    ##  [5] "DendSer_LPL"    "DendSer_PL"     "GW"             "GW_average"    
-    ##  [9] "GW_complete"    "GW_single"      "GW_ward"        "HC"            
-    ## [13] "HC_average"     "HC_complete"    "HC_single"      "HC_ward"       
-    ## [17] "Identity"       "isoMDS"         "MDS"            "MDS_angle"     
-    ## [21] "MDS_smacof"     "OLO"            "OLO_average"    "OLO_complete"  
-    ## [25] "OLO_single"     "OLO_ward"       "optics"         "QAP_2SUM"      
-    ## [29] "QAP_BAR"        "QAP_Inertia"    "QAP_LS"         "R2E"           
-    ## [33] "Random"         "Reverse"        "Sammon_mapping" "Spectral"      
-    ## [37] "Spectral_norm"  "SPIN_NH"        "SPIN_STS"       "TSP"           
-    ## [41] "VAT"
+    ##  [1] "ARSA"           "DendSer_ARc"    "DendSer_BAR"    "DendSer_LPL"   
+    ##  [5] "DendSer_PL"     "GW_average"     "GW_complete"    "GW_single"     
+    ##  [9] "GW_ward"        "HC_average"     "HC_complete"    "HC_single"     
+    ## [13] "HC_ward"        "Identity"       "isoMDS"         "MDS"           
+    ## [17] "MDS_angle"      "MDS_smacof"     "OLO_average"    "OLO_complete"  
+    ## [21] "OLO_single"     "OLO_ward"       "optics"         "QAP_2SUM"      
+    ## [25] "QAP_BAR"        "QAP_Inertia"    "QAP_LS"         "R2E"           
+    ## [29] "Random"         "Reverse"        "Sammon_mapping" "Spectral"      
+    ## [33] "Spectral_norm"  "TSP"            "VAT"
 
 Details about the method can be found in the [manual page for
 `seriate()`](https://mhahsler.r-universe.dev/seriation/doc/manual.html#seriate).
@@ -69,86 +84,86 @@ for (m in methods) {
 }
 ```
 
-    ## ARSA took 0.232 sec.
-    ## DendSer took 0.316 sec.
-    ## DendSer_ARc took 0.367 sec.
-    ## DendSer_BAR took 0.319 sec.
-    ## DendSer_LPL took 0.36 sec.
-    ## DendSer_PL took 0.365 sec.
-    ## GW took 0.224 sec.
+    ## ARSA took 0.893 sec.
+    ## DendSer_ARc took 0.943 sec.
+    ## DendSer_BAR took 1.065 sec.
+    ## DendSer_LPL took 1.039 sec.
+    ## DendSer_PL took 1.038 sec.
     ## GW_average took 0.216 sec.
-    ## GW_complete took 0.222 sec.
-    ## GW_single took 0.219 sec.
-    ## GW_ward took 0.221 sec.
-    ## HC took 0.221 sec.
+    ## GW_complete took 0.216 sec.
+    ## GW_single took 0.213 sec.
+    ## GW_ward took 0.216 sec.
     ## HC_average took 0.218 sec.
-    ## HC_complete took 0.218 sec.
-    ## HC_single took 0.218 sec.
-    ## HC_ward took 0.217 sec.
-    ## Identity took 0.214 sec.
-    ## isoMDS took 0.214 sec.
-    ## MDS took 0.218 sec.
-    ## MDS_angle took 0.214 sec.
-    ## MDS_smacof took 0.217 sec.
-    ## OLO took 0.215 sec.
-    ## OLO_average took 0.217 sec.
-    ## OLO_complete took 0.217 sec.
-    ## OLO_single took 0.211 sec.
+    ## HC_complete took 0.215 sec.
+    ## HC_single took 0.215 sec.
+    ## HC_ward took 0.214 sec.
+    ## Identity took 0.217 sec.
+    ## isoMDS took 0.241 sec.
+    ## MDS took 0.216 sec.
+    ## MDS_angle took 0.223 sec.
+    ## MDS_smacof took 0.274 sec.
+    ## OLO_average took 0.222 sec.
+    ## OLO_complete took 0.223 sec.
+    ## OLO_single took 0.219 sec.
     ## OLO_ward took 0.219 sec.
-    ## optics took 0.218 sec.
-    ## QAP_2SUM took 0.221 sec.
-    ## QAP_BAR took 0.219 sec.
-    ## QAP_Inertia took 0.22 sec.
-    ## QAP_LS took 0.219 sec.
-    ## R2E took 0.218 sec.
-    ## Random took 0.218 sec.
-    ## Reverse took 0.217 sec.
-    ## Sammon_mapping took 0.221 sec.
-    ## Spectral took 0.215 sec.
-    ## Spectral_norm took 0.217 sec.
-    ## SPIN_NH took 0.231 sec.
-    ## SPIN_STS took 0.228 sec.
-    ## TSP took 0.218 sec.
-    ## VAT took 0.219 sec.
+    ## optics took 0.262 sec.
+    ## QAP_2SUM took 0.244 sec.
+    ## QAP_BAR took 0.266 sec.
+    ## QAP_Inertia took 0.247 sec.
+    ## QAP_LS took 0.249 sec.
+    ## R2E took 0.236 sec.
+    ## Random took 0.22 sec.
+    ## Reverse took 0.215 sec.
+    ## Sammon_mapping took 0.242 sec.
+    ## Spectral took 0.221 sec.
+    ## Spectral_norm took 0.226 sec.
+    ## TSP took 0.217 sec.
+    ## VAT took 0.212 sec.
 
 ``` r
 
 criterion <- do.call(rbind, criterion)
 ```
 
-We align the seriation orders. The reason is that an order 1, 2, 3 and
-3, 2, 1 are equivalent and just an artifact of the algorithm. Aligning
-will reverse some orders so they are better aligned. Then we sort the
-orders from best to worst according to a popular seriation criterion
-measure called `Gradient_weighted`.
-
-``` r
-
-orders <- ser_align(orders)
-best_to_worse <- order(criterion[["Gradient_weighted"]], decreasing = TRUE)
-
-orders <- orders[best_to_worse]
-criterion <- criterion[best_to_worse, ]
-```
-
 ### Comparison between methods
 
 We can compare the seriation methods by how similar the orders are that
-they produce (measured using Spearman). The following code calculates
-distances between orders and then performs hierarchical clustering.
+they produce (measured using Spearman’s rank-order correlation). The
+following code calculates distances between orders and then performs
+hierarchical clustering.
 
 ``` r
 
 dst <- ser_dist(orders) 
-hc <- permute(hclust(dst), order = "OLO", dist = dst)
+hc <- hclust(dst, method = "ward.D")
+hc <- permute(hc, order = "OLO", dist = dst)
 plot(hc)
+```
+
+![](comparison_files/figure-html/unnamed-chunk-5-1.png)
+
+The data can also be visualized using
+[`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md).
+
+``` r
+
+dissplot(dst, labels = cutree(hc, k = 7), options = list(axes= "y"))
 ```
 
 ![](comparison_files/figure-html/unnamed-chunk-6-1.png)
 
-The reordered dendrogram clearly shows a group of methods based on
-hierarchical clustering focused on path length and another group that
-tries to optimize the other seriation measures.
+Clusters are dark blocks along the main diagonal. Random, Reverse and
+Idenity are special, because they do not perform seriation. OPTICS, VAT
+and HC single are outliers. They are related in the way that they all
+can be explained in terms of using the order in which points are added
+to a minimum spanning tree (MST). This leaves three larger groups:
+
+- Methods based on hierarchical clustering focused on path length which
+  includes OLO, GW, and most DendSer methods.
+- Methods that try to optimize the other seriation measures including
+  ARSA, QAP, spectral and MDS methods.
+- A group with methods that do not optimize a specific seriation
+  criterion (e.g., HC with the average-link method).
 
 Here is a table to compare the seriation methods on different criterion
 measures. Use the interactive table to sort the methods given different
@@ -162,7 +177,22 @@ library(DT)
 datatable(round(criterion, 2), extensions = "FixedColumns",
     options = list(paging = TRUE, searching = TRUE, info = FALSE,
       sort = TRUE, scrollX = TRUE, fixedColumns = list(leftColumns = 1))) %>%
-    formatRound(columns = colnames(criterion) , mark = "", digits=1)
+    formatRound(columns = colnames(criterion) , mark = "", digits=2)
+```
+
+``` r
+
+criterion <- criterion[order(criterion$time),]
+
+old_par <- par(mar = c(10, 4, 4, 2))
+barplot(criterion$time, names.arg = rownames(criterion), las = 2, xlab = "")
+```
+
+![](comparison_files/figure-html/scatterplot-1.png)
+
+``` r
+
+par(old_par)
 ```
 
 ### Visualize the results
@@ -172,13 +202,21 @@ diagonal mean that the order reveals a “cluster” of similar objects. The
 Iris dataset contains three species, but two of them are very similar,
 so we expect to see one smaller block and one larger block.
 
+To better compare them visually, we first align the seriation orders.
+The reason is that an order 1, 2, 3 and 3, 2, 1 are equivalent and just
+an artifact of the algorithm. Aligning will reverse some orders so they
+are better aligned.
+
 ``` r
+
+criterion <- criterion[order(criterion$AR_deviations),]
+orders <- ser_align(orders)
 
 for (n in names(orders))
   pimage(d, orders[[n]], main = n , key = FALSE)
 ```
 
-![](comparison_files/figure-html/unnamed-chunk-8-1.png)![](comparison_files/figure-html/unnamed-chunk-8-2.png)![](comparison_files/figure-html/unnamed-chunk-8-3.png)![](comparison_files/figure-html/unnamed-chunk-8-4.png)![](comparison_files/figure-html/unnamed-chunk-8-5.png)![](comparison_files/figure-html/unnamed-chunk-8-6.png)![](comparison_files/figure-html/unnamed-chunk-8-7.png)![](comparison_files/figure-html/unnamed-chunk-8-8.png)![](comparison_files/figure-html/unnamed-chunk-8-9.png)![](comparison_files/figure-html/unnamed-chunk-8-10.png)![](comparison_files/figure-html/unnamed-chunk-8-11.png)![](comparison_files/figure-html/unnamed-chunk-8-12.png)![](comparison_files/figure-html/unnamed-chunk-8-13.png)![](comparison_files/figure-html/unnamed-chunk-8-14.png)![](comparison_files/figure-html/unnamed-chunk-8-15.png)![](comparison_files/figure-html/unnamed-chunk-8-16.png)![](comparison_files/figure-html/unnamed-chunk-8-17.png)![](comparison_files/figure-html/unnamed-chunk-8-18.png)![](comparison_files/figure-html/unnamed-chunk-8-19.png)![](comparison_files/figure-html/unnamed-chunk-8-20.png)![](comparison_files/figure-html/unnamed-chunk-8-21.png)![](comparison_files/figure-html/unnamed-chunk-8-22.png)![](comparison_files/figure-html/unnamed-chunk-8-23.png)![](comparison_files/figure-html/unnamed-chunk-8-24.png)![](comparison_files/figure-html/unnamed-chunk-8-25.png)![](comparison_files/figure-html/unnamed-chunk-8-26.png)![](comparison_files/figure-html/unnamed-chunk-8-27.png)![](comparison_files/figure-html/unnamed-chunk-8-28.png)![](comparison_files/figure-html/unnamed-chunk-8-29.png)![](comparison_files/figure-html/unnamed-chunk-8-30.png)![](comparison_files/figure-html/unnamed-chunk-8-31.png)![](comparison_files/figure-html/unnamed-chunk-8-32.png)![](comparison_files/figure-html/unnamed-chunk-8-33.png)![](comparison_files/figure-html/unnamed-chunk-8-34.png)![](comparison_files/figure-html/unnamed-chunk-8-35.png)![](comparison_files/figure-html/unnamed-chunk-8-36.png)![](comparison_files/figure-html/unnamed-chunk-8-37.png)![](comparison_files/figure-html/unnamed-chunk-8-38.png)![](comparison_files/figure-html/unnamed-chunk-8-39.png)![](comparison_files/figure-html/unnamed-chunk-8-40.png)![](comparison_files/figure-html/unnamed-chunk-8-41.png)
+![](comparison_files/figure-html/unnamed-chunk-8-1.png)![](comparison_files/figure-html/unnamed-chunk-8-2.png)![](comparison_files/figure-html/unnamed-chunk-8-3.png)![](comparison_files/figure-html/unnamed-chunk-8-4.png)![](comparison_files/figure-html/unnamed-chunk-8-5.png)![](comparison_files/figure-html/unnamed-chunk-8-6.png)![](comparison_files/figure-html/unnamed-chunk-8-7.png)![](comparison_files/figure-html/unnamed-chunk-8-8.png)![](comparison_files/figure-html/unnamed-chunk-8-9.png)![](comparison_files/figure-html/unnamed-chunk-8-10.png)![](comparison_files/figure-html/unnamed-chunk-8-11.png)![](comparison_files/figure-html/unnamed-chunk-8-12.png)![](comparison_files/figure-html/unnamed-chunk-8-13.png)![](comparison_files/figure-html/unnamed-chunk-8-14.png)![](comparison_files/figure-html/unnamed-chunk-8-15.png)![](comparison_files/figure-html/unnamed-chunk-8-16.png)![](comparison_files/figure-html/unnamed-chunk-8-17.png)![](comparison_files/figure-html/unnamed-chunk-8-18.png)![](comparison_files/figure-html/unnamed-chunk-8-19.png)![](comparison_files/figure-html/unnamed-chunk-8-20.png)![](comparison_files/figure-html/unnamed-chunk-8-21.png)![](comparison_files/figure-html/unnamed-chunk-8-22.png)![](comparison_files/figure-html/unnamed-chunk-8-23.png)![](comparison_files/figure-html/unnamed-chunk-8-24.png)![](comparison_files/figure-html/unnamed-chunk-8-25.png)![](comparison_files/figure-html/unnamed-chunk-8-26.png)![](comparison_files/figure-html/unnamed-chunk-8-27.png)![](comparison_files/figure-html/unnamed-chunk-8-28.png)![](comparison_files/figure-html/unnamed-chunk-8-29.png)![](comparison_files/figure-html/unnamed-chunk-8-30.png)![](comparison_files/figure-html/unnamed-chunk-8-31.png)![](comparison_files/figure-html/unnamed-chunk-8-32.png)![](comparison_files/figure-html/unnamed-chunk-8-33.png)![](comparison_files/figure-html/unnamed-chunk-8-34.png)![](comparison_files/figure-html/unnamed-chunk-8-35.png)
 
 ## Matrix seriation
 
@@ -212,23 +250,18 @@ for (m in methods) {
 }
 ```
 
-    ## BEA
-
-    ## Control parameter 'two_opt' is deprecated. Use opt = "two" instead.
-    ## Control parameter 'two_opt' is deprecated. Use opt = "two" instead.
-
-    ##  took 0.728 sec.
-    ## BEA_TSP took 0.759 sec.
-    ## BK_unconstrained took 0.222 sec.
-    ## CA took 0.226 sec.
-    ## Heatmap took 0.681 sec.
-    ## Identity took 0.224 sec.
-    ## LLE took 0.231 sec.
-    ## Mean took 0.227 sec.
-    ## PCA took 0.229 sec.
-    ## PCA_angle took 0.225 sec.
-    ## Random took 0.226 sec.
-    ## Reverse took 0.223 sec.
+    ## BEA took 0.707 sec.
+    ## BEA_TSP took 0.69 sec.
+    ## BK_unconstrained took 0.221 sec.
+    ## CA took 0.22 sec.
+    ## Heatmap took 0.659 sec.
+    ## Identity took 0.223 sec.
+    ## LLE took 0.263 sec.
+    ## Mean took 0.22 sec.
+    ## PCA took 0.224 sec.
+    ## PCA_angle took 0.221 sec.
+    ## Random took 0.222 sec.
+    ## Reverse took 0.221 sec.
 
 ``` r
 
@@ -242,7 +275,7 @@ criterion <- do.call(rbind, criterion)
 datatable(round(criterion, 2), extensions = "FixedColumns",
     options = list(paging = TRUE, searching = TRUE, info = FALSE,
       sort = TRUE, scrollX = TRUE, fixedColumns = list(leftColumns = 1))) %>%
-    formatRound(columns = colnames(criterion) , mark = "", digits = 1)
+    formatRound(columns = colnames(criterion) , mark = "", digits = 2)
 ```
 
 ### Visualize the results
@@ -263,4 +296,8 @@ for (n in names(orders))
 
 ![](comparison_files/figure-html/unnamed-chunk-13-1.png)![](comparison_files/figure-html/unnamed-chunk-13-2.png)![](comparison_files/figure-html/unnamed-chunk-13-3.png)![](comparison_files/figure-html/unnamed-chunk-13-4.png)![](comparison_files/figure-html/unnamed-chunk-13-5.png)![](comparison_files/figure-html/unnamed-chunk-13-6.png)![](comparison_files/figure-html/unnamed-chunk-13-7.png)![](comparison_files/figure-html/unnamed-chunk-13-8.png)![](comparison_files/figure-html/unnamed-chunk-13-9.png)![](comparison_files/figure-html/unnamed-chunk-13-10.png)![](comparison_files/figure-html/unnamed-chunk-13-11.png)![](comparison_files/figure-html/unnamed-chunk-13-12.png)
 
-### 
+## References
+
+Hahsler, M. (2017): An experimental comparison of seriation methods for
+one-mode two-way data. *European Journal of Operational Research,*
+**257**, 133–143. <https://doi.org/10.1016/j.ejor.2016.08.066>

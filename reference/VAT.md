@@ -43,9 +43,20 @@ Nothing.
 
 ## Details
 
-`path_dist()` redefines the distance between two objects as the minimum
-over the largest distances in all possible paths between the objects as
-used for iVAT.
+VAT sorts a dissimilarity matrix using a Prim’s minimum spanning tree
+(MST) algorithm and reorders points (rows and columns) using the order
+in which data points are added to the tree. This order keeps closely
+clustered points together, since once the tree enters a tight group of
+points, the shortest remaining distances are all to other members of
+that same group. Prim’s algorithm exhausts every point inside that
+cluster before it is forced to take a large jump across empty space to
+reach the next cluster. Therefore, VAT groups nearby points together and
+clusters appear as dark square blocks along the main diagonal when the
+reordered distance matrix is plotted.
+
+iVAT uses `path_dist()` to redefine the distance between two objects as
+the maximum edge weight along the shortest path between two points. This
+makes the separation of clusters more pronounced.
 
 ## References
 
