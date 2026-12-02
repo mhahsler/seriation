@@ -11,15 +11,25 @@ vignette: >
 
 # Introduction
 
-This document compares the seriation methods available in the package `seriation` using 
-a sample of 30 flowers from the popular Iris dataset and randomizes the order of the objects.
+Seriation is a combinatorial optimization problem which leads to methods that 
+are typically quite expensive and slow. The methods vary significantly in 
+terms of runtime and quality of the resulting order. A detailed comparison of 
+several popular methods can be found in Hahsler (2017).
+
+This document compares the seriation methods available in the package 
+`seriation` using the 150 flowers from the Iris data set that contains three
+different subspecies of iris flowers. We first shuffle the flowers which are
+originally in the order of subspecies. A limitation of the presentation here
+is that to make this vignette run fast, 
+only a single dataset and a single run is used for the comparison. However, the
+results will give some general idea about how the methods compare in practice.
 
 ```{r}
 set.seed(1234)
 library("seriation")
 
 data("iris")
-x <- as.matrix(iris[sample(nrow(iris), 150), -5])
+x <- as.matrix(iris[sample(nrow(iris), size = 150), -5])
 d <- dist(x)
 ```
 
@@ -34,11 +44,17 @@ register_optics()
 register_smacof()
 ```
 
-The following methods will be used (a few slow methods are skipped).
+The following methods will be used (a few slow methods and method names that are 
+alias are skipped).
 
 ```{r}
 methods <- sort(list_seriation_methods("dist"))
-methods <- setdiff(methods, c("BBURCG", "BBWRCG", "Enumerate", "GSA", "SGD", "SGLS"))
+skip <- c("BBURCG", "BBWRCG", "Enumerate", "GSA", "SGD", 
+          "SGLS", "SPIN_STS", "SPIN_NH",
+          "HC", "GW", "OLO", "DendSer"
+          )
+
+methods <- setdiff(methods, skip)
 methods 
 ```
 
@@ -60,30 +76,44 @@ for (m in methods) {
 criterion <- do.call(rbind, criterion)
 ```
 
-We align the seriation orders. The reason is that an order 1, 2, 3 and 3, 2, 1 are equivalent and just an artifact of the algorithm. Aligning will reverse some orders so they are better aligned. Then we sort the orders from best to worst according to a popular seriation criterion measure called `Gradient_weighted`.
-
-```{r}
-orders <- ser_align(orders)
-best_to_worse <- order(criterion[["Gradient_weighted"]], decreasing = TRUE)
-
-orders <- orders[best_to_worse]
-criterion <- criterion[best_to_worse, ]
-```
-
 ## Comparison between methods
 
-We can compare the seriation methods by how similar the orders are that they produce (measured using Spearman). The following code calculates distances between orders and then performs hierarchical clustering.
+We can compare the seriation methods by how similar the orders are that they produce (measured using Spearman's rank-order correlation). 
+The following code calculates distances between orders and then performs hierarchical clustering.
 
 ```{r}
 #| out-width: 100%
 #| fig-align: "center"
 
 dst <- ser_dist(orders) 
-hc <- permute(hclust(dst), order = "OLO", dist = dst)
+hc <- hclust(dst, method = "ward.D")
+hc <- permute(hc, order = "OLO", dist = dst)
 plot(hc)
 ```
 
-The reordered dendrogram clearly shows a group of methods based on hierarchical clustering focused on path length and another group that tries to optimize the other seriation measures.
+The data can also be visualized using `dissplot()`.
+
+
+```{r}
+#| out-width: 100%
+#| fig-align: "center"
+dissplot(dst, labels = cutree(hc, k = 7), options = list(axes= "y"))
+```
+
+Clusters are dark blocks along the main diagonal. Random, Reverse 
+and Idenity are special, because they do not perform seriation. 
+OPTICS, VAT and HC single are outliers. They are related in the way 
+that they all can be explained in terms of using the order in which
+points are added to a minimum spanning tree (MST). This leaves three larger 
+groups:
+
+* Methods based on hierarchical clustering focused on path length 
+  which includes OLO, GW, and most DendSer methods.
+* Methods that try to optimize the other seriation measures including ARSA, 
+  QAP, spectral and MDS methods.
+* A group with methods that do not optimize a specific seriation criterion
+  (e.g., HC with the average-link method).
+
 
 Here is a table to compare the seriation methods on different criterion measures. Use the interactive table to sort the methods given different measures. Note that some are maximized and some should be minimized. Details about the measures can be found in the [manual page for `criterion()`](https://mhahsler.r-universe.dev/seriation/doc/manual.html#criterion).
 
@@ -95,15 +125,34 @@ datatable(round(criterion, 2), extensions = "FixedColumns",
     formatRound(columns = colnames(criterion) , mark = "", digits=2)
 ```
 
+```{r scatterplot}
+#| out-width: 100%
+#| fig-align: "center"
+#| 
+criterion <- criterion[order(criterion$time),]
+
+old_par <- par(mar = c(10, 4, 4, 2))
+barplot(criterion$time, names.arg = rownames(criterion), las = 2, xlab = "")
+par(old_par)
+```
+
 ## Visualize the results
 
+
 Plot the reordered dissimilarity matrices. Dark blocks along the main diagonal mean that the order reveals a "cluster" of similar objects. The Iris dataset contains three species, but two of them are very similar, so we expect to see one smaller block and one larger block.
+
+To better compare them visually, we first align the seriation orders. The reason is that an order 1, 2, 3 and 3, 2, 1 are equivalent and just an artifact of the algorithm. Aligning will reverse some orders so they are better aligned.
+
 
 ```{r}
 #| fig-asp: 1
 #| fig-show: hold
 #| out-width: 50%
 #| layout-ncol: 2 
+
+criterion <- criterion[order(criterion$AR_deviations),]
+orders <- ser_align(orders)
+
 for (n in names(orders))
   pimage(d, orders[[n]], main = n , key = FALSE)
 ```
@@ -141,7 +190,7 @@ criterion <- do.call(rbind, criterion)
 datatable(round(criterion, 2), extensions = "FixedColumns",
     options = list(paging = TRUE, searching = TRUE, info = FALSE,
       sort = TRUE, scrollX = TRUE, fixedColumns = list(leftColumns = 1))) %>%
-    formatRound(columns = colnames(criterion) , mark = "", digits = 1)
+    formatRound(columns = colnames(criterion) , mark = "", digits = 2)
 ```
 
 ## Visualize the results
@@ -156,10 +205,12 @@ criterion <- criterion[best_to_worse, ]
 ```{r}
 #| fig-asp: 1
 #| fig-show: hold
-#| out-width: 50%
+#| out-width: 25%
 #| layout-ncol: 2 
 for (n in names(orders))
   pimage(x, orders[[n]], main = n , key = FALSE)
 ```
 
-## 
+# References
+
+Hahsler, M. (2017): An experimental comparison of seriation methods for one-mode two-way data. *European Journal of Operational Research,* **257**, 133--143. <https://doi.org/10.1016/j.ejor.2016.08.066>
