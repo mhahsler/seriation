@@ -59,15 +59,43 @@ Hathaway, 2002) and Improved Visual Analysis for Cluster Tendency Assessment
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">VAT</span><span class="op">(</span><span class="va">x</span>, upper_tri <span class="op">=</span> <span class="cn">TRUE</span>, lower_tri <span class="op">=</span> <span class="cn">TRUE</span>, <span class="va">...</span><span class="op">)</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">VAT</span><span class="op">(</span></span>
+<span>  <span class="va">x</span>,</span>
+<span>  upper_tri <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  lower_tri <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  sample <span class="op">=</span> <span class="fl">1000</span>,</span>
+<span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>,</span>
+<span>  <span class="va">...</span></span>
+<span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">iVAT</span><span class="op">(</span><span class="va">x</span>, upper_tri <span class="op">=</span> <span class="cn">TRUE</span>, lower_tri <span class="op">=</span> <span class="cn">TRUE</span>, <span class="va">...</span><span class="op">)</span></span>
+<span><span class="fu">iVAT</span><span class="op">(</span></span>
+<span>  <span class="va">x</span>,</span>
+<span>  upper_tri <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  lower_tri <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  sample <span class="op">=</span> <span class="fl">1000</span>,</span>
+<span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>,</span>
+<span>  <span class="va">...</span></span>
+<span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">path_dist</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">ggVAT</span><span class="op">(</span><span class="va">x</span>, upper_tri <span class="op">=</span> <span class="cn">TRUE</span>, lower_tri <span class="op">=</span> <span class="cn">TRUE</span>, <span class="va">...</span><span class="op">)</span></span>
+<span><span class="fu">ggVAT</span><span class="op">(</span></span>
+<span>  <span class="va">x</span>,</span>
+<span>  upper_tri <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  lower_tri <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  sample <span class="op">=</span> <span class="fl">1000</span>,</span>
+<span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>,</span>
+<span>  <span class="va">...</span></span>
+<span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">ggiVAT</span><span class="op">(</span><span class="va">x</span>, upper_tri <span class="op">=</span> <span class="cn">TRUE</span>, lower_tri <span class="op">=</span> <span class="cn">TRUE</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">ggiVAT</span><span class="op">(</span></span>
+<span>  <span class="va">x</span>,</span>
+<span>  upper_tri <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  lower_tri <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  sample <span class="op">=</span> <span class="fl">1000</span>,</span>
+<span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>,</span>
+<span>  <span class="va">...</span></span>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -75,12 +103,35 @@ Hathaway, 2002) and Improved Visual Analysis for Cluster Tendency Assessment
 
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>a <code>dist</code> object.</p></dd>
+<dd><p>a <code>dist</code> object or a data set (a data matrix or a data.frame
+with objects as rows). For a data set, the distances between objects are
+calculated internally using <code>dist_measure</code> (after sampling, see <code>sample</code>).
+Note that only objects of class <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> are interpreted as distances.</p></dd>
 
 
 <dt id="arg-upper-tri-lower-tri">upper_tri, lower_tri<a class="anchor" aria-label="anchor" href="#arg-upper-tri-lower-tri"></a></dt>
 <dd><p>a logical indicating whether to show the upper or
 lower triangle of the VAT matrix.</p></dd>
+
+
+<dt id="arg-sample">sample<a class="anchor" aria-label="anchor" href="#arg-sample"></a></dt>
+<dd><p><code>NULL</code> or a single integer. If <code>x</code> contains more than <code>sample</code>
+objects (rows for data), then a random sample of <code>sample</code> objects is drawn and
+used instead of all objects. This keeps the runtime and the size of the plot
+manageable for large data sets. This is especially important for
+<code>iVAT()</code> and <code>ggiVAT()</code> since calculating path distances needs
+time that grows with the cube of the number of objects. A message is shown
+when a sample is used. Use <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed()</a></code> for reproducible samples or <code>NULL</code> to
+always use all objects.</p></dd>
+
+
+<dt id="arg-dist-measure">dist_measure<a class="anchor" aria-label="anchor" href="#arg-dist-measure"></a></dt>
+<dd><p>used only if <code>x</code> is a data matrix or a data.frame. Either
+the name of a distance measure supported by <code><a href="https://rdrr.io/r/stats/dist.html" class="external-link">stats::dist()</a></code> (<code>"euclidean"</code>,
+<code>"maximum"</code>, <code>"manhattan"</code>, <code>"canberra"</code>, <code>"binary"</code> or <code>"minkowski"</code>; the
+data needs to be numeric) or a function that takes the data
+(matrix or data.frame, objects are rows) and returns a <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> object.
+Default is <code>"euclidean"</code>. See <code><a href="dissplot.html">dissplot()</a></code> for examples.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -108,6 +159,8 @@ when the reordered distance matrix is plotted.</p>
 <p>iVAT uses <code>path_dist()</code> to redefine the distance between two objects as
 the maximum edge weight along the shortest path between two points.
 This makes the separation of clusters more pronounced.</p>
+<p>A related visualization of clustering tendency is available as
+<code><a href="dissplot.html">dissplot()</a></code>.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
@@ -169,14 +222,19 @@ Assessment, <em>Proceedings of the PAKDD 2010, Part I, LNAI 6118,</em> 16–27.<
 <span class="r-in"><span><span class="op">}</span></span></span>
 <span class="r-plt img"><img src="VAT-5.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co">## compare with dissplot (shows banded structures and relationship between</span></span></span>
-<span class="r-in"><span><span class="co">## center line and the two outer lines)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">d</span>, method <span class="op">=</span> <span class="st">"OLO_single"</span>, main <span class="op">=</span> <span class="st">"Dissplot for Lines"</span>, col <span class="op">=</span> <span class="fu"><a href="palette.html">bluered</a></span><span class="op">(</span><span class="fl">100</span>, bias <span class="op">=</span> <span class="fl">.5</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co">## large data sets can be used directly. Larger data sets are sampled.</span></span></span>
+<span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="create_lines_data.html">create_lines_data</a></span><span class="op">(</span><span class="fl">10000</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">VAT</span><span class="op">(</span><span class="va">x</span>, main <span class="op">=</span> <span class="st">"VAT for Lines (data)"</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Using a random sample of 1000 of 10000 objects. Use 'sample = NULL' to plot all objects.</span>
 <span class="r-plt img"><img src="VAT-6.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co">## compare with optimally reordered heatmap</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="hmap.html">hmap</a></span><span class="op">(</span><span class="va">d</span>, method <span class="op">=</span> <span class="st">"OLO_single"</span>, main <span class="op">=</span> <span class="st">"Heatmap for Lines (opt. leaf ordering)"</span>,</span></span>
-<span class="r-in"><span>  col <span class="op">=</span> <span class="fu"><a href="palette.html">bluered</a></span><span class="op">(</span><span class="fl">100</span>, bias <span class="op">=</span> <span class="fl">.5</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co">## dissplot is another visualization of clustering tendency that uses a </span></span></span>
+<span class="r-in"><span><span class="co">## different ordering strategy</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Using a random sample of 1000 of 10000 objects. Use 'sample = NULL' to plot all objects.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Registered S3 method overwritten by 'gclus':</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   method         from     </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   reorder.hclust seriation</span>
 <span class="r-plt img"><img src="VAT-7.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>

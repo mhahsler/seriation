@@ -50,7 +50,14 @@
 <h2 class="pkg-version" data-toc-text="1.6.1" id="seriation-161-unreleased">seriation 1.6.1 (unreleased)<a class="anchor" aria-label="anchor" href="#seriation-161-unreleased"></a></h2>
 <div class="section level3">
 <h3 id="changes-1-6-1">Changes<a class="anchor" aria-label="anchor" href="#changes-1-6-1"></a></h3>
-<ul><li>Improved description of VAT.</li>
+<ul><li>
+<code><a href="../reference/dissplot.html">dissplot()</a></code> and <code><a href="../reference/dissplot.html">ggdissplot()</a></code>: Default now to the faster <code>"GW_single"</code> method.</li>
+<li>
+<code><a href="../reference/dissplot.html">dissplot()</a></code>, <code><a href="../reference/dissplot.html">ggdissplot()</a></code>, <code><a href="../reference/VAT.html">VAT()</a></code>, <code><a href="../reference/VAT.html">iVAT()</a></code>, <code><a href="../reference/VAT.html">ggVAT()</a></code> and <code><a href="../reference/VAT.html">ggiVAT()</a></code> gained the arguments <code>sample</code> (default 1000) to sample larger inputs, and <code>dist_measure</code> to accept data matrices and data.frames instead of distances.</li>
+<li>VAT seriation now uses an O(N^2) implementation of Prim’s algorithm in C.</li>
+<li>SPIN_NH and SPIN_STS are faster.</li>
+<li>
+<code><a href="../reference/pimage.html">pimage()</a></code>, <code><a href="../reference/hmap.html">hmap()</a></code> and <code><a href="../reference/dissplot.html">dissplot()</a></code> are much faster for large matrices (color mapping no longer converts the data to character first).</li>
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-1-6-1">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-6-1"></a></h3>

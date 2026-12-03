@@ -289,7 +289,7 @@ pimage(x, order = TRUE, pop = FALSE)
 
 # available viewports are: "main", "colorkey", "plot", "image"
 current.vpTree()
-#> viewport[ROOT]->(viewport[GRID.VP.314]->(viewport[main], viewport[GRID.VP.315]->(viewport[GRID.VP.316]->(viewport[colorkey]->(viewport[colorkey]), viewport[plot]->(viewport[image]))))) 
+#> viewport[ROOT]->(viewport[GRID.VP.323]->(viewport[main], viewport[GRID.VP.324]->(viewport[GRID.VP.325]->(viewport[colorkey]->(viewport[colorkey]), viewport[plot]->(viewport[image]))))) 
 
 # Highlight cell 2/2 with a red arrow
 # Note: columns are x and rows are y.

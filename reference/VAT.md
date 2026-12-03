@@ -7,27 +7,85 @@ Assessment (iVAT; Wang et al, 2010).
 ## Usage
 
 ``` r
-VAT(x, upper_tri = TRUE, lower_tri = TRUE, ...)
+VAT(
+  x,
+  upper_tri = TRUE,
+  lower_tri = TRUE,
+  sample = 1000,
+  dist_measure = "euclidean",
+  ...
+)
 
-iVAT(x, upper_tri = TRUE, lower_tri = TRUE, ...)
+iVAT(
+  x,
+  upper_tri = TRUE,
+  lower_tri = TRUE,
+  sample = 1000,
+  dist_measure = "euclidean",
+  ...
+)
 
 path_dist(x)
 
-ggVAT(x, upper_tri = TRUE, lower_tri = TRUE, ...)
+ggVAT(
+  x,
+  upper_tri = TRUE,
+  lower_tri = TRUE,
+  sample = 1000,
+  dist_measure = "euclidean",
+  ...
+)
 
-ggiVAT(x, upper_tri = TRUE, lower_tri = TRUE, ...)
+ggiVAT(
+  x,
+  upper_tri = TRUE,
+  lower_tri = TRUE,
+  sample = 1000,
+  dist_measure = "euclidean",
+  ...
+)
 ```
 
 ## Arguments
 
 - x:
 
-  a `dist` object.
+  a `dist` object or a data set (a data matrix or a data.frame with
+  objects as rows). For a data set, the distances between objects are
+  calculated internally using `dist_measure` (after sampling, see
+  `sample`). Note that only objects of class
+  [dist](https://rdrr.io/r/stats/dist.html) are interpreted as
+  distances.
 
 - upper_tri, lower_tri:
 
   a logical indicating whether to show the upper or lower triangle of
   the VAT matrix.
+
+- sample:
+
+  `NULL` or a single integer. If `x` contains more than `sample` objects
+  (rows for data), then a random sample of `sample` objects is drawn and
+  used instead of all objects. This keeps the runtime and the size of
+  the plot manageable for large data sets. This is especially important
+  for `iVAT()` and `ggiVAT()` since calculating path distances needs
+  time that grows with the cube of the number of objects. A message is
+  shown when a sample is used. Use
+  [`set.seed()`](https://rdrr.io/r/base/Random.html) for reproducible
+  samples or `NULL` to always use all objects.
+
+- dist_measure:
+
+  used only if `x` is a data matrix or a data.frame. Either the name of
+  a distance measure supported by
+  [`stats::dist()`](https://rdrr.io/r/stats/dist.html) (`"euclidean"`,
+  `"maximum"`, `"manhattan"`, `"canberra"`, `"binary"` or `"minkowski"`;
+  the data needs to be numeric) or a function that takes the data
+  (matrix or data.frame, objects are rows) and returns a
+  [dist](https://rdrr.io/r/stats/dist.html) object. Default is
+  `"euclidean"`. See
+  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+  for examples.
 
 - ...:
 
@@ -57,6 +115,9 @@ reordered distance matrix is plotted.
 iVAT uses `path_dist()` to redefine the distance between two objects as
 the maximum edge weight along the shortest path between two points. This
 makes the separation of clusters more pronounced.
+
+A related visualization of clustering tendency is available as
+[`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md).
 
 ## References
 
@@ -119,12 +180,17 @@ if (require("ggplot2")) {
 }
 
 
-## compare with dissplot (shows banded structures and relationship between
-## center line and the two outer lines)
-dissplot(d, method = "OLO_single", main = "Dissplot for Lines", col = bluered(100, bias = .5))
+## large data sets can be used directly. Larger data sets are sampled.
+x <- create_lines_data(10000)
+VAT(x, main = "VAT for Lines (data)")
+#> Using a random sample of 1000 of 10000 objects. Use 'sample = NULL' to plot all objects.
 
 
-## compare with optimally reordered heatmap
-hmap(d, method = "OLO_single", main = "Heatmap for Lines (opt. leaf ordering)",
-  col = bluered(100, bias = .5))
+## dissplot is another visualization of clustering tendency that uses a 
+## different ordering strategy
+dissplot(x)
+#> Using a random sample of 1000 of 10000 objects. Use 'sample = NULL' to plot all objects.
+#> Registered S3 method overwritten by 'gclus':
+#>   method         from     
+#>   reorder.hclust seriation
 ```

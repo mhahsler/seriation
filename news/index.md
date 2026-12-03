@@ -4,7 +4,29 @@
 
 ### Changes
 
-- Improved description of VAT.
+- [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+  and
+  [`ggdissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md):
+  Default now to the faster `"GW_single"` method.
+- [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
+  [`ggdissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
+  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`ggVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
+  and
+  [`ggiVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
+  gained the arguments `sample` (default 1000) to sample larger inputs,
+  and `dist_measure` to accept data matrices and data.frames instead of
+  distances.
+- VAT seriation now uses an O(N^2) implementation of Prim’s algorithm in
+  C.
+- SPIN_NH and SPIN_STS are faster.
+- [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
+  [`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md)
+  and
+  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+  are much faster for large matrices (color mapping no longer converts
+  the data to character first).
 
 ### Bug Fixes
 

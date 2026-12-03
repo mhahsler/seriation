@@ -3,11 +3,12 @@
 ## Introduction
 
 Dissimilarity plots ([Hahsler and Hornik, 2011](#references)) can be
-used to visually inspect the quality of a clustering solution. The plot
-uses an image plot of the reordered dissimilarity matrix organized by
-the clusters to display the clustered data. This display allows the user
-to visually assess clustering quality. Dissimilarity plots are
-implemented in the R package `seriation`.
+used to visually assess the clustering tendency of data and inspect the
+the quality of a clustering solution. The plot uses an image plot of the
+reordered dissimilarity matrix. For inspecting clustering solutions, the
+plot is organized by clusters to display the clustered data. This
+display allows the user to visually assess clustering quality.
+Dissimilarity plots are implemented in the R package `seriation`.
 
 The following examples show how to use dissimilarity plots. The examples
 are an updated version of the examples in the paper [Hahsler and Hornik
@@ -28,7 +29,7 @@ library("dplyr")
 set.seed(1234)
 ```
 
-### Ruspini: A simple dataset
+### A small dataset: Ruspini
 
 The Ruspini dataset from package `cluster` is a popular dataset for
 illustrating clustering techniques. It consists of 75 points in
@@ -61,8 +62,38 @@ plot(ruspini)
 
 ![](clustering_files/figure-html/ruspini-1.png)
 
+``` r
+
+d_ruspini <- ruspini |> dist() 
+```
+
 The scatter plot shows that the data points fall into four well defined
 groups.
+
+#### Clustering Tendency
+
+``` r
+
+dissplot(d_ruspini)
+```
+
+    ## Registered S3 method overwritten by 'gclus':
+    ##   method         from     
+    ##   reorder.hclust seriation
+
+``` r
+
+VAT(d_ruspini, main = "VAT plot")
+```
+
+![](clustering_files/figure-html/unnamed-chunk-2-1.png)![](clustering_files/figure-html/unnamed-chunk-2-2.png)
+
+We see that both VAT and
+[`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+show very similar results with a clear structure of four clusters shown
+as dark blocks around the diagonal.
+
+#### Clustering Assessment
 
 We cluster with k-means to find 4 groups and a produce dissimilarity
 plot. For comparison, we also add a cluster plot
@@ -77,8 +108,7 @@ with the same parameters).
 
 cl_ruspini <- kmeans(ruspini, centers = 4, nstart = 5)
 
-d_ruspini <- ruspini |> dist()
-ggdissplot(d_ruspini, cl_ruspini$cluster) + ggtitle("Dissimilarity Plot")
+dissplot(d_ruspini, cl_ruspini$cluster)
 
 clusplot(ruspini, cl_ruspini$cluster, labels = 4)
 ```
@@ -109,9 +139,9 @@ too few clusters with k = 3.
 
 ``` r
 
-cl_ruspini3 <- kmeans(ruspini, center=3, nstart = 5)
+cl_ruspini3 <- kmeans(ruspini, centers = 3, nstart = 5)
 
-ggdissplot(d_ruspini, cl_ruspini3$cluster) + ggtitle("Dissimilarity Plot")
+dissplot(d_ruspini, cl_ruspini3$cluster)
 
 clusplot(ruspini, cl_ruspini3$cluster, labels = 4)
 ```
@@ -129,9 +159,9 @@ Next, we use too many clusters with k=7.
 
 ``` r
 
-cl_ruspini7 <- kmeans(ruspini, centers=7)
+cl_ruspini7 <- kmeans(ruspini, centers = 7)
 
-ggdissplot(d_ruspini, cl_ruspini7$cluster) + ggtitle("Dissimilarity Plot")
+dissplot(d_ruspini, cl_ruspini7$cluster)
 
 clusplot(ruspini, cl_ruspini7$cluster)
 ```
@@ -144,17 +174,74 @@ the clusters and still clearly shows that there are actually four
 well-defined clusters in the data. Dissimilarity plots make detecting a
 misspecification of k a lot easier.
 
-We can also use dissimilarity plots for exploring data without
-clustering.
+### A larger data set: Lines
+
+For larger data, we used here 10000 points organized into three line
+clusters.
 
 ``` r
 
-ggdissplot(d_ruspini) + ggtitle("Dissimilarity Plot")
+x_lines <- create_lines_data(10000)
+plot(x_lines)
 ```
 
-![](clustering_files/figure-html/ruspini0-1.png)
+![](clustering_files/figure-html/unnamed-chunk-3-1.png)
 
-### Votes: High dimensional data
+#### Clustering Tendency
+
+[`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+and [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
+sample the data internally down by default to a size of 1000
+observations. This speeds up the ordering. The visualization is not
+impacted because the display resolution is not large enough to show so
+many pixels.
+
+``` r
+
+dissplot(x_lines)
+```
+
+    ## Using a random sample of 1000 of 10000 objects. Use 'sample = NULL' to plot all objects.
+
+![](clustering_files/figure-html/unnamed-chunk-4-1.png)
+
+``` r
+
+VAT(x_lines)
+```
+
+    ## Using a random sample of 1000 of 10000 objects. Use 'sample = NULL' to plot all objects.
+
+![](clustering_files/figure-html/unnamed-chunk-4-2.png)
+
+#### Clustering Assessment
+
+K-means clustering does not work on the data since it splits the long
+clusters.
+
+``` r
+
+set.seed(1234)
+cl <- kmeans(x_lines, centers = 3)$cluster
+
+plot(x_lines, col = cl)
+```
+
+![](clustering_files/figure-html/unnamed-chunk-5-1.png)
+
+``` r
+
+dissplot(x_lines, cl)
+```
+
+    ## Using a random sample of 1000 of 10000 objects. Use 'sample = NULL' to plot all objects.
+
+![](clustering_files/figure-html/unnamed-chunk-6-1.png) The dissplot
+shows one smaller compact cluster, one cluster with two triangles in the
+lower diagonal and one with three representing the clusters split
+between two and three lines.
+
+### High dimensional data: Votes
 
 The [Congressional Voting
 Records](https://archive.ics.uci.edu/dataset/105/congressional+voting+records)
@@ -182,6 +269,21 @@ x <- cba::as.dummy(Votes[-17])
 d_votes <- dist(x, method = "binary")
 ```
 
+#### Clustering Tendency
+
+``` r
+
+dissplot(d_votes)
+
+VAT(d_votes, main = "VAT plot")
+```
+
+![](clustering_files/figure-html/unnamed-chunk-8-1.png)![](clustering_files/figure-html/unnamed-chunk-8-2.png)
+
+Both assessment tools show two blocks representing the two main parties.
+
+#### Clustering Assessment
+
 Since our distances are not Euclidean now, we use PAM for clustering.
 [PAM](https://en.wikipedia.org/wiki/K-medoids) is similar to k-means,
 but accepts as input a distance matrix. We cluster with k=2, since we
@@ -191,7 +293,7 @@ suspect two main political groups in the data.
 
 labels_votes2 <- pam(d_votes, k=2, cluster.only = TRUE)
 
-ggdissplot(d_votes, labels_votes2) + ggtitle("Dissimilarity Plot")
+dissplot(d_votes, labels_votes2)
 
 clusplot(d_votes, diss = TRUE, labels_votes2, labels = 4)
 ```
@@ -212,8 +314,7 @@ again with k = 12.
 
 labels_votes12 <- pam(d_votes, k=12, cluster.only = TRUE)
 
-ggdissplot(d_votes, labels_votes12) + ggtitle("Dissimilarity Plot")
-
+dissplot(d_votes, labels_votes12) 
 clusplot(d_votes, diss = TRUE, labels_votes12, labels = 4)
 ```
 
