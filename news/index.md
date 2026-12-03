@@ -30,6 +30,9 @@
 
 ### Bug Fixes
 
+- [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md):
+  The space on the right of the plot now adapts to the width of the row
+  labels (`axes = "y"`), so long labels are no longer cut off.
 - stress.c: Use `R_xlen_t` to prevent integer overflows in large
   distance matrices.
 

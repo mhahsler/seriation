@@ -161,15 +161,15 @@ os <- sapply(methods, function(m) {
   cat("took", tm[3],"s.\n")
   o
 })
-#> Doing HC_complete ... took 0.326 s.
-#> Doing OLO ... took 0.325 s.
-#> Doing GW ... took 0.38 s.
-#> Doing VAT ... took 0.321 s.
-#> Doing TSP ... took 0.319 s.
-#> Doing Spectral ... took 0.323 s.
-#> Doing MDS ... took 0.318 s.
-#> Doing Identity ... took 0.321 s.
-#> Doing Random ... took 0.317 s.
+#> Doing HC_complete ... took 0.261 s.
+#> Doing OLO ... took 0.262 s.
+#> Doing GW ... took 0.261 s.
+#> Doing VAT ... took 0.26 s.
+#> Doing TSP ... took 0.262 s.
+#> Doing Spectral ... took 0.26 s.
+#> Doing MDS ... took 0.262 s.
+#> Doing Identity ... took 0.261 s.
+#> Doing Random ... took 0.263 s.
 
 ## Compare the methods using distances. Default is based on
 ## Spearman's rank correlation coefficient where reverse orders are
