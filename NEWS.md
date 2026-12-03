@@ -1,7 +1,15 @@
 # seriation 1.6.1 (unreleased)
 
 ## Changes
-* Improved description of VAT.
+* `dissplot()` and `ggdissplot()`: Default now to the faster `"GW_single"` method.
+* `dissplot()`, `ggdissplot()`, `VAT()`, `iVAT()`, `ggVAT()` and `ggiVAT()` 
+   gained the arguments `sample` (default 1000) to sample larger inputs, and
+  `dist_measure` to accept data matrices and data.frames instead of distances. 
+* VAT seriation now uses an O(N^2) implementation of Prim's algorithm in C.
+* SPIN_NH and SPIN_STS are faster.
+* `pimage()`, `hmap()` and `dissplot()` are much faster for large matrices
+  (color mapping no longer converts the data to character first).
+
 
 ## Bug Fixes
 * stress.c: Use `R_xlen_t` to prevent integer overflows in large distance matrices.

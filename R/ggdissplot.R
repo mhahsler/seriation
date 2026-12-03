@@ -20,8 +20,10 @@
 #' @export
 ggdissplot <- function(x,
                        labels = NULL,
-                       method = "spectral",
+                       method = "GW_single",
                        control = NULL,
+                       sample = 1000,
+                       dist_measure = "euclidean",
                        lower_tri = TRUE,
                        upper_tri = "average",
                        diag = TRUE,
@@ -31,13 +33,10 @@ ggdissplot <- function(x,
                        ...) {
   check_installed("ggplot2")
 
-  # make x dist
-  if (!inherits(x, "dist")) {
-    if (is.matrix(x) && isSymmetric(x))
-      x <- as.dist(x)
-    else
-      stop("Argument 'x' cannot safely be coerced to class 'dist'.")
-  }
+  # make x a (sampled) dist object
+  s <- .dissplot_input(x, labels, sample, dist_measure)
+  x <- s$x
+  labels <- s$labels
 
   x <- .arrange_dissimilarity_matrix(x,
                                      labels = labels,

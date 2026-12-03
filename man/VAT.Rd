@@ -8,21 +8,68 @@
 \alias{ggiVAT}
 \title{Visual Analysis for Cluster Tendency Assessment (VAT/iVAT)}
 \usage{
-VAT(x, upper_tri = TRUE, lower_tri = TRUE, ...)
+VAT(
+  x,
+  upper_tri = TRUE,
+  lower_tri = TRUE,
+  sample = 1000,
+  dist_measure = "euclidean",
+  ...
+)
 
-iVAT(x, upper_tri = TRUE, lower_tri = TRUE, ...)
+iVAT(
+  x,
+  upper_tri = TRUE,
+  lower_tri = TRUE,
+  sample = 1000,
+  dist_measure = "euclidean",
+  ...
+)
 
 path_dist(x)
 
-ggVAT(x, upper_tri = TRUE, lower_tri = TRUE, ...)
+ggVAT(
+  x,
+  upper_tri = TRUE,
+  lower_tri = TRUE,
+  sample = 1000,
+  dist_measure = "euclidean",
+  ...
+)
 
-ggiVAT(x, upper_tri = TRUE, lower_tri = TRUE, ...)
+ggiVAT(
+  x,
+  upper_tri = TRUE,
+  lower_tri = TRUE,
+  sample = 1000,
+  dist_measure = "euclidean",
+  ...
+)
 }
 \arguments{
-\item{x}{a \code{dist} object.}
+\item{x}{a \code{dist} object or a data set (a data matrix or a data.frame
+with objects as rows). For a data set, the distances between objects are
+calculated internally using \code{dist_measure} (after sampling, see \code{sample}).
+Note that only objects of class \link{dist} are interpreted as distances.}
 
 \item{upper_tri, lower_tri}{a logical indicating whether to show the upper or
 lower triangle of the VAT matrix.}
+
+\item{sample}{\code{NULL} or a single integer. If \code{x} contains more than \code{sample}
+objects (rows for data), then a random sample of \code{sample} objects is drawn and
+used instead of all objects. This keeps the runtime and the size of the plot
+manageable for large data sets. This is especially important for
+\code{iVAT()} and \code{ggiVAT()} since calculating path distances needs
+time that grows with the cube of the number of objects. A message is shown
+when a sample is used. Use \code{\link[=set.seed]{set.seed()}} for reproducible samples or \code{NULL} to
+always use all objects.}
+
+\item{dist_measure}{used only if \code{x} is a data matrix or a data.frame. Either
+the name of a distance measure supported by \code{\link[stats:dist]{stats::dist()}} (\code{"euclidean"},
+\code{"maximum"}, \code{"manhattan"}, \code{"canberra"}, \code{"binary"} or \code{"minkowski"}; the
+data needs to be numeric) or a function that takes the data
+(matrix or data.frame, objects are rows) and returns a \link{dist} object.
+Default is \code{"euclidean"}. See \code{\link[=dissplot]{dissplot()}} for examples.}
 
 \item{...}{further arguments are passed on to \code{\link{pimage}} for the
 regular plots and \code{\link{ggpimage}} for the ggplot2 plots.}
@@ -51,6 +98,9 @@ when the reordered distance matrix is plotted.
 iVAT uses \code{path_dist()} to redefine the distance between two objects as
 the maximum edge weight along the shortest path between two points.
 This makes the separation of clusters more pronounced.
+
+A related visualization of clustering tendency is available as
+\code{\link[=dissplot]{dissplot()}}.
 }
 \examples{
 ## lines data set from Havens and Bezdek (2011)
@@ -78,13 +128,13 @@ if (require("ggplot2")) {
   ggiVAT(d) + labs(title = "iVAT for Lines")
 }
 
-## compare with dissplot (shows banded structures and relationship between
-## center line and the two outer lines)
-dissplot(d, method = "OLO_single", main = "Dissplot for Lines", col = bluered(100, bias = .5))
+## large data sets can be used directly. Larger data sets are sampled.
+x <- create_lines_data(10000)
+VAT(x, main = "VAT for Lines (data)")
 
-## compare with optimally reordered heatmap
-hmap(d, method = "OLO_single", main = "Heatmap for Lines (opt. leaf ordering)",
-  col = bluered(100, bias = .5))
+## dissplot is another visualization of clustering tendency that uses a 
+## different ordering strategy
+dissplot(x)
 }
 \references{
 Bezdek, J.C. and Hathaway, R.J. (2002): VAT: a tool for visual

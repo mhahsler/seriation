@@ -150,4 +150,4 @@ Collate:
     'seriate_reverse.R'
     'seriate_spectral.R'
     'uniscale.R'
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.1

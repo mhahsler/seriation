@@ -21,9 +21,11 @@
 ggVAT <- function(x,
   upper_tri = TRUE,
   lower_tri = TRUE,
+  sample = 1000,
+  dist_measure = "euclidean",
   ...) {
-  if (!inherits(x, "dist"))
-    stop("x needs to be of class 'dist'!")
+  # make x a (sampled) dist object
+  x <- .dissplot_input(x, sample = sample, dist_measure = dist_measure)$x
   ggpimage(x,
     seriate(x, "VAT"),
     upper_tri = upper_tri,
@@ -36,9 +38,11 @@ ggVAT <- function(x,
 ggiVAT <- function(x,
   upper_tri = TRUE,
   lower_tri = TRUE,
+  sample = 1000,
+  dist_measure = "euclidean",
   ...) {
-  if (!inherits(x, "dist"))
-    stop("x needs to be of class 'dist'!")
+  # make x a (sampled) dist object
+  x <- .dissplot_input(x, sample = sample, dist_measure = dist_measure)$x
   x <- path_dist(x)
   ggpimage(x,
     seriate(x, "VAT"),

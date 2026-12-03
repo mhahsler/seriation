@@ -37,12 +37,32 @@
 #' iVAT uses `path_dist()` to redefine the distance between two objects as 
 #' the maximum edge weight along the shortest path between two points.
 #' This makes the separation of clusters more pronounced.
-
+#' 
+#' A related visualization of clustering tendency is available as 
+#' [`dissplot()`].
+#' 
 #' @family plots
 #'
-#' @param x a \code{dist} object.
+#' @param x a \code{dist} object or a data set (a data matrix or a data.frame
+#' with objects as rows). For a data set, the distances between objects are
+#' calculated internally using `dist_measure` (after sampling, see `sample`).
+#' Note that only objects of class [dist] are interpreted as distances.
 #' @param upper_tri,lower_tri a logical indicating whether to show the upper or
 #' lower triangle of the VAT matrix.
+#' @param sample `NULL` or a single integer. If `x` contains more than `sample`
+#' objects (rows for data), then a random sample of `sample` objects is drawn and
+#' used instead of all objects. This keeps the runtime and the size of the plot
+#' manageable for large data sets. This is especially important for
+#' `iVAT()` and `ggiVAT()` since calculating path distances needs
+#' time that grows with the cube of the number of objects. A message is shown
+#' when a sample is used. Use [set.seed()] for reproducible samples or `NULL` to
+#' always use all objects.
+#' @param dist_measure used only if `x` is a data matrix or a data.frame. Either
+#' the name of a distance measure supported by [stats::dist()] (`"euclidean"`,
+#' `"maximum"`, `"manhattan"`, `"canberra"`, `"binary"` or `"minkowski"`; the
+#' data needs to be numeric) or a function that takes the data
+#' (matrix or data.frame, objects are rows) and returns a [dist] object.
+#' Default is `"euclidean"`. See [dissplot()] for examples.
 #' @param ... further arguments are passed on to \code{\link{pimage}} for the
 #' regular plots and \code{\link{ggpimage}} for the ggplot2 plots.
 #' @returns Nothing.
@@ -87,20 +107,22 @@
 #'   ggiVAT(d) + labs(title = "iVAT for Lines")
 #' }
 #'
-#' ## compare with dissplot (shows banded structures and relationship between
-#' ## center line and the two outer lines)
-#' dissplot(d, method = "OLO_single", main = "Dissplot for Lines", col = bluered(100, bias = .5))
+#' ## large data sets can be used directly. Larger data sets are sampled.
+#' x <- create_lines_data(10000)
+#' VAT(x, main = "VAT for Lines (data)")
 #'
-#' ## compare with optimally reordered heatmap
-#' hmap(d, method = "OLO_single", main = "Heatmap for Lines (opt. leaf ordering)",
-#'   col = bluered(100, bias = .5))
+#' ## dissplot is another visualization of clustering tendency that uses a 
+#' ## different ordering strategy
+#' dissplot(x)
 #' @export
 VAT <- function(x,
   upper_tri = TRUE,
   lower_tri = TRUE,
+  sample = 1000,
+  dist_measure = "euclidean",
   ...) {
-  if (!inherits(x, "dist"))
-    stop("x needs to be of class 'dist'!")
+  # make x a (sampled) dist object
+  x <- .dissplot_input(x, sample = sample, dist_measure = dist_measure)$x
   pimage(x,
     seriate(x, "VAT"),
     upper_tri = upper_tri,
@@ -113,9 +135,11 @@ VAT <- function(x,
 iVAT <- function(x,
   upper_tri = TRUE,
   lower_tri = TRUE,
+  sample = 1000,
+  dist_measure = "euclidean",
   ...) {
-  if (!inherits(x, "dist"))
-    stop("x needs to be of class 'dist'!")
+  # make x a (sampled) dist object
+  x <- .dissplot_input(x, sample = sample, dist_measure = dist_measure)$x
   x <- path_dist(x)
   pimage(x,
     seriate(x, "VAT"),

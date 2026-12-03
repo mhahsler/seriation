@@ -10,8 +10,10 @@
 dissplot(
   x,
   labels = NULL,
-  method = "spectral",
+  method = "GW_single",
   control = NULL,
+  sample = 1000,
+  dist_measure = "euclidean",
   lower_tri = TRUE,
   upper_tri = "average",
   diag = TRUE,
@@ -36,8 +38,10 @@ dissplot(
 ggdissplot(
   x,
   labels = NULL,
-  method = "spectral",
+  method = "GW_single",
   control = NULL,
+  sample = 1000,
+  dist_measure = "euclidean",
   lower_tri = TRUE,
   upper_tri = "average",
   diag = TRUE,
@@ -48,7 +52,11 @@ ggdissplot(
 )
 }
 \arguments{
-\item{x}{an object of class \link{dist}.}
+\item{x}{an object of class \link{dist} or a data set (a data matrix or a
+data.frame with objects as rows). For a data set, the distances between
+objects are calculated internally using \code{dist_measure} (after sampling, see
+\code{sample}). Note that only objects of class \link{dist} are interpreted as
+distances.}
 
 \item{labels}{\code{NULL} or an integer vector of the same length as
 rows/columns in \code{x} indicating the cluster membership for each object
@@ -67,8 +75,9 @@ Set method to \code{NA} to plot the matrix as is (no or, if cluster labels
 are supplied, only coarse seriation). For intra cluster reordering with the
 special method \code{"silhouette width"} is available (for \code{dissplot()}
 only). Objects in clusters are then ordered by silhouette width (from
-silhouette plots).  If no \code{method} is given, the default method of
-\code{\link[=seriate.dist]{seriate.dist()}} is used.
+silhouette plots).  If no \code{method} is given,
+\code{"GW_single"} is used. This method is very fast using a single-link
+hierarchical clustering with a leaf-ordering heuristic.
 
 A third list element (named \code{aggregation}) can be added to control how
 inter cluster dissimilarities are computed from from the given dissimilarity
@@ -84,6 +93,16 @@ algorithm.  In case of two different seriation algorithms, \code{control}
 can contain a list of two named elements (\code{inter_cluster} and
 \code{intra_cluster}) containing each a list with the control options for
 the respective algorithm.}
+
+\item{sample}{\code{NULL} or a single integer. If \code{x} contains more than \code{sample}
+objects (rows for data), then a random sample of \code{sample} objects (and their \code{labels}) is
+drawn and plotted instead of all objects. This keeps the runtime and the size
+of the plot manageable for large data sets. Use \code{\link[=set.seed]{set.seed()}} for reproducible
+samples. If sampling removes all objects of a cluster, the remaining clusters
+are renumbered consecutively if needed and a warning is issued. Use \code{NULL} to always use all objects.}
+
+\item{dist_measure}{used only if \code{x} is a data matrix or a data.frame. Either
+the name of a distance measure supported by \code{\link[stats:dist]{stats::dist()}}. Default is \code{"euclidean"}.}
 
 \item{upper_tri, lower_tri, diag}{a logical indicating whether to show the upper triangle, the
 lower triangle or the diagonal of the distance matrix. The string "average" can also be used
@@ -152,39 +171,97 @@ The plot description as an object of class \code{reordered_cluster_dissimilarity
 Visualizes a dissimilarity matrix using seriation and matrix shading using
 the method developed by Hahsler and Hornik (2011). Entries with lower
 dissimilarities (higher similarity) are plotted darker. Dissimilarity plots
-can be used to uncover hidden structure in the data and judge cluster
+can be used to uncover hidden structure in the data and visualize cluster
 quality.
 }
 \details{
-The plot can also be used to visualize cluster quality (see Ling 1973).
+\code{dissplot()} can be used to visually judge the data's clustering tendency
+and the quality of a clustering.
+\subsection{Clustering Tendency}{
+
+The plot visualizes reordered distance matrices. If no clustering is
+provided, the whole distance matrix is reordered using seriation
+and potential clusters are visible as dark blocks along the main diagonal.
+This can be used to judge the clustering tendency of the data similar
+to \code{\link[=VAT]{VAT()}} and \code{\link[=iVAT]{iVAT()}}.
+}
+
+\subsection{Clustering Quality}{
+
+If clusters are provided as a cluster vector as \code{labels}, then
 Objects belonging to the same cluster are displayed in consecutive order.
 The placement of clusters and the within cluster order is obtained by a
 seriation algorithm which tries to place large similarities/small
 dissimilarities close to the diagonal. Compact clusters are visible as dark
-squares (low dissimilarity) on the diagonal of the plot. Additionally, a
-Silhouette plot (Rousseeuw 1987) is added. This visualization is similar to
-CLUSION (see Strehl and Ghosh 2002), however, allows for using arbitrary
-seriating algorithms.
+squares (low dissimilarity) on the diagonal of the plot. The plot can
+also be used to visualize cluster quality (see Ling 1973).
 
-\strong{Note:} Since \code{\link[=pimage]{pimage()}} uses \pkg{grid}, it should not be mixed
+A Silhouette plot (Rousseeuw 1987) can added be added by usiong the option
+\code{silhuette = TRUE}. This visualization is similar to
+CLUSION (see Strehl and Ghosh 2002), however, allows for using arbitrary
+seriation algorithms.
+}
+
+\subsection{Runtime and Sampling}{
+
+Note that many seriation methods are very expensive which restrict the
+use to very small datasets. The implementation defaults to
+a fast heuristic method and sampling.
+
+Typical displays do not have the resolution to visualize 1000s of points,
+sw we use sampling for larger data sets.
+If more than \code{sample} objects (default is 1000) are supplied,
+a simple random sample of \code{sample} objects is drawn
+(together with the corresponding cluster \code{labels}) and
+seriated and plotted. For a data set, the sample is drawn before the
+distances are calculated, so the full distance matrix is never created. The sample is
+not stratified by cluster, so small clusters may be underrepresented or
+missing in the plot. Clusters that lose all their objects are removed and the
+remaining clusters are renumbered consecutively if needed and a warning is issued.
+A message reports when a sample is used.
+
+Use \code{\link[=set.seed]{set.seed()}} to make the plot reproducible or set \code{sample = NULL}
+to always plot all objects (this can be very slow and memory intensive
+for large data sets).
+}
+
+\subsection{More Plotting Options}{
+
+The standard \code{dissplot()} calls \code{\link[=pimage]{pimage()}} which uses the \pkg{grid} drawing
+system. It should not be mixed
 with base R primitive plotting functions.
+
+A \code{ggplot} version is available as \code{ggdissplot()}.
+}
 }
 \examples{
 data("iris")
+set.seed(1234)
 
 # shuffle rows
 x_iris <- iris[sample(seq(nrow(iris))), -5]
 d <- dist(x_iris)
 
 # Plot original matrix
-dissplot(d, method = NA)
+dissplot(d, method = NA, main = "Original Distance Matrix")
 
-# Plot reordered matrix using the nearest insertion algorithm (from tsp)
-dissplot(d, method = "TSP", main = "Seriation (TSP)")
+# Plot reordered matrix to assess clustering tendency
+dissplot(d)
 
-# Cluster iris with k-means and 3 clusters and reorder the dissimilarity matrix
+# A data set can be used directly. Distances are calculated internally.
+dissplot(x_iris, main = "Data (Euclidean distance)")
+
+# Use a function to calculate other dissimilarities (here: correlation distance)
+dissplot(x_iris, dist_measure = function(x) as.dist(1 - cor(t(x))),
+  main = "Data (correlation distance)")
+
+# Large datasets are sampled down (by default to 1000 objects)
+x_lines <- create_lines_data(10000)
+dissplot(x_lines)
+
+# Assess the a k-means clustering and 3 clusters
 l <- kmeans(x_iris, centers = 3)$cluster
-dissplot(d, labels = l, main = "k-means")
+dissplot(x_iris, labels = l, main = "k-means")
 
 # show only distances as lower triangle
 dissplot(d, labels = l, main = "k-means", lower_tri = TRUE, upper_tri = FALSE)
@@ -242,28 +319,28 @@ library("ggplot2")
 # Plot original matrix
 ggdissplot(d, method = NA)
 
-# Plot seriated matrix
-ggdissplot(d, method = "TSP") +
-  labs(title = "Seriation (TSP)")
+# Assess the clustering tendency
+ggdissplot(d) +
+  labs(title = "Dissimilarity Plot")
 
-# Cluster iris with k-means and 3 clusters
+# Assess cluster quality of k-means clustering and 3 clusters
 l <- kmeans(x_iris, centers = 3)$cluster
 
 ggdissplot(d, labels = l) +
-  labs(title = "K-means + Seriation")
+  labs(title = "Clustering Quality (K-means)")
 
 # show only lower triangle
 ggdissplot(d, labels = l, lower_tri = TRUE, upper_tri = FALSE) +
-  labs(title = "K-means + Seriation")
+  labs(title = "Clustering Quality (K-means)")
 
 # No lines or cluster labels and add a label for the color key (fill)
 ggdissplot(d, labels = l, cluster_lines = FALSE, cluster_labels = FALSE) +
-  labs(title = "K-means + Seriation", fill = "Distances\n(Euclidean)")
+  labs(title = "Clustering Quality (K-means)", fill = "Distances\n(Euclidean)")
 
 # Diverging color palette with manual set midpoint and different seriation methods
 ggdissplot(d, l, method = list(inter_cluster = "Spectral", 
                                intra_cluster = "MDS")) +
-  labs(title = "K-Means + Seriation", subtitle = "biased color scale") +
+  labs(title = "Clustering Quality (K-means)", subtitle = "biased color scale") +
   scale_fill_gradient2(midpoint = median(d))
 
 # Use manipulate scale using package scales
@@ -279,7 +356,7 @@ cubic_dist_trans <- trans_new(
 
 ggdissplot(d, l, method = list(inter_cluster = "Spectral", 
                                intra_cluster = "MDS")) +
-  labs(title = "K-Means + Seriation", subtitle = "cubic + biased color scale") +
+  labs(title = "Clustering Quality (K-means)", subtitle = "cubic + biased color scale") +
   scale_fill_gradient(low = "black", high = "white",
     limits = c(0,2), na.value = "white",
     transform = cubic_dist_trans)
@@ -294,7 +371,7 @@ logis_2_.5_dist_trans <- trans_new(
 
 ggdissplot(d, l, method = list(inter_cluster = "Spectral", 
                                intra_cluster = "MDS")) +
-  labs(title = "K-Means + Seriation", subtitle = "logistic color scale") +
+  labs(title = "Clustering Quality (K-means)", subtitle = "logistic color scale") +
   scale_fill_gradient(low = "black", high = "white",
     transform = logis_2_.5_dist_trans,
     breaks = c(0, 1, 2, 3, 4))
