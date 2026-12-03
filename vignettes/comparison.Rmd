@@ -97,6 +97,7 @@ The data can also be visualized using `dissplot()`.
 ```{r}
 #| out-width: 100%
 #| fig-align: "center"
+#| fig-height: 8
 dissplot(dst, labels = cutree(hc, k = 7), options = list(axes= "y"))
 ```
 
