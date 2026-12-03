@@ -62,11 +62,6 @@ plot(ruspini)
 
 ![](clustering_files/figure-html/ruspini-1.png)
 
-``` r
-
-d_ruspini <- ruspini |> dist() 
-```
-
 The scatter plot shows that the data points fall into four well defined
 groups.
 
@@ -74,7 +69,7 @@ groups.
 
 ``` r
 
-dissplot(d_ruspini)
+dissplot(ruspini)
 ```
 
     ## Registered S3 method overwritten by 'gclus':
@@ -83,7 +78,7 @@ dissplot(d_ruspini)
 
 ``` r
 
-VAT(d_ruspini, main = "VAT plot")
+VAT(ruspini, main = "VAT plot")
 ```
 
 ![](clustering_files/figure-html/unnamed-chunk-2-1.png)![](clustering_files/figure-html/unnamed-chunk-2-2.png)
@@ -108,7 +103,7 @@ with the same parameters).
 
 cl_ruspini <- kmeans(ruspini, centers = 4, nstart = 5)
 
-dissplot(d_ruspini, cl_ruspini$cluster)
+dissplot(ruspini, cl_ruspini$cluster)
 
 clusplot(ruspini, cl_ruspini$cluster, labels = 4)
 ```
@@ -141,7 +136,7 @@ too few clusters with k = 3.
 
 cl_ruspini3 <- kmeans(ruspini, centers = 3, nstart = 5)
 
-dissplot(d_ruspini, cl_ruspini3$cluster)
+dissplot(ruspini, cl_ruspini3$cluster)
 
 clusplot(ruspini, cl_ruspini3$cluster, labels = 4)
 ```
@@ -161,7 +156,8 @@ Next, we use too many clusters with k=7.
 
 cl_ruspini7 <- kmeans(ruspini, centers = 7)
 
-dissplot(d_ruspini, cl_ruspini7$cluster)
+dissplot(ruspini, cl_ruspini7$cluster, 
+         method = list(inter_cluster = "spectral", intra_cluster = "GW_single"))
 
 clusplot(ruspini, cl_ruspini7$cluster)
 ```
@@ -203,7 +199,7 @@ dissplot(x_lines)
 
     ## Using a random sample of 1000 of 10000 objects. Use 'sample = NULL' to plot all objects.
 
-![](clustering_files/figure-html/unnamed-chunk-4-1.png)
+![](clustering_files/figure-html/lines1-1.png)
 
 ``` r
 
@@ -212,7 +208,7 @@ VAT(x_lines)
 
     ## Using a random sample of 1000 of 10000 objects. Use 'sample = NULL' to plot all objects.
 
-![](clustering_files/figure-html/unnamed-chunk-4-2.png)
+![](clustering_files/figure-html/lines1-2.png)
 
 #### Clustering Assessment
 
@@ -227,7 +223,7 @@ cl <- kmeans(x_lines, centers = 3)$cluster
 plot(x_lines, col = cl)
 ```
 
-![](clustering_files/figure-html/unnamed-chunk-5-1.png)
+![](clustering_files/figure-html/unnamed-chunk-4-1.png)
 
 ``` r
 
@@ -236,7 +232,7 @@ dissplot(x_lines, cl)
 
     ## Using a random sample of 1000 of 10000 objects. Use 'sample = NULL' to plot all objects.
 
-![](clustering_files/figure-html/unnamed-chunk-6-1.png) The dissplot
+![](clustering_files/figure-html/unnamed-chunk-5-1.png) The dissplot
 shows one smaller compact cluster, one cluster with two triangles in the
 lower diagonal and one with three representing the clusters split
 between two and three lines.
@@ -278,7 +274,7 @@ dissplot(d_votes)
 VAT(d_votes, main = "VAT plot")
 ```
 
-![](clustering_files/figure-html/unnamed-chunk-8-1.png)![](clustering_files/figure-html/unnamed-chunk-8-2.png)
+![](clustering_files/figure-html/unnamed-chunk-7-1.png)![](clustering_files/figure-html/unnamed-chunk-7-2.png)
 
 Both assessment tools show two blocks representing the two main parties.
 

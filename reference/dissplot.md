@@ -12,7 +12,7 @@ and visualize cluster quality.
 dissplot(
   x,
   labels = NULL,
-  method = "GW_single",
+  method = list(inter_cluster = "ARSA", intra_cluster = "GW_single"),
   control = NULL,
   sample = 1000,
   dist_measure = "euclidean",
@@ -360,10 +360,6 @@ dissplot(x_lines)
 # Assess the a k-means clustering and 3 clusters
 l <- kmeans(x_iris, centers = 3)$cluster
 dissplot(x_iris, labels = l, main = "k-means")
-
-
-# show only distances as lower triangle
-dissplot(d, labels = l, main = "k-means", lower_tri = TRUE, upper_tri = FALSE)
 
 
 # Use a grid layout to place several plots on a page
