@@ -355,7 +355,7 @@
 #' @export
 dissplot <- function(x,
   labels = NULL,
-  method = list(inter_cluster = "spectral", intra_cluster = "GW_single"),
+  method = list(inter_cluster = "QAP_LS", intra_cluster = "GW_single"),
   control = NULL,
   sample = 1000,
   dist_measure = "euclidean",
@@ -890,6 +890,18 @@ plot.reordered_cluster_dissimilarity_matrix <-
     if (options$reverse_columns)
       m <- m[, ncol(m):1]
 
+    ## decide on axes now since the labels need space on the right
+    if (options$axes == "auto" && nrow(m) > 25)
+      options$axes <- "none"
+
+    ## space on the right: at least 2 lines or enough for the row labels
+    right_space <- unit(2, "lines")
+    if (options$axes != "none" && !is.null(rownames(m)))
+      right_space <- max(
+        right_space,
+        unit(1.5, "lines") + grobWidth(textGrob(rownames(m), gp = options$gp_labels))
+      )
+
     if (!options$silhouettes) {
       pushViewport(viewport(
         layout = grid.layout(
@@ -898,9 +910,9 @@ plot.reordered_cluster_dissimilarity_matrix <-
           widths = unit.c(
             unit(2, "lines"),
             # space
-            unit(1, "snpc") - unit(7, "lines"),
+            unit(1, "snpc") - unit(5, "lines") - right_space,
             # image
-            unit(2, "lines")                        # space
+            right_space                             # space (labels)
           ),
           heights = unit.c(
             unit(2, "lines"),
@@ -1016,8 +1028,6 @@ plot.reordered_cluster_dissimilarity_matrix <-
     .grid_image(m, col = options$col, zlim = options$zlim)
 
     ## add labels?
-    if (options$axes == "auto" && nrow(m) > 25)
-      options$axes <- "none"
     if (options$axes != "none") {
       downViewport("image")
       #grid.text(colnames(m), y = unit(-1, "lines"),

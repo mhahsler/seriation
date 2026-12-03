@@ -20,7 +20,7 @@
 #' @export
 ggdissplot <- function(x,
                        labels = NULL,
-                       method = "GW_single",
+                       method = list(inter_cluster = "QAP_LS", intra_cluster = "GW_single"),
                        control = NULL,
                        sample = 1000,
                        dist_measure = "euclidean",

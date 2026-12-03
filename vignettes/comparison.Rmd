@@ -94,7 +94,7 @@ plot(hc)
 The data can also be visualized using `dissplot()`.
 
 
-```{r}
+```{r method_dissplot}
 #| out-width: 100%
 #| fig-align: "center"
 #| fig-height: 7
