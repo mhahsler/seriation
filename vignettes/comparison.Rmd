@@ -97,7 +97,7 @@ The data can also be visualized using `dissplot()`.
 ```{r}
 #| out-width: 100%
 #| fig-align: "center"
-#| fig-height: 8
+#| fig-height: 7
 dissplot(dst, labels = cutree(hc, k = 7), options = list(axes= "y"))
 ```
 
@@ -129,11 +129,10 @@ datatable(round(criterion, 2), extensions = "FixedColumns",
 ```{r scatterplot}
 #| out-width: 100%
 #| fig-align: "center"
-#| 
-criterion <- criterion[order(criterion$time),]
+timing <- sort(setNames(criterion$time, rownames(criterion)), decreasing = TRUE)
 
 old_par <- par(mar = c(10, 4, 4, 2))
-barplot(criterion$time, names.arg = rownames(criterion), las = 2, xlab = "")
+barplot(timing, names.arg = names(timing), las = 2, xlab = "")
 par(old_par)
 ```
 
@@ -151,11 +150,11 @@ To better compare them visually, we first align the seriation orders. The reason
 #| out-width: 50%
 #| layout-ncol: 2 
 
-criterion <- criterion[order(criterion$AR_deviations),]
-orders <- ser_align(orders)
+orders_plot <- orders[order(criterion$AR_deviations)]
+orders_plot <- ser_align(orders_plot)
 
-for (n in names(orders))
-  pimage(d, orders[[n]], main = n , key = FALSE)
+for (n in names(orders_plot))
+  pimage(d, orders_plot[[n]], main = n , key = FALSE)
 ```
 
 # Matrix seriation

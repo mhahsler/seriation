@@ -46,8 +46,6 @@ ruspini <- ruspini |> sample_frac()
 head(ruspini)
 
 plot(ruspini)
-
-d_ruspini <- ruspini |> dist() 
 ```
 
 The scatter plot shows that the data points fall into four well defined groups.
@@ -59,9 +57,9 @@ The scatter plot shows that the data points fall into four well defined groups.
 #| fig-show: hold
 #| out-width: 50%
 #| layout-nrow: 1
-dissplot(d_ruspini)
+dissplot(ruspini)
 
-VAT(d_ruspini, main = "VAT plot")
+VAT(ruspini, main = "VAT plot")
 ```
 
 We see that both VAT and `dissplot()` show very similar results with a clear structure
@@ -78,7 +76,7 @@ We cluster with k-means to find 4 groups and a produce dissimilarity plot. For c
 #| layout-nrow: 1
 cl_ruspini <- kmeans(ruspini, centers = 4, nstart = 5)
 
-dissplot(d_ruspini, cl_ruspini$cluster)
+dissplot(ruspini, cl_ruspini$cluster)
 
 clusplot(ruspini, cl_ruspini$cluster, labels = 4)
 ```
@@ -98,7 +96,7 @@ Deciding on the number of clusters is a difficult problem. Next, we look at what
 #| layout-nrow: 1
 cl_ruspini3 <- kmeans(ruspini, centers = 3, nstart = 5)
 
-dissplot(d_ruspini, cl_ruspini3$cluster)
+dissplot(ruspini, cl_ruspini3$cluster)
 
 clusplot(ruspini, cl_ruspini3$cluster, labels = 4)
 ```
@@ -116,7 +114,8 @@ Next, we use too many clusters with $k=7$.
 #| layout-nrow: 1
 cl_ruspini7 <- kmeans(ruspini, centers = 7)
 
-dissplot(d_ruspini, cl_ruspini7$cluster)
+dissplot(ruspini, cl_ruspini7$cluster, 
+         method = list(inter_cluster = "spectral", intra_cluster = "GW_single"))
 
 clusplot(ruspini, cl_ruspini7$cluster)
 ```
@@ -141,10 +140,11 @@ size of 1000 observations. This speeds up the ordering. The visualization is not
 impacted because the display resolution is not large enough to show so many
 pixels.
 
-```{r}
+```{r lines1}
 #| fig-asp: 1
 #| fig-align: center
 #| out-width: 50%
+#| layout-nrow: 1
 dissplot(x_lines)
 
 VAT(x_lines)
@@ -210,7 +210,7 @@ Since our distances are not Euclidean now, we use PAM for clustering. [PAM](http
 ```{r votes2}
 #| fig-asp: 1
 #| fig-show: hold
-#| out-width: 25%
+#| out-width: 50%
 #| layout-nrow: 1
 labels_votes2 <- pam(d_votes, k=2, cluster.only = TRUE)
 
@@ -226,7 +226,7 @@ Maybe there are several sub-groups in each political party. We cluster again wit
 ```{r votes12}
 #| fig-asp: 1
 #| fig-show: hold
-#| out-width: 25%
+#| out-width: 50%
 #| layout-nrow: 1
 labels_votes12 <- pam(d_votes, k=12, cluster.only = TRUE)
 

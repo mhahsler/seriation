@@ -27,7 +27,7 @@
 #' `dissplot()` can be used to visually judge the data's clustering tendency
 #' and the quality of a clustering. 
 #' 
-#' ## Clustering Tendency
+#' ## Clustering tendency
 #' 
 #' The plot visualizes reordered distance matrices. If no clustering is 
 #' provided, the whole distance matrix is reordered using seriation 
@@ -35,7 +35,7 @@
 #' This can be used to judge the clustering tendency of the data similar
 #' to [`VAT()`] and [`iVAT()`]. 
 #' 
-#' ## Clustering Quality
+#' ## Clustering quality assessment
 #' 
 #' If clusters are provided as a cluster vector as `labels`, then 
 #' Objects belonging to the same cluster are displayed in consecutive order.
@@ -45,13 +45,27 @@
 #' squares (low dissimilarity) on the diagonal of the plot. The plot can 
 #' also be used to visualize cluster quality (see Ling 1973).
 #' 
-#' A Silhouette plot (Rousseeuw 1987) can added be added by usiong the option 
+#' A Silhouette plot (Rousseeuw 1987) can added be added by using the option 
 #' `silhuette = TRUE`. This visualization is similar to
 #' CLUSION (see Strehl and Ghosh 2002), however, allows for using arbitrary
 #' seriation algorithms.
 #'
+#' ## Used seriation methods
 #' 
-#' ## Runtime and Sampling
+#' The default method for intra-cluster seriation is `"GW_single"`, a fast
+#' method based on single-link hierarchical clustering with a fast leaf-reordering
+#' heuristic. For intra-cluster reordering, the special method 
+#' `"silhouette_width"` is available to order objects in clusters 
+#' by their silhouette width.
+#' 
+#' Clusters are by default reordered using `"QAP_LS"`, a heuristic that optimizes
+#' the linear seriation problem criterion and moves similar clusters closer 
+#' together.
+#' 
+#' See [seriate()] for other available seriation methods for distance matrices.
+#' 
+#' 
+#' ## Runtime and sampling
 #' 
 #' Note that many seriation methods are very expensive which restrict the 
 #' use to very small datasets. The implementation defaults to 
@@ -73,7 +87,7 @@
 #' to always plot all objects (this can be very slow and memory intensive
 #' for large data sets).
 #' 
-#' ## More Plotting Options
+#' ## More plotting options
 #' 
 #' The standard `dissplot()` calls [pimage()] which uses the \pkg{grid} drawing 
 #' system. It should not be mixed
@@ -100,30 +114,19 @@
 #' are renumbered consecutively if needed and a warning is issued. Use `NULL` to always use all objects.
 #' @param dist_measure used only if `x` is a data matrix or a data.frame. Either
 #' the name of a distance measure supported by [stats::dist()]. Default is `"euclidean"`.
-#' @param method A single character string indicating the seriation method used
-#' to reorder the clusters (inter cluster seriation) as well as the objects
-#' within each cluster (intra cluster seriation).  If different algorithms for
-#' inter and intra cluster seriation are required, `method` can be a
-#' `list` of two named elements (`inter_cluster` and
-#' `intra_cluster` each containing the name of the respective seriation
-#' method. Use [list_seriation_methods()] with `kind = "dist"` to find available algorithms.
+#' @param method a list with three named elements
+#'   * `inter_cluster`: seriation method for objects within clusters (default: `"GW_single"`)
+#'   * `intra_cluster`: seriation method for reordering clusters when `labels` 
+#'      are specified (default: `"spectral"`).
+#'   * `aggregation`: controls how
+#'      inter cluster dissimilarities are computed from from the given dissimilarity
+#'      matrix. The choices are `"avg"` (average pairwise dissimilarities;
+#'      average-link), `"min"` (minimal pairwise dissimilarities; single-link),
+#'      `"max"` (maximal pairwise dissimilarities; complete-link), and
+#'      `"Hausdorff"` (pairs up each point from one cluster with the most
+#'      similar point from the other cluster and then uses the largest dissimilarity
+#'      of paired up points). (default: `"avg"`).
 #'
-#' Set method to `NA` to plot the matrix as is (no or, if cluster labels
-#' are supplied, only coarse seriation). For intra cluster reordering with the
-#' special method `"silhouette width"` is available (for `dissplot()`
-#' only). Objects in clusters are then ordered by silhouette width (from
-#' silhouette plots).  If no `method` is given, 
-#' `"GW_single"` is used. This method is very fast using a single-link
-#' hierarchical clustering with a leaf-ordering heuristic.
-#'
-#' A third list element (named `aggregation`) can be added to control how
-#' inter cluster dissimilarities are computed from from the given dissimilarity
-#' matrix. The choices are `"avg"` (average pairwise dissimilarities;
-#' average-link), `"min"` (minimal pairwise dissimilarities; single-link),
-#' `"max"` (maximal pairwise dissimilarities; complete-link), and
-#' `"Hausdorff"` (pairs up each point from one cluster with the most
-#' similar point from the other cluster and then uses the largest dissimilarity
-#' of paired up points).
 #' @param control a list of control options passed on to the seriation
 #' algorithm.  In case of two different seriation algorithms, `control`
 #' can contain a list of two named elements (`inter_cluster` and
@@ -232,10 +235,13 @@
 #' # Assess the a k-means clustering and 3 clusters
 #' l <- kmeans(x_iris, centers = 3)$cluster
 #' dissplot(x_iris, labels = l, main = "k-means")
-#'
-#' # show only distances as lower triangle
-#' dissplot(d, labels = l, main = "k-means", lower_tri = TRUE, upper_tri = FALSE)
-#'
+#' 
+#' # Add silhouette width
+#' dissplot(x_iris, labels = l, options = list(silhouette = TRUE))
+#' dissplot(x_iris, labels = l, 
+#'   method = list(inter_cluster = "QAP_LS", intra_cluster = "silhouette"), 
+#'   options = list(silhouette = TRUE))
+#' 
 #' # Use a grid layout to place several plots on a page
 #' library("grid")
 #' grid.newpage()
@@ -349,7 +355,7 @@
 #' @export
 dissplot <- function(x,
   labels = NULL,
-  method = "GW_single",
+  method = list(inter_cluster = "spectral", intra_cluster = "GW_single"),
   control = NULL,
   sample = 1000,
   dist_measure = "euclidean",
@@ -525,7 +531,6 @@ dissplot <- function(x,
 
     m <- method
 
-
     ## set everything to NULL first
     order                   <- NULL
     k                       <- NULL             # number of clusters
@@ -556,7 +561,7 @@ dissplot <- function(x,
 
     if (!is.null(method$inter_cluster)
       && is.na(method$inter_cluster)) {
-      ## no setiation
+      ## no seriation
       if (!is.null(labels)) {
         ## do coarse seriation
         order <- order(labels)
@@ -574,13 +579,13 @@ dissplot <- function(x,
     } else if (is.null(labels)) {
       ## reorder whole matrix if no labels are given
       order <- seriate(x,
-        method = method$inter_cluster,
-        control = control$inter_cluster)[[1]]
+        method = method$intra_cluster,
+        control = control$intra_cluster)[[1]]
 
-      method$inter_cluster <- if (!is.null(attr(order, "method")))
+      method$intra_cluster <- if (!is.null(attr(order, "method")))
         attr(order, "method")
       else
-        method$inter_cluster
+        method$intra_cluster
 
       order <- get_order(order)
 
