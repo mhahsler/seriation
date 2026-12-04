@@ -10,7 +10,7 @@
 dissplot(
   x,
   labels = NULL,
-  method = list(inter_cluster = "ARSA", intra_cluster = "GW_single"),
+  method = list(inter_cluster = "QAP_LS", intra_cluster = "GW_single"),
   control = NULL,
   sample = 1000,
   dist_measure = "euclidean",
@@ -38,7 +38,7 @@ dissplot(
 ggdissplot(
   x,
   labels = NULL,
-  method = "GW_single",
+  method = list(inter_cluster = "QAP_LS", intra_cluster = "GW_single"),
   control = NULL,
   sample = 1000,
   dist_measure = "euclidean",
@@ -63,30 +63,20 @@ rows/columns in \code{x} indicating the cluster membership for each object
 in \code{x} as consecutive integers starting with one. The labels are used
 to reorder the matrix.}
 
-\item{method}{A single character string indicating the seriation method used
-to reorder the clusters (inter cluster seriation) as well as the objects
-within each cluster (intra cluster seriation).  If different algorithms for
-inter and intra cluster seriation are required, \code{method} can be a
-\code{list} of two named elements (\code{inter_cluster} and
-\code{intra_cluster} each containing the name of the respective seriation
-method. Use \code{\link[=list_seriation_methods]{list_seriation_methods()}} with \code{kind = "dist"} to find available algorithms.
-
-Set method to \code{NA} to plot the matrix as is (no or, if cluster labels
-are supplied, only coarse seriation). For intra cluster reordering with the
-special method \code{"silhouette width"} is available (for \code{dissplot()}
-only). Objects in clusters are then ordered by silhouette width (from
-silhouette plots).  If no \code{method} is given,
-\code{"GW_single"} is used. This method is very fast using a single-link
-hierarchical clustering with a leaf-ordering heuristic.
-
-A third list element (named \code{aggregation}) can be added to control how
+\item{method}{a list with three named elements
+\itemize{
+\item \code{inter_cluster}: seriation method for objects within clusters (default: \code{"GW_single"})
+\item \code{intra_cluster}: seriation method for reordering clusters when \code{labels}
+are specified (default: \code{"spectral"}).
+\item \code{aggregation}: controls how
 inter cluster dissimilarities are computed from from the given dissimilarity
 matrix. The choices are \code{"avg"} (average pairwise dissimilarities;
 average-link), \code{"min"} (minimal pairwise dissimilarities; single-link),
 \code{"max"} (maximal pairwise dissimilarities; complete-link), and
 \code{"Hausdorff"} (pairs up each point from one cluster with the most
 similar point from the other cluster and then uses the largest dissimilarity
-of paired up points).}
+of paired up points). (default: \code{"avg"}).
+}}
 
 \item{control}{a list of control options passed on to the seriation
 algorithm.  In case of two different seriation algorithms, \code{control}
@@ -177,16 +167,47 @@ quality.
 \details{
 \code{dissplot()} can be used to visually judge the data's clustering tendency
 and the quality of a clustering.
-\subsection{Clustering Tendency}{
+\subsection{Interpretation of visual patterns}{
 
-The plot visualizes reordered distance matrices. If no clustering is
-provided, the whole distance matrix is reordered using seriation
-and potential clusters are visible as dark blocks along the main diagonal.
-This can be used to judge the clustering tendency of the data similar
-to \code{\link[=VAT]{VAT()}} and \code{\link[=iVAT]{iVAT()}}.
+A reordered dissimilarity matrix makes the structure of the data visible as patterns of dark and light regions.
+Compact clusters are dark squares or blocks along the diagonal.
+Each block is a group of objects that are similar to one another,
+and lighter bands between blocks show that different groups are well
+separated. Sharp block edges and a strong contrast between the blocks and
+their surroundings point to well-separated, compact clusters.
+Blurry or low-contrast blocks mean the clusters overlap or are loosely defined.
+The number of blocks gives a rough estimate of the number of clusters, and
+their sizes show the relative cluster sizes. Some patterns are less clear-cut:
+\itemize{
+\item Diagonal block: A compact cluster.
+\item Diagonal band: An elongated cluster that forms a chain.
+\item Nested structure: Smaller dark blocks sitting inside larger ones suggest
+a hierarchy of clusters.
+\item Off-diagonal bands or blocks: Dark off-diagonal blocks suggest that two
+groups are related, or that a cluster is split in the ordering.
+\item Isolated outliers: Single light rows and columns that cut across the
+matrix mark objects far from everything else.
+\item Uniform gray: If no pattern emerges, the data may have no cluster
+structure, or the chosen dissimilarity measure or ordering method
+may not suit it.
+}
 }
 
-\subsection{Clustering Quality}{
+\subsection{Assessing clustering tendency}{
+
+If no cluster labels are
+provided, the whole distance matrix is reordered using seriation.
+The default seriation method is \code{"GW_single"}, a fast
+method based on single-link hierarchical clustering with a fast leaf-reordering
+heuristic.
+
+Potential clusters are visible as dark blocks along the main diagonal and
+other patterns can be interpreted in the way described above.
+This can be used to visually judge the clustering tendency of the data
+similar to visualizations like \code{\link[=VAT]{VAT()}} and \code{\link[=iVAT]{iVAT()}}.
+}
+
+\subsection{Assessing clustering quality}{
 
 If clusters are provided as a cluster vector as \code{labels}, then
 Objects belonging to the same cluster are displayed in consecutive order.
@@ -196,13 +217,25 @@ dissimilarities close to the diagonal. Compact clusters are visible as dark
 squares (low dissimilarity) on the diagonal of the plot. The plot can
 also be used to visualize cluster quality (see Ling 1973).
 
-A Silhouette plot (Rousseeuw 1987) can added be added by usiong the option
-\code{silhuette = TRUE}. This visualization is similar to
-CLUSION (see Strehl and Ghosh 2002), however, allows for using arbitrary
+The default method for intra-cluster seriation is \code{"GW_single"}, a fast
+method based on single-link hierarchical clustering with a fast leaf-reordering
+heuristic. For intra-cluster reordering, the special method
+\code{"silhouette_width"} is available to order objects in clusters
+by their silhouette width.
+
+Clusters are by default reordered using \code{"QAP_LS"}, a heuristic that optimizes
+the linear seriation problem criterion and moves similar clusters closer
+together.
+
+A Silhouette plot (Rousseeuw 1987) can be added by using the option
+\code{options = list(silhouette = TRUE)}. This visualization is similar to
+CLUSION (see Strehl and Ghosh 2002) but allows for using arbitrary
 seriation algorithms.
+
+See \code{\link[=seriate]{seriate()}} for other available seriation methods for distance matrices.
 }
 
-\subsection{Runtime and Sampling}{
+\subsection{Runtime and sampling}{
 
 Note that many seriation methods are very expensive which restrict the
 use to very small datasets. The implementation defaults to
@@ -225,7 +258,7 @@ to always plot all objects (this can be very slow and memory intensive
 for large data sets).
 }
 
-\subsection{More Plotting Options}{
+\subsection{More plotting options}{
 
 The standard \code{dissplot()} calls \code{\link[=pimage]{pimage()}} which uses the \pkg{grid} drawing
 system. It should not be mixed
@@ -262,6 +295,12 @@ dissplot(x_lines)
 # Assess the a k-means clustering and 3 clusters
 l <- kmeans(x_iris, centers = 3)$cluster
 dissplot(x_iris, labels = l, main = "k-means")
+
+# Add silhouette width
+dissplot(x_iris, labels = l, options = list(silhouette = TRUE))
+dissplot(x_iris, labels = l, 
+  method = list(inter_cluster = "QAP_LS", intra_cluster = "silhouette"), 
+  options = list(silhouette = TRUE))
 
 # Use a grid layout to place several plots on a page
 library("grid")

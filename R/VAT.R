@@ -36,7 +36,9 @@
 #' 
 #' iVAT uses `path_dist()` to redefine the distance between two objects as 
 #' the maximum edge weight along the shortest path between two points.
-#' This makes the separation of clusters more pronounced.
+#' This chains points in a cluster of any shape together and makes the 
+#' separation of clusters more pronounced. An issue is that overlapping clusters
+#' and noise points can be adversely affected by chaining.
 #' 
 #' A related visualization of clustering tendency is available as 
 #' [`dissplot()`].
@@ -149,12 +151,16 @@ iVAT <- function(x,
 }
 
 
-## calculate path distance from iVAT using a modified version fo Floyd's alg.
+## Calculate path distance from iVAT using a modified version 
+## of Floyd's algorithm
 ## d_ij = smallest value of the largest values of all possible paths between i and j
 
 #' @rdname VAT
 #' @export
-path_dist <- function(x) {
+path_dist <- function(x, dist_measure = "euclidean") {
+  if (!inherits(x, "dist"))
+      x <- dist(x, method = dist_measure)
+  
   #A <- as.matrix(x)
   #n <- nrow(A)
   #for(k in 1:n)
@@ -174,9 +180,6 @@ path_dist <- function(x) {
 
   ## replace Inf with large number
   m[is.infinite(m)] <- .Machine$double.xmax
-
-  if (any(m < 0))
-    stop("Negative values not allowed in x.")
 
   m <- .Call("pathdist_floyd", m, PACKAGE = "seriation")
   as.dist(m)

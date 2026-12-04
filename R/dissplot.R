@@ -27,15 +27,44 @@
 #' `dissplot()` can be used to visually judge the data's clustering tendency
 #' and the quality of a clustering. 
 #' 
-#' ## Clustering tendency
+#' ## Interpretation of visual patterns
 #' 
-#' The plot visualizes reordered distance matrices. If no clustering is 
-#' provided, the whole distance matrix is reordered using seriation 
-#' and potential clusters are visible as dark blocks along the main diagonal.
-#' This can be used to judge the clustering tendency of the data similar
-#' to [`VAT()`] and [`iVAT()`]. 
+#' A reordered dissimilarity matrix makes the structure of the data visible as patterns of dark and light regions. 
+#' Compact clusters are dark squares or blocks along the diagonal. 
+#' Each block is a group of objects that are similar to one another, 
+#' and lighter bands between blocks show that different groups are well 
+#' separated. Sharp block edges and a strong contrast between the blocks and 
+#' their surroundings point to well-separated, compact clusters. 
+#' Blurry or low-contrast blocks mean the clusters overlap or are loosely defined. 
+#' The number of blocks gives a rough estimate of the number of clusters, and 
+#' their sizes show the relative cluster sizes. Some patterns are less clear-cut:
 #' 
-#' ## Clustering quality assessment
+#' - Diagonal block: A compact cluster.
+#' - Diagonal band: An elongated cluster that forms a chain.
+#' - Nested structure: Smaller dark blocks sitting inside larger ones suggest 
+#'   a hierarchy of clusters.
+#' - Off-diagonal bands or blocks: Dark off-diagonal blocks suggest that two 
+#'   groups are related, or that a cluster is split in the ordering.
+#' - Isolated outliers: Single light rows and columns that cut across the 
+#'   matrix mark objects far from everything else.
+#' - Uniform gray: If no pattern emerges, the data may have no cluster 
+#'   structure, or the chosen dissimilarity measure or ordering method 
+#'   may not suit it. 
+#' 
+#' ## Assessing clustering tendency
+#' 
+#' If no cluster labels are 
+#' provided, the whole distance matrix is reordered using seriation.
+#' The default seriation method is `"GW_single"`, a fast
+#' method based on single-link hierarchical clustering with a fast leaf-reordering
+#' heuristic.
+#'  
+#' Potential clusters are visible as dark blocks along the main diagonal and
+#' other patterns can be interpreted in the way described above.
+#' This can be used to visually judge the clustering tendency of the data 
+#' similar to visualizations like [`VAT()`] and [`iVAT()`]. 
+#' 
+#' ## Assessing clustering quality
 #' 
 #' If clusters are provided as a cluster vector as `labels`, then 
 #' Objects belonging to the same cluster are displayed in consecutive order.
@@ -44,13 +73,6 @@
 #' dissimilarities close to the diagonal. Compact clusters are visible as dark
 #' squares (low dissimilarity) on the diagonal of the plot. The plot can 
 #' also be used to visualize cluster quality (see Ling 1973).
-#' 
-#' A Silhouette plot (Rousseeuw 1987) can added be added by using the option 
-#' `silhuette = TRUE`. This visualization is similar to
-#' CLUSION (see Strehl and Ghosh 2002), however, allows for using arbitrary
-#' seriation algorithms.
-#'
-#' ## Used seriation methods
 #' 
 #' The default method for intra-cluster seriation is `"GW_single"`, a fast
 #' method based on single-link hierarchical clustering with a fast leaf-reordering
@@ -62,8 +84,12 @@
 #' the linear seriation problem criterion and moves similar clusters closer 
 #' together.
 #' 
+#' A Silhouette plot (Rousseeuw 1987) can be added by using the option 
+#' `options = list(silhouette = TRUE)`. This visualization is similar to
+#' CLUSION (see Strehl and Ghosh 2002) but allows for using arbitrary
+#' seriation algorithms.
+#'
 #' See [seriate()] for other available seriation methods for distance matrices.
-#' 
 #' 
 #' ## Runtime and sampling
 #' 

@@ -102,7 +102,7 @@ dissplot(dst, labels = cutree(hc, k = 7), options = list(axes= "y"))
 ```
 
 Clusters are dark blocks along the main diagonal. Random, Reverse 
-and Idenity are special, because they do not perform seriation. 
+and Identity are special, because they do not perform seriation. 
 OPTICS, VAT and HC single are outliers. They are related in the way 
 that they all can be explained in terms of using the order in which
 points are added to a minimum spanning tree (MST). This leaves three larger 

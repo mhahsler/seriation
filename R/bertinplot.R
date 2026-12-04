@@ -108,7 +108,7 @@
 #' scale_by_rank <- function(x) apply(x, 2, rank)
 #' x <- scale_by_rank(Irish[,-6])
 #'
-#' # Use the the sum of absolute rank differences
+#' # Use the sum of absolute rank differences
 #' order <- c(
 #'   seriate(dist(x, "minkowski", p = 1)),
 #'   seriate(dist(t(x), "minkowski", p = 1))
