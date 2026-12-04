@@ -46,20 +46,20 @@ Michael Hahsler
 pv <- structure(sample(5), names = paste0("X", 1:5))
 pv
 #> X1 X2 X3 X4 X5 
-#>  4  1  3  2  5 
+#>  1  5  2  3  4 
 
 ## convert into a permutation matrix
 pm <- permutation_vector2matrix(pv)
 pm
 #>    X1 X2 X3 X4 X5
-#> X1  0  0  0  1  0
-#> X2  1  0  0  0  0
-#> X3  0  0  1  0  0
-#> X4  0  1  0  0  0
-#> X5  0  0  0  0  1
+#> X1  1  0  0  0  0
+#> X2  0  0  0  0  1
+#> X3  0  1  0  0  0
+#> X4  0  0  1  0  0
+#> X5  0  0  0  1  0
 
 ## convert back
 permutation_matrix2vector(pm)
 #> X1 X2 X3 X4 X5 
-#>  4  1  3  2  5 
+#>  1  5  2  3  4 
 ```

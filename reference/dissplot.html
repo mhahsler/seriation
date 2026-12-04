@@ -31,7 +31,7 @@ quality."><meta property="og:image" content="https://michael.hahsler.net/seriati
     <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
     <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/clustering.html">How to Evaluate Clusters Using Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
     <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Seriation Methods</h6></li>
@@ -68,7 +68,7 @@ quality.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">dissplot</span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>inter_cluster <span class="op">=</span> <span class="st">"ARSA"</span>, intra_cluster <span class="op">=</span> <span class="st">"GW_single"</span><span class="op">)</span>,</span>
+<span>  method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>inter_cluster <span class="op">=</span> <span class="st">"QAP_LS"</span>, intra_cluster <span class="op">=</span> <span class="st">"GW_single"</span><span class="op">)</span>,</span>
 <span>  control <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  sample <span class="op">=</span> <span class="fl">1000</span>,</span>
 <span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>,</span>
@@ -98,7 +98,7 @@ quality.</p>
 <span><span class="fu">ggdissplot</span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  method <span class="op">=</span> <span class="st">"GW_single"</span>,</span>
+<span>  method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>inter_cluster <span class="op">=</span> <span class="st">"QAP_LS"</span>, intra_cluster <span class="op">=</span> <span class="st">"GW_single"</span><span class="op">)</span>,</span>
 <span>  control <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  sample <span class="op">=</span> <span class="fl">1000</span>,</span>
 <span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>,</span>
@@ -132,28 +132,18 @@ to reorder the matrix.</p></dd>
 
 
 <dt id="arg-method">method<a class="anchor" aria-label="anchor" href="#arg-method"></a></dt>
-<dd><p>A single character string indicating the seriation method used
-to reorder the clusters (inter cluster seriation) as well as the objects
-within each cluster (intra cluster seriation).  If different algorithms for
-inter and intra cluster seriation are required, <code>method</code> can be a
-<code>list</code> of two named elements (<code>inter_cluster</code> and
-<code>intra_cluster</code> each containing the name of the respective seriation
-method. Use <code><a href="registry_for_seriation_methods.html">list_seriation_methods()</a></code> with <code>kind = "dist"</code> to find available algorithms.</p>
-<p>Set method to <code>NA</code> to plot the matrix as is (no or, if cluster labels
-are supplied, only coarse seriation). For intra cluster reordering with the
-special method <code>"silhouette width"</code> is available (for <code>dissplot()</code>
-only). Objects in clusters are then ordered by silhouette width (from
-silhouette plots).  If no <code>method</code> is given,
-<code>"GW_single"</code> is used. This method is very fast using a single-link
-hierarchical clustering with a leaf-ordering heuristic.</p>
-<p>A third list element (named <code>aggregation</code>) can be added to control how
+<dd><p>a list with three named elements</p><ul><li><p><code>inter_cluster</code>: seriation method for objects within clusters (default: <code>"GW_single"</code>)</p></li>
+<li><p><code>intra_cluster</code>: seriation method for reordering clusters when <code>labels</code>
+are specified (default: <code>"spectral"</code>).</p></li>
+<li><p><code>aggregation</code>: controls how
 inter cluster dissimilarities are computed from from the given dissimilarity
 matrix. The choices are <code>"avg"</code> (average pairwise dissimilarities;
 average-link), <code>"min"</code> (minimal pairwise dissimilarities; single-link),
 <code>"max"</code> (maximal pairwise dissimilarities; complete-link), and
 <code>"Hausdorff"</code> (pairs up each point from one cluster with the most
 similar point from the other cluster and then uses the largest dissimilarity
-of paired up points).</p></dd>
+of paired up points). (default: <code>"avg"</code>).</p></li>
+</ul></dd>
 
 
 <dt id="arg-control">control<a class="anchor" aria-label="anchor" href="#arg-control"></a></dt>
@@ -264,18 +254,47 @@ plotting options (see above).</p>
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p><code>dissplot()</code> can be used to visually judge the data's clustering tendency
 and the quality of a clustering.</p><div class="section">
-<h3 id="clustering-tendency">Clustering Tendency<a class="anchor" aria-label="anchor" href="#clustering-tendency"></a></h3>
+<h3 id="interpretation-of-visual-patterns">Interpretation of visual patterns<a class="anchor" aria-label="anchor" href="#interpretation-of-visual-patterns"></a></h3>
 
 
-<p>The plot visualizes reordered distance matrices. If no clustering is
-provided, the whole distance matrix is reordered using seriation
-and potential clusters are visible as dark blocks along the main diagonal.
-This can be used to judge the clustering tendency of the data similar
-to <code><a href="VAT.html">VAT()</a></code> and <code><a href="VAT.html">iVAT()</a></code>.</p>
+<p>A reordered dissimilarity matrix makes the structure of the data visible as patterns of dark and light regions.
+Compact clusters are dark squares or blocks along the diagonal.
+Each block is a group of objects that are similar to one another,
+and lighter bands between blocks show that different groups are well
+separated. Sharp block edges and a strong contrast between the blocks and
+their surroundings point to well-separated, compact clusters.
+Blurry or low-contrast blocks mean the clusters overlap or are loosely defined.
+The number of blocks gives a rough estimate of the number of clusters, and
+their sizes show the relative cluster sizes. Some patterns are less clear-cut:</p><ul><li><p>Diagonal block: A compact cluster.</p></li>
+<li><p>Diagonal band: An elongated cluster that forms a chain.</p></li>
+<li><p>Nested structure: Smaller dark blocks sitting inside larger ones suggest
+a hierarchy of clusters.</p></li>
+<li><p>Off-diagonal bands or blocks: Dark off-diagonal blocks suggest that two
+groups are related, or that a cluster is split in the ordering.</p></li>
+<li><p>Isolated outliers: Single light rows and columns that cut across the
+matrix mark objects far from everything else.</p></li>
+<li><p>Uniform gray: If no pattern emerges, the data may have no cluster
+structure, or the chosen dissimilarity measure or ordering method
+may not suit it.</p></li>
+</ul></div>
+
+<div class="section">
+<h3 id="assessing-clustering-tendency">Assessing clustering tendency<a class="anchor" aria-label="anchor" href="#assessing-clustering-tendency"></a></h3>
+
+
+<p>If no cluster labels are
+provided, the whole distance matrix is reordered using seriation.
+The default seriation method is <code>"GW_single"</code>, a fast
+method based on single-link hierarchical clustering with a fast leaf-reordering
+heuristic.</p>
+<p>Potential clusters are visible as dark blocks along the main diagonal and
+other patterns can be interpreted in the way described above.
+This can be used to visually judge the clustering tendency of the data
+similar to visualizations like <code><a href="VAT.html">VAT()</a></code> and <code><a href="VAT.html">iVAT()</a></code>.</p>
 </div>
 
 <div class="section">
-<h3 id="clustering-quality">Clustering Quality<a class="anchor" aria-label="anchor" href="#clustering-quality"></a></h3>
+<h3 id="assessing-clustering-quality">Assessing clustering quality<a class="anchor" aria-label="anchor" href="#assessing-clustering-quality"></a></h3>
 
 
 <p>If clusters are provided as a cluster vector as <code>labels</code>, then
@@ -285,14 +304,23 @@ seriation algorithm which tries to place large similarities/small
 dissimilarities close to the diagonal. Compact clusters are visible as dark
 squares (low dissimilarity) on the diagonal of the plot. The plot can
 also be used to visualize cluster quality (see Ling 1973).</p>
-<p>A Silhouette plot (Rousseeuw 1987) can added be added by usiong the option
-<code>silhuette = TRUE</code>. This visualization is similar to
-CLUSION (see Strehl and Ghosh 2002), however, allows for using arbitrary
+<p>The default method for intra-cluster seriation is <code>"GW_single"</code>, a fast
+method based on single-link hierarchical clustering with a fast leaf-reordering
+heuristic. For intra-cluster reordering, the special method
+<code>"silhouette_width"</code> is available to order objects in clusters
+by their silhouette width.</p>
+<p>Clusters are by default reordered using <code>"QAP_LS"</code>, a heuristic that optimizes
+the linear seriation problem criterion and moves similar clusters closer
+together.</p>
+<p>A Silhouette plot (Rousseeuw 1987) can be added by using the option
+<code>options = list(silhouette = TRUE)</code>. This visualization is similar to
+CLUSION (see Strehl and Ghosh 2002) but allows for using arbitrary
 seriation algorithms.</p>
+<p>See <code><a href="seriate.html">seriate()</a></code> for other available seriation methods for distance matrices.</p>
 </div>
 
 <div class="section">
-<h3 id="runtime-and-sampling">Runtime and Sampling<a class="anchor" aria-label="anchor" href="#runtime-and-sampling"></a></h3>
+<h3 id="runtime-and-sampling">Runtime and sampling<a class="anchor" aria-label="anchor" href="#runtime-and-sampling"></a></h3>
 
 
 <p>Note that many seriation methods are very expensive which restrict the
@@ -315,7 +343,7 @@ for large data sets).</p>
 </div>
 
 <div class="section">
-<h3 id="more-plotting-options">More Plotting Options<a class="anchor" aria-label="anchor" href="#more-plotting-options"></a></h3>
+<h3 id="more-plotting-options">More plotting options<a class="anchor" aria-label="anchor" href="#more-plotting-options"></a></h3>
 
 
 <p>The standard <code>dissplot()</code> calls <code><a href="pimage.html">pimage()</a></code> which uses the <span class="pkg">grid</span> drawing
@@ -394,6 +422,14 @@ Computing,</em> <b>15</b>(2), 208–230.
 <span class="r-in"><span><span class="fu">dissplot</span><span class="op">(</span><span class="va">x_iris</span>, labels <span class="op">=</span> <span class="va">l</span>, main <span class="op">=</span> <span class="st">"k-means"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="dissplot-6.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Add silhouette width</span></span></span>
+<span class="r-in"><span><span class="fu">dissplot</span><span class="op">(</span><span class="va">x_iris</span>, labels <span class="op">=</span> <span class="va">l</span>, options <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>silhouette <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="dissplot-7.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span><span class="fu">dissplot</span><span class="op">(</span><span class="va">x_iris</span>, labels <span class="op">=</span> <span class="va">l</span>, </span></span>
+<span class="r-in"><span>  method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>inter_cluster <span class="op">=</span> <span class="st">"QAP_LS"</span>, intra_cluster <span class="op">=</span> <span class="st">"silhouette"</span><span class="op">)</span>, </span></span>
+<span class="r-in"><span>  options <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>silhouette <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="dissplot-8.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Use a grid layout to place several plots on a page</span></span></span>
 <span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st">"grid"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/grid.newpage.html" class="external-link">grid.newpage</a></span><span class="op">(</span><span class="op">)</span></span></span>
@@ -433,7 +469,7 @@ Computing,</em> <b>15</b>(2), 208–230.
 <span class="r-in"><span>  newpage <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/viewports.html" class="external-link">popViewport</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="dissplot-7.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="dissplot-9.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># The reordered_cluster_dissimilarity_matrix object</span></span></span>
 <span class="r-in"><span><span class="va">res</span></span></span>
@@ -533,7 +569,7 @@ Computing,</em> <b>15</b>(2), 208–230.
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Adding another scale for <span style="color: #00BB00;">fill</span>, which will replace the existing scale.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Scale for <span style="color: #00BB00;">fill</span> is already present.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Adding another scale for <span style="color: #00BB00;">fill</span>, which will replace the existing scale.</span>
-<span class="r-plt img"><img src="dissplot-8.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="dissplot-10.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -25,7 +25,7 @@ iVAT(
   ...
 )
 
-path_dist(x)
+path_dist(x, dist_measure = "euclidean")
 
 ggVAT(
   x,
@@ -114,7 +114,9 @@ reordered distance matrix is plotted.
 
 iVAT uses `path_dist()` to redefine the distance between two objects as
 the maximum edge weight along the shortest path between two points. This
-makes the separation of clusters more pronounced.
+chains points in a cluster of any shape together and makes the
+separation of clusters more pronounced. An issue is that overlapping
+clusters and noise points can be adversely affected by chaining.
 
 A related visualization of clustering tendency is available as
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md).

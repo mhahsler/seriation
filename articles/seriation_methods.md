@@ -1232,7 +1232,7 @@ Ordering Objects Using Seriation*. R package version 1.5.0.
 <https://doi.org/10.32614/CRAN.package.seriation>
 
 Hahsler, M., Hornik, K., and Buchta, C. (2008): Getting things in order:
-An introduction to ithe R package seriation. *Journal of Statistical
+An introduction to the R package seriation. *Journal of Statistical
 Software,* **25**(3), 1–34. <https://doi.org/10.18637/jss.v025.i03>
 
 Hubert, Lawrence, and James Schultz (1976): Quadratic Assignment as a

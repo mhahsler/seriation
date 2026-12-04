@@ -31,7 +31,7 @@ ser_permutation object."><meta property="og:image" content="https://michael.hahs
     <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
     <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/clustering.html">How to Evaluate Clusters Using Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
     <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Seriation Methods</h6></li>
@@ -181,12 +181,12 @@ reordering <code>hclust</code> objects.</p>
 <span class="r-in"><span><span class="co"># Permute matrix</span></span></span>
 <span class="r-in"><span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">10</span><span class="op">)</span>, <span class="fl">5</span>, <span class="fl">2</span>, dimnames <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="va">LETTERS</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">m</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>             A          B</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  0.53594546 -0.6548417</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  0.55222915  1.8208911</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 -0.12658256 -0.8098222</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  0.02289334  0.1094606</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 -0.60641884  0.5118864</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            A          B</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -0.2445819  0.8614590</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  0.1036435 -1.2969301</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  2.4229237  0.8598451</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -1.3646487 -0.1088091</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 -1.7107591 -1.4177977</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Permute rows and columns</span></span></span>
 <span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu"><a href="ser_permutation.html">ser_permutation</a></span><span class="op">(</span><span class="fl">5</span><span class="op">:</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">:</span><span class="fl">1</span><span class="op">)</span></span></span>
@@ -199,73 +199,73 @@ reordering <code>hclust</code> objects.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2             2          unknown</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">permute</span><span class="op">(</span><span class="va">m</span>, <span class="va">o</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            B           A</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  0.5118864 -0.60641884</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  0.1094606  0.02289334</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 -0.8098222 -0.12658256</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  1.8208911  0.55222915</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -0.6548417  0.53594546</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            B          A</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 -1.4177977 -1.7107591</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -0.1088091 -1.3646487</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  0.8598451  2.4229237</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 -1.2969301  0.1036435</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  0.8614590 -0.2445819</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## permute only columns</span></span></span>
 <span class="r-in"><span><span class="fu">permute</span><span class="op">(</span><span class="va">m</span>, <span class="va">o</span>, margin <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            B           A</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -0.6548417  0.53594546</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  1.8208911  0.55222915</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 -0.8098222 -0.12658256</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  0.1094606  0.02289334</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  0.5118864 -0.60641884</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            B          A</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  0.8614590 -0.2445819</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 -1.2969301  0.1036435</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  0.8598451  2.4229237</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -0.1088091 -1.3646487</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 -1.4177977 -1.7107591</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## permute using PCA seriation</span></span></span>
 <span class="r-in"><span><span class="fu">permute</span><span class="op">(</span><span class="va">m</span>, <span class="st">"PCA"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>             A          B</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  0.55222915  1.8208911</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 -0.60641884  0.5118864</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  0.02289334  0.1094606</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  0.53594546 -0.6548417</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 -0.12658256 -0.8098222</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            A          B</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 -1.7107591 -1.4177977</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -1.3646487 -0.1088091</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  0.1036435 -1.2969301</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -0.2445819  0.8614590</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  2.4229237  0.8598451</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## permute only rows using PCA</span></span></span>
 <span class="r-in"><span><span class="fu">permute</span><span class="op">(</span><span class="va">m</span>, <span class="st">"PCA"</span>, margin <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>             A          B</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  0.55222915  1.8208911</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 -0.60641884  0.5118864</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  0.02289334  0.1094606</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  0.53594546 -0.6548417</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 -0.12658256 -0.8098222</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            A          B</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 -1.7107591 -1.4177977</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -1.3646487 -0.1088091</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  0.1036435 -1.2969301</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -0.2445819  0.8614590</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  2.4229237  0.8598451</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Permute data.frames using heatmap seriation (= hierarchical</span></span></span>
 <span class="r-in"><span><span class="co">#  clustering + optimal leaf ordering)</span></span></span>
 <span class="r-in"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">m</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">permute</span><span class="op">(</span><span class="va">df</span>, <span class="st">"Heatmap"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>             A          B</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  0.55222915  1.8208911</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 -0.60641884  0.5118864</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  0.02289334  0.1094606</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  0.53594546 -0.6548417</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 -0.12658256 -0.8098222</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            A          B</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  0.1036435 -1.2969301</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 -1.7107591 -1.4177977</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 -1.3646487 -0.1088091</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 -0.2445819  0.8614590</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  2.4229237  0.8598451</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Permute objects in a dist object</span></span></span>
 <span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a></span><span class="op">(</span><span class="va">m</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">d</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           1         2         3         4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 2.4757863                              </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 0.6804134 2.7168802                    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 0.9205327 1.7914214 0.9313560          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 1.6328658 1.7481300 1.4061140 0.7469809</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          1        2        3        4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 2.186299                           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 2.667506 3.167134                  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 1.481881 1.888786 3.909475         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 2.710108 1.818424 4.719639 1.353973</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">permute</span><span class="op">(</span><span class="va">d</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">2</span>, <span class="fl">1</span>, <span class="fl">4</span>, <span class="fl">5</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           3         2         1         4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 2.7168802                              </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 0.6804134 2.4757863                    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 0.9313560 1.7914214 0.9205327          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 1.4061140 1.7481300 1.6328658 0.7469809</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          3        2        1        4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 3.167134                           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 2.667506 2.186299                  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 3.909475 1.888786 1.481881         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 4.719639 1.818424 2.710108 1.353973</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">permute</span><span class="op">(</span><span class="va">d</span>, <span class="st">"Spectral"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           3         1         4         5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 0.6804134                              </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 0.9313560 0.9205327                    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 1.4061140 1.6328658 0.7469809          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 2.7168802 2.4757863 1.7914214 1.7481300</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          3        1        2        4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 2.667506                           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 3.167134 2.186299                  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 3.909475 1.481881 1.888786         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 4.719639 2.710108 1.818424 1.353973</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Permute a list</span></span></span>
 <span class="r-in"><span><span class="va">l</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>a <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, b <span class="op">=</span> <span class="va">letters</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span>, c <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span></span>

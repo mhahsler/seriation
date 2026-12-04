@@ -18,6 +18,9 @@
   gained the arguments `sample` (default 1000) to sample larger inputs,
   and `dist_measure` to accept data matrices and data.frames instead of
   distances.
+- [`path_dist()`](https://michael.hahsler.net/seriation/reference/VAT.md)
+  also gained `dist_measure` to accept data matrices and data.frames
+  instead of distances.
 - VAT seriation now uses an O(N^2) implementation of Prim’s algorithm in
   C.
 - SPIN_NH and SPIN_STS are faster.

@@ -23,7 +23,7 @@
     <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
     <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/clustering.html">How to Evaluate Clusters Using Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
     <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Seriation Methods</h6></li>
@@ -54,6 +54,8 @@
 <code><a href="../reference/dissplot.html">dissplot()</a></code> and <code><a href="../reference/dissplot.html">ggdissplot()</a></code>: Default now to the faster <code>"GW_single"</code> method.</li>
 <li>
 <code><a href="../reference/dissplot.html">dissplot()</a></code>, <code><a href="../reference/dissplot.html">ggdissplot()</a></code>, <code><a href="../reference/VAT.html">VAT()</a></code>, <code><a href="../reference/VAT.html">iVAT()</a></code>, <code><a href="../reference/VAT.html">ggVAT()</a></code> and <code><a href="../reference/VAT.html">ggiVAT()</a></code> gained the arguments <code>sample</code> (default 1000) to sample larger inputs, and <code>dist_measure</code> to accept data matrices and data.frames instead of distances.</li>
+<li>
+<code><a href="../reference/VAT.html">path_dist()</a></code> also gained <code>dist_measure</code> to accept data matrices and data.frames instead of distances.</li>
 <li>VAT seriation now uses an O(N^2) implementation of Prim’s algorithm in C.</li>
 <li>SPIN_NH and SPIN_STS are faster.</li>
 <li>

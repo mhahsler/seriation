@@ -33,7 +33,7 @@ grid graphics engine and based n ggplot2 are provided."><meta property="og:image
     <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
     <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/clustering.html">How to Evaluate Clusters Using Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
     <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Seriation Methods</h6></li>
@@ -350,7 +350,7 @@ and other visual aspects can be added using standard ggplot2 functions
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># available viewports are: "main", "colorkey", "plot", "image"</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/current.viewport.html" class="external-link">current.vpTree</a></span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> viewport[ROOT]-&gt;(viewport[GRID.VP.321]-&gt;(viewport[main], viewport[GRID.VP.322]-&gt;(viewport[GRID.VP.323]-&gt;(viewport[colorkey]-&gt;(viewport[colorkey]), viewport[plot]-&gt;(viewport[image]))))) </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> viewport[ROOT]-&gt;(viewport[GRID.VP.325]-&gt;(viewport[GRID.VP.326]-&gt;(viewport[GRID.VP.327]-&gt;(viewport[colorkey]-&gt;(viewport[colorkey]), viewport[plot]-&gt;(viewport[image]))), viewport[main])) </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Highlight cell 2/2 with a red arrow</span></span></span>
 <span class="r-in"><span><span class="co"># Note: columns are x and rows are y.</span></span></span>
@@ -465,7 +465,7 @@ and other visual aspects can be added using standard ggplot2 functions
 <span class="r-in"><span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_brewer.html" class="external-link">scale_fill_distiller</a></span><span class="op">(</span>palette <span class="op">=</span> <span class="st">"Spectral"</span>, direction <span class="op">=</span> <span class="op">+</span><span class="fl">1</span>, na.value <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">ggpimage</span><span class="op">(</span><span class="va">d</span>, order <span class="op">=</span> <span class="fu"><a href="seriate.html">seriate</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span>, upper_tri <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span></span>
-<span class="r-in"><span>  <span class="fu">colorspace</span><span class="fu">::</span><span class="fu"><a href="https://zeileis.codeberg.page/colorspace/reference/scale_colour_continuous_sequential.html" class="external-link">scale_fill_continuous_sequential</a></span><span class="op">(</span><span class="st">"Reds"</span>, rev <span class="op">=</span> <span class="cn">FALSE</span>, na.value <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="fu">colorspace</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/colorspace/man/scale_colour_continuous_sequential.html" class="external-link">scale_fill_continuous_sequential</a></span><span class="op">(</span><span class="st">"Reds"</span>, rev <span class="op">=</span> <span class="cn">FALSE</span>, na.value <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Scale for <span style="color: #00BB00;">fill</span> is already present.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Adding another scale for <span style="color: #00BB00;">fill</span>, which will replace the existing scale.</span>

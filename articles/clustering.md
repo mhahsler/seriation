@@ -1,4 +1,4 @@
-# How to Evaluate Clusters Using Dissimilarity Plots
+# How to Assess Cluster Quality Using Dissimilarity Plots
 
 ## Introduction
 
@@ -10,12 +10,7 @@ plot is organized by clusters to display the clustered data. This
 display allows the user to visually assess clustering quality.
 Dissimilarity plots are implemented in the R package `seriation`.
 
-The following examples show how to use dissimilarity plots. The examples
-are an updated version of the examples in the paper [Hahsler and Hornik
-(2011)](#references) using `tidyverse`, `ggplot2`, and the latest
-version of the `seriation` package.
-
-## Examples
+## How to use and interpret dissimilarity plots
 
 We load the used packages and set a seed for the random number generator
 to make the examples reproducible.
@@ -29,12 +24,10 @@ library("dplyr")
 set.seed(1234)
 ```
 
-### A small dataset: Ruspini
-
-The Ruspini dataset from package `cluster` is a popular dataset for
-illustrating clustering techniques. It consists of 75 points in
-two-dimensional space with four clearly distinguishable groups and thus
-is easy to cluster.
+We will use the small Ruspini dataset from package `cluster`, which is a
+popular dataset for illustrating clustering techniques. It consists of
+75 points in two-dimensional space with four clearly distinguishable
+groups and thus is easy to cluster.
 
 The data points (rows) are called objects. We randomize the order of the
 objects to avoid the order of the data affecting the methods.
@@ -65,7 +58,7 @@ plot(ruspini)
 The scatter plot shows that the data points fall into four well defined
 groups.
 
-#### Clustering Tendency
+#### Clustering Tendency Assessment
 
 ``` r
 
@@ -76,26 +69,84 @@ dissplot(ruspini)
     ##   method         from     
     ##   reorder.hclust seriation
 
+![](clustering_files/figure-html/unnamed-chunk-2-1.png)
+
+If no cluster labels are provided, the whole distance matrix is
+reordered using seriation. The default seriation method is
+`"GW_single"`, a fast method based on single-link hierarchical
+clustering with a fast leaf-reordering heuristic.
+
+Patterns in the plot can be interpreted as follows: A reordered
+dissimilarity matrix makes the structure of the data visible as patterns
+of dark and light regions. Compact clusters are dark squares or blocks
+along the diagonal. Each block is a group of objects that are similar to
+one another, and lighter bands between blocks show that different groups
+are well separated. Sharp block edges and a strong contrast between the
+blocks and their surroundings point to well-separated, compact clusters.
+Blurry or low-contrast blocks mean the clusters overlap or are loosely
+defined. The number of blocks gives a rough estimate of the number of
+clusters, and their sizes show the relative cluster sizes. Some patterns
+are less clear-cut:
+
+- Diagonal block: A compact cluster.
+- Diagonal band: An elongated cluster that forms a chain.
+- Nested structure: Smaller dark blocks sitting inside larger ones
+  suggest a hierarchy of clusters.
+- Off-diagonal bands or blocks: Dark off-diagonal blocks suggest that
+  two groups are related, or that a cluster is split in the ordering.
+- Isolated outliers: Single light rows and columns that cut across the
+  matrix mark objects far from everything else.
+- Uniform gray: If no pattern emerges, the data may have no cluster
+  structure, or the chosen dissimilarity measure or ordering method may
+  not suit it.
+
+We see four blocks of slightly varying size and intensity representing
+the four clusters. The clear block structure suggests a strong
+clustering tendency. Darker off-diagonal blocks indicate that the
+clusters are close together.
+
+A similar visualization is provided by the method Visual Analysis for
+Cluster Tendency Assessment implemented in
+\[[`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)\]
+and
+\[[`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)\].
+
 ``` r
 
 VAT(ruspini, main = "VAT plot")
 ```
 
-![](clustering_files/figure-html/unnamed-chunk-2-1.png)![](clustering_files/figure-html/unnamed-chunk-2-2.png)
+![](clustering_files/figure-html/unnamed-chunk-3-1.png)
 
-We see that both VAT and
-[`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
-show very similar results with a clear structure of four clusters shown
-as dark blocks around the diagonal.
+#### Clustering Quality Assessment
 
-#### Clustering Assessment
+If clusters are provided as a cluster vector as `labels`, then objects
+belonging to the same cluster are displayed in consecutive order. The
+placement of clusters and the within cluster order is obtained by a
+seriation algorithm which tries to place large similarities/small
+dissimilarities close to the diagonal. Compact clusters are visible as
+dark squares (low dissimilarity) on the diagonal of the plot. The plot
+can also be used to visualize cluster quality.
 
-We cluster with k-means to find 4 groups and a produce dissimilarity
-plot. For comparison, we also add a cluster plot
+The default method for intra-cluster seriation is `"GW_single"`, a fast
+method based on single-link hierarchical clustering with a fast
+leaf-reordering heuristic. For intra-cluster reordering, the special
+method `"silhouette_width"` is available to order objects in clusters by
+their silhouette width.
+
+Clusters are by default reordered using `"QAP_LS"`, a heuristic that
+optimizes the linear seriation problem criterion and moves similar
+clusters closer together.
+
+We cluster the Ruspini data set with k-means to find 4 groups and
+produce dissimilarity plot. For comparison, we also add a cluster plot
 ([`clusplot()`](https://rdrr.io/pkg/cluster/man/clusplot.partition.html)
-from package `cluster`). For the dissimilarity plot, we first calculate
-a distance matrix. We use the `ggplot2` version of the dissimilarity
-plot (a non-ggplot version is available using function
+from package `cluster`) which projects the points into 2D and then shows
+clusters as bubbles.
+
+For the dissimilarity plot, we first calculate a distance matrix. We use
+the `ggplot2` version of the dissimilarity plot (a non-ggplot version is
+available using function
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
 with the same parameters).
 
@@ -112,15 +163,6 @@ clusplot(ruspini, cl_ruspini$cluster, labels = 4)
 
 The cluster plot (to the right) shows that the clusters were easy to
 find.
-
-Dissimilarity plots visualize the distances between points in a
-[distance matrix](https://en.wikipedia.org/wiki/Distance_matrix). A
-distance matrix for n objects is a n \times n matrix with pairwise
-distances as values. The diagonal contains the distances between each
-object and itself and therefore is always zero. In this visualization,
-low distance values are shown using a darker color. The result of a
-“good” clustering should be a matrix with low dissimilarity values
-forming blocks around the main diagonal corresponding to the clusters.
 
 The dissimilarity plot shows a good clustering structure with the
 clusters forming four dark squares. The lower triangle shows the
@@ -170,6 +212,8 @@ the clusters and still clearly shows that there are actually four
 well-defined clusters in the data. Dissimilarity plots make detecting a
 misspecification of k a lot easier.
 
+## More examples
+
 ### A larger data set: Lines
 
 For larger data, we used here 10000 points organized into three line
@@ -181,7 +225,7 @@ x_lines <- create_lines_data(10000)
 plot(x_lines)
 ```
 
-![](clustering_files/figure-html/unnamed-chunk-3-1.png)
+![](clustering_files/figure-html/unnamed-chunk-4-1.png)
 
 #### Clustering Tendency
 
@@ -210,6 +254,13 @@ VAT(x_lines)
 
 ![](clustering_files/figure-html/lines1-2.png)
 
+Structure is visible. The dissimilarity plot suggests three “banded”
+structures representing the three elongated clusters. The order
+indicates that there is a smaller cluster between two larger clusters.
+The off-diagonal bands show that the clusters run parallel to each
+other. The VAT visualization shows the same, but the ordering is not
+clear.
+
 #### Clustering Assessment
 
 K-means clustering does not work on the data since it splits the long
@@ -223,7 +274,7 @@ cl <- kmeans(x_lines, centers = 3)$cluster
 plot(x_lines, col = cl)
 ```
 
-![](clustering_files/figure-html/unnamed-chunk-4-1.png)
+![](clustering_files/figure-html/unnamed-chunk-5-1.png)
 
 ``` r
 
@@ -232,10 +283,10 @@ dissplot(x_lines, cl)
 
     ## Using a random sample of 1000 of 10000 objects. Use 'sample = NULL' to plot all objects.
 
-![](clustering_files/figure-html/unnamed-chunk-5-1.png) The dissplot
+![](clustering_files/figure-html/unnamed-chunk-6-1.png) The dissplot
 shows one smaller compact cluster, one cluster with two triangles in the
-lower diagonal and one with three representing the clusters split
-between two and three lines.
+intra-cluster structure below the lower diagonal and one with three
+representing the clusters split between two and three lines.
 
 ### High dimensional data: Votes
 
@@ -274,9 +325,12 @@ dissplot(d_votes)
 VAT(d_votes, main = "VAT plot")
 ```
 
-![](clustering_files/figure-html/unnamed-chunk-7-1.png)![](clustering_files/figure-html/unnamed-chunk-7-2.png)
+![](clustering_files/figure-html/unnamed-chunk-8-1.png)![](clustering_files/figure-html/unnamed-chunk-8-2.png)
 
 Both assessment tools show two blocks representing the two main parties.
+The many small blocks indicate that each party consist of many very
+small sub-clusters of congressmen that vote consistently with each
+other.
 
 #### Clustering Assessment
 
@@ -301,7 +355,9 @@ shows that the two groups are slightly different in size (number of
 representatives) and that the members of the smaller group vote slightly
 more similar with each other (a slightly darker color). We also see that
 the clusters are not completely clear inside with lighter streaks on one
-side.
+side. This is harder to see in the
+[`clusplot()`](https://rdrr.io/pkg/cluster/man/clusplot.partition.html)
+visualization.
 
 Maybe there are several sub-groups in each political party. We cluster
 again with k = 12.

@@ -12,7 +12,7 @@ and visualize cluster quality.
 dissplot(
   x,
   labels = NULL,
-  method = list(inter_cluster = "ARSA", intra_cluster = "GW_single"),
+  method = list(inter_cluster = "QAP_LS", intra_cluster = "GW_single"),
   control = NULL,
   sample = 1000,
   dist_measure = "euclidean",
@@ -42,7 +42,7 @@ print(x, ...)
 ggdissplot(
   x,
   labels = NULL,
-  method = "GW_single",
+  method = list(inter_cluster = "QAP_LS", intra_cluster = "GW_single"),
   control = NULL,
   sample = 1000,
   dist_measure = "euclidean",
@@ -76,31 +76,22 @@ ggdissplot(
 
 - method:
 
-  A single character string indicating the seriation method used to
-  reorder the clusters (inter cluster seriation) as well as the objects
-  within each cluster (intra cluster seriation). If different algorithms
-  for inter and intra cluster seriation are required, `method` can be a
-  `list` of two named elements (`inter_cluster` and `intra_cluster` each
-  containing the name of the respective seriation method. Use
-  [`list_seriation_methods()`](https://michael.hahsler.net/seriation/reference/registry_for_seriation_methods.md)
-  with `kind = "dist"` to find available algorithms.
+  a list with three named elements
 
-  Set method to `NA` to plot the matrix as is (no or, if cluster labels
-  are supplied, only coarse seriation). For intra cluster reordering
-  with the special method `"silhouette width"` is available (for
-  `dissplot()` only). Objects in clusters are then ordered by silhouette
-  width (from silhouette plots). If no `method` is given, `"GW_single"`
-  is used. This method is very fast using a single-link hierarchical
-  clustering with a leaf-ordering heuristic.
+  - `inter_cluster`: seriation method for objects within clusters
+    (default: `"GW_single"`)
 
-  A third list element (named `aggregation`) can be added to control how
-  inter cluster dissimilarities are computed from from the given
-  dissimilarity matrix. The choices are `"avg"` (average pairwise
-  dissimilarities; average-link), `"min"` (minimal pairwise
-  dissimilarities; single-link), `"max"` (maximal pairwise
-  dissimilarities; complete-link), and `"Hausdorff"` (pairs up each
-  point from one cluster with the most similar point from the other
-  cluster and then uses the largest dissimilarity of paired up points).
+  - `intra_cluster`: seriation method for reordering clusters when
+    `labels` are specified (default: `"spectral"`).
+
+  - `aggregation`: controls how inter cluster dissimilarities are
+    computed from from the given dissimilarity matrix. The choices are
+    `"avg"` (average pairwise dissimilarities; average-link), `"min"`
+    (minimal pairwise dissimilarities; single-link), `"max"` (maximal
+    pairwise dissimilarities; complete-link), and `"Hausdorff"` (pairs
+    up each point from one cluster with the most similar point from the
+    other cluster and then uses the largest dissimilarity of paired up
+    points). (default: `"avg"`).
 
 - control:
 
@@ -235,16 +226,51 @@ The plot description as an object of class
 `dissplot()` can be used to visually judge the data's clustering
 tendency and the quality of a clustering.
 
-### Clustering Tendency
+### Interpretation of visual patterns
 
-The plot visualizes reordered distance matrices. If no clustering is
-provided, the whole distance matrix is reordered using seriation and
-potential clusters are visible as dark blocks along the main diagonal.
-This can be used to judge the clustering tendency of the data similar to
+A reordered dissimilarity matrix makes the structure of the data visible
+as patterns of dark and light regions. Compact clusters are dark squares
+or blocks along the diagonal. Each block is a group of objects that are
+similar to one another, and lighter bands between blocks show that
+different groups are well separated. Sharp block edges and a strong
+contrast between the blocks and their surroundings point to
+well-separated, compact clusters. Blurry or low-contrast blocks mean the
+clusters overlap or are loosely defined. The number of blocks gives a
+rough estimate of the number of clusters, and their sizes show the
+relative cluster sizes. Some patterns are less clear-cut:
+
+- Diagonal block: A compact cluster.
+
+- Diagonal band: An elongated cluster that forms a chain.
+
+- Nested structure: Smaller dark blocks sitting inside larger ones
+  suggest a hierarchy of clusters.
+
+- Off-diagonal bands or blocks: Dark off-diagonal blocks suggest that
+  two groups are related, or that a cluster is split in the ordering.
+
+- Isolated outliers: Single light rows and columns that cut across the
+  matrix mark objects far from everything else.
+
+- Uniform gray: If no pattern emerges, the data may have no cluster
+  structure, or the chosen dissimilarity measure or ordering method may
+  not suit it.
+
+### Assessing clustering tendency
+
+If no cluster labels are provided, the whole distance matrix is
+reordered using seriation. The default seriation method is
+`"GW_single"`, a fast method based on single-link hierarchical
+clustering with a fast leaf-reordering heuristic.
+
+Potential clusters are visible as dark blocks along the main diagonal
+and other patterns can be interpreted in the way described above. This
+can be used to visually judge the clustering tendency of the data
+similar to visualizations like
 [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md) and
 [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md).
 
-### Clustering Quality
+### Assessing clustering quality
 
 If clusters are provided as a cluster vector as `labels`, then Objects
 belonging to the same cluster are displayed in consecutive order. The
@@ -254,12 +280,26 @@ dissimilarities close to the diagonal. Compact clusters are visible as
 dark squares (low dissimilarity) on the diagonal of the plot. The plot
 can also be used to visualize cluster quality (see Ling 1973).
 
-A Silhouette plot (Rousseeuw 1987) can added be added by usiong the
-option `silhuette = TRUE`. This visualization is similar to CLUSION (see
-Strehl and Ghosh 2002), however, allows for using arbitrary seriation
-algorithms.
+The default method for intra-cluster seriation is `"GW_single"`, a fast
+method based on single-link hierarchical clustering with a fast
+leaf-reordering heuristic. For intra-cluster reordering, the special
+method `"silhouette_width"` is available to order objects in clusters by
+their silhouette width.
 
-### Runtime and Sampling
+Clusters are by default reordered using `"QAP_LS"`, a heuristic that
+optimizes the linear seriation problem criterion and moves similar
+clusters closer together.
+
+A Silhouette plot (Rousseeuw 1987) can be added by using the option
+`options = list(silhouette = TRUE)`. This visualization is similar to
+CLUSION (see Strehl and Ghosh 2002) but allows for using arbitrary
+seriation algorithms.
+
+See
+[`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)
+for other available seriation methods for distance matrices.
+
+### Runtime and sampling
 
 Note that many seriation methods are very expensive which restrict the
 use to very small datasets. The implementation defaults to a fast
@@ -281,7 +321,7 @@ Use [`set.seed()`](https://rdrr.io/r/base/Random.html) to make the plot
 reproducible or set `sample = NULL` to always plot all objects (this can
 be very slow and memory intensive for large data sets).
 
-### More Plotting Options
+### More plotting options
 
 The standard `dissplot()` calls
 [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
@@ -360,6 +400,14 @@ dissplot(x_lines)
 # Assess the a k-means clustering and 3 clusters
 l <- kmeans(x_iris, centers = 3)$cluster
 dissplot(x_iris, labels = l, main = "k-means")
+
+
+# Add silhouette width
+dissplot(x_iris, labels = l, options = list(silhouette = TRUE))
+
+dissplot(x_iris, labels = l, 
+  method = list(inter_cluster = "QAP_LS", intra_cluster = "silhouette"), 
+  options = list(silhouette = TRUE))
 
 
 # Use a grid layout to place several plots on a page
