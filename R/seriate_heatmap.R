@@ -116,5 +116,13 @@ set_seriation_method(
   "Heatmap",
   seriate_matrix_heatmap,
   "Calculates distances for rows and columns and then independently applies the specified seriation method for distances.",
-  control = .heatmap_contr
+  control = .heatmap_contr,
+  details = r"-(Calculates distances between rows and between columns and then applies seriation to each. This is the default method for data frames.
+
+`control` parameters:
+
+* `"seriation_method"`: a list with row and column seriation methods. The special method `"HC_Mean"` is available to use hierarchical clustering with reordering the leaves by the row/column means (see `stats::heatmap()`). Defaults to optimal leaf ordering `"OLO"`.
+* `"seriation_control"`: a list with control parameters for row and column seriation methods.
+* `"dist_fun"`: specify the distance calculation as a function.
+* `"scale"`: `"none"`, `"row"`, or `"col"`.)-"
 )

@@ -79,47 +79,69 @@ seriate_dist_olo_ward <- function(x, control = NULL)
 
 .optHCPL <- .opt("Path_length", "restricted by dendrogram")
 
+.hc_details <-
+  r"-(Uses the order of the leaf nodes in a dendrogram obtained by hierarchical clustering as a simple seriation technique. This method applies hierarchical clustering (`stats::hclust()`) to `x`. The clustering method can be given using a `"linkage"` element in the `control` list. If omitted, the default `"complete"` is used. For convenience, the other methods (`"HC_single"`, `"HC_complete"`, `"HC_average"`, `"HC_ward"`) are provided as shortcuts.)-"
+
 set_seriation_method("dist", "HC", seriate_dist_hc,
-                     .hc_desc, .hc_control)
+                     .hc_desc, .hc_control,
+  details = .hc_details
+)
 
 set_seriation_method("dist",
                      "HC_single",
                      seriate_dist_hc_single,
-                     paste(.hc_desc, "(single link)"))
+                     paste(.hc_desc, "(single link)"),
+  details = .hc_details
+)
 
 set_seriation_method(
   "dist",
   "HC_complete",
   seriate_dist_hc_complete,
-  paste(.hc_desc, "(complete link).")
+  paste(.hc_desc, "(complete link)."),
+  details = .hc_details
 )
 
 set_seriation_method("dist",
                      "HC_average",
                      seriate_dist_hc_average,
-                     paste(.hc_desc, "(avg. link)."))
+                     paste(.hc_desc, "(avg. link)."),
+  details = .hc_details
+)
 
 set_seriation_method("dist",
                      "HC_ward",
                      seriate_dist_hc_ward,
-                     paste(.hc_desc, "(Ward's method)."))
+                     paste(.hc_desc, "(Ward's method)."),
+  details = .hc_details
+)
 
 .gw_desc <-
   "Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering and reordered by the Gruvaeus and Wainer (1972) heuristic"
+
+.gw_details <-
+  r"-(Method `"GW"` and its shortcuts `"GW_single"`, `"GW_average"`, `"GW_complete"` and `"GW_ward"` use an algorithm developed by Gruvaeus and Wainer (1972) as implemented in `gclus::reorder.hclust()` (Hurley, 2004). The clusters are ordered at each level so that the objects at the edge of each cluster are adjacent to the nearest object outside the cluster. The method produces a unique order.
+
+The methods start with a dendrogram created by `hclust()`. As the `"linkage"` element in the `control` list, a clustering method (default `"average"`) can be specified. Alternatively, an `hclust` object can be supplied using an element named `"hclust"`.
+
+A dendrogram (binary tree) has $2^{n-1}$ internal nodes (subtrees) and the same number of leaf orderings. That is, at each internal node, the left and right subtree (or leaves) can be swapped or, in terms of a dendrogram, be flipped. The leaf-node reordering heuristic tries to minimize the Hamiltonian path length restricted by the dendrogram.)-"
 
 set_seriation_method("dist",
                      "GW",
                      seriate_dist_gw,
                      .gw_desc,
                      .hc_control,
-                     optimizes = .optHCPL)
+                     optimizes = .optHCPL,
+  details = .gw_details
+)
 
 set_seriation_method(
   "dist",
   "GW_single",
   seriate_dist_gw_single,
   paste(.gw_desc, "(single link)"),
-  optimizes = .optHCPL
+  optimizes = .optHCPL,
+  details = .gw_details
 )
 
 set_seriation_method(
@@ -127,7 +149,8 @@ set_seriation_method(
   "GW_average",
   seriate_dist_gw_average,
   paste(.gw_desc, "(avg.link)"),
-  optimizes = .optHCPL
+  optimizes = .optHCPL,
+  details = .gw_details
 )
 
 set_seriation_method(
@@ -135,7 +158,8 @@ set_seriation_method(
   "GW_complete",
   seriate_dist_gw_complete,
   paste(.gw_desc, "(complete link)"),
-  optimizes = .optHCPL
+  optimizes = .optHCPL,
+  details = .gw_details
 )
 
 set_seriation_method(
@@ -143,25 +167,32 @@ set_seriation_method(
   "GW_ward",
   seriate_dist_gw_ward,
   paste(.gw_desc, "(Ward's method)"),
-  optimizes = .optHCPL
+  optimizes = .optHCPL,
+  details = .gw_details
 )
 
 .olo_desc <-
   "Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering and reordered with optimal leaf ordering (Bar-Joseph et al., 2001)"
+
+.olo_details <-
+  r"-(The methods `"OLO"`, `"OLO_single"`, `"OLO_average"`, `"OLO_complete"` and `"OLO_ward"` start with a dendrogram and produce an optimal leaf ordering that minimizes the sum of the distances along the (Hamiltonian) path connecting the leaves in the given order (Bar-Joseph et al., 2001). The algorithm's time complexity is $O(n^3)$. Note that non-finite distance values are not allowed.)-"
 
 set_seriation_method("dist",
                      "OLO",
                      seriate_dist_olo,
                      .olo_desc,
                      .hc_control,
-                     optimizes = .optHCPL)
+                     optimizes = .optHCPL,
+  details = .olo_details
+)
 
 set_seriation_method(
   "dist",
   "OLO_single",
   seriate_dist_olo_single,
   paste(.olo_desc, "(single link)"),
-  optimizes = .optHCPL
+  optimizes = .optHCPL,
+  details = .olo_details
 )
 
 set_seriation_method(
@@ -169,7 +200,8 @@ set_seriation_method(
   "OLO_average",
   seriate_dist_olo_average,
   paste(.olo_desc, "(avg. link)"),
-  optimizes = .optHCPL
+  optimizes = .optHCPL,
+  details = .olo_details
 )
 
 set_seriation_method(
@@ -177,7 +209,8 @@ set_seriation_method(
   "OLO_complete",
   seriate_dist_olo_complete,
   paste(.olo_desc, "(complete link)"),
-  optimizes = .optHCPL
+  optimizes = .optHCPL,
+  details = .olo_details
 )
 
 set_seriation_method(
@@ -185,5 +218,6 @@ set_seriation_method(
   "OLO_ward",
   seriate_dist_olo_ward,
   paste(.olo_desc, "(Ward's method)"),
-  optimizes = .optHCPL
+  optimizes = .optHCPL,
+  details = .olo_details
 )

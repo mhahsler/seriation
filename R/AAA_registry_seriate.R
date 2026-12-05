@@ -61,6 +61,10 @@
 #'    also the method descriptions.
 #' @param definition a function containing the method's code.
 #' @param description a description of the method. For example, a long name.
+#' @param details a longer description of the method in Markdown (for example,
+#'   how it works, important control parameters and references). It is used
+#'   in the vignette listing all methods. Methods in a family can share the
+#'   same text.
 #' @param control a list with control arguments and default values.
 #' @param randomized logical; does the algorithm use randomization and re-running
 #'   the algorithm several times will lead to different results (see: [seriate_rep()]).
@@ -126,6 +130,9 @@ registry_seriate$set_field("fun", type = "function",
                            is_key = FALSE)
 
 registry_seriate$set_field("description", type = "character",
+                           is_key = FALSE)
+
+registry_seriate$set_field("details", type = "character",
                            is_key = FALSE)
 
 registry_seriate$set_field("control", type = "list",
@@ -211,6 +218,7 @@ set_seriation_method <- function(kind,
                                  control = list(),
                                  randomized = FALSE,
                                  optimizes = NA_character_,
+                                 details = NA_character_,
                                  verbose = FALSE,
                                  ...) {
   ## check formals
@@ -245,6 +253,7 @@ set_seriation_method <- function(kind,
       control = control,
       randomized = randomized,
       optimizes = optimizes,
+      details = details,
       registered_by = caller
     )
   } else {
@@ -256,6 +265,7 @@ set_seriation_method <- function(kind,
       control = control,
       randomized = randomized,
       optimizes = optimizes,
+      details = details,
       registered_by = caller
     )
   }

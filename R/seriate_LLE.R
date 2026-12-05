@@ -53,5 +53,6 @@ set_seriation_method(
   seriate_lle,
   "Find an order using 1D locally linear embedding.\n",
   .lle_contr,
-  randomized = FALSE
+  randomized = FALSE,
+  details = r"-(Performs 1D the non-linear dimensionality reduction method locally linear embedding (see `?lle`).)-"
 )

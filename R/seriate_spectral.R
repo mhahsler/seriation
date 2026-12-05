@@ -66,12 +66,18 @@ seriate_dist_spectral_norm <- function(x, control = NULL) {
 }
 
 
+.spectral_details <-
+  r"-(Spectral seriation (`"Spectral"` and `"Spectral_norm"`, Ding and He, 2004) uses a relaxation to minimize the 2-Sum Problem (Barnard, Pothen, and Simon, 1993). It uses the order of the Fiedler vector of the similarity matrix's (normalized) Laplacian.
+
+Spectral seriation gives a good trade-off between seriation quality and scalability (see Hahsler, 2017).)-"
+
 set_seriation_method(
   "dist",
   "Spectral",
   seriate_dist_spectral,
   "Spectral seriation (Ding and He 2004) uses a relaxation to minimize the 2-Sum Problem (Barnard, Pothen, and Simon 1993). It uses the order of the Fiedler vector of the similarity matrix's Laplacian.",
-  optimizes = .opt("2SUM", "2-sum criterion")
+  optimizes = .opt("2SUM", "2-sum criterion"),
+  details = .spectral_details
 )
 
 set_seriation_method(
@@ -79,5 +85,6 @@ set_seriation_method(
   "Spectral_norm",
   seriate_dist_spectral_norm,
   "Spectral seriation (Ding and He 2004) uses a relaxation to minimize the 2-Sum Problem (Barnard, Pothen, and Simon 1993). It uses the order of the Fiedler vector of the similarity matrix's normalized Laplacian.",
-  optimizes = .opt("2SUM", "2-sum criterion")
+  optimizes = .opt("2SUM", "2-sum criterion"),
+  details = .spectral_details
 )

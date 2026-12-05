@@ -74,6 +74,7 @@ Collate:
     'AAA_check_installed.R'
     'AAA_color_palette.R'
     'AAA_defaults.R'
+    'AAA_doc_seriation_methods.R'
     'AAA_map.R'
     'AAA_parameters.R'
     'AAA_registry_criterion.R'

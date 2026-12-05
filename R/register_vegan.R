@@ -64,7 +64,8 @@ register_vegan <- function() {
     "Kruskal's (1964a,b) non-metric multidimensional scaling (NMDS) using monotone regression.",
     control = .monoMDS_control,
     randomized = TRUE,
-    optimizes = .opt("MDS_stress", "Kruskal's monotone regression stress")
+    optimizes = .opt("MDS_stress", "Kruskal's monotone regression stress"),
+    details = .mds_nonmetric_details
   )
   
   .isomap_control <- structure(
@@ -93,7 +94,8 @@ register_vegan <- function() {
     seriate_dist_isomap,
     "Isometric feature mapping ordination (Tenenbaum, 2000)",
     control = .isomap_control,
-    optimizes = .opt(NA, "Stress on shortest path distances")
+    optimizes = .opt(NA, "Stress on shortest path distances"),
+    details = r"-(Orders along the 1D isometric feature mapping (Tenenbaum, 2000). This method is available after calling `register_vegan()`. `control` parameters are passed on to `vegan::isomap()`.)-"
   )
   
   .metaMDS_control <- structure({
@@ -134,6 +136,7 @@ register_vegan <- function() {
     "Nonmetric Multidimensional Scaling with Stable Solution from Random Starts.",
     control = .metaMDS_control,
     randomized = FALSE,          ### it is randomized, but internally does replication
-    optimizes = .opt("MDS_stress", "Kruskal's monotone regression stress")
+    optimizes = .opt("MDS_stress", "Kruskal's monotone regression stress"),
+    details = .mds_nonmetric_details
   )
 }

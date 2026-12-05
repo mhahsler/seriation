@@ -45,5 +45,6 @@ set_seriation_method(
   "dist",
   "VAT",
   seriate_dist_VAT,
-  "Visual assessment of clustering tendency (Bezdek and Hathaway (2002). Creates an order based on Prim's algorithm for finding a minimum spanning tree (MST) in a weighted connected graph representing the distance matrix. The order is given by the order in which the nodes (objects) are added to the MST."
+  "Visual assessment of clustering tendency (Bezdek and Hathaway (2002). Creates an order based on Prim's algorithm for finding a minimum spanning tree (MST) in a weighted connected graph representing the distance matrix. The order is given by the order in which the nodes (objects) are added to the MST.",
+  details = r"-(Visual assessment of (clustering) tendency (Bezdek and Hathaway, 2002) creates an order based on Prim's algorithm for finding a minimum spanning tree (MST) in a weighted connected graph representing the distance matrix. The order is given by the order in which the nodes (objects) are added to the MST.)-"
 )

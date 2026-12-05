@@ -164,7 +164,8 @@ register_GA <- function() {
     .ga_contr,
     randomized = TRUE,
     optimizes = .opt(NA, "specified as parameter criterion"),
-    verbose = TRUE
+    verbose = TRUE,
+    details = r"-(The GA code has to be first registered with `register_GA()`. A detailed description can be found on the manual page for `register_GA()`.)-"
   )
 }
 

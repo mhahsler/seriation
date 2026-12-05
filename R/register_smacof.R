@@ -124,7 +124,8 @@ register_smacof <- function() {
     "Seriation based on multidimensional scaling using stress majorization (de Leeuw & Mair, 2009).",
     .smacof_control,
     optimizes = .opt("smacof_stress0", "MDS stress"),
-    verbose = TRUE
+    verbose = TRUE,
+    details = r"-(Performs seriation using stress majorization with several transformation functions (de Leeuw and Mair, 2009). This method has to be registered first using `register_smacof()`.)-"
   )
 
   .smacof_contr <- structure(

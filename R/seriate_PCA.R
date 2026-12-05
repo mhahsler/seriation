@@ -113,7 +113,10 @@ set_seriation_method(
   seriate_matrix_fpc,
   "Uses the projection of the data on its first principal component to determine the order.",
   .pca_contr,
-  optimizes = .opt(NA, "Least squares for each dimension (for Euclidean distances).")
+  optimizes = .opt(NA, "Least squares for each dimension (for Euclidean distances)."),
+  details = r"-(Uses the projection of the data on its first principal component (using `stats::princomp()`) to determine the order of rows. Performs the same procedure on the transposed matrix to obtain the column order.
+
+Note that for a distance matrix calculated from `x` with Euclidean distance, this method minimizes the least square criterion.)-"
 )
 
 set_seriation_method(
@@ -121,5 +124,8 @@ set_seriation_method(
   "PCA_angle",
   seriate_matrix_angle,
   "Uses the angular order in the 2D PCA projection space split by the largest gap.",
-  .pca_contr
+  .pca_contr,
+  details = r"-(For rows, projects the data on the first two principal components and then orders by the angle in this space. The order is split by the largest gap between adjacent angles. A similar method was suggested by Friendly (2002) to order variables in correlation matrices by angles of the first two eigenvectors. PCA also computes the eigenvectors of the covariance matrix of the data.
+
+Performs the same process on the transposed matrix for the column order.)-"
 )

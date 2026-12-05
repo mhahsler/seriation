@@ -54,5 +54,13 @@ set_seriation_method(
   "CA",
   seriate_matrix_ca,
   "This method calculates a correspondence analysis of the matrix and computes an order according to the scores on a correspondence analysis dimension (Friendly 2023).",
-  .ca_contr
+  .ca_contr,
+  details = r"-(Correspondence analysis (Friendly, 2023) is designed to help simplify a mosaic plot or other displays of a matrix of frequencies. It calculates a correspondence analysis of the matrix and an order for rows and columns according to the scores on a correspondence analysis dimension.
+
+This is the default method for contingency tables.
+
+`control` parameters:
+
+* `"dim"`: CA dimension used for reordering.
+* `"ca_param"`: List with parameters for the call to `ca::ca()`.)-"
 )

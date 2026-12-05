@@ -63,6 +63,7 @@ set_seriation_method(
   "matrix",
   "AOE",
   seriate_corr_matrix_AOE,
-  "Order by the angle of the first two eigenvectors for correlation matrices (Friendly, 2002)",
+  "Order by the angle of the first two eigenvectors for correlation matrices (Friendly, 2002)",,
+  details = r"-(Angular order of the first two eigenvectors (Friendly, 2002). This method reorders correlation matrices by the angle in the space spanned by the two largest eigenvectors of the matrix. The order is split by the largest angle gap. This is the original method proposed by Friendly (2002).)-"
 )
 

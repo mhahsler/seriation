@@ -242,7 +242,10 @@ set_seriation_method(
   seriate_dist_SPIN,
   "Sorting Points Into Neighborhoods (SPIN) (Tsafrir 2005). Neighborhood algorithm to concentrate low distance values around the diagonal.",
   .spin_contr,
-  optimizes = .opt(NA, "Energy")
+  optimizes = .opt(NA, "Energy"),
+  details = r"-(Sorting points into neighborhoods (SPIN; Tsafrir et al., 2005). `"SPIN_NH"` implements the neighborhood algorithm (concentrate low distance values around the diagonal) with a Gaussian weight matrix $W_{ij} = exp(-(i-j)^2/n\sigma)$, where $n$ is the size of the dissimilarity matrix and $\sigma$ is the variance around the diagonal that controls the influence of global (large $\sigma$) or local (small $\sigma$) structure.
+
+We use the heuristic suggested in the paper for the linear assignment problem. We do not terminate as indicated in the algorithm but run all the iterations since the heuristic does not guarantee that the energy is strictly decreasing. We also implement the heuristic "annealing" scheme where $\sigma$ is successively reduced. The parameters in `control` are `sigma`, which can be a single value or a decreasing sequence (default: 20 to 1 in 10 steps), and `step`, which defines how many update steps are performed for each value of `alpha`. Via `W_function` a custom function to create $W$ with the function signature `function(n, sigma, verbose)` can be specified.)-"
 )
 set_seriation_method(
   "dist",
@@ -250,5 +253,8 @@ set_seriation_method(
   seriate_dist_SPIN_STS,
   "Sorting Points Into Neighborhoods (SPIN) (Tsafrir 2005). Side-to-Side algorithm which tries to push out large distance values.",
   .spin_sts_contr,
-  optimizes = .opt(NA, "Energy")
+  optimizes = .opt(NA, "Energy"),
+  details = r"-(Sorting points into neighborhoods (SPIN; Tsafrir et al., 2005). Given a weight matrix $W$, the SPIN algorithms try to minimize the energy for a permutation (matrix $P$) given by $$F(P) = tr(PDP^TW),$$ where $tr$ denotes the matrix trace.
+
+`"SPIN_STS"` implements the Side-to-Side algorithm, which tries to push out large distance values. The default weight matrix suggested in the paper with $W=XX^T$ and $X_i=i-(n+1)/2$ is used. We run the algorithm for `step` (25) iterations and restart the algorithm `nstart` (10) times with random initial permutations (default values in parentheses).)-"
 )

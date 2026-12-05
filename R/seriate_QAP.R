@@ -98,13 +98,19 @@ seriate_dist_BAR <- function(x, control = NULL) {
 }
 
 
+.qap_details <-
+  r"-(Quadratic assignment problem seriation (Hahsler, 2017). The methods `"QAP_LS"`, `"QAP_2SUM"`, `"QAP_BAR"` and `"QAP_Inertia"` formulate the seriation problem as a quadratic assignment problem and apply a simulated annealing solver to find a good solution. These methods minimize the Linear Seriation Problem (LS) formulation (Hubert and Schultz, 1976), the 2-Sum Problem formulation (Barnard, Pothen, and Simon, 1993), the banded anti-Robinson form (BAR), or the inertia criterion.
+
+`control` parameters are passed on to `qap::qap()`. An important parameter is `rep` to return the best result from the given number of repetitions with random restarts. The default is 1, but bigger numbers result in better and more stable results.)-"
+
 set_seriation_method(
   "dist",
   "QAP_2SUM",
   seriate_dist_2SUM,
   "Quadratic assignment problem formulation for seriation solved using a simulated annealing solver to minimize the 2-Sum Problem criterion (Barnard, Pothen, and Simon 1993).",
   randomized = TRUE,
-  optimizes = .opt("2SUM", "2-sum criterion")
+  optimizes = .opt("2SUM", "2-sum criterion"),
+  details = .qap_details
 )
 
 set_seriation_method(
@@ -113,7 +119,8 @@ set_seriation_method(
   seriate_dist_LS,
   "Quadratic assignment problem formulation for seriation solved using a simulated annealing solver to minimize the Linear Seriation Problem (LS) criterion (Hubert and Schultz 1976).",
   randomized = TRUE,
-  optimizes = .opt("LS", "Linear seriation criterion")
+  optimizes = .opt("LS", "Linear seriation criterion"),
+  details = .qap_details
 )
 
 set_seriation_method(
@@ -123,7 +130,8 @@ set_seriation_method(
   "Quadratic assignment problem formulation for seriation solved using a simulated annealing solver to minimize the banded anti-Robinson form (Hahsler, 2017).",
   .qap_bar_contr,
   randomized = TRUE,
-  optimizes = .opt("BAR", "Banded anti-robinson form")
+  optimizes = .opt("BAR", "Banded anti-robinson form"),
+  details = .qap_details
 )
 
 set_seriation_method(
@@ -132,5 +140,6 @@ set_seriation_method(
   seriate_dist_Inertia,
   "Quadratic assignment problem formulation for seriation solved using a simulated annealing solver to minimize the Inertia criterion (Hahsler, 2017).",
   randomized = TRUE,
-  optimizes = .opt("Inertia")
+  optimizes = .opt("Inertia"),
+  details = .qap_details
 )

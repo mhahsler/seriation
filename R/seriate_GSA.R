@@ -212,5 +212,14 @@ set_seriation_method(
   "Minimize a specified seriation measure (criterion) using simulated annealing. (Hahsler, Hornik, and Buchta, 2023)",
   .sa_contr,
   optimizes = .opt (NA, "set via control criterion"),
-  randomized = TRUE
+  randomized = TRUE,
+  details = r"-(General simulated annealing (Hahsler, Hornik, and Buchta, 2023) implements simulated annealing similar to the ARSA method (Brusco et al., 2008), which can optimize for any criterion measure defined in `seriation`. By default, the algorithm optimizes for the raw gradient measure, and is warm started with the result of spectral seriation (2-Sum problem) since Hahsler (2017) shows that 2-Sum solutions are similar to solutions for the gradient measure. This method was first introduced in version 1.5.0 of the R package `seriation`.
+
+Use `warmstart = "random"` for no warm start.
+
+The initial temperature `t0` and minimum temperature `tmin` can be set. If `t0` is not set, then it is estimated by sampling uphill moves and setting `t0` such that the median uphill move has a probability of `tinitialaccept`. Using the cooling rate `cool`, the number of iterations to go from `t0` to `tmin` is calculated.
+
+Several popular local neighborhood functions are provided, and new ones can be defined (see `?LS`). Local moves are tried in each iteration `nlocal` times the number of objects.
+
+Note that this is an R implementation repeatedly calling the criterion function, which is very slow.)-"
 )

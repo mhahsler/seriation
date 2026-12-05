@@ -7,20 +7,23 @@ toc:
   depth: 3
 
 articles:
+- title: Implemented Methods
+  navbar: Implemented Methods
+  contents:
+  - seriation_methods
+  - seriation_criteria
+- title: 
+  navbar: About Seriation Methods 
+  contents: About Seriation Methods
+  - comparison
+  - visual_patterns
+  - tpPL
 - title: How-to Guides
   navbar: How-to Guides
   contents:
   - heatmaps
   - correlation_matrix
   - clustering
-  - visual_patterns
-  - tpPL
-- title: Implemented Methods
-  navbar: Seriation Methods
-  contents:
-  - seriation_methods
-  - seriation_criteria
-  - comparison
 
 reference:
 - title: Seriation Methods
@@ -42,6 +45,10 @@ reference:
 - title: Visualizations
   desc: Visualize seriated data to discover patterns.
 - contents: 
+  - pimage
+  - dissplot
+  - hmap
+  - VAT
   - has_concept("plots")
 - title: Data Sets
 - contents:

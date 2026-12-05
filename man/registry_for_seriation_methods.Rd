@@ -23,6 +23,7 @@ set_seriation_method(
   control = list(),
   randomized = FALSE,
   optimizes = NA_character_,
+  details = NA_character_,
   verbose = FALSE,
   ...
 )
@@ -51,6 +52,11 @@ the algorithm several times will lead to different results (see: \code{\link[=se
 
 \item{optimizes}{what criterion does the algorithm try to optimize
 (see: \code{\link[=list_criterion_methods]{list_criterion_methods()}}).}
+
+\item{details}{a longer description of the method in Markdown (for example,
+how it works, important control parameters and references). It is used
+in the vignette listing all methods. Methods in a family can share the
+same text.}
 
 \item{verbose}{logical; print a message when a new method is registered.}
 

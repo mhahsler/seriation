@@ -32,10 +32,21 @@ register_vegan()
 ```
 
 ```{r, echo = FALSE}
+# detailed descriptions that were already printed
+.printed_details <- character()
+
 print_seriation_method_md <- function(x, add_link = TRUE, heading = 4L, ...) {
     cat("\n\n", paste0(strrep("#", heading), collapse = ""), " ", x$name, "\n", sep = "")
   
     cat(x$description, "\n\n")
+
+    # Methods in a family share the same detailed description. It is only
+    # printed with the first method of the family.
+    if (!is.null(x$details) && !is.na(x$details) &&
+        !(x$details %in% .printed_details)) {
+      cat(trimws(x$details), "\n\n")
+      .printed_details <<- c(.printed_details, x$details)
+    }
     
 #    cat("* kind:", x$kind, "\n")
     
@@ -189,7 +200,7 @@ Barnard, S. T., A. Pothen, and H. D. Simon (1993): A Spectral Algorithm for Enve
 
 Bezdek, J.C. and Hathaway, R.J. (2002): VAT: a tool for visual assessment of (cluster) tendency. *Proceedings of the 2002 International Joint Conference on Neural Networks (IJCNN '02),* Volume: 3, 2225--2230. <https://doi.org/10.1109/IJCNN.2002.1007487>
 
-Brower, J.C. and Kile, K.M. (1988): Sedation of an original data matrix as applied to paleoecology. *Lethaia,* **21**, 79--93. <https://doi.org/10.1111/j.1502-3931.1988.tb01756.x>
+Brower, J.C. and Kile, K.M. (1988): Seriation of an original data matrix as applied to paleoecology. *Lethaia,* **21**, 79--93. <https://doi.org/10.1111/j.1502-3931.1988.tb01756.x>
 
 Brusco, M., Koehn, H.F., and Stahl, S. (2008): Heuristic Implementation of Dynamic Programming for Matrix Permutation Problems in Combinatorial Data Analysis. *Psychometrika,* **73**(3), 503--522. <https://doi.org/10.1007/s11336-007-9049-5>
 

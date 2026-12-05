@@ -158,6 +158,9 @@ register_DendSer <- function() {
   #    DendSer_helper(as.matrix(x)[,1], control)
   #  }
 
+  .dendser_details <-
+    r"-(Uses heuristic dendrogram seriation to optimize for various criteria (Earle and Hurley, 2015). The DendSer code has to be first registered with `register_DendSer()`. A detailed description can be found on the manual page for `register_DendSer()`.)-"
+
   set_seriation_method(
     "dist",
     "DendSer",
@@ -165,7 +168,8 @@ register_DendSer <- function() {
     "Dendrogram seriation (Earle and Hurley, 2015).",
     .DendSer_control,
     optimizes = .opt(NA, "specified criterion restricted by dendrogram"),
-    verbose = TRUE
+    verbose = TRUE,
+    details = .dendser_details
   )
 
   set_seriation_method(
@@ -175,7 +179,8 @@ register_DendSer <- function() {
     "Dendrogram seriation with BAR (Earle and Hurley, 2015).",
     .DendSer_control,
     optimizes = .opt("BAR", "banded anti-Robinson form restricted by dendrogram"),
-    verbose = TRUE
+    verbose = TRUE,
+    details = .dendser_details
   )
 
   set_seriation_method(
@@ -185,7 +190,8 @@ register_DendSer <- function() {
     "Dendrogram seriation for Path length (Earle and Hurley, 2015).",
     .DendSer_control,
     optimizes = .opt("Path_length", "restricted by dendrogram"),
-    verbose = TRUE
+    verbose = TRUE,
+    details = .dendser_details
   )
 
   set_seriation_method(
@@ -195,7 +201,8 @@ register_DendSer <- function() {
     "Dendrogram seriation for Lazy path length (Earle and Hurley, 2015).",
     .DendSer_control,
     optimizes = .opt("Lazy_path_length", "restricted by dendrogram"),
-    verbose = TRUE
+    verbose = TRUE,
+    details = .dendser_details
   )
 
   set_seriation_method(
@@ -205,7 +212,8 @@ register_DendSer <- function() {
     "Dendrogram seriation for Anti-Robinson form cost (Earle and Hurley, 2015).",
     optimizes = .opt("ARc", "Anti-Robinson form cost restricted by dendrogram"),
     .DendSer_control,
-    verbose = TRUE
+    verbose = TRUE,
+    details = .dendser_details
   )
 
   #  set_seriation_method("dist", "DendSer_LS",

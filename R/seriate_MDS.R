@@ -125,7 +125,10 @@ set_seriation_method(
   seriate_dist_mds,
   "Order along the 1D classical metric multidimensional scaling",
   control = .mds_control,
-  optimizes = .opt("MDS_stress", "Euclidean distances")
+  optimizes = .opt("MDS_stress", "Euclidean distances"),
+  details = r"-(Orders along the 1D classical metric multidimensional scaling. `control` parameters are passed on to `stats::cmdscale()`.
+
+Note that dimensionality reduction to a single dimension is a very difficult discrete optimization problem. For example, MDS algorithms used for a single dimension tend to end up in local optima (see Maier and De Leeuw, 2015). However, ordering along a single component of MDS generally provides results that are good enough for applications like visualization.)-"
 )
 
 set_seriation_method(
@@ -133,8 +136,12 @@ set_seriation_method(
   "MDS_angle",
   seriate_dist_angle,
   "Order by the angular order in the 2D MDS projection space split by the largest gap",
-  control = .mds_control
+  control = .mds_control,
+  details = r"-(Finds a 2D configuration using MDS (`stats::cmdscale()`) to approximate the eigenvectors of the covariance matrix in the original data matrix. Orders by the angle in this space and splits the order by the largest gap between adjacent angles. A similar method was used by Friendly (2002) to order variables in correlation matrices by angles of the first two eigenvectors.)-"
 )
+
+.mds_nonmetric_details <-
+  r"-(Orders along the 1D Kruskal's non-metric multidimensional scaling (Kruskal, 1964). Package `vegan` provides optional methods. Call `register_vegan()` to register `"monoMDS"` and `"metaMDS"`. `"monoMDS"` is an alternative implementation, and `"metaMDS"` is a version that uses random restarts for stability. `control` parameters are passed on to `MASS::isoMDS()`, `vegan::monoMDS()` or `vegan::metaMDS()`.)-"
 
 set_seriation_method(
   "dist",
@@ -142,7 +149,8 @@ set_seriation_method(
   seriate_dist_mds_isoMDS,
   "Order along the 1D Kruskal's non-metric multidimensional scaling",
   control = .mds_isoMDS_control,
-  optimizes = .opt("MDS_stress", "with monotonic transformation")
+  optimizes = .opt("MDS_stress", "with monotonic transformation"),
+  details = .mds_nonmetric_details
 )
 
 set_seriation_method(
@@ -151,5 +159,6 @@ set_seriation_method(
   seriate_dist_mds_sammon,
   "Order along the 1D Sammon's non-linear mapping",
   control = .mds_sammon_control,
-  optimizes = .opt("MDS_stress", "scale free, weighted stress called Sammon's error")
-  )
+  optimizes = .opt("MDS_stress", "scale free, weighted stress called Sammon's error"),
+  details = r"-(Orders along the 1D Sammon's non-linear mapping (Sammon, 1969). `control` parameters are passed on to `MASS::sammon()`.)-"
+)

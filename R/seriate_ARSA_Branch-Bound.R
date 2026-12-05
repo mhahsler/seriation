@@ -189,8 +189,14 @@ set_seriation_method(
   "Minimize the linear seriation criterion using simulated annealing (Brusco et al, 2008).",
   control = .arsa_control,
   randomized = TRUE,
-  optimizes = .opt("LS", "Linear seriation criterion")
+  optimizes = .opt("LS", "Linear seriation criterion"),
+  details = r"-(Anti-Robinson seriation by simulated annealing (Brusco et al., 2008). The algorithm automatically finds a suitable start temperature and calculates the needed number of iterations. The algorithm gets slow for a large number of objects. The speed can be improved by lowering the cooling parameter `"cool"` or increasing the minimum temperature `"tmin"`. However, this will decrease the seriation quality.)-"
 )
+
+.bb_details <-
+  r"-(Gradient measure seriation by branch-and-bound (Brusco and Stahl, 2005). The methods use branch-and-bound to minimize the unweighted gradient measure (`"BBURCG"`) and the weighted gradient measure (`"BBWRCG"`). This type of optimization is only feasible for a small number of objects (< 50 objects).
+
+For BBURCG, the control parameter `"eps"` can be used to relax the problem by defining that a distance needs to be eps larger to count as a violation. This relaxation will improve the speed, but miss some Robinson events. The default value is 0.)-"
 
 set_seriation_method(
   "dist",
@@ -198,7 +204,8 @@ set_seriation_method(
   seriate_dist_bburcg,
   "Minimize the unweighted row/column gradient by branch-and-bound (Brusco and Stahl 2005). This is only feasible for a relatively small number of objects.",
   control  = .bb_control,
-  optimizes = .opt("Gradient_raw", "Unweighted gradient condition")
+  optimizes = .opt("Gradient_raw", "Unweighted gradient condition"),
+  details = .bb_details
 )
 
 set_seriation_method(
@@ -207,5 +214,6 @@ set_seriation_method(
   seriate_dist_bbwrcg,
   "Minimize the weighted row/column gradient by branch-and-bound (Brusco and Stahl 2005). This is only feasible for a relatively small number of objects.",
   control  = .bb_control,
-  optimizes = .opt("Gradient_weighted", "Weighted gradient condition")
+  optimizes = .opt("Gradient_weighted", "Weighted gradient condition"),
+  details = .bb_details
 )

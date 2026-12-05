@@ -95,7 +95,14 @@ set_seriation_method(
   "Improve an existing solution using stochastic greedy local search. (Hahsler, Hornik, and Buchta, 2023)",
   .sgls_contr,
   optimizes = .opt (NA, "set via control criterion"),
-  randomized = TRUE
+  randomized = TRUE,
+  details = r"-(Stochastic greedy local search (Hahsler, Hornik, and Buchta, 2023) starts with a solution and repeatedly applies a randomly selected local move, accepting only moves that improve the specified criterion. This is stochastic greedy local search over permutations. This method was first introduced in version 1.5.0 of the R package `seriation`.
+
+Important `control` parameters:
+
+* `"criterion"`: the criterion to optimize
+* `"init"`: initial seriation (an order or the name of a seriation method)
+* `"max_iter"`: number of trials)-"
 )
 
 seriate_sgd <- function(x, control = NULL) {

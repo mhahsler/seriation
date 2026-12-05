@@ -65,5 +65,8 @@ set_seriation_method(
   kind = "matrix",
   name = "BK_unconstrained",
   definition = seriate_bku,
-  description = "Implements the method for binary matrices described in Brower and Kile (1988). Reorders using the mean row and column position of presences (1s)."
+  description = "Implements the method for binary matrices described in Brower and Kile (1988). Reorders using the mean row and column position of presences (1s).",
+  details = r"-(Unconstrained Brower and Kile seriation (Brower and Kile, 1988) reorders 0-1 matrices to create a block structure along the diagonal. It iteratively reorders by the mean row indices of 1s and mean column indices of 1s until the orders become stable.
+
+`control` parameter: None)-"
 )
