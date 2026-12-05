@@ -13,6 +13,7 @@ articles:
   - heatmaps
   - correlation_matrix
   - clustering
+  - visual_patterns
   - tpPL
 - title: Implemented Methods
   navbar: Seriation Methods

@@ -95,14 +95,21 @@ Therefore, VAT groups nearby points
 together and clusters appear as dark square blocks along the main diagonal
 when the reordered distance matrix is plotted.
 
-iVAT uses \code{path_dist()} to redefine the distance between two objects as
-the maximum edge weight along the shortest path between two points.
+iVAT uses \code{path_dist()} to redefine the distance between two objects
+by the minimax (bottleneck) path distance defined as
+the minimum over all all maximum edge weight along all possible paths.
+Two points in the same chain-like cluster get a small distance, because
+every hop along the chain is small. The same distance equals the largest
+edge on the path between them in the minimum spanning tree.
+
 This chains points in a cluster of any shape together and makes the
 separation of clusters more pronounced. An issue is that overlapping clusters
 and noise points can be adversely affected by chaining.
 
 A related visualization of clustering tendency is available as
-\code{\link[=dissplot]{dissplot()}}.
+\code{\link[=dissplot]{dissplot()}}. The patterns in VAT images can be interpreted like those in
+dissimilarity plots (see the vignette
+\href{https://michael.hahsler.net/seriation/articles/visual_patterns.html}{Visual Patterns in Dissimilarity Plots}).
 }
 \examples{
 ## lines data set from Havens and Bezdek (2011)

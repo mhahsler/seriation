@@ -33,6 +33,7 @@ Infrastructure for ordering objects with an implementation of several seriation/
 \item \href{https://michael.hahsler.net/seriation/articles/heatmaps.html}{How to reorder heatmaps}
 \item \href{https://michael.hahsler.net/seriation/articles/correlation_matrix.html}{How to reorder correlation matrices}
 \item \href{https://michael.hahsler.net/seriation/articles/clustering.html}{How to evaluate clusters using dissimilarity plots}
+\item \href{https://michael.hahsler.net/seriation/articles/visual_patterns.html}{How to interpret visual patterns in dissimilarity plots}
 }
 }
 

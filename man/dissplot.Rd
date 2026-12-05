@@ -169,6 +169,9 @@ quality.
 and the quality of a clustering.
 \subsection{Interpretation of visual patterns}{
 
+The vignette \href{https://michael.hahsler.net/seriation/articles/visual_patterns.html}{Visual Patterns in Dissimilarity Plots}
+shows an example of each pattern described below.
+
 A reordered dissimilarity matrix makes the structure of the data visible as patterns of dark and light regions.
 Compact clusters are dark squares or blocks along the diagonal.
 Each block is a group of objects that are similar to one another,

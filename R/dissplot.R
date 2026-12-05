@@ -47,9 +47,13 @@
 #'   groups are related, or that a cluster is split in the ordering.
 #' - Isolated outliers: Single light rows and columns that cut across the 
 #'   matrix mark objects far from everything else.
-#' - Uniform gray: If no pattern emerges, the data may have no cluster 
+#' - Checkerboard pattern: If no pattern emerges, the data may have no cluster 
 #'   structure, or the chosen dissimilarity measure or ordering method 
 #'   may not suit it. 
+#' 
+#' The vignette [Visual Patterns in Dissimilarity Plots](https://michael.hahsler.net/seriation/articles/visual_patterns.html)
+#' shows examples of these patterns.
+#' 
 #' 
 #' ## Assessing clustering tendency
 #' 

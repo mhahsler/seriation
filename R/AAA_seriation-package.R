@@ -13,6 +13,7 @@
 #' * [How to reorder heatmaps](https://michael.hahsler.net/seriation/articles/heatmaps.html)
 #' * [How to reorder correlation matrices](https://michael.hahsler.net/seriation/articles/correlation_matrix.html)
 #' * [How to evaluate clusters using dissimilarity plots](https://michael.hahsler.net/seriation/articles/clustering.html)
+#' * [How to interpret visual patterns in dissimilarity plots](https://michael.hahsler.net/seriation/articles/visual_patterns.html)
 #'
 #' @references Michael Hahsler, Kurt Hornik, and Christian Buchta. 
 #' Getting things in order: An introduction to the R package seriation. 

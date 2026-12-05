@@ -22,12 +22,12 @@
 
 #include "lt.h"
 
-/* Calculate the path distance for iVAT                                                               */
-/* path distance is defined as as the maximum edge weight along the shortest path between two points. */
-/* This uses the using the Floyd-Warshall shortest-path algorithm                                     */
-/* Note this changes A!                                                                               */
+/* Calculate the path distance for iVAT                                      */
+/* It computes the minimum over all paths of the maximum edge weight on each */
+/* path. This is the minimax (bottleneck) path distance.                     */
+/* This uses a modified Floyd-Warshall recurrence with max in place of +     */ 
 
-/* FIXME: INF and NA */
+/* Note: INF and NA are not checked and need to be removed in the calling R function*/
 SEXP pathdist_floyd(SEXP R_x) {
   int *dimX = INTEGER( GET_DIM(R_x) );
   R_xlen_t i, j, k, n = dimX[0];

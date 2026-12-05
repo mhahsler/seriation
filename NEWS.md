@@ -1,6 +1,10 @@
 # seriation 1.6.1 (unreleased)
 
 ## Changes
+* New vignette "Visual Patterns in Dissimilarity Plots" with examples that show
+  how compact clusters, chains, nested clusters, related groups, outliers, and
+  structureless data appear in a dissimilarity plot. It is linked from the
+  help pages of `dissplot()` and `VAT()` and the package overview.
 * `dissplot()` and `ggdissplot()`: Default now to the faster `"GW_single"` method.
 * `dissplot()`, `ggdissplot()`, `VAT()`, `iVAT()`, `ggVAT()` and `ggiVAT()` 
   gained the arguments `sample` (default 1000) to sample larger inputs, and

@@ -63,7 +63,8 @@ The default seriation method is `"GW_single"`, a fast
 method based on single-link hierarchical clustering with a fast leaf-reordering
 heuristic.
 
-Patterns in the plot can be interpreted as follows:
+Patterns in the plot can be interpreted as follows (see also the vignette 
+[Visual Patterns in Dissimilarity Plots](visual_patterns.html) for an example of each pattern):
 A reordered dissimilarity matrix makes the structure of the data visible as patterns of dark and light regions. 
 Compact clusters are dark squares or blocks along the diagonal. 
 Each block is a group of objects that are similar to one another, 
@@ -82,7 +83,7 @@ their sizes show the relative cluster sizes. Some patterns are less clear-cut:
   groups are related, or that a cluster is split in the ordering.
 - Isolated outliers: Single light rows and columns that cut across the 
   matrix mark objects far from everything else.
-- Uniform gray: If no pattern emerges, the data may have no cluster 
+- Checkerboard pattern: If no pattern emerges, the data may have no cluster 
   structure, or the chosen dissimilarity measure or ordering method 
   may not suit it. 
 
