@@ -28,6 +28,7 @@ Hathaway, 2002) and Improved Visual Analysis for Cluster Tendency Assessment
     <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Seriation Patterns in Dissimilarity Plots</a></li>
     <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Seriation Methods</h6></li>
@@ -156,13 +157,19 @@ forced to take a large jump across empty space to reach the next cluster.
 Therefore, VAT groups nearby points
 together and clusters appear as dark square blocks along the main diagonal
 when the reordered distance matrix is plotted.</p>
-<p>iVAT uses <code>path_dist()</code> to redefine the distance between two objects as
-the maximum edge weight along the shortest path between two points.
-This chains points in a cluster of any shape together and makes the
+<p>iVAT uses <code>path_dist()</code> to redefine the distance between two objects
+by the minimax (bottleneck) path distance defined as
+the minimum over all all maximum edge weight along all possible paths.
+Two points in the same chain-like cluster get a small distance, because
+every hop along the chain is small. The same distance equals the largest
+edge on the path between them in the minimum spanning tree.</p>
+<p>This chains points in a cluster of any shape together and makes the
 separation of clusters more pronounced. An issue is that overlapping clusters
 and noise points can be adversely affected by chaining.</p>
 <p>A related visualization of clustering tendency is available as
-<code><a href="dissplot.html">dissplot()</a></code>.</p>
+<code><a href="dissplot.html">dissplot()</a></code>. The patterns in VAT images can be interpreted like those in
+dissimilarity plots (see the vignette
+<a href="https://michael.hahsler.net/seriation/articles/visual_patterns.html">Visual Patterns in Dissimilarity Plots</a>).</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>

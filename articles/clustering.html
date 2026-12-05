@@ -44,6 +44,7 @@
     <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Seriation Patterns in Dissimilarity Plots</a></li>
     <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Seriation Methods</h6></li>
@@ -142,12 +143,14 @@ defined groups.</p>
 reordered using seriation. The default seriation method is
 <code>"GW_single"</code>, a fast method based on single-link
 hierarchical clustering with a fast leaf-reordering heuristic.</p>
-<p>Patterns in the plot can be interpreted as follows: A reordered
-dissimilarity matrix makes the structure of the data visible as patterns
-of dark and light regions. Compact clusters are dark squares or blocks
-along the diagonal. Each block is a group of objects that are similar to
-one another, and lighter bands between blocks show that different groups
-are well separated. Sharp block edges and a strong contrast between the
+<p>Patterns in the plot can be interpreted as follows (see also the
+vignette <a href="visual_patterns.html">Visual Patterns in Dissimilarity
+Plots</a> for an example of each pattern): A reordered dissimilarity
+matrix makes the structure of the data visible as patterns of dark and
+light regions. Compact clusters are dark squares or blocks along the
+diagonal. Each block is a group of objects that are similar to one
+another, and lighter bands between blocks show that different groups are
+well separated. Sharp block edges and a strong contrast between the
 blocks and their surroundings point to well-separated, compact clusters.
 Blurry or low-contrast blocks mean the clusters overlap or are loosely
 defined. The number of blocks gives a rough estimate of the number of
@@ -162,9 +165,9 @@ suggest a hierarchy of clusters.</li>
 two groups are related, or that a cluster is split in the ordering.</li>
 <li>Isolated outliers: Single light rows and columns that cut across the
 matrix mark objects far from everything else.</li>
-<li>Uniform gray: If no pattern emerges, the data may have no cluster
-structure, or the chosen dissimilarity measure or ordering method may
-not suit it.</li>
+<li>Checkerboard pattern: If no pattern emerges, the data may have no
+cluster structure, or the chosen dissimilarity measure or ordering
+method may not suit it.</li>
 </ul>
 <p>We see four blocks of slightly varying size and intensity
 representing the four clusters. The clear block structure suggests a

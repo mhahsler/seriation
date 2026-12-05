@@ -45,6 +45,9 @@ dissimilarity plots, and visual assessment of cluster tendency plots
 - [How to evaluate clusters using dissimilarity
   plots](https://michael.hahsler.net/seriation/articles/clustering.html)
 
+- [How to interpret visual patterns in dissimilarity
+  plots](https://michael.hahsler.net/seriation/articles/visual_patterns.html)
+
 ## References
 
 Michael Hahsler, Kurt Hornik, and Christian Buchta. Getting things in

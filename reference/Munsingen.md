@@ -64,8 +64,11 @@ sigma <- SoS(x)
 library("MASS")
 mds <- isoMDS(1/(1+sigma))$points
 #> initial  value 21.862779 
-#> iter   5 value 15.941716
-#> final  value 15.596555 
+#> iter   5 value 15.919052
+#> iter  10 value 15.609413
+#> iter  10 value 15.600742
+#> iter  10 value 15.597425
+#> final  value 15.597425 
 #> converged
 
 ## plot Kendall's horse shoe
@@ -95,6 +98,6 @@ rbind(
    )
 #>                 Cor_R  ME Moore_stress Neumann_stress
 #> random    -0.01319356 143         3484           1556
-#> reordered -0.42388085 226         2726           1258
+#> reordered  0.92935135 221         2764           1278
 #> Hodson     0.94236369 239         2574           1206
 ```

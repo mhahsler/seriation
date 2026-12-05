@@ -24,6 +24,7 @@
     <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Seriation Patterns in Dissimilarity Plots</a></li>
     <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Seriation Methods</h6></li>
@@ -50,7 +51,8 @@
 <h2 class="pkg-version" data-toc-text="1.6.1" id="seriation-161-unreleased">seriation 1.6.1 (unreleased)<a class="anchor" aria-label="anchor" href="#seriation-161-unreleased"></a></h2>
 <div class="section level3">
 <h3 id="changes-1-6-1">Changes<a class="anchor" aria-label="anchor" href="#changes-1-6-1"></a></h3>
-<ul><li>
+<ul><li>New vignette “Visual Patterns in Dissimilarity Plots” with examples that show how compact clusters, chains, nested clusters, related groups, outliers, and structureless data appear in a dissimilarity plot. It is linked from the help pages of <code><a href="../reference/dissplot.html">dissplot()</a></code> and <code><a href="../reference/VAT.html">VAT()</a></code> and the package overview.</li>
+<li>
 <code><a href="../reference/dissplot.html">dissplot()</a></code> and <code><a href="../reference/dissplot.html">ggdissplot()</a></code>: Default now to the faster <code>"GW_single"</code> method.</li>
 <li>
 <code><a href="../reference/dissplot.html">dissplot()</a></code>, <code><a href="../reference/dissplot.html">ggdissplot()</a></code>, <code><a href="../reference/VAT.html">VAT()</a></code>, <code><a href="../reference/VAT.html">iVAT()</a></code>, <code><a href="../reference/VAT.html">ggVAT()</a></code> and <code><a href="../reference/VAT.html">ggiVAT()</a></code> gained the arguments <code>sample</code> (default 1000) to sample larger inputs, and <code>dist_measure</code> to accept data matrices and data.frames instead of distances.</li>

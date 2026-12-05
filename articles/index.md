@@ -8,6 +8,8 @@
   Seriation](https://michael.hahsler.net/seriation/articles/correlation_matrix.md):
 - [How to Assess Cluster Quality Using Dissimilarity
   Plots](https://michael.hahsler.net/seriation/articles/clustering.md):
+- [Visual Seriation Patterns in Dissimilarity
+  Plots](https://michael.hahsler.net/seriation/articles/visual_patterns.md):
 - [How to use Tree-Penalized Path Length Criterion with Package
   seriation](https://michael.hahsler.net/seriation/articles/tpPL.md):
 

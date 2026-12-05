@@ -4,6 +4,13 @@
 
 ### Changes
 
+- New vignette “Visual Patterns in Dissimilarity Plots” with examples
+  that show how compact clusters, chains, nested clusters, related
+  groups, outliers, and structureless data appear in a dissimilarity
+  plot. It is linked from the help pages of
+  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+  and [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
+  and the package overview.
 - [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
   and
   [`ggdissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md):

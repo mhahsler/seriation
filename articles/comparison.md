@@ -84,41 +84,41 @@ for (m in methods) {
 }
 ```
 
-    ## ARSA took 0.893 sec.
-    ## DendSer_ARc took 0.911 sec.
-    ## DendSer_BAR took 1.063 sec.
-    ## DendSer_LPL took 1.037 sec.
-    ## DendSer_PL took 1.038 sec.
-    ## GW_average took 0.213 sec.
-    ## GW_complete took 0.214 sec.
-    ## GW_single took 0.213 sec.
-    ## GW_ward took 0.211 sec.
-    ## HC_average took 0.212 sec.
-    ## HC_complete took 0.21 sec.
-    ## HC_single took 0.212 sec.
-    ## HC_ward took 0.21 sec.
-    ## Identity took 0.211 sec.
-    ## isoMDS took 0.235 sec.
-    ## MDS took 0.215 sec.
-    ## MDS_angle took 0.216 sec.
-    ## MDS_smacof took 0.261 sec.
-    ## OLO_average took 0.215 sec.
-    ## OLO_complete took 0.215 sec.
-    ## OLO_single took 0.211 sec.
-    ## OLO_ward took 0.216 sec.
-    ## optics took 0.219 sec.
-    ## QAP_2SUM took 0.242 sec.
-    ## QAP_BAR took 0.266 sec.
-    ## QAP_Inertia took 0.255 sec.
-    ## QAP_LS took 0.245 sec.
-    ## R2E took 0.226 sec.
-    ## Random took 0.208 sec.
-    ## Reverse took 0.206 sec.
-    ## Sammon_mapping took 0.236 sec.
-    ## Spectral took 0.216 sec.
-    ## Spectral_norm took 0.225 sec.
-    ## TSP took 0.214 sec.
-    ## VAT took 0.213 sec.
+    ## ARSA took 0.956 sec.
+    ## DendSer_ARc took 1.121 sec.
+    ## DendSer_BAR took 1.364 sec.
+    ## DendSer_LPL took 1.336 sec.
+    ## DendSer_PL took 1.341 sec.
+    ## GW_average took 0.187 sec.
+    ## GW_complete took 0.177 sec.
+    ## GW_single took 0.175 sec.
+    ## GW_ward took 0.176 sec.
+    ## HC_average took 0.183 sec.
+    ## HC_complete took 0.177 sec.
+    ## HC_single took 0.182 sec.
+    ## HC_ward took 0.178 sec.
+    ## Identity took 0.176 sec.
+    ## isoMDS took 0.427 sec.
+    ## MDS took 0.189 sec.
+    ## MDS_angle took 0.189 sec.
+    ## MDS_smacof took 0.244 sec.
+    ## OLO_average took 0.178 sec.
+    ## OLO_complete took 0.182 sec.
+    ## OLO_single took 0.179 sec.
+    ## OLO_ward took 0.182 sec.
+    ## optics took 0.185 sec.
+    ## QAP_2SUM took 0.213 sec.
+    ## QAP_BAR took 0.231 sec.
+    ## QAP_Inertia took 0.217 sec.
+    ## QAP_LS took 0.217 sec.
+    ## R2E took 0.208 sec.
+    ## Random took 0.18 sec.
+    ## Reverse took 0.182 sec.
+    ## Sammon_mapping took 0.231 sec.
+    ## Spectral took 0.193 sec.
+    ## Spectral_norm took 0.201 sec.
+    ## TSP took 0.183 sec.
+    ## VAT took 0.185 sec.
 
 ``` r
 
@@ -250,18 +250,18 @@ for (m in methods) {
 }
 ```
 
-    ## BEA took 0.681 sec.
-    ## BEA_TSP took 0.732 sec.
-    ## BK_unconstrained took 0.218 sec.
-    ## CA took 0.215 sec.
-    ## Heatmap took 0.651 sec.
-    ## Identity took 0.216 sec.
-    ## LLE took 0.262 sec.
-    ## Mean took 0.213 sec.
-    ## PCA took 0.218 sec.
-    ## PCA_angle took 0.217 sec.
-    ## Random took 0.213 sec.
-    ## Reverse took 0.214 sec.
+    ## BEA took 0.59 sec.
+    ## BEA_TSP took 0.568 sec.
+    ## BK_unconstrained took 0.19 sec.
+    ## CA took 0.191 sec.
+    ## Heatmap took 0.563 sec.
+    ## Identity took 0.185 sec.
+    ## LLE took 0.253 sec.
+    ## Mean took 0.194 sec.
+    ## PCA took 0.183 sec.
+    ## PCA_angle took 0.185 sec.
+    ## Random took 0.183 sec.
+    ## Reverse took 0.185 sec.
 
 ``` r
 

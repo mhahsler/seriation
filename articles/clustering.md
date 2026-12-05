@@ -76,17 +76,20 @@ reordered using seriation. The default seriation method is
 `"GW_single"`, a fast method based on single-link hierarchical
 clustering with a fast leaf-reordering heuristic.
 
-Patterns in the plot can be interpreted as follows: A reordered
-dissimilarity matrix makes the structure of the data visible as patterns
-of dark and light regions. Compact clusters are dark squares or blocks
-along the diagonal. Each block is a group of objects that are similar to
-one another, and lighter bands between blocks show that different groups
-are well separated. Sharp block edges and a strong contrast between the
-blocks and their surroundings point to well-separated, compact clusters.
-Blurry or low-contrast blocks mean the clusters overlap or are loosely
-defined. The number of blocks gives a rough estimate of the number of
-clusters, and their sizes show the relative cluster sizes. Some patterns
-are less clear-cut:
+Patterns in the plot can be interpreted as follows (see also the
+vignette [Visual Patterns in Dissimilarity
+Plots](https://michael.hahsler.net/seriation/articles/visual_patterns.md)
+for an example of each pattern): A reordered dissimilarity matrix makes
+the structure of the data visible as patterns of dark and light regions.
+Compact clusters are dark squares or blocks along the diagonal. Each
+block is a group of objects that are similar to one another, and lighter
+bands between blocks show that different groups are well separated.
+Sharp block edges and a strong contrast between the blocks and their
+surroundings point to well-separated, compact clusters. Blurry or
+low-contrast blocks mean the clusters overlap or are loosely defined.
+The number of blocks gives a rough estimate of the number of clusters,
+and their sizes show the relative cluster sizes. Some patterns are less
+clear-cut:
 
 - Diagonal block: A compact cluster.
 - Diagonal band: An elongated cluster that forms a chain.
@@ -96,9 +99,9 @@ are less clear-cut:
   two groups are related, or that a cluster is split in the ordering.
 - Isolated outliers: Single light rows and columns that cut across the
   matrix mark objects far from everything else.
-- Uniform gray: If no pattern emerges, the data may have no cluster
-  structure, or the chosen dissimilarity measure or ordering method may
-  not suit it.
+- Checkerboard pattern: If no pattern emerges, the data may have no
+  cluster structure, or the chosen dissimilarity measure or ordering
+  method may not suit it.
 
 We see four blocks of slightly varying size and intensity representing
 the four clusters. The clear block structure suggests a strong
