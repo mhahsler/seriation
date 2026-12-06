@@ -142,20 +142,46 @@ criterion_R_matrix <- function(x, order, ...) {
 ## register built-ins
 set_criterion_method("matrix", "ME", criterion_ME,
   "Measure of effectiveness (McCormick, 1972).",
-  TRUE)
+  TRUE,
+  details = r"-(The measure of effectiveness (ME) for matrix $X$ (McCormick, 1972) is defined as
+
+$$M(X) = 1/2 \sum_{i=1}^{n} \sum_{j=1}^{m} x_{i,j}(x_{i,j-1}+x_{i,j+1}+x_{i-1,j}+x_{i+1,j})$$
+
+with, by convention
+
+$$x_{0,j}=x_{m+1,j}=x_{i,0}=x_{i,n+1}=0.$$
+
+ME is a merit measure, i.e. a higher ME indicates a better arrangement.
+
+**Note:** ME rewards large values that are next to each other, anywhere in the matrix (not only on the diagonal). It does not reward small values being together.
+
+Maximizing ME is the objective of the bond energy algorithm (BEA). ME is not defined for matrices with negative values. `NA` is returned in this case.)-"
+)
 
 set_criterion_method("matrix",
   "Cor_R",
   criterion_R_matrix,
   "Weighted correlation coefficient R: A measure of effectiveness normalized between -1 and 1 (Deutsch and Martin, 1971).",
-  TRUE)
+  TRUE,
+  details = r"-(Developed as the Measure of Effectiveness for the Moment Ordering Algorithm (Deutsch and Martin, 1971). R is a merit measure normalized so that its value always lies in $[-1,1]$. For the special case of a square matrix $R=1$ corresponds to only the main diagonal being filled, $R=0$ to a random distribution of value throughout the array, and $R=-1$ to the opposite diagonal only being filled.
+
+**Note:** Cor_R rewards large values that lie along the main diagonal. Since the values are used as weights, large entries away from the diagonal lower R. It is therefore more specific than ME, which rewards large values next to each other anywhere in the matrix.)-"
+)
+
 
 set_criterion_method(
   "matrix",
   "Moore_stress",
   criterion_stress_moore,
   "Stress criterion (Moore neighborhood) applied to the reordered matrix (Niermann, 2005).",
-  FALSE
+  FALSE,
+  details = r"-(Stress measures the conciseness of the presentation of a matrix/table and can be seen as a purity function which compares the values in a matrix/table with its neighbors. The stress measure used here is computed as the sum of squared distances of each matrix entry from its adjacent entries (Niermann, 2005).
+
+$$L(X) = \sum_{i=1}^n \sum_{j=1}^m \sigma_{ij}$$
+
+The Moore neighborhood (`"Moore_stress"`) comprises the eight adjacent entries. $$\sigma_{ij} = \sum_{k=\max(1,i-1)}^{\min(n,i+1)} \sum_{l=\max(1,j-1)}^{\min(m,j+1)} (x_{ij} - x_{kl})^2$$
+
+**Note:** `"Moore_stress"` rewards smoothness: entries should have values similar to their eight neighbors, whatever their size. A block of small values has as little stress as a block of large values. This differs from `"ME"` and `"Cor_R"`, which reward large values being concentrated.)-"
 )
 
 set_criterion_method(
@@ -163,5 +189,14 @@ set_criterion_method(
   "Neumann_stress",
   criterion_stress_neumann,
   "Stress criterion (Neumann neighborhood) applied to the reordered matrix (Niermann, 2005).",
-  FALSE
+  FALSE,
+  details =   r"-(Stress measures the conciseness of the presentation of a matrix/table and can be seen as a purity function which compares the values in a matrix/table with its neighbors. The stress measure used here is computed as the sum of squared distances of each matrix entry from its adjacent entries (Niermann, 2005).
+
+$$L(X) = \sum_{i=1}^n \sum_{j=1}^m \sigma_{ij}$$
+
+The Neumann neighborhood comprises the four adjacent entries. $$\sigma_{ij} = \sum_{k=\max(1,i-1)}^{\min(n,i+1)} (x_{ij} - x_{kj})^2 + \sum_{l=\max(1,j-1)}^{\min(m,j+1)} (x_{ij} - x_{il})^2$$
+
+Note that for the Neumann neighborhood (in comparison to the Moore Neighborhood) the contribution of row and column permutations to stress are independent and thus can be optimized independently.
+
+**Note:** `"Neumann_stress"` rewards smoothness: entries should have values similar to their four neighbors, whatever their size. A block of small values has as little stress as a block of large values. This differs from `"ME"` and `"Cor_R"`, which reward large values being concentrated.)-"
 )

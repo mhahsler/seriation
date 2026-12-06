@@ -2,6 +2,9 @@
 # page of seriate() from the method registry. It is called via @eval by
 # roxygen2 (so it is only used when the documentation is built).
 
+# methods that are intentionally not documented (deprecated)
+.doc_excluded_methods <- "SGD"
+
 # groups of methods shown on the manual page (same as in the vignette)
 .doc_method_groups <- function(kind, available) {
   if (kind == "dist") {
@@ -72,8 +75,8 @@
           "reordered by applying the same technique to the transposed data",
           "matrix."
         ),
-        methods = c("LLE", "PCA", "PCA_angle", "AOE", "Mean", "Identity",
-                    "Reverse", "Random")
+        methods = c("LLE", "PCA", "PCA_angle", "AOE", "Mean", "tsne", "umap",
+                    "Identity", "Reverse", "Random")
       )
     )
   }
@@ -115,15 +118,15 @@
     printed$details <- c(printed$details, x$details)
   }
 
-  if (!is.na(x$optimizes)) {
-    opt <- paste0("Optimizes: `", x$optimizes, "`")
-    if (!is.null(attr(x$optimizes, "description")))
-      opt <- paste0(opt, " (", attr(x$optimizes, "description"), ")")
-    body <- c(body, "", paste0(opt, "."))
-  }
-
-  if (isTRUE(x$randomized))
-    body <- c(body, "", "The method is randomized (see `rep`).")
+  ## properties
+  opt <- if (is.na(x$optimizes)) "N/A" else paste0("`", x$optimizes, "`")
+  if (!is.na(x$optimizes) && !is.null(attr(x$optimizes, "description")))
+    opt <- paste0(opt, " (", attr(x$optimizes, "description"), ")")
+  props <- c(paste0("  - optimizes: ", opt),
+             paste0("  - randomized: ", x$randomized))
+  if (!is.na(x$registered_by))
+    props <- c(props, paste0("  - registered by: `", x$registered_by, "`"))
+  body <- c(body, "", "Properties:", "", props)
 
   body <- c(body, "", .doc_control(x$control))
 
@@ -141,8 +144,8 @@
               "register_umap"))
     tryCatch(
       suppressMessages(suppressWarnings(do.call(r, list()))),
-      error = function(e) message("Documentation: ", r, "() failed: ",
-                                  conditionMessage(e))
+      error = function(e) warning("Documentation: ", r, "() failed: ",
+                                  conditionMessage(e), call. = FALSE)
     )
 
   l <- list_seriation_methods(kind = kind, names_only = FALSE)
@@ -180,7 +183,21 @@
     )
   }
 
-  for (g in .doc_method_groups(kind, available)) {
+  groups <- .doc_method_groups(kind, available)
+
+  ## warn about methods that would be missing from the manual page
+  listed <- unique(unlist(lapply(groups, function(g) g$methods)))
+  if (length(missing <- setdiff(listed, available)))
+    warning("Documentation (", kind, "): the following methods are listed in ",
+            "the groups but are not registered, so they are missing from ",
+            "the manual page: ", paste(missing, collapse = ", "),
+            call. = FALSE)
+  if (length(unlisted <- setdiff(available, c(listed, .doc_excluded_methods))))
+    warning("Documentation (", kind, "): the following registered methods ",
+            "are not in any group, so they are missing from the manual page: ",
+            paste(unlisted, collapse = ", "), call. = FALSE)
+
+  for (g in groups) {
     methods <- intersect(g$methods, available)
     if (!length(methods)) next
     out <- c(out, paste("##", g$title), "")

@@ -94,7 +94,7 @@ set_seriation_method(
   "Enumerate all permutations",
   control = .control_enumerate,
   optimizes = .opt (NA, "set via control criterion)"),
-  details = r"-(Finds the optimal permutation given a seriation criterion by complete enumeration of all permutations. The criterion is specified as the `control` parameter `"criterion"`. Default is the weighted gradient measure. Use `"verbose = TRUE"` to see the progress.
+  details = r"-(Finds the optimal permutation given a seriation criterion by complete enumeration of all permutations.
 
 Note: The number of permutations for $n$ objects is $n!$. Complete enumeration is only possible for tiny problems (< 10 objects) and is limited on most systems to a problem size of up to 12 objects.)-"
 )

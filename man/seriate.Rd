@@ -107,6 +107,12 @@ These methods create a dendrogram using hierarchical clustering and then derive 
 
 Uses the order of the leaf nodes in a dendrogram obtained by hierarchical clustering as a simple seriation technique. This method applies hierarchical clustering (\code{stats::hclust()}) to \code{x}. The clustering method can be given using a \code{"linkage"} element in the \code{control} list. If omitted, the default \code{"complete"} is used. For convenience, the other methods (\code{"HC_single"}, \code{"HC_complete"}, \code{"HC_average"}, \code{"HC_ward"}) are provided as shortcuts.
 
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: FALSE
+}
+
 Control parameters:
 \itemize{
 \item \code{hclust} (default: \code{NULL}): a precomputed hclust object (optional)
@@ -114,14 +120,38 @@ Control parameters:
 }
 \item \strong{\code{"HC_average"}}: Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering (avg. link).
 
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: FALSE
+}
+
 Control parameters: none
 \item \strong{\code{"HC_complete"}}: Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering (complete link).
+
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: FALSE
+}
 
 Control parameters: none
 \item \strong{\code{"HC_single"}}: Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering (single link)
 
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: FALSE
+}
+
 Control parameters: none
 \item \strong{\code{"HC_ward"}}: Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering (Ward's method).
+
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: FALSE
+}
 
 Control parameters: none
 \item \strong{\code{"GW"}}: Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering and reordered by the Gruvaeus and Wainer (1972) heuristic
@@ -132,7 +162,11 @@ The methods start with a dendrogram created by \code{hclust()}. As the \code{"li
 
 A dendrogram (binary tree) has \eqn{2^{n-1}} internal nodes (subtrees) and the same number of leaf orderings. That is, at each internal node, the left and right subtree (or leaves) can be swapped or, in terms of a dendrogram, be flipped. The leaf-node reordering heuristic tries to minimize the Hamiltonian path length restricted by the dendrogram.
 
-Optimizes \code{Path_length} (restricted by dendrogram).
+Properties:
+\itemize{
+\item optimizes: \code{Path_length} (restricted by dendrogram)
+\item randomized: FALSE
+}
 
 Control parameters:
 \itemize{
@@ -141,29 +175,49 @@ Control parameters:
 }
 \item \strong{\code{"GW_average"}}: Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering and reordered by the Gruvaeus and Wainer (1972) heuristic (avg.link)
 
-Optimizes \code{Path_length} (restricted by dendrogram).
+Properties:
+\itemize{
+\item optimizes: \code{Path_length} (restricted by dendrogram)
+\item randomized: FALSE
+}
 
 Control parameters: none
 \item \strong{\code{"GW_complete"}}: Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering and reordered by the Gruvaeus and Wainer (1972) heuristic (complete link)
 
-Optimizes \code{Path_length} (restricted by dendrogram).
+Properties:
+\itemize{
+\item optimizes: \code{Path_length} (restricted by dendrogram)
+\item randomized: FALSE
+}
 
 Control parameters: none
 \item \strong{\code{"GW_single"}}: Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering and reordered by the Gruvaeus and Wainer (1972) heuristic (single link)
 
-Optimizes \code{Path_length} (restricted by dendrogram).
+Properties:
+\itemize{
+\item optimizes: \code{Path_length} (restricted by dendrogram)
+\item randomized: FALSE
+}
 
 Control parameters: none
 \item \strong{\code{"GW_ward"}}: Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering and reordered by the Gruvaeus and Wainer (1972) heuristic (Ward's method)
 
-Optimizes \code{Path_length} (restricted by dendrogram).
+Properties:
+\itemize{
+\item optimizes: \code{Path_length} (restricted by dendrogram)
+\item randomized: FALSE
+}
 
 Control parameters: none
 \item \strong{\code{"OLO"}}: Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering and reordered with optimal leaf ordering (Bar-Joseph et al., 2001)
 
 The methods \code{"OLO"}, \code{"OLO_single"}, \code{"OLO_average"}, \code{"OLO_complete"} and \code{"OLO_ward"} start with a dendrogram and produce an optimal leaf ordering that minimizes the sum of the distances along the (Hamiltonian) path connecting the leaves in the given order (Bar-Joseph et al., 2001). The algorithm's time complexity is \eqn{O(n^3)}. Note that non-finite distance values are not allowed.
 
-Optimizes \code{Path_length} (restricted by dendrogram).
+Properties:
+\itemize{
+\item optimizes: \code{Path_length} (restricted by dendrogram)
+\item randomized: FALSE
+}
 
 Control parameters:
 \itemize{
@@ -172,27 +226,50 @@ Control parameters:
 }
 \item \strong{\code{"OLO_average"}}: Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering and reordered with optimal leaf ordering (Bar-Joseph et al., 2001) (avg. link)
 
-Optimizes \code{Path_length} (restricted by dendrogram).
+Properties:
+\itemize{
+\item optimizes: \code{Path_length} (restricted by dendrogram)
+\item randomized: FALSE
+}
 
 Control parameters: none
 \item \strong{\code{"OLO_complete"}}: Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering and reordered with optimal leaf ordering (Bar-Joseph et al., 2001) (complete link)
 
-Optimizes \code{Path_length} (restricted by dendrogram).
+Properties:
+\itemize{
+\item optimizes: \code{Path_length} (restricted by dendrogram)
+\item randomized: FALSE
+}
 
 Control parameters: none
 \item \strong{\code{"OLO_single"}}: Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering and reordered with optimal leaf ordering (Bar-Joseph et al., 2001) (single link)
 
-Optimizes \code{Path_length} (restricted by dendrogram).
+Properties:
+\itemize{
+\item optimizes: \code{Path_length} (restricted by dendrogram)
+\item randomized: FALSE
+}
 
 Control parameters: none
 \item \strong{\code{"OLO_ward"}}: Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering and reordered with optimal leaf ordering (Bar-Joseph et al., 2001) (Ward's method)
 
-Optimizes \code{Path_length} (restricted by dendrogram).
+Properties:
+\itemize{
+\item optimizes: \code{Path_length} (restricted by dendrogram)
+\item randomized: FALSE
+}
 
 Control parameters: none
 \item \strong{\code{"DendSer"}}: Dendrogram seriation (Earle and Hurley, 2015).
 
 Uses heuristic dendrogram seriation to optimize for various criteria (Earle and Hurley, 2015). The DendSer code has to be first registered with \code{register_DendSer()}. A detailed description can be found on the manual page for \code{register_DendSer()}.
+
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: FALSE
+\item registered by: \code{register_DendSer()}
+}
 
 Control parameters:
 \itemize{
@@ -204,7 +281,12 @@ Control parameters:
 }
 \item \strong{\code{"DendSer_ARc"}}: Dendrogram seriation for Anti-Robinson form cost (Earle and Hurley, 2015).
 
-Optimizes \code{ARc} (Anti-Robinson form cost restricted by dendrogram).
+Properties:
+\itemize{
+\item optimizes: \code{ARc} (Anti-Robinson form cost restricted by dendrogram)
+\item randomized: FALSE
+\item registered by: \code{register_DendSer()}
+}
 
 Control parameters:
 \itemize{
@@ -216,7 +298,12 @@ Control parameters:
 }
 \item \strong{\code{"DendSer_BAR"}}: Dendrogram seriation with BAR (Earle and Hurley, 2015).
 
-Optimizes \code{BAR} (banded anti-Robinson form restricted by dendrogram).
+Properties:
+\itemize{
+\item optimizes: \code{BAR} (banded anti-Robinson form restricted by dendrogram)
+\item randomized: FALSE
+\item registered by: \code{register_DendSer()}
+}
 
 Control parameters:
 \itemize{
@@ -228,7 +315,12 @@ Control parameters:
 }
 \item \strong{\code{"DendSer_LPL"}}: Dendrogram seriation for Lazy path length (Earle and Hurley, 2015).
 
-Optimizes \code{Lazy_path_length} (restricted by dendrogram).
+Properties:
+\itemize{
+\item optimizes: \code{Lazy_path_length} (restricted by dendrogram)
+\item randomized: FALSE
+\item registered by: \code{register_DendSer()}
+}
 
 Control parameters:
 \itemize{
@@ -240,7 +332,12 @@ Control parameters:
 }
 \item \strong{\code{"DendSer_PL"}}: Dendrogram seriation for Path length (Earle and Hurley, 2015).
 
-Optimizes \code{Path_length} (restricted by dendrogram).
+Properties:
+\itemize{
+\item optimizes: \code{Path_length} (restricted by dendrogram)
+\item randomized: FALSE
+\item registered by: \code{register_DendSer()}
+}
 
 Control parameters:
 \itemize{
@@ -263,7 +360,11 @@ Orders along the 1D classical metric multidimensional scaling. \code{control} pa
 
 Note that dimensionality reduction to a single dimension is a very difficult discrete optimization problem. For example, MDS algorithms used for a single dimension tend to end up in local optima (see Maier and De Leeuw, 2015). However, ordering along a single component of MDS generally provides results that are good enough for applications like visualization.
 
-Optimizes \code{MDS_stress} (Euclidean distances).
+Properties:
+\itemize{
+\item optimizes: \code{MDS_stress} (Euclidean distances)
+\item randomized: FALSE
+}
 
 Control parameters:
 \itemize{
@@ -273,6 +374,12 @@ Control parameters:
 
 Finds a 2D configuration using MDS (\code{stats::cmdscale()}) to approximate the eigenvectors of the covariance matrix in the original data matrix. Orders by the angle in this space and splits the order by the largest gap between adjacent angles. A similar method was used by Friendly (2002) to order variables in correlation matrices by angles of the first two eigenvectors.
 
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: FALSE
+}
+
 Control parameters:
 \itemize{
 \item \code{add} (default: \code{FALSE}): make the distances Euclidean using an additive constant (see ? cmdscale)
@@ -281,7 +388,11 @@ Control parameters:
 
 Orders along the 1D Kruskal's non-metric multidimensional scaling (Kruskal, 1964). Package \code{vegan} provides optional methods. Call \code{register_vegan()} to register \code{"monoMDS"} and \code{"metaMDS"}. \code{"monoMDS"} is an alternative implementation, and \code{"metaMDS"} is a version that uses random restarts for stability. \code{control} parameters are passed on to \code{MASS::isoMDS()}, \code{vegan::monoMDS()} or \code{vegan::metaMDS()}.
 
-Optimizes \code{MDS_stress} (with monotonic transformation).
+Properties:
+\itemize{
+\item optimizes: \code{MDS_stress} (with monotonic transformation)
+\item randomized: FALSE
+}
 
 Control parameters:
 \itemize{
@@ -295,6 +406,13 @@ Control parameters:
 
 Orders along the 1D isometric feature mapping (Tenenbaum, 2000). This method is available after calling \code{register_vegan()}. \code{control} parameters are passed on to \code{vegan::isomap()}.
 
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: FALSE
+\item registered by: \code{register_vegan()}
+}
+
 Control parameters:
 \itemize{
 \item \code{k} (default: \code{30}): number of shortest dissimilarities retained for a point
@@ -302,9 +420,12 @@ Control parameters:
 }
 \item \strong{\code{"monoMDS"}}: Kruskal's (1964a,b) non-metric multidimensional scaling (NMDS) using monotone regression.
 
-Optimizes \code{MDS_stress} (Kruskal's monotone regression stress).
-
-The method is randomized (see \code{rep}).
+Properties:
+\itemize{
+\item optimizes: \code{MDS_stress} (Kruskal's monotone regression stress)
+\item randomized: TRUE
+\item registered by: \code{register_vegan()}
+}
 
 Control parameters:
 \itemize{
@@ -322,7 +443,12 @@ Control parameters:
 }
 \item \strong{\code{"metaMDS"}}: Nonmetric Multidimensional Scaling with Stable Solution from Random Starts.
 
-Optimizes \code{MDS_stress} (Kruskal's monotone regression stress).
+Properties:
+\itemize{
+\item optimizes: \code{MDS_stress} (Kruskal's monotone regression stress)
+\item randomized: FALSE
+\item registered by: \code{register_vegan()}
+}
 
 Control parameters:
 \itemize{
@@ -343,7 +469,11 @@ Control parameters:
 
 Orders along the 1D Sammon's non-linear mapping (Sammon, 1969). \code{control} parameters are passed on to \code{MASS::sammon()}.
 
-Optimizes \code{MDS_stress} (scale free, weighted stress called Sammon's error).
+Properties:
+\itemize{
+\item optimizes: \code{MDS_stress} (scale free, weighted stress called Sammon's error)
+\item randomized: FALSE
+}
 
 Control parameters:
 \itemize{
@@ -357,7 +487,12 @@ Control parameters:
 
 Performs seriation using stress majorization with several transformation functions (de Leeuw and Mair, 2009). This method has to be registered first using \code{register_smacof()}.
 
-Optimizes \code{smacof_stress0} (MDS stress).
+Properties:
+\itemize{
+\item optimizes: \code{smacof_stress0} (MDS stress)
+\item randomized: FALSE
+\item registered by: \code{register_smacof()}
+}
 
 Control parameters:
 \itemize{
@@ -371,7 +506,12 @@ Control parameters:
 }
 \item \strong{\code{"tsne"}}: Use 1D t-distributed stochastic neighbor embedding (t-SNE) of a distance matrix to create an order (van der Maaten and Hinton, 2008).
 
-The method is randomized (see \code{rep}).
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: TRUE
+\item registered by: \code{register_tsne()}
+}
 
 Control parameters:
 \itemize{
@@ -384,7 +524,12 @@ Control parameters:
 }
 \item \strong{\code{"umap"}}: Use 1D Uniform manifold approximation and projection (UMAP) embedding of the distances to create an order (McInnes and Healy, 2018)
 
-The method is randomized (see \code{rep}).
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: TRUE
+\item registered by: \code{register_umap()}
+}
 
 Control parameters:
 \itemize{
@@ -422,9 +567,11 @@ These methods try to optimize a seriation criterion directly, typically using a 
 
 Anti-Robinson seriation by simulated annealing (Brusco et al., 2008). The algorithm automatically finds a suitable start temperature and calculates the needed number of iterations. The algorithm gets slow for a large number of objects. The speed can be improved by lowering the cooling parameter \code{"cool"} or increasing the minimum temperature \code{"tmin"}. However, this will decrease the seriation quality.
 
-Optimizes \code{LS} (Linear seriation criterion).
-
-The method is randomized (see \code{rep}).
+Properties:
+\itemize{
+\item optimizes: \code{LS} (Linear seriation criterion)
+\item randomized: TRUE
+}
 
 Control parameters:
 \itemize{
@@ -440,6 +587,12 @@ Finds the optimal permutation given a seriation criterion by complete enumeratio
 
 Note: The number of permutations for \eqn{n} objects is \eqn{n!}. Complete enumeration is only possible for tiny problems (< 10 objects) and is limited on most systems to a problem size of up to 12 objects.
 
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: FALSE
+}
+
 Control parameters:
 \itemize{
 \item \code{criterion} (default: \code{"Gradient_weighted"}): Criterion measure to optimize
@@ -451,7 +604,11 @@ Gradient measure seriation by branch-and-bound (Brusco and Stahl, 2005). The met
 
 For BBURCG, the control parameter \code{"eps"} can be used to relax the problem by defining that a distance needs to be eps larger to count as a violation. This relaxation will improve the speed, but miss some Robinson events. The default value is 0.
 
-Optimizes \code{Gradient_raw} (Unweighted gradient condition).
+Properties:
+\itemize{
+\item optimizes: \code{Gradient_raw} (Unweighted gradient condition)
+\item randomized: FALSE
+}
 
 Control parameters:
 \itemize{
@@ -460,7 +617,11 @@ Control parameters:
 }
 \item \strong{\code{"BBWRCG"}}: Minimize the weighted row/column gradient by branch-and-bound (Brusco and Stahl 2005). This is only feasible for a relatively small number of objects.
 
-Optimizes \code{Gradient_weighted} (Weighted gradient condition).
+Properties:
+\itemize{
+\item optimizes: \code{Gradient_weighted} (Weighted gradient condition)
+\item randomized: FALSE
+}
 
 Control parameters:
 \itemize{
@@ -471,7 +632,12 @@ Control parameters:
 
 The GA code has to be first registered with \code{register_GA()}. A detailed description can be found on the manual page for \code{register_GA()}.
 
-The method is randomized (see \code{rep}).
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: TRUE
+\item registered by: \code{register_GA()}
+}
 
 Control parameters:
 \itemize{
@@ -500,7 +666,11 @@ Several popular local neighborhood functions are provided, and new ones can be d
 
 Note that this is an R implementation repeatedly calling the criterion function, which is very slow.
 
-The method is randomized (see \code{rep}).
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: TRUE
+}
 
 Control parameters:
 \itemize{
@@ -525,7 +695,11 @@ Important \code{control} parameters:
 \item \code{"max_iter"}: number of trials
 }
 
-The method is randomized (see \code{rep}).
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: TRUE
+}
 
 Control parameters:
 \itemize{
@@ -541,23 +715,29 @@ Quadratic assignment problem seriation (Hahsler, 2017). The methods \code{"QAP_L
 
 \code{control} parameters are passed on to \code{qap::qap()}. An important parameter is \code{rep} to return the best result from the given number of repetitions with random restarts. The default is 1, but bigger numbers result in better and more stable results.
 
-Optimizes \code{LS} (Linear seriation criterion).
-
-The method is randomized (see \code{rep}).
+Properties:
+\itemize{
+\item optimizes: \code{LS} (Linear seriation criterion)
+\item randomized: TRUE
+}
 
 Control parameters: none
 \item \strong{\code{"QAP_2SUM"}}: Quadratic assignment problem formulation for seriation solved using a simulated annealing solver to minimize the 2-Sum Problem criterion (Barnard, Pothen, and Simon 1993).
 
-Optimizes \verb{2SUM} (2-sum criterion).
-
-The method is randomized (see \code{rep}).
+Properties:
+\itemize{
+\item optimizes: \verb{2SUM} (2-sum criterion)
+\item randomized: TRUE
+}
 
 Control parameters: none
 \item \strong{\code{"QAP_BAR"}}: Quadratic assignment problem formulation for seriation solved using a simulated annealing solver to minimize the banded anti-Robinson form (Hahsler, 2017).
 
-Optimizes \code{BAR} (Banded anti-robinson form).
-
-The method is randomized (see \code{rep}).
+Properties:
+\itemize{
+\item optimizes: \code{BAR} (Banded anti-robinson form)
+\item randomized: TRUE
+}
 
 Control parameters:
 \itemize{
@@ -565,9 +745,11 @@ Control parameters:
 }
 \item \strong{\code{"QAP_Inertia"}}: Quadratic assignment problem formulation for seriation solved using a simulated annealing solver to minimize the Inertia criterion (Hahsler, 2017).
 
-Optimizes \code{Inertia}.
-
-The method is randomized (see \code{rep}).
+Properties:
+\itemize{
+\item optimizes: \code{Inertia}
+\item randomized: TRUE
+}
 
 Control parameters: none
 \item \strong{\code{"Spectral"}}: Spectral seriation (Ding and He 2004) uses a relaxation to minimize the 2-Sum Problem (Barnard, Pothen, and Simon 1993). It uses the order of the Fiedler vector of the similarity matrix's Laplacian.
@@ -576,12 +758,20 @@ Spectral seriation (\code{"Spectral"} and \code{"Spectral_norm"}, Ding and He, 2
 
 Spectral seriation gives a good trade-off between seriation quality and scalability (see Hahsler, 2017).
 
-Optimizes \verb{2SUM} (2-sum criterion).
+Properties:
+\itemize{
+\item optimizes: \verb{2SUM} (2-sum criterion)
+\item randomized: FALSE
+}
 
 Control parameters: none
 \item \strong{\code{"Spectral_norm"}}: Spectral seriation (Ding and He 2004) uses a relaxation to minimize the 2-Sum Problem (Barnard, Pothen, and Simon 1993). It uses the order of the Fiedler vector of the similarity matrix's normalized Laplacian.
 
-Optimizes \verb{2SUM} (2-sum criterion).
+Properties:
+\itemize{
+\item optimizes: \verb{2SUM} (2-sum criterion)
+\item randomized: FALSE
+}
 
 Control parameters: none
 \item \strong{\code{"TSP"}}: Minimize Hamiltonian path length with a TSP solver.
@@ -590,9 +780,11 @@ Uses a traveling salesperson problem solver to minimize the Hamiltonian path len
 
 Since a tour returned by a TSP solver is a connected circle and we are looking for a path representing a linear order, we need to find the best cutting point. Climer and Zhang (2006) suggest adding a dummy city with equal distance to each other city before generating the tour. The place of this dummy city in an optimal tour with minimal length is the best cutting point (it lies between the most distant cities).
 
-Optimizes \code{Path_length}.
-
-The method is randomized (see \code{rep}).
+Properties:
+\itemize{
+\item optimizes: \code{Path_length}
+\item randomized: TRUE
+}
 
 Control parameters:
 \itemize{
@@ -607,8 +799,21 @@ Control parameters:
 \itemize{
 \item \strong{\code{"Identity"}}: Identity permutation
 
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: FALSE
+}
+
 Control parameters: none
 \item \strong{\code{"optics"}}: Use ordering points to identify the clustering structure (OPTICS) to create an order
+
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: FALSE
+\item registered by: \code{register_optics()}
+}
 
 Control parameters:
 \itemize{
@@ -623,13 +828,29 @@ The rank of the matrix \eqn{R^n} falls with increasing \eqn{n}. The first \eqn{R
 
 The ellipse can be cut at the two interception points (top or bottom) of the vertical axis with the ellipse. In this implementation, the topmost cutting point is used.
 
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: FALSE
+}
+
 Control parameters: none
 \item \strong{\code{"Random"}}: Random permutation
 
-The method is randomized (see \code{rep}).
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: TRUE
+}
 
 Control parameters: none
 \item \strong{\code{"Reverse"}}: Reversed identity permutation
+
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: FALSE
+}
 
 Control parameters: none
 \item \strong{\code{"SPIN_NH"}}: Sorting Points Into Neighborhoods (SPIN) (Tsafrir 2005). Neighborhood algorithm to concentrate low distance values around the diagonal.
@@ -637,6 +858,12 @@ Control parameters: none
 Sorting points into neighborhoods (SPIN; Tsafrir et al., 2005). \code{"SPIN_NH"} implements the neighborhood algorithm (concentrate low distance values around the diagonal) with a Gaussian weight matrix \eqn{W_{ij} = exp(-(i-j)^2/n\sigma)}, where \eqn{n} is the size of the dissimilarity matrix and \eqn{\sigma} is the variance around the diagonal that controls the influence of global (large \eqn{\sigma}) or local (small \eqn{\sigma}) structure.
 
 We use the heuristic suggested in the paper for the linear assignment problem. We do not terminate as indicated in the algorithm but run all the iterations since the heuristic does not guarantee that the energy is strictly decreasing. We also implement the heuristic "annealing" scheme where \eqn{\sigma} is successively reduced. The parameters in \code{control} are \code{sigma}, which can be a single value or a decreasing sequence (default: 20 to 1 in 10 steps), and \code{step}, which defines how many update steps are performed for each value of \code{alpha}. Via \code{W_function} a custom function to create \eqn{W} with the function signature \verb{function(n, sigma, verbose)} can be specified.
+
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: FALSE
+}
 
 Control parameters:
 \itemize{
@@ -651,6 +878,12 @@ Sorting points into neighborhoods (SPIN; Tsafrir et al., 2005). Given a weight m
 
 \code{"SPIN_STS"} implements the Side-to-Side algorithm, which tries to push out large distance values. The default weight matrix suggested in the paper with \eqn{W=XX^T} and \eqn{X_i=i-(n+1)/2} is used. We run the algorithm for \code{step} (25) iterations and restart the algorithm \code{nstart} (10) times with random initial permutations (default values in parentheses).
 
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: FALSE
+}
+
 Control parameters:
 \itemize{
 \item \code{step} (default: \code{25L}): iterations to run
@@ -661,6 +894,12 @@ Control parameters:
 \item \strong{\code{"VAT"}}: Visual assessment of clustering tendency (Bezdek and Hathaway (2002). Creates an order based on Prim's algorithm for finding a minimum spanning tree (MST) in a weighted connected graph representing the distance matrix. The order is given by the order in which the nodes (objects) are added to the MST.
 
 Visual assessment of (clustering) tendency (Bezdek and Hathaway, 2002) creates an order based on Prim's algorithm for finding a minimum spanning tree (MST) in a weighted connected graph representing the distance matrix. The order is given by the order in which the nodes (objects) are added to the MST.
+
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: FALSE
+}
 
 Control parameters: none
 }
@@ -690,9 +929,11 @@ The overall procedure amounts to two approximate traveling salesperson problems 
 
 Arabie and Hubert (1990) question its use with non-binary data if the objective is to find a seriation or one-dimensional orderings of rows and columns.
 
-Optimizes \code{ME} (Measure of effectiveness).
-
-The method is randomized (see \code{rep}).
+Properties:
+\itemize{
+\item optimizes: \code{ME} (Measure of effectiveness)
+\item randomized: TRUE
+}
 
 Control parameters: none
 \item \strong{\code{"BEA_TSP"}}: Use a TSP to optimize the Measure of Effectiveness (Lenstra 1974).
@@ -705,9 +946,11 @@ Solving the two TSPs using these distances optimizes the measure of effectivenes
 
 \code{control} parameter: \code{"method"} is a TSP solver method (see \code{TSP::solve_TSP()}).
 
-Optimizes \code{ME} (Measure of effectiveness).
-
-The method is randomized (see \code{rep}).
+Properties:
+\itemize{
+\item optimizes: \code{ME} (Measure of effectiveness)
+\item randomized: TRUE
+}
 
 Control parameters:
 \itemize{
@@ -721,6 +964,12 @@ Unconstrained Brower and Kile seriation (Brower and Kile, 1988) reorders 0-1 mat
 
 \code{control} parameter: None
 
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: FALSE
+}
+
 Control parameters: none
 \item \strong{\code{"CA"}}: This method calculates a correspondence analysis of the matrix and computes an order according to the scores on a correspondence analysis dimension (Friendly 2023).
 
@@ -732,6 +981,12 @@ This is the default method for contingency tables.
 \itemize{
 \item \code{"dim"}: CA dimension used for reordering.
 \item \code{"ca_param"}: List with parameters for the call to \code{ca::ca()}.
+}
+
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: FALSE
 }
 
 Control parameters:
@@ -756,6 +1011,12 @@ Calculates distances between rows and between columns and then applies seriation
 \item \code{"scale"}: \code{"none"}, \code{"row"}, or \code{"col"}.
 }
 
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: FALSE
+}
+
 Control parameters:
 \itemize{
 \item \code{dist_fun} (default: \verb{list(row = function (x, method = "euclidean", diag = FALSE, upper = FALSE,     p = 2) \{    if (!is.n}): A named list with functions to calculate row and column distances
@@ -775,6 +1036,12 @@ These methods need access to the data matrix instead of dissimilarities to reord
 
 Performs 1D the non-linear dimensionality reduction method locally linear embedding (see \code{?lle}).
 
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: FALSE
+}
+
 Control parameters:
 \itemize{
 \item \code{k} (default: \code{30}): used number of neighbors
@@ -785,6 +1052,12 @@ Control parameters:
 Uses the projection of the data on its first principal component (using \code{stats::princomp()}) to determine the order of rows. Performs the same procedure on the transposed matrix to obtain the column order.
 
 Note that for a distance matrix calculated from \code{x} with Euclidean distance, this method minimizes the least square criterion.
+
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: FALSE
+}
 
 Control parameters:
 \itemize{
@@ -798,6 +1071,12 @@ For rows, projects the data on the first two principal components and then order
 
 Performs the same process on the transposed matrix for the column order.
 
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: FALSE
+}
+
 Control parameters:
 \itemize{
 \item \code{center} (default: \code{TRUE}): center the data (mean = 0)?
@@ -808,24 +1087,103 @@ Control parameters:
 
 Angular order of the first two eigenvectors (Friendly, 2002). This method reorders correlation matrices by the angle in the space spanned by the two largest eigenvectors of the matrix. The order is split by the largest angle gap. This is the original method proposed by Friendly (2002).
 
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: FALSE
+}
+
 Control parameters: none
 \item \strong{\code{"Mean"}}: Reorders rows and columns by row and column means.
 
 Orders by the row/column mean. A transformation can be applied before calculating the means. The function is specified as control parameter \code{"transformation"}. Any function that takes as an input a matrix and returns the transformed matrix can be used. Examples are \code{scale} or \verb{\\(x) x^.5}.
 
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: FALSE
+}
+
 Control parameters:
 \itemize{
 \item \code{transformation} (default: \code{NULL}): transformation function applied before calculating means (e.g., scale)
 }
+\item \strong{\code{"tsne"}}: Use 1D t-distributed stochastic neighbor embedding (t-SNE) of the rows of a matrix to create an order (van der Maaten and Hinton, 2008).
+
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: TRUE
+\item registered by: \code{register_tsne()}
+}
+
+Control parameters:
+\itemize{
+\item \code{max_iter} (default: \code{1000}): number of iterations
+\item \code{theta} (default: \code{0.5}): speed/accuracy trade-off (increase for less accuracy)
+\item \code{perplexity} (default: \code{NULL}): perplexity parameter (calculated as n - 1 / 3)
+\item \code{eta} (default: \code{100}): learning rate
+\item \code{pca} (default: \code{TRUE}): start the PCA solution
+}
+\item \strong{\code{"umap"}}: Use 1D Uniform manifold approximation and projection (UMAP) embedding of the data to create an order (McInnes and Healy, 2018)
+
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: TRUE
+\item registered by: \code{register_umap()}
+}
+
+Control parameters:
+\itemize{
+\item \code{n_neighbors} (default: \code{NA}): see ? umap::umap for help
+\item \code{n_components} (default: \code{1})
+\item \code{metric} (default: \code{"euclidean"})
+\item \code{n_epochs} (default: \code{1000})
+\item \code{input} (default: \code{NA})
+\item \code{init} (default: \code{"spectral"})
+\item \code{min_dist} (default: \code{0.1})
+\item \code{set_op_mix_ratio} (default: \code{1})
+\item \code{local_connectivity} (default: \code{1})
+\item \code{bandwidth} (default: \code{1})
+\item \code{alpha} (default: \code{0.001})
+\item \code{gamma} (default: \code{1})
+\item \code{negative_sample_rate} (default: \code{5})
+\item \code{a} (default: \code{NA})
+\item \code{b} (default: \code{NA})
+\item \code{spread} (default: \code{1})
+\item \code{random_state} (default: \code{NA})
+\item \code{transform_state} (default: \code{NA})
+\item \code{knn} (default: \code{NA})
+\item \code{knn_repeats} (default: \code{1})
+\item \code{verbose} (default: \code{FALSE})
+\item \code{umap_learn_args} (default: \code{NA})
+}
 \item \strong{\code{"Identity"}}: Identity permutation
+
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: FALSE
+}
 
 Control parameters: none
 \item \strong{\code{"Reverse"}}: Reversed identity permutation
 
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: FALSE
+}
+
 Control parameters: none
 \item \strong{\code{"Random"}}: Random permutation
 
-The method is randomized (see \code{rep}).
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: TRUE
+}
 
 Control parameters: none
 }

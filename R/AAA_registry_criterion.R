@@ -55,6 +55,9 @@
 #' (`TRUE`) or a loss (`FALSE`) measure.
 #' @param x an object of class "criterion_method" to be printed.
 #' @param verbose logical; print a message when a new method is registered.
+#' @param details a longer description of the criterion in Markdown (for example,
+#'   its definition and references). It is used in the vignette listing all
+#'   criteria. Criteria that belong together can share the same text.
 #' @param control a list with control arguments and default values.
 #' @param ... further information that is stored for the method in the
 #' registry.
@@ -123,6 +126,9 @@ registry_criterion$set_field("description", type = "character",
 registry_criterion$set_field("merit", type = "logical",
                              is_key = FALSE)
 
+registry_criterion$set_field("details", type = "character",
+                             is_key = FALSE)
+
 registry_criterion$set_field("control", type = "list",
                            is_key = FALSE)
 
@@ -186,6 +192,7 @@ set_criterion_method <- function(kind,
                                  description = NULL,
                                  merit = NA,
                                  control = list(),
+                                 details = NA_character_,
                                  verbose = FALSE,
                                  ...) {
   ## check formals
@@ -212,6 +219,7 @@ set_criterion_method <- function(kind,
       description = description,
       merit = merit,
       control = control,
+      details = details,
       registered_by = caller
     )
   } else {
@@ -222,6 +230,7 @@ set_criterion_method <- function(kind,
       description = description,
       merit = merit,
       control = control,
+      details = details,
       registered_by = caller
     )
   }

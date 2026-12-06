@@ -22,6 +22,7 @@ set_criterion_method(
   description = NULL,
   merit = NA,
   control = list(),
+  details = NA_character_,
   verbose = FALSE,
   ...
 )
@@ -46,6 +47,10 @@ function \code{\link[=criterion]{criterion()}}.}
 (\code{TRUE}) or a loss (\code{FALSE}) measure.}
 
 \item{control}{a list with control arguments and default values.}
+
+\item{details}{a longer description of the criterion in Markdown (for example,
+its definition and references). It is used in the vignette listing all
+criteria. Criteria that belong together can share the same text.}
 
 \item{verbose}{logical; print a message when a new method is registered.}
 

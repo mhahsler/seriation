@@ -44,7 +44,7 @@ print_seriation_method_md <- function(x, add_link = TRUE, heading = 4L, ...) {
     # printed with the first method of the family.
     if (!is.null(x$details) && !is.na(x$details) &&
         !(x$details %in% .printed_details)) {
-      cat(trimws(x$details), "\n\n")
+      cat("\n__Details__\n\n", trimws(x$details), "\n\n")
       .printed_details <<- c(.printed_details, x$details)
     }
     
@@ -74,6 +74,7 @@ print_seriation_method_md <- function(x, add_link = TRUE, heading = 4L, ...) {
         optimizes <- paste0(optimizes, " (", opt_info, ")")
     }
      
+    cat("\n__Properties__\n\n")
     cat("* optimizes:", optimizes, "\n")
     cat("* randomized:", x$randomized, "\n")
     
@@ -81,7 +82,7 @@ print_seriation_method_md <- function(x, add_link = TRUE, heading = 4L, ...) {
       cat("* registered by: ", x$registered_by, "\n")
     }
 
-  cat("* control parameters: ")
+  writeLines("\n__Control parameters__\n\n")
   .print_control(x$control, trim_values = 100)
 
   cat("\n---\n\n") 
@@ -186,8 +187,8 @@ print_method_group("Seriating rows and columns separately using dissimilarities"
 
 print_method_group("Seriate rows using the data matrix",
                    "These methods need access to the data matrix instead of dissimilarities to reorder objects (rows). The same approach can be applied to columns.",
-  c("LLE", "PCA", "PCA_angle", "AOE", "Mean", "Identity", "Reverse",
-    "Random"), l)
+  c("LLE", "PCA", "PCA_angle", "AOE", "Mean", "tsne", "umap", "Identity",
+    "Reverse", "Random"), l)
 ```
 
 # References

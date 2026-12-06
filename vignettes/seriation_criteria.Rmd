@@ -75,7 +75,12 @@ optimized_by <- function(criterion, add_link = TRUE) {
 print_criterion_method_md <- function(x, ...) {
     cat("\n\n###", x$name, "\n")
     cat("\n", x$description, "\n\n")
+
+    if (!is.null(x$details) && !is.na(x$details)) {
+      cat("\n__Details__\n\n", trimws(x$details), "\n\n")
+    }
   
+    cat("\n__Properties__\n\n")
 #    cat("* kind:", x$kind, "\n")
     cat("* merit:", x$merit, "\n")
     cat("* optimized by: ", paste(optimized_by(x$name), collapse = ", "), "\n")
@@ -86,7 +91,7 @@ print_criterion_method_md <- function(x, ...) {
     #    cat("* randomized:", x$randomized, "\n\n")
     
 
-  writeLines("* additional parameters:")
+  writeLines("\n__Additional parameters__\n\n")
   .print_control(x$control, trim_values = 100)
 
   cat("\n---\n\n")
@@ -105,9 +110,15 @@ register_smacof()
 
 The criteria are organized by methods that evaluate the permutation based on distance data or data matrices.
 
-`merit` specified if the criteria function increases with better fit or if it is formulated as a loss criteria functions (`merit = FALSE`).
+Under properties, we specify if the measure is formulated as a merit function.
+You can use `force_loss = FALSE` to make sure that all criteria are converted 
+into loss functions. 
 
 If a seriation method directly tries to optimize the criterion, than its name is specified under "optimized by". The names can be used as the `method` argument in `seriate()`.
+
+Additional parameters can be passed on to `criterion(x, order = NULL, method = NULL, force_loss = FALSE, ...)` as the 
+further arguments.
+
 
 ## Criteria for dissimilarity data (dist)
 
@@ -115,16 +126,22 @@ If a seriation method directly tries to optimize the criterion, than its name is
 
 ```{r, results='asis', echo = FALSE}
 l <- list_criterion_methods(kind = "dist", names_only = FALSE)
-l <- l[order(sapply(l, "[[", "name"))]
+# same order as on the manual page of criterion()
+l <- l[match(seriation:::.doc_criterion_sort("dist", sapply(l, "[[", "name")),
+             sapply(l, "[[", "name"))]
 for(i in seq_along(l))
   print_criterion_method_md(l[[i]])
 ```
 
 ## Criteria for data matrices, tables and data.frames
 
+The measures reward different patterns: `ME` and `Cor_R` are merit measures that reward large values being concentrated (anywhere for ME, along the diagonal for Cor_R). The stress measures (`Moore_stress` and `Neumann_stress`) are loss measures that reward neighboring values being similar, whatever their size.
+
 ```{r, results='asis', echo = FALSE}
+.printed_details <- character()
 l <- list_criterion_methods(kind = "matrix", names_only = FALSE)
-l <- l[order(sapply(l, "[[", "name"))]
+l <- l[match(seriation:::.doc_criterion_sort("matrix", sapply(l, "[[", "name")),
+             sapply(l, "[[", "name"))]
 for(i in seq_along(l))
   print_criterion_method_md(l[[i]])
 ```
