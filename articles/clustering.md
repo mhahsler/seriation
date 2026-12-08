@@ -116,10 +116,39 @@ and
 
 ``` r
 
-VAT(ruspini, main = "VAT plot")
+VAT(ruspini)
+iVAT(ruspini)
 ```
 
-![](clustering_files/figure-html/unnamed-chunk-3-1.png)
+![](clustering_files/figure-html/unnamed-chunk-3-1.png)![](clustering_files/figure-html/unnamed-chunk-3-2.png)
+
+The order used by iVAT and
+[`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+can also be shown in 1D with
+[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md).
+It plots for each object the distance to the closest object that comes
+earlier in the order. Moving on to the next cluster requires a large
+step, so cluster borders show up as tall spikes, while objects inside a
+cluster have small values.
+[`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+projects the data into 2D and connects the objects in the order of the
+seriation, so you can see how the order moves through the clusters (see
+[Visual Patterns in Dissimilarity
+Plots](https://michael.hahsler.net/seriation/articles/visual_patterns.md)).
+
+``` r
+
+profile_plot(ruspini)
+order_plot(ruspini)
+```
+
+![](clustering_files/figure-html/ruspini_profile-1.png)![](clustering_files/figure-html/ruspini_profile-2.png)
+
+The profile has three tall spikes, which are the three jumps between the
+four clusters. The smaller spikes are caused by objects inside the
+clusters that are not close to the objects before them. The order plot
+shows that the line visits all objects of one cluster before it moves to
+the next.
 
 #### Clustering Quality Assessment
 
@@ -250,15 +279,33 @@ dissplot(x_lines)
 
 ``` r
 
-VAT(x_lines)
+iVAT(x_lines)
 ```
 
     ## Using a random sample of 1000 of 10000 objects. Use 'sample = NULL' to plot all objects.
 
 ![](clustering_files/figure-html/lines1-2.png)
 
-Structure is visible. The dissimilarity plot suggests three “banded”
-structures representing the three elongated clusters. The order
+``` r
+
+order_plot(x_lines)
+```
+
+    ## Using a random sample of 1000 of 10000 objects. Use 'sample = NULL' to plot all objects.
+
+![](clustering_files/figure-html/lines1-3.png)
+
+``` r
+
+profile_plot(x_lines, dist_measure = cophenetic_dist)
+```
+
+    ## Using a random sample of 1000 of 10000 objects. Use 'sample = NULL' to plot all objects.
+
+![](clustering_files/figure-html/lines1-4.png)
+
+Structure is visible in the dissimilarity plot. It suggests three
+“banded” structures representing the three elongated clusters. The order
 indicates that there is a smaller cluster between two larger clusters.
 The off-diagonal bands show that the clusters run parallel to each
 other. The VAT visualization shows the same, but the ordering is not
@@ -326,9 +373,11 @@ d_votes <- dist(x, method = "binary")
 dissplot(d_votes)
 
 VAT(d_votes, main = "VAT plot")
+order_plot(d_votes)
+profile_plot(d_votes)
 ```
 
-![](clustering_files/figure-html/unnamed-chunk-8-1.png)![](clustering_files/figure-html/unnamed-chunk-8-2.png)
+![](clustering_files/figure-html/unnamed-chunk-8-1.png)![](clustering_files/figure-html/unnamed-chunk-8-2.png)![](clustering_files/figure-html/unnamed-chunk-8-3.png)![](clustering_files/figure-html/unnamed-chunk-8-4.png)
 
 Both assessment tools show two blocks representing the two main parties.
 The many small blocks indicate that each party consist of many very
@@ -347,11 +396,10 @@ suspect two main political groups in the data.
 labels_votes2 <- pam(d_votes, k=2, cluster.only = TRUE)
 
 dissplot(d_votes, labels_votes2)
-
 clusplot(d_votes, diss = TRUE, labels_votes2, labels = 4)
 ```
 
-![](clustering_files/figure-html/votes2-1.png)![](clustering_files/figure-html/votes2-2.png)
+![](clustering_files/figure-html/votes2_run-1.png)![](figures/clusplot_votes2.png)
 
 This clearly gives a good clustering result. The dissimilarity plot
 shows that the two groups are slightly different in size (number of
@@ -373,7 +421,7 @@ dissplot(d_votes, labels_votes12)
 clusplot(d_votes, diss = TRUE, labels_votes12, labels = 4)
 ```
 
-![](clustering_files/figure-html/votes12-1.png)![](clustering_files/figure-html/votes12-2.png)
+![](clustering_files/figure-html/votes12_run-1.png)![](figures/clusplot_votes12.png)
 
 The cluster plot gets too complicated, but the dissimilarity plot shows
 that one group has a very compact core (a dark square) with a few more

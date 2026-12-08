@@ -24,17 +24,19 @@ seriation-based heat maps."><meta property="og:image" content="https://michael.h
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Implemented Methods</h6></li>
+    <li><a class="dropdown-item" href="../articles/seriation_methods.html">Seriation Methods implemented in the R package seriation</a></li>
+    <li><a class="dropdown-item" href="../articles/seriation_criteria.html">Seriation Criteria implemented in the R package seriation</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>About Seriation Methods</h6></li>
+    <li><a class="dropdown-item" href="../articles/comparison.html">A Comparison of Seriation Methods</a></li>
+    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Seriation Patterns in Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
+    <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
     <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Seriation Patterns in Dissimilarity Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Seriation Methods</h6></li>
-    <li><a class="dropdown-item" href="../articles/seriation_methods.html">Seriation Methods implemented in the R package seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/seriation_criteria.html">Seriation Criteria implemented in the R package seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/comparison.html">A Comparison of Seriation Methods</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -186,9 +188,12 @@ automatically or can be specifies as a vector of two numbers (in lines).</p></li
     <div class="dont-index"><p>Other plots:
 <code><a href="VAT.html">VAT()</a></code>,
 <code><a href="bertinplot.html">bertinplot()</a></code>,
+<code><a href="copheneticVAT.html">copheneticVAT()</a></code>,
 <code><a href="dissplot.html">dissplot()</a></code>,
+<code><a href="order_plot.html">order_plot()</a></code>,
 <code><a href="palette.html">palette</a></code>,
-<code><a href="pimage.html">pimage()</a></code></p></div>
+<code><a href="pimage.html">pimage()</a></code>,
+<code><a href="profile_plot.html">profile_plot()</a></code></p></div>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
@@ -206,26 +211,24 @@ automatically or can be specifies as a vector of two numbers (in lines).</p></li
 <span class="r-plt img"><img src="hmap-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="fu">hmap</span><span class="op">(</span><span class="va">Wood</span>, plot_margins <span class="op">=</span> <span class="st">"distances"</span>, main <span class="op">=</span> <span class="st">"Wood (opt. leaf ordering)"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="hmap-2.png" alt="" width="700" height="433"></span>
-<span class="r-in"><span><span class="fu">hmap</span><span class="op">(</span><span class="va">Wood</span>, plot_margins <span class="op">=</span> <span class="st">"none"</span>, main <span class="op">=</span> <span class="st">"Wood (opt. leaf ordering)"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="hmap-3.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Heatmap with correlation-based distance, green-red color (greenred is</span></span></span>
 <span class="r-in"><span><span class="co"># predefined) and optimal leaf ordering and no row label</span></span></span>
 <span class="r-in"><span><span class="va">dist_cor</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">as.dist</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">hmap</span><span class="op">(</span><span class="va">Wood</span>, distfun <span class="op">=</span> <span class="va">dist_cor</span>, col <span class="op">=</span> <span class="fu"><a href="palette.html">greenred</a></span><span class="op">(</span><span class="fl">100</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  main <span class="op">=</span> <span class="st">"Wood (reordered by corr. between obs.)"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="hmap-4.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="hmap-3.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Heatmap for distances</span></span></span>
 <span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a></span><span class="op">(</span><span class="va">Wood</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">hmap</span><span class="op">(</span><span class="va">d</span>, main <span class="op">=</span> <span class="st">"Wood (Euclidean distances)"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="hmap-5.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="hmap-4.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># order-based with dissimilarity matrices</span></span></span>
 <span class="r-in"><span><span class="fu">hmap</span><span class="op">(</span><span class="va">Wood</span>, method <span class="op">=</span> <span class="st">"MDS_angle"</span>,</span></span>
 <span class="r-in"><span>  col <span class="op">=</span> <span class="fu"><a href="palette.html">greenred</a></span><span class="op">(</span><span class="fl">100</span><span class="op">)</span>, col_dist <span class="op">=</span> <span class="fu"><a href="palette.html">greens</a></span><span class="op">(</span><span class="fl">100</span>, power <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  keylab <span class="op">=</span> <span class="st">"norm. Expression"</span>, main <span class="op">=</span> <span class="st">"Wood (reordered with distances)"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="hmap-6.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="hmap-5.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Manually create a simple heatmap with pimage.</span></span></span>
 <span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu"><a href="seriate.html">seriate</a></span><span class="op">(</span><span class="va">Wood</span>, method <span class="op">=</span> <span class="st">"heatmap"</span>,</span></span>
@@ -239,22 +242,19 @@ automatically or can be specifies as a vector of two numbers (in lines).</p></li
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2             6          Heatmap</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="pimage.html">pimage</a></span><span class="op">(</span><span class="va">Wood</span>, <span class="va">o</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="hmap-7.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="hmap-6.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Note: method heatmap calculates reordered hclust objects which can be used</span></span></span>
 <span class="r-in"><span><span class="co">#       for many heatmap implementations like the standard implementation in</span></span></span>
 <span class="r-in"><span><span class="co">#       package stats.</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/stats/heatmap.html" class="external-link">heatmap</a></span><span class="op">(</span><span class="va">Wood</span>, Rowv <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/dendrogram.html" class="external-link">as.dendrogram</a></span><span class="op">(</span><span class="va">o</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, Colv <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/dendrogram.html" class="external-link">as.dendrogram</a></span><span class="op">(</span><span class="va">o</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="hmap-8.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="hmap-7.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># ggplot 2 version does not support dendrograms in the margin (for now)</span></span></span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">require</a></span><span class="op">(</span><span class="st"><a href="https://ggplot2.tidyverse.org" class="external-link">"ggplot2"</a></span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st"><a href="https://ggplot2.tidyverse.org" class="external-link">"ggplot2"</a></span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span>  <span class="fu">gghmap</span><span class="op">(</span><span class="va">Wood</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Wood"</span>, subtitle <span class="op">=</span> <span class="st">"Optimal leaf ordering"</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span>  <span class="fu">gghmap</span><span class="op">(</span><span class="va">Wood</span>, flip_axes <span class="op">=</span> <span class="cn">TRUE</span>, prop <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span></span></span>
-<span class="r-in"><span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Wood"</span>, subtitle <span class="op">=</span> <span class="st">"Optimal leaf ordering"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span>  <span class="va">dist_cor</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">as.dist</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="fu">gghmap</span><span class="op">(</span><span class="va">Wood</span>, distfun <span class="op">=</span> <span class="va">dist_cor</span><span class="op">)</span> <span class="op">+</span></span></span>
@@ -263,20 +263,10 @@ automatically or can be specifies as a vector of two numbers (in lines).</p></li
 <span class="r-in"><span></span></span>
 <span class="r-in"><span>  <span class="fu">gghmap</span><span class="op">(</span><span class="va">d</span>, prop <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span></span></span>
 <span class="r-in"><span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Wood"</span>, subtitle <span class="op">=</span> <span class="st">"Euclidean distances, reordered"</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span>  <span class="co"># Note: the ggplot2-based version currently cannot show distance matrices</span></span></span>
-<span class="r-in"><span>  <span class="co">#      in the same plot.</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span>  <span class="co"># Manually seriate and plot as pimage.</span></span></span>
-<span class="r-in"><span>  <span class="va">o</span> <span class="op">&lt;-</span> <span class="fu"><a href="seriate.html">seriate</a></span><span class="op">(</span><span class="va">Wood</span>, method <span class="op">=</span> <span class="st">"heatmap"</span>, control <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>dist_fun <span class="op">=</span> <span class="va">dist</span>,</span></span>
-<span class="r-in"><span>    seriation_method <span class="op">=</span> <span class="st">"OLO_ward"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span>  <span class="va">o</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span>  <span class="fu"><a href="pimage.html">ggpimage</a></span><span class="op">(</span><span class="va">Wood</span>, <span class="va">o</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Scale for <span style="color: #00BB00;">fill</span> is already present.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Adding another scale for <span style="color: #00BB00;">fill</span>, which will replace the existing scale.</span>
-<span class="r-plt img"><img src="hmap-9.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="hmap-8.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

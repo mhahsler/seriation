@@ -287,7 +287,7 @@ methods.
 if (!suppressMessages(require("heatmaply"))) install.packages("heatmaply")
 
 library("heatmaply")
-heatmaply(Wood, seriate = "none", main = "HC")
+heatmaply(Wood, seriate = "OLO", main = "OLO")
 ```
 
     ## Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
@@ -298,21 +298,10 @@ heatmaply(Wood, seriate = "none", main = "HC")
     ## Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
     ## generated.
 
-``` r
-
-heatmaply(Wood, seriate = "OLO", main = "OLO")
-```
-
 Any dendrogram-based seriation method from `seriation` can be supplied.
 
 ``` r
 
 o <- seriate(Wood, method = "Heatmap", seriation_method = "OLO_ward")
 heatmaply(Wood, Rowv = o[[1]], Colv = o[[2]], main = "OLO (Ward)")
-```
-
-``` r
-
-o <- seriate(Wood, method = "Heatmap", seriation_method = "Spectral")
-heatmaply(Wood, Rowv = get_rank(o, 1), Colv = get_rank(o, 2), main = "Spectral")
 ```

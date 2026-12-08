@@ -28,17 +28,19 @@ simultaneous permutations of rows and columns."><meta property="og:image" conten
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Implemented Methods</h6></li>
+    <li><a class="dropdown-item" href="../articles/seriation_methods.html">Seriation Methods implemented in the R package seriation</a></li>
+    <li><a class="dropdown-item" href="../articles/seriation_criteria.html">Seriation Criteria implemented in the R package seriation</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>About Seriation Methods</h6></li>
+    <li><a class="dropdown-item" href="../articles/comparison.html">A Comparison of Seriation Methods</a></li>
+    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Seriation Patterns in Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
+    <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
     <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Seriation Patterns in Dissimilarity Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Seriation Methods</h6></li>
-    <li><a class="dropdown-item" href="../articles/seriation_methods.html">Seriation Methods implemented in the R package seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/seriation_criteria.html">Seriation Criteria implemented in the R package seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/comparison.html">A Comparison of Seriation Methods</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -174,14 +176,14 @@ problem is easy for Robinsonian matrices with Toeplitz structure,
 <span class="r-plt img"><img src="is.robinson-4.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="fu"><a href="criterion.html">criterion</a></span><span class="op">(</span><span class="va">m4</span>, method <span class="op">=</span> <span class="st">"AR"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> AR_events </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       308 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       378 </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">m5</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">as.dist</a></span><span class="op">(</span><span class="fu">random.robinson</span><span class="op">(</span><span class="fl">50</span>, pre <span class="op">=</span> <span class="cn">FALSE</span>, noise <span class="op">=</span> <span class="fl">.5</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="pimage.html">pimage</a></span><span class="op">(</span><span class="va">m5</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="is.robinson-5.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="fu"><a href="criterion.html">criterion</a></span><span class="op">(</span><span class="va">m5</span>, method <span class="op">=</span> <span class="st">"AR"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> AR_events </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      4790 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      3763 </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

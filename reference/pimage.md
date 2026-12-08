@@ -190,7 +190,10 @@ ggpimage(
 
 ## Value
 
-Nothing.
+Invisibly returns the
+[ser_permutation](https://michael.hahsler.net/seriation/reference/ser_permutation.md)
+that was used to order the image (the identity permutation if `order` is
+`NULL`).
 
 ## Details
 
@@ -212,9 +215,12 @@ functions (`labs`, `scale_fill_continuous`, `labs`, etc.).
 Other plots:
 [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
 [`bertinplot()`](https://michael.hahsler.net/seriation/reference/bertinplot.md),
+[`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
 [`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md),
-[`palette`](https://michael.hahsler.net/seriation/reference/palette.md)
+[`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
+[`palette`](https://michael.hahsler.net/seriation/reference/palette.md),
+[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
 
 ## Author
 
@@ -227,22 +233,14 @@ set.seed(1234)
 data(iris)
 x <- as.matrix(iris[sample(nrow(iris), 20) , -5])
 
-pimage(x)
-
-
-# Show all labels and flip axes, reverse columns, or change colors
 pimage(x, prop = TRUE)
 
-pimage(x, flip_axes = TRUE)
-
-pimage(x, reverse_columns = TRUE)
-
-pimage(x, col = grays(100))
+pimage(x, order = TRUE, prop = TRUE)
 
 
 # A matrix with positive and negative values
 x_scaled <- scale(x)
-pimage(x_scaled)
+pimage(x_scaled, order = TRUE, prop = TRUE)
 
 
 # Use reordering
@@ -289,7 +287,7 @@ pimage(x, order = TRUE, pop = FALSE)
 
 # available viewports are: "main", "colorkey", "plot", "image"
 current.vpTree()
-#> viewport[ROOT]->(viewport[GRID.VP.325]->(viewport[GRID.VP.326]->(viewport[GRID.VP.327]->(viewport[colorkey]->(viewport[colorkey]), viewport[plot]->(viewport[image]))), viewport[main])) 
+#> viewport[ROOT]->(viewport[GRID.VP.316]->(viewport[main], viewport[GRID.VP.317]->(viewport[GRID.VP.318]->(viewport[colorkey]->(viewport[colorkey]), viewport[plot]->(viewport[image]))))) 
 
 # Highlight cell 2/2 with a red arrow
 # Note: columns are x and rows are y.
@@ -340,20 +338,15 @@ set.seed(1234)
 data(iris)
 x <- as.matrix(iris[sample(nrow(iris), 20) , -5])
 
-ggpimage(x)
-
-# Show all labels and flip axes, reverse columns
 ggpimage(x, prop = TRUE)
-ggpimage(x, flip_axes = TRUE)
-ggpimage(x, reverse_columns = TRUE)
 
 
 # A matrix with positive and negative values
 x_scaled <- scale(x)
-ggpimage(x_scaled)
+ggpimage(x_scaled, prop = TRUE)
 
 # Use reordering
-ggpimage(x_scaled, order = TRUE)
+ggpimage(x_scaled, order = "OLO")
 ggpimage(x_scaled, order = "Heatmap")
 
 ## Example: Distance Matrix

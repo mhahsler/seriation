@@ -143,6 +143,24 @@ performs well for one goal need not be best for another. Use
 [`criterion()`](https://michael.hahsler.net/seriation/reference/criterion.md)
 to compare orders using measures that match the purpose of the analysis.
 
+An order can also be inspected visually.
+[`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+projects the objects into 2D (using MDS for a `dist` object) and
+connects them in the order of the permutation, and
+[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+shows for each object the distance to the closest object that comes
+earlier in the order.
+
+``` r
+
+par(mfrow = c(1, 2))
+order_plot(d, o)
+profile_plot(d, o)
+par(mfrow = c(1, 1))
+```
+
+![](seriation_files/figure-html/plot-order-1.png)
+
 ## Seriate a data matrix
 
 For a rectangular matrix, rows and columns can be seriated separately.
@@ -216,12 +234,12 @@ list_seriation_methods("dist")
 #>  [5] "GSA"            "GW"             "GW_average"     "GW_complete"   
 #>  [9] "GW_single"      "GW_ward"        "HC"             "HC_average"    
 #> [13] "HC_complete"    "HC_single"      "HC_ward"        "Identity"      
-#> [17] "isoMDS"         "MDS"            "MDS_angle"      "OLO"           
-#> [21] "OLO_average"    "OLO_complete"   "OLO_single"     "OLO_ward"      
-#> [25] "QAP_2SUM"       "QAP_BAR"        "QAP_Inertia"    "QAP_LS"        
-#> [29] "R2E"            "Random"         "Reverse"        "Sammon_mapping"
-#> [33] "SGD"            "SGLS"           "Spectral"       "Spectral_norm" 
-#> [37] "SPIN_NH"        "SPIN_STS"       "TSP"            "VAT"
+#> [17] "isoMDS"         "MDS"            "MDS_angle"      "MST"           
+#> [21] "OLO"            "OLO_average"    "OLO_complete"   "OLO_single"    
+#> [25] "OLO_ward"       "QAP_2SUM"       "QAP_BAR"        "QAP_Inertia"   
+#> [29] "QAP_LS"         "R2E"            "Random"         "Reverse"       
+#> [33] "Sammon_mapping" "SGD"            "SGLS"           "Spectral"      
+#> [37] "Spectral_norm"  "SPIN_NH"        "SPIN_STS"       "TSP"
 list_seriation_methods("matrix")
 #>  [1] "AOE"              "BEA"              "BEA_TSP"          "BK_unconstrained"
 #>  [5] "CA"               "Heatmap"          "Identity"         "LLE"             
@@ -288,7 +306,12 @@ The package includes more focused guides:
   shows methods designed for correlations.
 - [Seriation and
   clustering](https://michael.hahsler.net/seriation/articles/clustering.md)
-  demonstrates reordered dissimilarity plots and cluster visualization.
+  demonstrates reordered dissimilarity plots, profile plots, and cluster
+  visualization.
+- [Visual patterns in dissimilarity
+  plots](https://michael.hahsler.net/seriation/articles/visual_patterns.md)
+  shows how clusters, chains, and outliers look in dissimilarity,
+  profile, and order plots.
 
 The help pages
 [`?seriate`](https://michael.hahsler.net/seriation/reference/seriate.md),

@@ -40,17 +40,19 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Implemented Methods</h6></li>
+    <li><a class="dropdown-item" href="../articles/seriation_methods.html">Seriation Methods implemented in the R package seriation</a></li>
+    <li><a class="dropdown-item" href="../articles/seriation_criteria.html">Seriation Criteria implemented in the R package seriation</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>About Seriation Methods</h6></li>
+    <li><a class="dropdown-item" href="../articles/comparison.html">A Comparison of Seriation Methods</a></li>
+    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Seriation Patterns in Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
+    <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
     <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Seriation Patterns in Dissimilarity Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Seriation Methods</h6></li>
-    <li><a class="dropdown-item" href="../articles/seriation_methods.html">Seriation Methods implemented in the R package seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/seriation_criteria.html">Seriation Criteria implemented in the R package seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/comparison.html">A Comparison of Seriation Methods</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -189,6 +191,17 @@ better.</p>
 performs well for one goal need not be best for another. Use
 <code><a href="../reference/criterion.html">criterion()</a></code> to compare orders using measures that match the
 purpose of the analysis.</p>
+<p>An order can also be inspected visually. <code><a href="../reference/order_plot.html">order_plot()</a></code>
+projects the objects into 2D (using MDS for a <code>dist</code> object)
+and connects them in the order of the permutation, and
+<code><a href="../reference/profile_plot.html">profile_plot()</a></code> shows for each object the distance to the
+closest object that comes earlier in the order.</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/order_plot.html">order_plot</a></span><span class="op">(</span><span class="va">d</span>, <span class="va">o</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/profile_plot.html">profile_plot</a></span><span class="op">(</span><span class="va">d</span>, <span class="va">o</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><img src="seriation_files/figure-html/plot-order-1.png" class="r-plt" alt="" width="864" style="display: block; margin: auto;"></p>
 </div>
 <div class="section level2">
 <h2 id="seriate-a-data-matrix">Seriate a data matrix<a class="anchor" aria-label="anchor" href="#seriate-a-data-matrix"></a>
@@ -196,7 +209,7 @@ purpose of the analysis.</p>
 <p>For a rectangular matrix, rows and columns can be seriated
 separately. The <code>Wood</code> data contains expression measurements
 for 136 genes at six locations.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"Wood"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">Wood</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 136   6</span></span>
@@ -211,7 +224,7 @@ for 136 genes at six locations.</p>
 <span><span class="co">#&gt; 2             6          Heatmap</span></span></code></pre></div>
 <p>This order contains one permutation for each matrix dimension. Use
 <code>dim = 1</code> for rows and <code>dim = 2</code> for columns.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/get_order.html">get_order</a></span><span class="op">(</span><span class="va">o_matrix</span>, dim <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; AI165492 AI166057 AI162004 AI164970 AI163151 AI166086 </span></span>
 <span><span class="co">#&gt;      106      128       15       88       44      130</span></span>
@@ -221,14 +234,14 @@ for 136 genes at six locations.</p>
 <p>The same object can reorder both dimensions with
 <code><a href="../reference/permute.html">permute()</a></code> or can be passed directly to
 <code><a href="../reference/pimage.html">pimage()</a></code>.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/pimage.html">pimage</a></span><span class="op">(</span><span class="va">Wood</span>, main <span class="op">=</span> <span class="st">"Original order"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/pimage.html">pimage</a></span><span class="op">(</span><span class="va">Wood</span>, order <span class="op">=</span> <span class="va">o_matrix</span>, main <span class="op">=</span> <span class="st">"Seriated rows and columns"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="seriation_files/figure-html/matrix-images-1.png" class="r-plt" alt="" width="49%" style="display: block; margin: auto;"><img src="seriation_files/figure-html/matrix-images-2.png" class="r-plt" alt="" width="49%" style="display: block; margin: auto;"></p>
 <p>To order only one dimension, use the <code>margin</code> argument.
 For example, this orders rows using the first principal component and
 leaves columns unchanged:</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">o_rows</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/seriate.html">seriate</a></span><span class="op">(</span><span class="va">Wood</span>, method <span class="op">=</span> <span class="st">"PCA"</span>, margin <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/get_order.html">get_order</a></span><span class="op">(</span><span class="va">o_rows</span>, dim <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; AI162940 AI163580 AI162710 AI162318 AI165903 AI164979 </span></span>
@@ -240,18 +253,18 @@ leaves columns unchanged:</p>
 <p>Available methods depend on the input type. Use
 <code><a href="../reference/registry_for_seriation_methods.html">list_seriation_methods()</a></code> to discover valid method
 names.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/registry_for_seriation_methods.html">list_seriation_methods</a></span><span class="op">(</span><span class="st">"dist"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  [1] "ARSA"           "BBURCG"         "BBWRCG"         "Enumerate"     </span></span>
 <span><span class="co">#&gt;  [5] "GSA"            "GW"             "GW_average"     "GW_complete"   </span></span>
 <span><span class="co">#&gt;  [9] "GW_single"      "GW_ward"        "HC"             "HC_average"    </span></span>
 <span><span class="co">#&gt; [13] "HC_complete"    "HC_single"      "HC_ward"        "Identity"      </span></span>
-<span><span class="co">#&gt; [17] "isoMDS"         "MDS"            "MDS_angle"      "OLO"           </span></span>
-<span><span class="co">#&gt; [21] "OLO_average"    "OLO_complete"   "OLO_single"     "OLO_ward"      </span></span>
-<span><span class="co">#&gt; [25] "QAP_2SUM"       "QAP_BAR"        "QAP_Inertia"    "QAP_LS"        </span></span>
-<span><span class="co">#&gt; [29] "R2E"            "Random"         "Reverse"        "Sammon_mapping"</span></span>
-<span><span class="co">#&gt; [33] "SGD"            "SGLS"           "Spectral"       "Spectral_norm" </span></span>
-<span><span class="co">#&gt; [37] "SPIN_NH"        "SPIN_STS"       "TSP"            "VAT"</span></span>
+<span><span class="co">#&gt; [17] "isoMDS"         "MDS"            "MDS_angle"      "MST"           </span></span>
+<span><span class="co">#&gt; [21] "OLO"            "OLO_average"    "OLO_complete"   "OLO_single"    </span></span>
+<span><span class="co">#&gt; [25] "OLO_ward"       "QAP_2SUM"       "QAP_BAR"        "QAP_Inertia"   </span></span>
+<span><span class="co">#&gt; [29] "QAP_LS"         "R2E"            "Random"         "Reverse"       </span></span>
+<span><span class="co">#&gt; [33] "Sammon_mapping" "SGD"            "SGLS"           "Spectral"      </span></span>
+<span><span class="co">#&gt; [37] "Spectral_norm"  "SPIN_NH"        "SPIN_STS"       "TSP"</span></span>
 <span><span class="fu"><a href="../reference/registry_for_seriation_methods.html">list_seriation_methods</a></span><span class="op">(</span><span class="st">"matrix"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  [1] "AOE"              "BEA"              "BEA_TSP"          "BK_unconstrained"</span></span>
 <span><span class="co">#&gt;  [5] "CA"               "Heatmap"          "Identity"         "LLE"             </span></span>
@@ -277,7 +290,7 @@ matrix using separate dissimilarities.</li>
 <p>Detailed method descriptions, what measure is optimized, and a list
 with available control parameters can be obtained with
 <code><a href="../reference/registry_for_seriation_methods.html">get_seriation_method()</a></code>.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/registry_for_seriation_methods.html">get_seriation_method</a></span><span class="op">(</span><span class="st">"dist"</span>, <span class="st">"Spectral"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; name:        Spectral</span></span>
 <span><span class="co">#&gt; kind:        dist</span></span>
@@ -314,7 +327,12 @@ measures for evaluating an order.</li>
 methods designed for correlations.</li>
 <li>
 <a href="clustering.html">Seriation and clustering</a> demonstrates
-reordered dissimilarity plots and cluster visualization.</li>
+reordered dissimilarity plots, profile plots, and cluster
+visualization.</li>
+<li>
+<a href="visual_patterns.html">Visual patterns in dissimilarity
+plots</a> shows how clusters, chains, and outliers look in
+dissimilarity, profile, and order plots.</li>
 </ul>
 <p>The help pages <code><a href="../reference/seriate.html">?seriate</a></code>, <code><a href="../reference/permute.html">?permute</a></code>,
 <code><a href="../reference/criterion.html">?criterion</a></code>, and <code><a href="../reference/pimage.html">?pimage</a></code> provide the complete

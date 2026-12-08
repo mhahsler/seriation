@@ -40,17 +40,19 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Implemented Methods</h6></li>
+    <li><a class="dropdown-item" href="../articles/seriation_methods.html">Seriation Methods implemented in the R package seriation</a></li>
+    <li><a class="dropdown-item" href="../articles/seriation_criteria.html">Seriation Criteria implemented in the R package seriation</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>About Seriation Methods</h6></li>
+    <li><a class="dropdown-item" href="../articles/comparison.html">A Comparison of Seriation Methods</a></li>
+    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Seriation Patterns in Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
+    <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
     <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Seriation Patterns in Dissimilarity Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Seriation Methods</h6></li>
-    <li><a class="dropdown-item" href="../articles/seriation_methods.html">Seriation Methods implemented in the R package seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/seriation_criteria.html">Seriation Criteria implemented in the R package seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/comparison.html">A Comparison of Seriation Methods</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -97,103 +99,48 @@ of permutations given data implemented in the R package
 <span><span class="fu"><a href="../reference/register_smacof.html">register_smacof</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>The criteria are organized by methods that evaluate the permutation
 based on distance data or data matrices.</p>
-<p><code>merit</code> specified if the criteria function increases with
-better fit or if it is formulated as a loss criteria functions
-(<code>merit = FALSE</code>).</p>
+<p>Under properties, we specify if the measure is formulated as a merit
+function. You can use <code>force_loss = FALSE</code> to make sure that
+all criteria are converted into loss functions.</p>
 <p>If a seriation method directly tries to optimize the criterion, than
 its name is specified under “optimized by”. The names can be used as the
 <code>method</code> argument in <code><a href="../reference/seriate.html">seriate()</a></code>.</p>
+<p>Additional parameters can be passed on to
+<code>criterion(x, order = NULL, method = NULL, force_loss = FALSE, ...)</code>
+as the further arguments.</p>
 <div class="section level3">
 <h3 id="criteria-for-dissimilarity-data-dist">Criteria for dissimilarity data (dist)<a class="anchor" aria-label="anchor" href="#criteria-for-dissimilarity-data-dist"></a>
 </h3>
-<div class="section level4">
-<h4 id="sum">2SUM<a class="anchor" aria-label="anchor" href="#sum"></a>
-</h4>
-<p>2-Sum Criterion: The 2-Sum loss criterion multiplies the similarity
-between objects with the squared rank differences (Barnard, Pothen and
-Simon, 1993).</p>
-<ul>
-<li>merit: FALSE</li>
-<li>optimized by: <a href="seriation_methods.html#qap_2sum">QAP_2SUM</a>, <a href="seriation_methods.html#spectral">Spectral</a>, <a href="seriation_methods.html#spectral_norm">Spectral_norm</a>
-</li>
-<li>additional parameters: no parameters</li>
-</ul>
-<hr>
-</div>
-<div class="section level4">
-<h4 id="ar_deviations">AR_deviations<a class="anchor" aria-label="anchor" href="#ar_deviations"></a>
-</h4>
-<p>Anti-Robinson deviations: The number of violations of the
-anti-Robinson form weighted by the deviation (Chen, 2002).</p>
-<ul>
-<li>merit: FALSE</li>
-<li>optimized by: N/A</li>
-<li>additional parameters: no parameters</li>
-</ul>
-<hr>
-</div>
-<div class="section level4">
-<h4 id="ar_events">AR_events<a class="anchor" aria-label="anchor" href="#ar_events"></a>
-</h4>
-<p>Anti-Robinson events: The number of violations of the anti-Robinson
-form (Chen, 2002).</p>
-<ul>
-<li>merit: FALSE</li>
-<li>optimized by: N/A</li>
-<li>additional parameters: no parameters</li>
-</ul>
-<hr>
-</div>
-<div class="section level4">
-<h4 id="arc">ARc<a class="anchor" aria-label="anchor" href="#arc"></a>
-</h4>
-<p>Anti-Robinson form cost (Earle and Hurley, 2015).</p>
-<ul>
-<li>merit: FALSE</li>
-<li>optimized by: <a href="seriation_methods.html#dendser_arc">DendSer_ARc</a>
-</li>
-<li>registered by: register_DendSer()</li>
-<li>additional parameters: no parameters</li>
-</ul>
-<hr>
-</div>
-<div class="section level4">
-<h4 id="bar">BAR<a class="anchor" aria-label="anchor" href="#bar"></a>
-</h4>
-<p>Banded Anti-Robinson form criterion: Measure for closeness to the
-anti-Robinson form in a band of size b (Earle and Hurley, 2015).</p>
-<ul>
-<li>merit: FALSE</li>
-<li>optimized by: <a href="seriation_methods.html#qap_bar">QAP_BAR</a>,
-<a href="seriation_methods.html#dendser_bar">DendSer_BAR</a>
-</li>
-<li>additional parameters:</li>
-</ul>
-<table class="table">
-<thead><tr class="header">
-<th align="left"></th>
-<th align="left">default</th>
-<th align="left">help</th>
-</tr></thead>
-<tbody><tr class="odd">
-<td align="left">b</td>
-<td align="left">NULL</td>
-<td align="left">band size defaults to a band of 20% of n</td>
-</tr></tbody>
-</table>
-<hr>
-</div>
 <div class="section level4">
 <h4 id="gradient_raw">Gradient_raw<a class="anchor" aria-label="anchor" href="#gradient_raw"></a>
 </h4>
 <p>Gradient measure: Evaluates how well distances increase when moving
 away from the diagonal of the distance matrix (Hubert et al, 2001).</p>
+<p><strong>Details</strong></p>
+<p>A symmetric dissimilarity matrix where the values in all rows and
+columns only increase when moving away from the main diagonal is called
+a perfect <em>anti-Robinson matrix</em> (Robinson 1951). A suitable
+merit measure which quantifies the divergence of a matrix from the
+anti-Robinson form is</p>
+<p><span class="math display">M(D) = \sum_{i=1}^n \sum_{i&lt;k&lt;j}
+f(d_{ij}, d_{ik}) + \sum_{i&lt;k&lt;j} f(d_{ij}, d_{kj})</span></p>
+<p>where <span class="math inline">f(.,.)</span> is a function which
+defines how a violation or satisfaction of a gradient condition for an
+object triple (<span class="math inline">O_i, O_k, O_j</span>) is
+counted. Hubert et al (2001). <code>"Gradient_raw"</code> uses:</p>
+<p><span class="math display">f(z,y) = sign(y-z) = +1 \ \text{if}\ z
+&lt; y;\ 0\ \text{if}\ z = y; \ \text{and}\ -1 \ \text{if}\ z &gt;
+y.</span></p>
+<p>It results in the raw number of triples satisfying the gradient
+constraints minus triples which violate the constraints.</p>
+<p><strong>Properties</strong></p>
 <ul>
 <li>merit: TRUE</li>
 <li>optimized by: <a href="seriation_methods.html#bburcg">BBURCG</a>
 </li>
-<li>additional parameters: no parameters</li>
 </ul>
+<p><strong>Additional parameters</strong></p>
+<p>no parameters</p>
 <hr>
 </div>
 <div class="section level4">
@@ -202,145 +149,73 @@ away from the diagonal of the distance matrix (Hubert et al, 2001).</p>
 <p>Gradient measure (weighted): Evaluates how well distances increase
 when moving away from the diagonal of the distance matrix (Hubert et al,
 2001).</p>
+<p><strong>Details</strong></p>
+<p>A symmetric dissimilarity matrix where the values in all rows and
+columns only increase when moving away from the main diagonal is called
+a perfect <em>anti-Robinson matrix</em> (Robinson 1951). A suitable
+merit measure which quantifies the divergence of a matrix from the
+anti-Robinson form is</p>
+<p><span class="math display">M(D) = \sum_{i=1}^n \sum_{i&lt;k&lt;j}
+f(d_{ij}, d_{ik}) + \sum_{i&lt;k&lt;j} f(d_{ij}, d_{kj})</span></p>
+<p>where <span class="math inline">f(.,.)</span> is a function which
+defines how a violation or satisfaction of a gradient condition for an
+object triple (<span class="math inline">O_i, O_k, O_j</span>) is
+counted. Hubert et al (2001). <code>"Gradient_weighted"</code> uses:</p>
+<p><span class="math display">f(z,y) = |y-z| sign(y-z) = y-z</span></p>
+<p>It weights each satisfaction or violation by its magnitude given by
+the absolute difference between the values.</p>
+<p><strong>Properties</strong></p>
 <ul>
 <li>merit: TRUE</li>
 <li>optimized by: <a href="seriation_methods.html#bbwrcg">BBWRCG</a>
 </li>
-<li>additional parameters: no parameters</li>
 </ul>
+<p><strong>Additional parameters</strong></p>
+<p>no parameters</p>
 <hr>
 </div>
 <div class="section level4">
-<h4 id="inertia">Inertia<a class="anchor" aria-label="anchor" href="#inertia"></a>
+<h4 id="ar_events">AR_events<a class="anchor" aria-label="anchor" href="#ar_events"></a>
 </h4>
-<p>Inertia criterion: Measures the moment of the inertia of
-dissimilarity values around the diagonal of the distance matrix (Caraux
-and Pinloche, 2005).</p>
-<ul>
-<li>merit: TRUE</li>
-<li>optimized by: <a href="seriation_methods.html#qap_inertia">QAP_Inertia</a>
-</li>
-<li>additional parameters: no parameters</li>
-</ul>
-<hr>
-</div>
-<div class="section level4">
-<h4 id="lazy_path_length">Lazy_path_length<a class="anchor" aria-label="anchor" href="#lazy_path_length"></a>
-</h4>
-<p>Lazy path length: A weighted version of the Hamiltonian path
-criterion where later distances are less important (Earl and Hurley,
-2015).</p>
-<ul>
-<li>merit: FALSE</li>
-<li>optimized by: <a href="seriation_methods.html#dendser_lpl">DendSer_LPL</a>
-</li>
-<li>additional parameters: no parameters</li>
-</ul>
-<hr>
-</div>
-<div class="section level4">
-<h4 id="least_squares">Least_squares<a class="anchor" aria-label="anchor" href="#least_squares"></a>
-</h4>
-<p>Least squares criterion: The sum of squared differences between
-distances and the rank differences (Caraux and Pinloche, 2005).</p>
+<p>Anti-Robinson events: The number of violations of the anti-Robinson
+form (Chen, 2002).</p>
+<p><strong>Details</strong></p>
+<p><code>"AR_events"</code> counts the number of violations of the
+anti-Robinson form called <em>anti-Robinson events</em>. <span class="math display">L(D) = \sum_{i=1}^n \sum_{i&lt;k&lt;j} f(d_{ik},
+d_{ij}) + \sum_{i&lt;k&lt;j} f(d_{kj}, d_{ij})</span></p>
+<p>with <span class="math display">f(z, y) = I(z, y) = 1 \ \text{if}\  z
+&lt; y\ \text{and}\ 0 \ \text{otherwise,}</span></p>
+<p>where <span class="math inline">I(.)</span> is an indicator function
+returning 1 only for violations.</p>
+<p><strong>Properties</strong></p>
 <ul>
 <li>merit: FALSE</li>
 <li>optimized by: N/A</li>
-<li>additional parameters: no parameters</li>
 </ul>
+<p><strong>Additional parameters</strong></p>
+<p>no parameters</p>
 <hr>
 </div>
 <div class="section level4">
-<h4 id="ls">LS<a class="anchor" aria-label="anchor" href="#ls"></a>
+<h4 id="ar_deviations">AR_deviations<a class="anchor" aria-label="anchor" href="#ar_deviations"></a>
 </h4>
-<p>Linear Seriation Criterion: Weights the distances with the absolute
-rank differences (Hubert and Schultz, 1976).</p>
-<ul>
-<li>merit: TRUE</li>
-<li>optimized by: <a href="seriation_methods.html#arsa">ARSA</a>, <a href="seriation_methods.html#qap_ls">QAP_LS</a>
-</li>
-<li>additional parameters: no parameters</li>
-</ul>
-<hr>
-</div>
-<div class="section level4">
-<h4 id="mds_stress">MDS_stress<a class="anchor" aria-label="anchor" href="#mds_stress"></a>
-</h4>
-<p>Normalized stress of a configuration given by a seriation order</p>
-<ul>
-<li>merit: FALSE</li>
-<li>optimized by: <a href="seriation_methods.html#mds">MDS</a>, <a href="seriation_methods.html#isomds">isoMDS</a>, <a href="seriation_methods.html#sammon_mapping">Sammon_mapping</a>
-</li>
-<li>additional parameters:</li>
-</ul>
-<table class="table">
-<colgroup>
-<col width="4%">
-<col width="7%">
-<col width="88%">
-</colgroup>
-<thead><tr class="header">
-<th align="left"></th>
-<th align="left">default</th>
-<th align="left">help</th>
-</tr></thead>
-<tbody><tr class="odd">
-<td align="left">warn</td>
-<td align="left">FALSE</td>
-<td align="left">produce a warning if the 1D MDS fit does not preserve
-the given order (see ? seriation::uniscale).</td>
-</tr></tbody>
-</table>
-<hr>
-</div>
-<div class="section level4">
-<h4 id="me">ME<a class="anchor" aria-label="anchor" href="#me"></a>
-</h4>
-<p>Measure of effectiveness applied to the reordered similarity matrix
-(McCormick, 1972).</p>
-<ul>
-<li>merit: TRUE</li>
-<li>optimized by: <a href="seriation_methods.html#bea">BEA</a>, <a href="seriation_methods.html#bea_tsp">BEA_TSP</a>
-</li>
-<li>additional parameters: no parameters</li>
-</ul>
-<hr>
-</div>
-<div class="section level4">
-<h4 id="moore_stress">Moore_stress<a class="anchor" aria-label="anchor" href="#moore_stress"></a>
-</h4>
-<p>Stress criterion (Moore neighborhood) applied to the reordered
-similarity matrix (Niermann, 2005).</p>
+<p>Anti-Robinson deviations: The number of violations of the
+anti-Robinson form weighted by the deviation (Chen, 2002).</p>
+<p><strong>Details</strong></p>
+<p><code>"AR_deviations"</code> is a weighted version of AR-events to
+evaluate the number and magnitude of violations of the anti-Robinson
+form. <span class="math display">L(D) = \sum_{i=1}^n \sum_{i&lt;k&lt;j}
+f(d_{ik}, d_{ij}) + \sum_{i&lt;k&lt;j} f(d_{kj}, d_{ij})</span></p>
+<p>with <span class="math display">f(z, y) = |y-z|I(z, y),</span></p>
+<p>where <span class="math inline">I(.)</span> is an indicator function
+returning 1 only for violations.</p>
+<p><strong>Properties</strong></p>
 <ul>
 <li>merit: FALSE</li>
 <li>optimized by: N/A</li>
-<li>additional parameters: no parameters</li>
 </ul>
-<hr>
-</div>
-<div class="section level4">
-<h4 id="neumann_stress">Neumann_stress<a class="anchor" aria-label="anchor" href="#neumann_stress"></a>
-</h4>
-<p>Stress criterion (Neumann neighborhood) applied to the reordered
-similarity matrix (Niermann, 2005).</p>
-<ul>
-<li>merit: FALSE</li>
-<li>optimized by: N/A</li>
-<li>additional parameters: no parameters</li>
-</ul>
-<hr>
-</div>
-<div class="section level4">
-<h4 id="path_length">Path_length<a class="anchor" aria-label="anchor" href="#path_length"></a>
-</h4>
-<p>Hamiltonian path length: Sum of distances by following the
-permutation (Caraux and Pinloche, 2005).</p>
-<ul>
-<li>merit: FALSE</li>
-<li>optimized by: <a href="seriation_methods.html#tsp">TSP</a>, <a href="seriation_methods.html#gw">GW</a>, <a href="seriation_methods.html#gw_single">GW_single</a>, <a href="seriation_methods.html#gw_average">GW_average</a>, <a href="seriation_methods.html#gw_complete">GW_complete</a>, <a href="seriation_methods.html#gw_ward">GW_ward</a>, <a href="seriation_methods.html#olo">OLO</a>, <a href="seriation_methods.html#olo_single">OLO_single</a>, <a href="seriation_methods.html#olo_average">OLO_average</a>, <a href="seriation_methods.html#olo_complete">OLO_complete</a>, <a href="seriation_methods.html#olo_ward">OLO_ward</a>, <a href="seriation_methods.html#dendser_pl">DendSer_PL</a>
-</li>
-<li>additional parameters: no parameters</li>
-</ul>
+<p><strong>Additional parameters</strong></p>
+<p>no parameters</p>
 <hr>
 </div>
 <div class="section level4">
@@ -349,11 +224,26 @@ permutation (Caraux and Pinloche, 2005).</p>
 <p>Relative generalized anti-Robinson events: Counts Anti-Robinson
 events in a variable band of size w around the main diagonal and
 normalizes by the maximum of possible events (Tien et al, 2008).</p>
+<p><strong>Details</strong></p>
+<p>Counts Anti-Robinson events in a variable band (window specified by
+<code>w</code> defaults to the maximum of <span class="math inline">n-1</span>) around the main diagonal and normalizes
+by the maximum of possible events (Tien et al, 2008).</p>
+<p><span class="math display">L(D) = 1/m \sum_{i=1}^n \sum_{(i-w)\le
+j&lt;k&lt;i} I(d_{ij} &lt; d_{ik}) + \sum_{i&lt;j&lt;k\le(i+w))}
+I(d_{ij} &gt; d_{ik})</span></p>
+<p>where <span class="math inline">m=(2/3-n)w + nw^2 - 2/3 w^3</span>,
+the maximal number of possible anti-Robinson events in the window. The
+window size <span class="math inline">w</span> represents the number of
+neighboring objects (number of entries from the diagonal of the distance
+matrix) that are considered. The window size is <span class="math inline">2 \le w &lt; n</span>, where smaller values result
+in focusing on the local structure while larger values look at the
+global structure.</p>
+<p><strong>Properties</strong></p>
 <ul>
 <li>merit: FALSE</li>
 <li>optimized by: N/A</li>
-<li>additional parameters:</li>
 </ul>
+<p><strong>Additional parameters</strong></p>
 <table class="table">
 <colgroup>
 <col width="9%">
@@ -387,15 +277,280 @@ of AR events in the window.</td>
 <hr>
 </div>
 <div class="section level4">
+<h4 id="bar">BAR<a class="anchor" aria-label="anchor" href="#bar"></a>
+</h4>
+<p>Banded Anti-Robinson form criterion: Measure for closeness to the
+anti-Robinson form in a band of size b (Earle and Hurley, 2015).</p>
+<p><strong>Details</strong></p>
+<p>Simplified measure for closeness to the anti-Robinson form in a band
+of size <span class="math inline">b</span> with <span class="math inline">1 &lt;= b &lt; n</span> around the diagonal (Earle
+and Hurley, 2015).</p>
+<p><span class="math display">L(D) = \sum_{|i-j|&lt;=b} (b+1-|i-j|)
+d_{ij}</span></p>
+<p>For <span class="math inline">b = 1</span> the measure reduces to the
+Hamiltonian path length. For <span class="math inline">b = n-1</span>
+the measure is equivalent to ARc (see
+<code><a href="../reference/register_DendSer.html">register_DendSer()</a></code>).</p>
+<p><strong>Properties</strong></p>
+<ul>
+<li>merit: FALSE</li>
+<li>optimized by: <a href="seriation_methods.html#qap_bar">QAP_BAR</a>,
+<a href="seriation_methods.html#dendser_bar">DendSer_BAR</a>
+</li>
+</ul>
+<p><strong>Additional parameters</strong></p>
+<table class="table">
+<thead><tr class="header">
+<th align="left"></th>
+<th align="left">default</th>
+<th align="left">help</th>
+</tr></thead>
+<tbody><tr class="odd">
+<td align="left">b</td>
+<td align="left">NULL</td>
+<td align="left">band size defaults to a band of 20% of n</td>
+</tr></tbody>
+</table>
+<hr>
+</div>
+<div class="section level4">
+<h4 id="path_length">Path_length<a class="anchor" aria-label="anchor" href="#path_length"></a>
+</h4>
+<p>Hamiltonian path length: Sum of distances by following the
+permutation (Caraux and Pinloche, 2005).</p>
+<p><strong>Details</strong></p>
+<p>The order of the objects in a dissimilarity matrix corresponds to a
+path through a graph where each node represents an object and is visited
+exactly once, i.e., a Hamilton path. The length of the path is defined
+as the sum of the edge weights, i.e., dissimilarities (Caraux and
+Pinloche, 2005).</p>
+<p><span class="math display">L(D) = \sum_{i=1}^{n-1}
+d_{i,i+1}</span></p>
+<p>The length of the Hamiltonian path is equal to the value of the
+minimal span loss function (as used by Chen 2002). Both notions are
+related to the <em>traveling salesperson problem (TSP).</em></p>
+<p>If <code>order</code> is not unique or there are non-finite distance
+values <code>NA</code> is returned.</p>
+<p><strong>Properties</strong></p>
+<ul>
+<li>merit: FALSE</li>
+<li>optimized by: <a href="seriation_methods.html#tsp">TSP</a>, <a href="seriation_methods.html#gw">GW</a>, <a href="seriation_methods.html#gw_single">GW_single</a>, <a href="seriation_methods.html#gw_average">GW_average</a>, <a href="seriation_methods.html#gw_complete">GW_complete</a>, <a href="seriation_methods.html#gw_ward">GW_ward</a>, <a href="seriation_methods.html#olo">OLO</a>, <a href="seriation_methods.html#olo_single">OLO_single</a>, <a href="seriation_methods.html#olo_average">OLO_average</a>, <a href="seriation_methods.html#olo_complete">OLO_complete</a>, <a href="seriation_methods.html#olo_ward">OLO_ward</a>, <a href="seriation_methods.html#dendser_pl">DendSer_PL</a>
+</li>
+</ul>
+<p><strong>Additional parameters</strong></p>
+<p>no parameters</p>
+<hr>
+</div>
+<div class="section level4">
+<h4 id="lazy_path_length">Lazy_path_length<a class="anchor" aria-label="anchor" href="#lazy_path_length"></a>
+</h4>
+<p>Lazy path length: A weighted version of the Hamiltonian path
+criterion where later distances are less important (Earl and Hurley,
+2015).</p>
+<p><strong>Details</strong></p>
+<p>A weighted version of the Hamiltonian path criterion. This loss
+function postpones larger distances to later in the order (i.e., a lazy
+traveling salesperson).</p>
+<p><span class="math display">L(D) = \sum_{i=1}^{n-1} (n-i)
+d_{i,i+1}</span></p>
+<p>Earle and Hurley (2015) proposed this criterion for reordering in
+visualizations to concentrate on closer objects first.</p>
+<p><strong>Properties</strong></p>
+<ul>
+<li>merit: FALSE</li>
+<li>optimized by: <a href="seriation_methods.html#dendser_lpl">DendSer_LPL</a>
+</li>
+</ul>
+<p><strong>Additional parameters</strong></p>
+<p>no parameters</p>
+<hr>
+</div>
+<div class="section level4">
+<h4 id="inertia">Inertia<a class="anchor" aria-label="anchor" href="#inertia"></a>
+</h4>
+<p>Inertia criterion: Measures the moment of the inertia of
+dissimilarity values around the diagonal of the distance matrix (Caraux
+and Pinloche, 2005).</p>
+<p><strong>Details</strong></p>
+<p>Measures the moment of the inertia of dissimilarity values around the
+diagonal as</p>
+<p><span class="math display">M(D) = \sum_{i=1}^n \sum_{j=1}^n
+d(i,j)|i-j|^2</span></p>
+<p><span class="math inline">|i-j|</span> is used as a measure for the
+distance to the diagonal and <span class="math inline">d(i,j)</span>
+gives the weight (Caraux and Pinloche, 2005). This criterion gives
+higher weight to values farther away from the diagonal. It increases
+with quality.</p>
+<p><strong>Properties</strong></p>
+<ul>
+<li>merit: TRUE</li>
+<li>optimized by: <a href="seriation_methods.html#qap_inertia">QAP_Inertia</a>
+</li>
+</ul>
+<p><strong>Additional parameters</strong></p>
+<p>no parameters</p>
+<hr>
+</div>
+<div class="section level4">
+<h4 id="least_squares">Least_squares<a class="anchor" aria-label="anchor" href="#least_squares"></a>
+</h4>
+<p>Least squares criterion: The sum of squared differences between
+distances and the rank differences (Caraux and Pinloche, 2005).</p>
+<p><strong>Details</strong></p>
+<p>The sum of squared differences between distances and the rank
+differences (Caraux and Pinloche, 2005): <span class="math display">L(D)
+= \sum_{i=1}^n \sum_{j=1}^n (d(i,j) - |i-j|)^2,</span> where <span class="math inline">d(i,j)</span> is an element of the dissimilarity
+matrix <span class="math inline">D</span> and <span class="math inline">|i-j|</span> is the rank difference between the
+objects.</p>
+<p>Note that if Euclidean distance is used to calculate <span class="math inline">D</span> from a data matrix <span class="math inline">X</span>, the order of the elements in <span class="math inline">X</span> by projecting them on the first principal
+component of <span class="math inline">X</span> minimizes this
+criterion. The least squares criterion is related to <em>unidimensional
+scaling.</em></p>
+<p><strong>Properties</strong></p>
+<ul>
+<li>merit: FALSE</li>
+<li>optimized by: N/A</li>
+</ul>
+<p><strong>Additional parameters</strong></p>
+<p>no parameters</p>
+<hr>
+</div>
+<div class="section level4">
+<h4 id="ls">LS<a class="anchor" aria-label="anchor" href="#ls"></a>
+</h4>
+<p>Linear Seriation Criterion: Weights the distances with the absolute
+rank differences (Hubert and Schultz, 1976).</p>
+<p><strong>Details</strong></p>
+<p>Weights the distances with the absolute rank differences (Hubert and
+Schultz, 1976).</p>
+<p><span class="math display">L(D) = \sum_{i,j=1}^n d(i,j)
+|i-j|</span></p>
+<p><strong>Properties</strong></p>
+<ul>
+<li>merit: TRUE</li>
+<li>optimized by: <a href="seriation_methods.html#arsa">ARSA</a>, <a href="seriation_methods.html#qap_ls">QAP_LS</a>
+</li>
+</ul>
+<p><strong>Additional parameters</strong></p>
+<p>no parameters</p>
+<hr>
+</div>
+<div class="section level4">
+<h4 id="sum">2SUM<a class="anchor" aria-label="anchor" href="#sum"></a>
+</h4>
+<p>2-Sum Criterion: The 2-Sum loss criterion multiplies the similarity
+between objects with the squared rank differences (Barnard, Pothen and
+Simon, 1993).</p>
+<p><strong>Details</strong></p>
+<p>The 2-Sum loss criterion multiplies the similarity between objects
+with the squared rank differences (Barnard, Pothen and Simon, 1993).</p>
+<p><span class="math display">L(D) = \sum_{i,j=1}^n 1/(1+d(i,j))
+(i-j)^2,</span></p>
+<p>where <span class="math inline">s(i,j) = 1/(1+d(i,j))</span>
+represents the similarity between objects <span class="math inline">i</span> and <span class="math inline">j</span>.</p>
+<p><strong>Properties</strong></p>
+<ul>
+<li>merit: FALSE</li>
+<li>optimized by: <a href="seriation_methods.html#qap_2sum">QAP_2SUM</a>, <a href="seriation_methods.html#spectral">Spectral</a>, <a href="seriation_methods.html#spectral_norm">Spectral_norm</a>
+</li>
+</ul>
+<p><strong>Additional parameters</strong></p>
+<p>no parameters</p>
+<hr>
+</div>
+<div class="section level4">
 <h4 id="rho">Rho<a class="anchor" aria-label="anchor" href="#rho"></a>
 </h4>
 <p>Absolute value of the Spearman rank correlation between original
 distances and rank differences of the order.</p>
+<p><strong>Details</strong></p>
+<p>The absolute value of the Spearman rank correlation between the
+original distances and the rank differences in the order. The absolute
+value is taken because a reverse order is equivalent.</p>
+<p><strong>Properties</strong></p>
 <ul>
 <li>merit: TRUE</li>
 <li>optimized by: N/A</li>
-<li>additional parameters: no parameters</li>
 </ul>
+<p><strong>Additional parameters</strong></p>
+<p>no parameters</p>
+<hr>
+</div>
+<div class="section level4">
+<h4 id="me">ME<a class="anchor" aria-label="anchor" href="#me"></a>
+</h4>
+<p>Measure of effectiveness applied to the reordered similarity matrix
+(McCormick, 1972).</p>
+<p><strong>Details</strong></p>
+<p>The Measure of effectiveness is defined on matrices and evaluates if
+entries with large values are placed close to each other. The
+dissimilarity matrix is converted into a similarity matrix using</p>
+<p><span class="math display">S = 1/(1+D).</span></p>
+<p><strong>Properties</strong></p>
+<ul>
+<li>merit: TRUE</li>
+<li>optimized by: <a href="seriation_methods.html#bea">BEA</a>, <a href="seriation_methods.html#bea_tsp">BEA_TSP</a>
+</li>
+</ul>
+<p><strong>Additional parameters</strong></p>
+<p>no parameters</p>
+<hr>
+</div>
+<div class="section level4">
+<h4 id="moore_stress">Moore_stress<a class="anchor" aria-label="anchor" href="#moore_stress"></a>
+</h4>
+<p>Stress criterion (Moore neighborhood) applied to the reordered
+similarity matrix (Niermann, 2005).</p>
+<p><strong>Details</strong></p>
+<p>Matrix measures are defined on general matrices. The dissimilarity
+matrix is converted into a similarity matrix using</p>
+<p><span class="math display">S = 1/(1+D).</span></p>
+<p><strong>Note:</strong> Similarities are not necessary, but the
+converion reduces the dominance if large distances (e.g., outliers) in
+the raw distances and therefore focuses more on local order.</p>
+<p><strong>Properties</strong></p>
+<ul>
+<li>merit: FALSE</li>
+<li>optimized by: N/A</li>
+</ul>
+<p><strong>Additional parameters</strong></p>
+<p>no parameters</p>
+<hr>
+</div>
+<div class="section level4">
+<h4 id="neumann_stress">Neumann_stress<a class="anchor" aria-label="anchor" href="#neumann_stress"></a>
+</h4>
+<p>Stress criterion (Neumann neighborhood) applied to the reordered
+similarity matrix (Niermann, 2005).</p>
+<p><strong>Details</strong></p>
+<p>Matrix measures are defined on general matrices. The dissimilarity
+matrix is converted into a similarity matrix using</p>
+<p><span class="math display">S = 1/(1+D).</span></p>
+<p><strong>Note:</strong> Similarities are not necessary, but the
+converion reduces the dominance if large distances (e.g., outliers) in
+the raw distances and therefore focuses more on local order.</p>
+<p><strong>Properties</strong></p>
+<ul>
+<li>merit: FALSE</li>
+<li>optimized by: N/A</li>
+</ul>
+<p><strong>Additional parameters</strong></p>
+<p>no parameters</p>
+<hr>
+</div>
+<div class="section level4">
+<h4 id="arc">ARc<a class="anchor" aria-label="anchor" href="#arc"></a>
+</h4>
+<p>Anti-Robinson form cost (Earle and Hurley, 2015).</p>
+<p><strong>Properties</strong></p>
+<ul>
+<li>merit: FALSE</li>
+<li>optimized by: <a href="seriation_methods.html#dendser_arc">DendSer_ARc</a>
+</li>
+<li>registered by: register_DendSer()</li>
+</ul>
+<p><strong>Additional parameters</strong></p>
+<p>no parameters</p>
 <hr>
 </div>
 <div class="section level4">
@@ -403,13 +558,14 @@ distances and rank differences of the order.</p>
 </h4>
 <p>Stress0 calculated for different transformation types from package
 smacof.</p>
+<p><strong>Properties</strong></p>
 <ul>
 <li>merit: FALSE</li>
 <li>optimized by: <a href="seriation_methods.html#mds_smacof">MDS_smacof</a>
 </li>
 <li>registered by: register_smacof()</li>
-<li>additional parameters:</li>
 </ul>
+<p><strong>Additional parameters</strong></p>
 <table class="table">
 <colgroup>
 <col width="4%">
@@ -442,32 +598,99 @@ the given order (see ? seriation::uniscale).</td>
 </table>
 <hr>
 </div>
+<div class="section level4">
+<h4 id="mds_stress">MDS_stress<a class="anchor" aria-label="anchor" href="#mds_stress"></a>
+</h4>
+<p>Normalized stress of a configuration given by a seriation order</p>
+<p><strong>Properties</strong></p>
+<ul>
+<li>merit: FALSE</li>
+<li>optimized by: <a href="seriation_methods.html#mds">MDS</a>, <a href="seriation_methods.html#isomds">isoMDS</a>, <a href="seriation_methods.html#sammon_mapping">Sammon_mapping</a>
+</li>
+</ul>
+<p><strong>Additional parameters</strong></p>
+<table class="table">
+<colgroup>
+<col width="4%">
+<col width="7%">
+<col width="88%">
+</colgroup>
+<thead><tr class="header">
+<th align="left"></th>
+<th align="left">default</th>
+<th align="left">help</th>
+</tr></thead>
+<tbody><tr class="odd">
+<td align="left">warn</td>
+<td align="left">FALSE</td>
+<td align="left">produce a warning if the 1D MDS fit does not preserve
+the given order (see ? seriation::uniscale).</td>
+</tr></tbody>
+</table>
+<hr>
+</div>
 </div>
 <div class="section level3">
 <h3 id="criteria-for-data-matrices-tables-and-data-frames">Criteria for data matrices, tables and data.frames<a class="anchor" aria-label="anchor" href="#criteria-for-data-matrices-tables-and-data-frames"></a>
 </h3>
+<p>The measures reward different patterns: <code>ME</code> and
+<code>Cor_R</code> are merit measures that reward large values being
+concentrated (anywhere for ME, along the diagonal for Cor_R). The stress
+measures (<code>Moore_stress</code> and <code>Neumann_stress</code>) are
+loss measures that reward neighboring values being similar, whatever
+their size.</p>
+<div class="section level4">
+<h4 id="me-1">ME<a class="anchor" aria-label="anchor" href="#me-1"></a>
+</h4>
+<p>Measure of effectiveness (McCormick, 1972).</p>
+<p><strong>Details</strong></p>
+<p>The measure of effectiveness (ME) for matrix <span class="math inline">X</span> (McCormick, 1972) is defined as</p>
+<p><span class="math display">M(X) = 1/2 \sum_{i=1}^{n} \sum_{j=1}^{m}
+x_{i,j}(x_{i,j-1}+x_{i,j+1}+x_{i-1,j}+x_{i+1,j})</span></p>
+<p>with, by convention</p>
+<p><span class="math display">x_{0,j}=x_{m+1,j}=x_{i,0}=x_{i,n+1}=0.</span></p>
+<p>ME is a merit measure, i.e. a higher ME indicates a better
+arrangement.</p>
+<p><strong>Note:</strong> ME rewards large values that are next to each
+other, anywhere in the matrix (not only on the diagonal). It does not
+reward small values being together.</p>
+<p>Maximizing ME is the objective of the bond energy algorithm (BEA). ME
+is not defined for matrices with negative values. <code>NA</code> is
+returned in this case.</p>
+<p><strong>Properties</strong></p>
+<ul>
+<li>merit: TRUE</li>
+<li>optimized by: <a href="seriation_methods.html#bea">BEA</a>, <a href="seriation_methods.html#bea_tsp">BEA_TSP</a>
+</li>
+</ul>
+<p><strong>Additional parameters</strong></p>
+<p>no parameters</p>
+<hr>
+</div>
 <div class="section level4">
 <h4 id="cor_r">Cor_R<a class="anchor" aria-label="anchor" href="#cor_r"></a>
 </h4>
 <p>Weighted correlation coefficient R: A measure of effectiveness
 normalized between -1 and 1 (Deutsch and Martin, 1971).</p>
+<p><strong>Details</strong></p>
+<p>Developed as the Measure of Effectiveness for the Moment Ordering
+Algorithm (Deutsch and Martin, 1971). R is a merit measure normalized so
+that its value always lies in <span class="math inline">[-1,1]</span>.
+For the special case of a square matrix <span class="math inline">R=1</span> corresponds to only the main diagonal
+being filled, <span class="math inline">R=0</span> to a random
+distribution of value throughout the array, and <span class="math inline">R=-1</span> to the opposite diagonal only being
+filled.</p>
+<p><strong>Note:</strong> Cor_R rewards large values that lie along the
+main diagonal. Since the values are used as weights, large entries away
+from the diagonal lower R. It is therefore more specific than ME, which
+rewards large values next to each other anywhere in the matrix.</p>
+<p><strong>Properties</strong></p>
 <ul>
 <li>merit: TRUE</li>
 <li>optimized by: N/A</li>
-<li>additional parameters: no parameters</li>
 </ul>
-<hr>
-</div>
-<div class="section level4">
-<h4 id="me-1">ME<a class="anchor" aria-label="anchor" href="#me-1"></a>
-</h4>
-<p>Measure of effectiveness (McCormick, 1972).</p>
-<ul>
-<li>merit: TRUE</li>
-<li>optimized by: <a href="seriation_methods.html#bea">BEA</a>, <a href="seriation_methods.html#bea_tsp">BEA_TSP</a>
-</li>
-<li>additional parameters: no parameters</li>
-</ul>
+<p><strong>Additional parameters</strong></p>
+<p>no parameters</p>
 <hr>
 </div>
 <div class="section level4">
@@ -475,11 +698,30 @@ normalized between -1 and 1 (Deutsch and Martin, 1971).</p>
 </h4>
 <p>Stress criterion (Moore neighborhood) applied to the reordered matrix
 (Niermann, 2005).</p>
+<p><strong>Details</strong></p>
+<p>Stress measures the conciseness of the presentation of a matrix/table
+and can be seen as a purity function which compares the values in a
+matrix/table with its neighbors. The stress measure used here is
+computed as the sum of squared distances of each matrix entry from its
+adjacent entries (Niermann, 2005).</p>
+<p><span class="math display">L(X) = \sum_{i=1}^n \sum_{j=1}^m
+\sigma_{ij}</span></p>
+<p>The Moore neighborhood (<code>"Moore_stress"</code>) comprises the
+eight adjacent entries. <span class="math display">\sigma_{ij} =
+\sum_{k=\max(1,i-1)}^{\min(n,i+1)} \sum_{l=\max(1,j-1)}^{\min(m,j+1)}
+(x_{ij} - x_{kl})^2</span></p>
+<p><strong>Note:</strong> <code>"Moore_stress"</code> rewards
+smoothness: entries should have values similar to their eight neighbors,
+whatever their size. A block of small values has as little stress as a
+block of large values. This differs from <code>"ME"</code> and
+<code>"Cor_R"</code>, which reward large values being concentrated.</p>
+<p><strong>Properties</strong></p>
 <ul>
 <li>merit: FALSE</li>
 <li>optimized by: N/A</li>
-<li>additional parameters: no parameters</li>
 </ul>
+<p><strong>Additional parameters</strong></p>
+<p>no parameters</p>
 <hr>
 </div>
 <div class="section level4">
@@ -487,11 +729,32 @@ normalized between -1 and 1 (Deutsch and Martin, 1971).</p>
 </h4>
 <p>Stress criterion (Neumann neighborhood) applied to the reordered
 matrix (Niermann, 2005).</p>
+<p><strong>Details</strong></p>
+<p>Stress measures the conciseness of the presentation of a matrix/table
+and can be seen as a purity function which compares the values in a
+matrix/table with its neighbors. The stress measure used here is
+computed as the sum of squared distances of each matrix entry from its
+adjacent entries (Niermann, 2005).</p>
+<p><span class="math display">L(X) = \sum_{i=1}^n \sum_{j=1}^m
+\sigma_{ij}</span></p>
+<p>The Neumann neighborhood comprises the four adjacent entries. <span class="math display">\sigma_{ij} = \sum_{k=\max(1,i-1)}^{\min(n,i+1)}
+(x_{ij} - x_{kj})^2 + \sum_{l=\max(1,j-1)}^{\min(m,j+1)} (x_{ij} -
+x_{il})^2</span></p>
+<p>Note that for the Neumann neighborhood (in comparison to the Moore
+Neighborhood) the contribution of row and column permutations to stress
+are independent and thus can be optimized independently.</p>
+<p><strong>Note:</strong> <code>"Neumann_stress"</code> rewards
+smoothness: entries should have values similar to their four neighbors,
+whatever their size. A block of small values has as little stress as a
+block of large values. This differs from <code>"ME"</code> and
+<code>"Cor_R"</code>, which reward large values being concentrated.</p>
+<p><strong>Properties</strong></p>
 <ul>
 <li>merit: FALSE</li>
 <li>optimized by: N/A</li>
-<li>additional parameters: no parameters</li>
 </ul>
+<p><strong>Additional parameters</strong></p>
+<p>no parameters</p>
 <hr>
 </div>
 </div>

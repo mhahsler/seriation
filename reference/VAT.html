@@ -24,17 +24,19 @@ Hathaway, 2002) and Improved Visual Analysis for Cluster Tendency Assessment
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Implemented Methods</h6></li>
+    <li><a class="dropdown-item" href="../articles/seriation_methods.html">Seriation Methods implemented in the R package seriation</a></li>
+    <li><a class="dropdown-item" href="../articles/seriation_criteria.html">Seriation Criteria implemented in the R package seriation</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>About Seriation Methods</h6></li>
+    <li><a class="dropdown-item" href="../articles/comparison.html">A Comparison of Seriation Methods</a></li>
+    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Seriation Patterns in Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
+    <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
     <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Seriation Patterns in Dissimilarity Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Seriation Methods</h6></li>
-    <li><a class="dropdown-item" href="../articles/seriation_methods.html">Seriation Methods implemented in the R package seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/seriation_criteria.html">Seriation Criteria implemented in the R package seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/comparison.html">A Comparison of Seriation Methods</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -66,6 +68,7 @@ Hathaway, 2002) and Improved Visual Analysis for Cluster Tendency Assessment
 <span>  lower_tri <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  sample <span class="op">=</span> <span class="fl">1000</span>,</span>
 <span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>,</span>
+<span>  main <span class="op">=</span> <span class="st">"VAT plot"</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -75,6 +78,7 @@ Hathaway, 2002) and Improved Visual Analysis for Cluster Tendency Assessment
 <span>  lower_tri <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  sample <span class="op">=</span> <span class="fl">1000</span>,</span>
 <span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>,</span>
+<span>  main <span class="op">=</span> <span class="st">"iVAT plot"</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -135,6 +139,11 @@ data needs to be numeric) or a function that takes the data
 Default is <code>"euclidean"</code>. See <code><a href="dissplot.html">dissplot()</a></code> for examples.</p></dd>
 
 
+<dt id="arg-main">main<a class="anchor" aria-label="anchor" href="#arg-main"></a></dt>
+<dd><p>title of the plot created by <code>VAT()</code> and <code>iVAT()</code>. The ggplot2
+versions have no <code>main</code> argument: add a title with <code><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">ggplot2::labs()</a></code>.</p></dd>
+
+
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>further arguments are passed on to <code><a href="pimage.html">pimage</a></code> for the
 regular plots and <code><a href="pimage.html">ggpimage</a></code> for the ggplot2 plots.</p></dd>
@@ -142,11 +151,17 @@ regular plots and <code><a href="pimage.html">ggpimage</a></code> for the ggplot
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>Nothing.</p>
+    <p>The plot functions return nothing. <code>path_dist()</code> returns a <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a>
+object with the minimax path distances.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>VAT sorts a dissimilarity matrix using a Prim’s minimum spanning tree (MST)
+
+<div class="section">
+<h3 id="vat">VAT<a class="anchor" aria-label="anchor" href="#vat"></a></h3>
+
+
+<p>VAT sorts a dissimilarity matrix using a Prim’s minimum spanning tree (MST)
 algorithm and reorders points (rows and columns) using the
 order in which data points are added to the tree.
 This order keeps closely clustered points together, since
@@ -157,19 +172,51 @@ forced to take a large jump across empty space to reach the next cluster.
 Therefore, VAT groups nearby points
 together and clusters appear as dark square blocks along the main diagonal
 when the reordered distance matrix is plotted.</p>
+<p>The order used by VAT is available as the seriation method <code>"MST"</code>
+(<code>seriate(d, method = "MST")</code>, see <code><a href="seriate.html">seriate()</a></code>). The method is named after the
+minimum spanning tree that creates the order, while <code>VAT()</code> is the plot
+that shows the reordered dissimilarity matrix.</p>
+<p>The MST order can also be visualized in 1D with <code><a href="profile_plot.html">profile_plot()</a></code>. The profile
+shows the weights of the MST edges in the order they are added by Prim's
+algorithm, so cluster borders appear as spikes. <code><a href="order_plot.html">order_plot()</a></code> shows the order
+as a path through a 2D projection of the data.</p>
+</div>
+
+<div class="section">
+<h3 id="ivat">iVAT<a class="anchor" aria-label="anchor" href="#ivat"></a></h3>
+
+
 <p>iVAT uses <code>path_dist()</code> to redefine the distance between two objects
-by the minimax (bottleneck) path distance defined as
-the minimum over all all maximum edge weight along all possible paths.
+by the minimax (bottleneck) path distance (Fischer et al, 2001; Havens and
+Bezdek, 2012). It is the minimum, over all possible paths between the
+two objects, of the maximum edge weight along the path.
 Two points in the same chain-like cluster get a small distance, because
 every hop along the chain is small. The same distance equals the largest
 edge on the path between them in the minimum spanning tree.</p>
-<p>This chains points in a cluster of any shape together and makes the
+<p>This transformation does not change the order of objects compared to VAT,
+it just makes the block structure more visible.
+The transformation chains points in a cluster of any shape together and makes the
 separation of clusters more pronounced. An issue is that overlapping clusters
 and noise points can be adversely affected by chaining.</p>
+<p><strong>Relationship to single-linkage clustering:</strong> The minimax path distance is
+the cophenetic distance of single-linkage hierarchical clustering. That is,
+the height at which two objects are first merged in the dendrogram created by
+<code>hclust(d, method = "single")</code> is their minimax path distance, so
+<code>path_dist(d)</code> is equal to <code>cophenetic(hclust(d, method = "single"))</code>, which
+is also available as <code><a href="copheneticVAT.html">cophenetic_dist()</a></code>.
+This follows from the fact that the single-linkage dendrogram can be
+obtained from the minimum spanning tree (Gower and Ross, 1969). The
+iVAT image is therefore the VAT-ordered single-linkage cophenetic
+distance matrix, and the clusters shown are single-linkage clusters.
+The minimax path distance is also known as the bottleneck distance
+(Hu, 1961) and is used in machine learning as the minimax distance
+(Kim and Choi, 2007).</p>
 <p>A related visualization of clustering tendency is available as
 <code><a href="dissplot.html">dissplot()</a></code>. The patterns in VAT images can be interpreted like those in
 dissimilarity plots (see the vignette
 <a href="https://michael.hahsler.net/seriation/articles/visual_patterns.html">Visual Patterns in Dissimilarity Plots</a>).</p>
+</div>
+
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
@@ -177,9 +224,27 @@ dissimilarity plots (see the vignette
 assessment of (cluster) tendency. <em>Proceedings of the 2002
 International Joint Conference on Neural Networks (IJCNN '02)</em>, Volume: 3,
 2225–2230.</p>
+<p>Fischer, B., T. Zöller, and J.M. Buhmann (2001): Path Based Pairwise Data
+Clustering with Application to Texture Segmentation. In: <em>Energy
+Minimization Methods in Computer Vision and Pattern Recognition (EMMCVPR
+2001), LNCS 2134,</em> 235–250.</p>
+<p>Fischer, B. and J.M. Buhmann (2003): Path-Based Clustering for Grouping of
+Smooth Curves and Texture Segmentation, <em>IEEE Transactions on Pattern
+Analysis and Machine Intelligence,</em> <b>25</b>(4), 513–518.
+<a href="https://doi.org/10.1109/TPAMI.2003.1190577" class="external-link">doi:10.1109/TPAMI.2003.1190577</a></p>
+<p>Gower, J.C. and G.J.S. Ross (1969): Minimum Spanning Trees and Single
+Linkage Cluster Analysis, <em>Journal of the Royal Statistical Society,
+Series C (Applied Statistics),</em> <b>18</b>(1), 54–64.
+<a href="https://doi.org/10.2307/2346439" class="external-link">doi:10.2307/2346439</a></p>
 <p>Havens, T.C. and Bezdek, J.C. (2012): An Efficient Formulation of the
 Improved Visual Assessment of Cluster Tendency (iVAT) Algorithm, <em>IEEE
 Transactions on Knowledge and Data Engineering,</em> <b>24</b>(5), 813–822.</p>
+<p>Hu, T.C. (1961): The Maximum Capacity Route Problem, <em>Operations
+Research,</em> <b>9</b>(6), 898–900. <a href="https://doi.org/10.1287/opre.9.6.898" class="external-link">doi:10.1287/opre.9.6.898</a></p>
+<p>Kim, K.-H. and S. Choi (2007): Neighbor Search with Global Geometry: A
+Minimax Message Passing Algorithm, <em>Proceedings of the 24th
+International Conference on Machine Learning (ICML 2007),</em> 401–408.
+<a href="https://doi.org/10.1145/1273496.1273547" class="external-link">doi:10.1145/1273496.1273547</a></p>
 <p>Wang L., U.T.V. Nguyen, J.C. Bezdek, C.A. Leckie and K. Ramamohanarao
 (2010): iVAT and aVAT: Enhanced Visual Analysis for Cluster Tendency
 Assessment, <em>Proceedings of the PAKDD 2010, Part I, LNAI 6118,</em> 16–27.</p>
@@ -188,10 +253,13 @@ Assessment, <em>Proceedings of the PAKDD 2010, Part I, LNAI 6118,</em> 16–27.<
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other plots:
 <code><a href="bertinplot.html">bertinplot()</a></code>,
+<code><a href="copheneticVAT.html">copheneticVAT()</a></code>,
 <code><a href="dissplot.html">dissplot()</a></code>,
 <code><a href="hmap.html">hmap()</a></code>,
+<code><a href="order_plot.html">order_plot()</a></code>,
 <code><a href="palette.html">palette</a></code>,
-<code><a href="pimage.html">pimage()</a></code></p></div>
+<code><a href="pimage.html">pimage()</a></code>,
+<code><a href="profile_plot.html">profile_plot()</a></code></p></div>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
@@ -200,51 +268,56 @@ Assessment, <em>Proceedings of the PAKDD 2010, Part I, LNAI 6118,</em> 16–27.<
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co">## lines data set from Havens and Bezdek (2011)</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">## lines data set from Havens and Bezdek (2011)</span></span></span>
 <span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="create_lines_data.html">create_lines_data</a></span><span class="op">(</span><span class="fl">250</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, xlim<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">5</span>,<span class="fl">5</span><span class="op">)</span>, ylim<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">3</span>,<span class="fl">3</span><span class="op">)</span>, cex<span class="op">=</span><span class="fl">.2</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="VAT-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## create regular VAT</span></span></span>
-<span class="r-in"><span><span class="fu">VAT</span><span class="op">(</span><span class="va">d</span>, main <span class="op">=</span> <span class="st">"VAT for Lines"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">VAT</span><span class="op">(</span><span class="va">x</span>, main <span class="op">=</span> <span class="st">"VAT for Lines"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="VAT-2.png" alt="" width="700" height="433"></span>
-<span class="r-in"><span><span class="co">## same as: pimage(d, seriate(d, "VAT"))</span></span></span>
+<span class="r-in"><span><span class="co"># same plot</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="pimage.html">pimage</a></span><span class="op">(</span><span class="va">d</span>, <span class="fu"><a href="seriate.html">seriate</a></span><span class="op">(</span><span class="va">d</span>, <span class="st">"MST"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="VAT-3.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## ggplot2 version</span></span></span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">require</a></span><span class="op">(</span><span class="st"><a href="https://ggplot2.tidyverse.org" class="external-link">"ggplot2"</a></span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
 <span class="r-in"><span>  <span class="fu">ggVAT</span><span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"VAT"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Loading required package: ggplot2</span>
-<span class="r-plt img"><img src="VAT-3.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="VAT-4.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## create iVAT which shows visually the three lines</span></span></span>
-<span class="r-in"><span><span class="fu">iVAT</span><span class="op">(</span><span class="va">d</span>, main <span class="op">=</span> <span class="st">"iVAT for Lines"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="VAT-4.png" alt="" width="700" height="433"></span>
-<span class="r-in"><span><span class="co">## same as:</span></span></span>
-<span class="r-in"><span><span class="co">## d_path &lt;- path_dist(d)</span></span></span>
-<span class="r-in"><span><span class="co">## pimage(d_path, seriate(d_path, "VAT for Lines"))</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co">## ggplot2 version</span></span></span>
-<span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">require</a></span><span class="op">(</span><span class="st"><a href="https://ggplot2.tidyverse.org" class="external-link">"ggplot2"</a></span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
-<span class="r-in"><span>  <span class="fu">ggiVAT</span><span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"iVAT for Lines"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">}</span></span></span>
+<span class="r-in"><span><span class="fu">iVAT</span><span class="op">(</span><span class="va">x</span>, main <span class="op">=</span> <span class="st">"iVAT for Lines"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="VAT-5.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">## same plot is created by</span></span></span>
+<span class="r-in"><span><span class="fu">VAT</span><span class="op">(</span><span class="va">x</span>, dist_measure <span class="op">=</span> <span class="va">path_dist</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="VAT-6.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span><span class="fu"><a href="pimage.html">pimage</a></span><span class="op">(</span><span class="fu">path_dist</span><span class="op">(</span><span class="va">x</span><span class="op">)</span>, order <span class="op">=</span> <span class="st">"MST"</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="VAT-7.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">## cophenetic distance for single linkage is equivalent to path_dist</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="pimage.html">pimage</a></span><span class="op">(</span><span class="fu"><a href="copheneticVAT.html">cophenetic_dist</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>, order <span class="op">=</span> <span class="st">"MST"</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="VAT-8.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## large data sets can be used directly. Larger data sets are sampled.</span></span></span>
 <span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="create_lines_data.html">create_lines_data</a></span><span class="op">(</span><span class="fl">10000</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">VAT</span><span class="op">(</span><span class="va">x</span>, main <span class="op">=</span> <span class="st">"VAT for Lines (data)"</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Using a random sample of 1000 of 10000 objects. Use 'sample = NULL' to plot all objects.</span>
-<span class="r-plt img"><img src="VAT-6.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="VAT-9.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## dissplot is another visualization of clustering tendency that uses a </span></span></span>
-<span class="r-in"><span><span class="co">## different ordering strategy</span></span></span>
+<span class="r-in"><span><span class="co">## different ordering strategy which may show the structure better</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Using a random sample of 1000 of 10000 objects. Use 'sample = NULL' to plot all objects.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Registered S3 method overwritten by 'gclus':</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span>   method         from     </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span>   reorder.hclust seriation</span>
-<span class="r-plt img"><img src="VAT-7.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="VAT-10.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

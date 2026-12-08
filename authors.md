@@ -28,14 +28,16 @@ Source:
 [`inst/CITATION`](https://github.com/mhahsler/seriation/blob/master/inst/CITATION)
 
 Hahsler M, Buchta C, Hornik K (????). *seriation: Infrastructure for
-Ordering Objects Using Seriation*. R package version 1.6.1,
-<https://github.com/mhahsler/seriation>.
+Ordering Objects Using Seriation*.
+[doi:10.32614/CRAN.package.seriation](https://doi.org/10.32614/CRAN.package.seriation).
+R package version 1.6.1, <https://CRAN.R-project.org/package=seriation>.
 
     @Manual{,
       title = {seriation: Infrastructure for Ordering Objects Using Seriation},
       author = {Michael Hahsler and Christian Buchta and Kurt Hornik},
       note = {R package version 1.6.1},
-      url = {https://github.com/mhahsler/seriation},
+      url = {https://CRAN.R-project.org/package=seriation},
+      doi = {10.32614/CRAN.package.seriation},
     }
 
 Hahsler M, Hornik K, Buchta C (2008). “Getting things in order: An

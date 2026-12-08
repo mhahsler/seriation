@@ -4,13 +4,27 @@
 
 ### Changes
 
-- New vignette “Visual Patterns in Dissimilarity Plots” with examples
-  that show how compact clusters, chains, nested clusters, related
-  groups, outliers, and structureless data appear in a dissimilarity
-  plot. It is linked from the help pages of
-  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
-  and [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
-  and the package overview.
+- [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
+  now invisibly returns the order (a `ser_permutation`) used to arrange
+  the image.
+- [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)
+  for matrices now accepts the name of a distance seriation method
+  (e.g., “OLO”) and automatically uses the “Heatmap” method with it for
+  rows and columns.
+- New functions
+  [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
+  [`ggcopheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md)
+  and
+  [`cophenetic_dist()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md).
+- New function
+  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+  and
+  [`ggprofile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+  shows a 1D profile of a seriation order.
+- New function
+  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+  shows the seriation order on projected data.
+- New vignette “Visual Patterns in Dissimilarity Plots”
 - [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
   and
   [`ggdissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md):
@@ -28,15 +42,16 @@
 - [`path_dist()`](https://michael.hahsler.net/seriation/reference/VAT.md)
   also gained `dist_measure` to accept data matrices and data.frames
   instead of distances.
-- VAT seriation now uses an O(N^2) implementation of Prim’s algorithm in
-  C.
+- VAT seriation is now called “MST”seriation and uses a faster O(N^2)
+  implementation of Prim’s algorithm in C.
 - SPIN_NH and SPIN_STS are faster.
 - [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
   [`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md)
   and
   [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
-  are much faster for large matrices (color mapping no longer converts
-  the data to character first).
+  use now faster color mapping.
+- seriation and criterion man page and vignettes are now build from the
+  registry.
 
 ### Bug Fixes
 
@@ -45,6 +60,18 @@
   labels (`axes = "y"`), so long labels are no longer cut off.
 - stress.c: Use `R_xlen_t` to prevent integer overflows in large
   distance matrices.
+- The seriation method `"VAT"` was renamed to `"MST"` since it creates
+  the order in which Prim’s algorithm adds the objects to a minimum
+  spanning tree. The plot functions
+  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`ggVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  and
+  [`ggiVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
+  keep their names. The old method name still works, but gives a
+  deprecation warning.
+- [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
+  now leaves enough space right of the color key for the key label.
 
 ## seriation 1.6.0 (10/06/2026)
 

@@ -134,6 +134,8 @@ using a heuristic approach.
 ### Other Methods
 
 - **Identity** permutation
+- **MST** - Order in which Prim’s algorithm adds the objects to a
+  minimum spanning tree (the order used by VAT)
 - **OPTICS** - Order of ordering points to identify the clustering
   structure
 - **R2E** - Rank-two ellipse seriation
@@ -141,7 +143,6 @@ using a heuristic approach.
 - **Reverse** order
 - **SPIN** - Sorting points into neighborhoods (neighborhood algorithm,
   side-to-side algorithm)
-- **VAT** - Order of the visual assessment of clustering tendency
 
 A detailed comparison of the most popular methods is available in the
 paper [An experimental comparison of seriation methods for one-mode

@@ -148,9 +148,12 @@ For seriation-based heat maps further arguments include:
 Other plots:
 [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
 [`bertinplot()`](https://michael.hahsler.net/seriation/reference/bertinplot.md),
+[`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
+[`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
 [`palette`](https://michael.hahsler.net/seriation/reference/palette.md),
-[`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
+[`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
+[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
 
 ## Author
 
@@ -167,8 +170,6 @@ data("Wood")
 hmap(Wood, main = "Wood (opt. leaf ordering)")
 
 hmap(Wood, plot_margins = "distances", main = "Wood (opt. leaf ordering)")
-
-hmap(Wood, plot_margins = "none", main = "Wood (opt. leaf ordering)")
 
 
 # Heatmap with correlation-based distance, green-red color (greenred is
@@ -215,9 +216,6 @@ if (require("ggplot2")) {
 
   gghmap(Wood) + labs(title = "Wood", subtitle = "Optimal leaf ordering")
 
-  gghmap(Wood, flip_axes = TRUE, prop = TRUE) +
-    labs(title = "Wood", subtitle = "Optimal leaf ordering")
-
   dist_cor <- function(x) as.dist(sqrt(1 - cor(t(x))))
   gghmap(Wood, distfun = dist_cor) +
     labs(title = "Wood", subtitle = "Reordered by correlation between observations") +
@@ -225,16 +223,6 @@ if (require("ggplot2")) {
 
   gghmap(d, prop = TRUE) +
     labs(title = "Wood", subtitle = "Euclidean distances, reordered")
-
-  # Note: the ggplot2-based version currently cannot show distance matrices
-  #      in the same plot.
-
-  # Manually seriate and plot as pimage.
-  o <- seriate(Wood, method = "heatmap", control = list(dist_fun = dist,
-    seriation_method = "OLO_ward"))
-  o
-
-  ggpimage(Wood, o)
 }
 #> Scale for fill is already present.
 #> Adding another scale for fill, which will replace the existing scale.

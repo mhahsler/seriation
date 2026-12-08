@@ -66,9 +66,12 @@ The two diverging palettes are: `bluered()` and `greenred()`.
 Other plots:
 [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
 [`bertinplot()`](https://michael.hahsler.net/seriation/reference/bertinplot.md),
+[`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
 [`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md),
-[`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
+[`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
+[`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
+[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
 
 ## Author
 

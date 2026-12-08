@@ -4,7 +4,8 @@ Visualizes a dissimilarity matrix using seriation and matrix shading
 using the method developed by Hahsler and Hornik (2011). Entries with
 lower dissimilarities (higher similarity) are plotted darker.
 Dissimilarity plots can be used to uncover hidden structure in the data
-and visualize cluster quality.
+and visually judge clustering tendency of data as well as cluster
+quality.
 
 ## Usage
 
@@ -228,10 +229,6 @@ tendency and the quality of a clustering.
 
 ### Interpretation of visual patterns
 
-The vignette [Visual Patterns in Dissimilarity
-Plots](https://michael.hahsler.net/seriation/articles/visual_patterns.html)
-shows an example of each pattern described below.
-
 A reordered dissimilarity matrix makes the structure of the data visible
 as patterns of dark and light regions. Compact clusters are dark squares
 or blocks along the diagonal. Each block is a group of objects that are
@@ -256,9 +253,13 @@ relative cluster sizes. Some patterns are less clear-cut:
 - Isolated outliers: Single light rows and columns that cut across the
   matrix mark objects far from everything else.
 
-- Uniform gray: If no pattern emerges, the data may have no cluster
-  structure, or the chosen dissimilarity measure or ordering method may
-  not suit it.
+- Checkerboard pattern: If no pattern emerges, the data may have no
+  cluster structure, or the chosen dissimilarity measure or ordering
+  method may not suit it.
+
+The vignette [Visual Patterns in Dissimilarity
+Plots](https://michael.hahsler.net/seriation/articles/visual_patterns.html)
+shows examples of these patterns.
 
 ### Assessing clustering tendency
 
@@ -334,6 +335,12 @@ primitive plotting functions.
 
 A `ggplot` version is available as `ggdissplot()`.
 
+A 1D view of the seriation order is available with
+[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md),
+and
+[`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+shows the order as a path through a 2D projection of the data.
+
 ## References
 
 Hahsler, M. and Hornik, K. (2011): Dissimilarity plots: A visual
@@ -360,9 +367,12 @@ Computing,* **15**(2), 208–230.
 Other plots:
 [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
 [`bertinplot()`](https://michael.hahsler.net/seriation/reference/bertinplot.md),
+[`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
 [`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md),
+[`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
 [`palette`](https://michael.hahsler.net/seriation/reference/palette.md),
-[`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
+[`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
+[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
 
 ## Author
 
@@ -371,44 +381,46 @@ Michael Hahsler
 ## Examples
 
 ``` r
-data("iris")
 set.seed(1234)
+data("iris")
 
 # shuffle rows
 x_iris <- iris[sample(seq(nrow(iris))), -5]
 d <- dist(x_iris)
 
 # Plot original matrix
-dissplot(d, method = NA, main = "Original Distance Matrix")
+dissplot(x_iris, method = "Identity", main = "Original Distance Matrix")
 
 
 # Plot reordered matrix to assess clustering tendency
+dissplot(x_iris)
+
+
+# Plot froma distance matrix
 dissplot(d)
 
 
-# A data set can be used directly. Distances are calculated internally.
-dissplot(x_iris, main = "Data (Euclidean distance)")
-
-
-# Use a function to calculate other dissimilarities (here: correlation distance)
-dissplot(x_iris, dist_measure = function(x) as.dist(1 - cor(t(x))),
+# Use a function to calculate other dissimilarities
+# Correlation distance
+dissplot(x_iris, 
+  dist_measure = function(x) as.dist(1 - cor(t(x))),
   main = "Data (correlation distance)")
 
+  
+# Cophenetic distance: the height at which two objects are first merged 
+# in the dendrogram. This is equivalent to VAT's path_dist() and makes
+# clusters more visible.
+dissplot(x_iris, 
+  dist_measure = cophenetic_dist,
+  main = "Data (cophenetic distance)")
 
-# Large datasets are sampled down (by default to 1000 objects)
-x_lines <- create_lines_data(10000)
-dissplot(x_lines)
-#> Using a random sample of 1000 of 10000 objects. Use 'sample = NULL' to plot all objects.
 
-
-# Assess the a k-means clustering and 3 clusters
+# Assess the a k-means clustering and 3 clusters (which does not work well!)
 l <- kmeans(x_iris, centers = 3)$cluster
 dissplot(x_iris, labels = l, main = "k-means")
 
 
 # Add silhouette width
-dissplot(x_iris, labels = l, options = list(silhouette = TRUE))
-
 dissplot(x_iris, labels = l, 
   method = list(inter_cluster = "QAP_LS", intra_cluster = "silhouette"), 
   options = list(silhouette = TRUE))
@@ -487,32 +499,24 @@ if (require("ggplot2")) {
 
 library("ggplot2")
 
-# Plot original matrix
-ggdissplot(d, method = NA)
-
 # Assess the clustering tendency
-ggdissplot(d) +
+ggdissplot(x_iris) +
   labs(title = "Dissimilarity Plot")
 
 # Assess cluster quality of k-means clustering and 3 clusters
 l <- kmeans(x_iris, centers = 3)$cluster
-
-ggdissplot(d, labels = l) +
-  labs(title = "Clustering Quality (K-means)")
-
-# show only lower triangle
-ggdissplot(d, labels = l, lower_tri = TRUE, upper_tri = FALSE) +
-  labs(title = "Clustering Quality (K-means)")
-
-# No lines or cluster labels and add a label for the color key (fill)
-ggdissplot(d, labels = l, cluster_lines = FALSE, cluster_labels = FALSE) +
+ggdissplot(x_iris, labels = l) +
   labs(title = "Clustering Quality (K-means)", fill = "Distances\n(Euclidean)")
 
+# show only lower triangle
+ggdissplot(x_iris, labels = l, lower_tri = TRUE, upper_tri = FALSE) +
+  labs(title = "Clustering Quality (K-means)")
+
 # Diverging color palette with manual set midpoint and different seriation methods
-ggdissplot(d, l, method = list(inter_cluster = "Spectral", 
-                               intra_cluster = "MDS")) +
+ggdissplot(x_iris, l, method = list(inter_cluster = "ARSA", 
+                               intra_cluster = "Spectral")) +
   labs(title = "Clustering Quality (K-means)", subtitle = "biased color scale") +
-  scale_fill_gradient2(midpoint = median(d))
+  scale_fill_gradient2(midpoint = 2)
 
 # Use manipulate scale using package scales
 library("scales")
@@ -525,8 +529,7 @@ cubic_dist_trans <- trans_new(
   inverse = function(x) x^3
 )
 
-ggdissplot(d, l, method = list(inter_cluster = "Spectral", 
-                               intra_cluster = "MDS")) +
+ggdissplot(x_iris, l) +
   labs(title = "Clustering Quality (K-means)", subtitle = "cubic + biased color scale") +
   scale_fill_gradient(low = "black", high = "white",
     limits = c(0,2), na.value = "white",
@@ -540,8 +543,7 @@ logis_2_.5_dist_trans <- trans_new(
   inverse = function(x) qlogis(x, location = 2, scale = .5, log.p = FALSE),
 )
 
-ggdissplot(d, l, method = list(inter_cluster = "Spectral", 
-                               intra_cluster = "MDS")) +
+ggdissplot(x_iris, l) +
   labs(title = "Clustering Quality (K-means)", subtitle = "logistic color scale") +
   scale_fill_gradient(low = "black", high = "white",
     transform = logis_2_.5_dist_trans,

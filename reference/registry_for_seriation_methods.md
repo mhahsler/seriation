@@ -20,6 +20,7 @@ set_seriation_method(
   control = list(),
   randomized = FALSE,
   optimizes = NA_character_,
+  details = NA_character_,
   verbose = FALSE,
   ...
 )
@@ -67,6 +68,13 @@ print(x, ...)
 
   what criterion does the algorithm try to optimize (see:
   [`list_criterion_methods()`](https://michael.hahsler.net/seriation/reference/registry_for_criterion_methods.md)).
+
+- details:
+
+  a longer description of the method in Markdown (for example, how it
+  works, important control parameters and references). It is used in the
+  vignette listing all methods. Methods in a family can share the same
+  text.
 
 - verbose:
 
@@ -153,12 +161,12 @@ list_seriation_methods()
 #>  [5] "GSA"            "GW"             "GW_average"     "GW_complete"   
 #>  [9] "GW_single"      "GW_ward"        "HC"             "HC_average"    
 #> [13] "HC_complete"    "HC_single"      "HC_ward"        "Identity"      
-#> [17] "MDS"            "MDS_angle"      "OLO"            "OLO_average"   
-#> [21] "OLO_complete"   "OLO_single"     "OLO_ward"       "QAP_2SUM"      
-#> [25] "QAP_BAR"        "QAP_Inertia"    "QAP_LS"         "R2E"           
-#> [29] "Random"         "Reverse"        "SGD"            "SGLS"          
-#> [33] "SPIN_NH"        "SPIN_STS"       "Sammon_mapping" "Spectral"      
-#> [37] "Spectral_norm"  "TSP"            "VAT"            "isoMDS"        
+#> [17] "MDS"            "MDS_angle"      "MST"            "OLO"           
+#> [21] "OLO_average"    "OLO_complete"   "OLO_single"     "OLO_ward"      
+#> [25] "QAP_2SUM"       "QAP_BAR"        "QAP_Inertia"    "QAP_LS"        
+#> [29] "R2E"            "Random"         "Reverse"        "SGD"           
+#> [33] "SGLS"           "SPIN_NH"        "SPIN_STS"       "Sammon_mapping"
+#> [37] "Spectral"       "Spectral_norm"  "TSP"            "isoMDS"        
 #> 
 #> $matrix
 #>  [1] "AOE"              "BEA"              "BEA_TSP"          "BK_unconstrained"

@@ -2,14 +2,21 @@
 
 ## Introduction
 
-A dissimilarity plot shows the reordered dissimilarity matrix of a data
-set as an image. Small dissimilarities are dark and large
-dissimilarities are light. Seriation places similar objects next to each
-other, so the structure of the data appears as patterns of dark and
-light regions. This vignette compares different typical patterns seen
-when reordering dissimilarity matrices and relates them to the original
-data. This is useful to **interpret seriation results** and also to
-**assess the clustering tendency** of a dataset.
+A dissimilarity plot
+([`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md))
+shows the reordered dissimilarity matrix of a data set as an image.
+Small dissimilarities are dark and large dissimilarities are light.
+Seriation places similar objects next to each other, so the structure of
+the data appears as patterns of dark and light regions. This vignette
+compares different typical patterns seen when reordering dissimilarity
+matrices and relates them to the original data. This is useful to
+**interpret seriation results** and also to **assess the clustering
+tendency** of a dataset. To see the patterns better, we also show
+[`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+and
+[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md).
+
+## Data creation
 
 ``` r
 
@@ -83,13 +90,30 @@ dissplot(x)
     ##   method         from     
     ##   reorder.hclust seriation
 
-![](visual_patterns_files/figure-html/block-1.png)![](visual_patterns_files/figure-html/block-2.png)
+``` r
 
-The plot shows two dark squares along the diagonal, one for each
+order_plot(x)
+profile_plot(x)
+```
+
+![](visual_patterns_files/figure-html/block-1.png)![](visual_patterns_files/figure-html/block-2.png)![](visual_patterns_files/figure-html/block-3.png)![](visual_patterns_files/figure-html/block-4.png)
+
+The dissplot shows two dark squares along the diagonal, one for each
 cluster. The squares are uniform and have sharp edges, which means all
 objects in a cluster are similar to each other. The region outside the
 squares is light because the two clusters are far apart. The size of
 each square is proportional to the number of objects in the cluster.
+
+Below are the order plot which shows the order as a line connecting the
+points. We see that the order visits the clusters one after the other
+with a large jump between the clusters.
+
+The profile plot shows for each object the distance to the nearest
+object that comes earlier in the order. Objects inside a compact cluster
+have small values. When the order jumps to a new cluster or to an
+outlier, the value is large and shows as a spike. The spike followed by
+the first valley shows the jump the start the second cluster, which
+corresponds to the corner of a diagonal block.
 
 ## Diagonal band: an elongated cluster that forms a chain
 
@@ -108,9 +132,11 @@ x <- shuffle(rbind(chain, gauss(75, c(6, 7), .4)))
 
 plot(x, pch = 19, col = rgb(0, 0, 0, .5), asp = 1)
 dissplot(x)
+order_plot(x)
+profile_plot(x)
 ```
 
-![](visual_patterns_files/figure-html/band-1.png)![](visual_patterns_files/figure-html/band-2.png)
+![](visual_patterns_files/figure-html/band-1.png)![](visual_patterns_files/figure-html/band-2.png)![](visual_patterns_files/figure-html/band-3.png)![](visual_patterns_files/figure-html/band-4.png)
 
 The compact cluster is again a dark block. The elongated cluster is a
 band around the diagonal that fades to light toward the corners of its
@@ -134,9 +160,11 @@ x <- shuffle(rbind(
 
 plot(x, pch = 19, col = rgb(0, 0, 0, .5), asp = 1)
 dissplot(x)
+order_plot(x)
+profile_plot(x)
 ```
 
-![](visual_patterns_files/figure-html/nested-1.png)![](visual_patterns_files/figure-html/nested-2.png)
+![](visual_patterns_files/figure-html/nested-1.png)![](visual_patterns_files/figure-html/nested-2.png)![](visual_patterns_files/figure-html/nested-3.png)![](visual_patterns_files/figure-html/nested-4.png)
 
 The plot has two large dark blocks on the diagonal. Each of them
 contains two smaller and slightly darker blocks. The darker color shows
@@ -161,9 +189,11 @@ x <- shuffle(ring(300, c(0, 0), 3, .15))
 
 plot(x, pch = 19, col = rgb(0, 0, 0, .5), asp = 1)
 dissplot(x)
+order_plot(x)
+profile_plot(x)
 ```
 
-![](visual_patterns_files/figure-html/offdiag-1.png)![](visual_patterns_files/figure-html/offdiag-2.png)
+![](visual_patterns_files/figure-html/offdiag-1.png)![](visual_patterns_files/figure-html/offdiag-2.png)![](visual_patterns_files/figure-html/offdiag-3.png)![](visual_patterns_files/figure-html/offdiag-4.png)
 
 The ring appears as a band around the diagonal, as in the previous
 example. In the lower-left and upper-right corners, the dissimilarity
@@ -190,9 +220,11 @@ plot(x, pch = 19, col = rgb(0, 0, 0, .5), asp = 1)
 dissplot(x)
 dissplot(x, options = list(threshold = 10))
 dissplot(x, options = list(zlim = c(0,10)))
+order_plot(x)
+profile_plot(x)
 ```
 
-![](visual_patterns_files/figure-html/outliers-1.png)![](visual_patterns_files/figure-html/outliers-2.png)![](visual_patterns_files/figure-html/outliers-3.png)![](visual_patterns_files/figure-html/outliers-4.png)
+![](visual_patterns_files/figure-html/outliers-1.png)![](visual_patterns_files/figure-html/outliers-2.png)![](visual_patterns_files/figure-html/outliers-3.png)![](visual_patterns_files/figure-html/outliers-4.png)![](visual_patterns_files/figure-html/outliers-5.png)![](visual_patterns_files/figure-html/outliers-6.png)
 
 The first dissimilarity plot uses the default color scale. The two
 clusters are visible as dark blocks, but the outliers are hard to see.
@@ -228,9 +260,11 @@ x <- noise(300, c(0, 0), c(10, 10))
 
 plot(x, pch = 19, col = rgb(0, 0, 0, .5), asp = 1)
 dissplot(x)
+order_plot(x)
+profile_plot(x)
 ```
 
-![](visual_patterns_files/figure-html/uniform-1.png)![](visual_patterns_files/figure-html/uniform-2.png)
+![](visual_patterns_files/figure-html/uniform-1.png)![](visual_patterns_files/figure-html/uniform-2.png)![](visual_patterns_files/figure-html/uniform-3.png)![](visual_patterns_files/figure-html/uniform-4.png)
 
 The plot has no clear blocks or bands. It shows an irregular
 checkerboard of small light and dark patches, and it is darkest along

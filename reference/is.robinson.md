@@ -117,12 +117,12 @@ pimage(m4)
 
 criterion(m4, method = "AR")
 #> AR_events 
-#>       308 
+#>       378 
 
 m5 <- as.dist(random.robinson(50, pre = FALSE, noise = .5))
 pimage(m5)
 
 criterion(m5, method = "AR")
 #> AR_events 
-#>      4790 
+#>      3763 
 ```

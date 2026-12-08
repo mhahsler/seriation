@@ -40,17 +40,19 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Implemented Methods</h6></li>
+    <li><a class="dropdown-item" href="../articles/seriation_methods.html">Seriation Methods implemented in the R package seriation</a></li>
+    <li><a class="dropdown-item" href="../articles/seriation_criteria.html">Seriation Criteria implemented in the R package seriation</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>About Seriation Methods</h6></li>
+    <li><a class="dropdown-item" href="../articles/comparison.html">A Comparison of Seriation Methods</a></li>
+    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Seriation Patterns in Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
+    <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
     <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Seriation Patterns in Dissimilarity Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Seriation Methods</h6></li>
-    <li><a class="dropdown-item" href="../articles/seriation_methods.html">Seriation Methods implemented in the R package seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/seriation_criteria.html">Seriation Criteria implemented in the R package seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/comparison.html">A Comparison of Seriation Methods</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -86,15 +88,20 @@ Hahsler</h4>
 <div class="section level2">
 <h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
-<p>A dissimilarity plot shows the reordered dissimilarity matrix of a
-data set as an image. Small dissimilarities are dark and large
-dissimilarities are light. Seriation places similar objects next to each
-other, so the structure of the data appears as patterns of dark and
-light regions. This vignette compares different typical patterns seen
-when reordering dissimilarity matrices and relates them to the original
-data. This is useful to <strong>interpret seriation results</strong> and
-also to <strong>assess the clustering tendency</strong> of a
-dataset.</p>
+<p>A dissimilarity plot (<code><a href="../reference/dissplot.html">dissplot()</a></code>) shows the reordered
+dissimilarity matrix of a data set as an image. Small dissimilarities
+are dark and large dissimilarities are light. Seriation places similar
+objects next to each other, so the structure of the data appears as
+patterns of dark and light regions. This vignette compares different
+typical patterns seen when reordering dissimilarity matrices and relates
+them to the original data. This is useful to <strong>interpret seriation
+results</strong> and also to <strong>assess the clustering
+tendency</strong> of a dataset. To see the patterns better, we also show
+<code><a href="../reference/order_plot.html">order_plot()</a></code> and <code><a href="../reference/profile_plot.html">profile_plot()</a></code>.</p>
+</div>
+<div class="section level2">
+<h2 id="data-creation">Data creation<a class="anchor" aria-label="anchor" href="#data-creation"></a>
+</h2>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st"><a href="https://github.com/mhahsler/seriation" class="external-link">"seriation"</a></span><span class="op">)</span></span>
 <span></span>
@@ -193,12 +200,24 @@ create two compact Gaussian clusters that are well separated.</p>
 <pre><code><span><span class="co">## Registered S3 method overwritten by 'gclus':</span></span>
 <span><span class="co">##   method         from     </span></span>
 <span><span class="co">##   reorder.hclust seriation</span></span></code></pre>
-<p><img src="visual_patterns_files/figure-html/block-1.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/block-2.png" class="r-plt" alt="" width="50%"></p>
-<p>The plot shows two dark squares along the diagonal, one for each
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/order_plot.html">order_plot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/profile_plot.html">profile_plot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
+<p><img src="visual_patterns_files/figure-html/block-1.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/block-2.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/block-3.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/block-4.png" class="r-plt" alt="" width="50%"></p>
+<p>The dissplot shows two dark squares along the diagonal, one for each
 cluster. The squares are uniform and have sharp edges, which means all
 objects in a cluster are similar to each other. The region outside the
 squares is light because the two clusters are far apart. The size of
 each square is proportional to the number of objects in the cluster.</p>
+<p>Below are the order plot which shows the order as a line connecting
+the points. We see that the order visits the clusters one after the
+other with a large jump between the clusters.</p>
+<p>The profile plot shows for each object the distance to the nearest
+object that comes earlier in the order. Objects inside a compact cluster
+have small values. When the order jumps to a new cluster or to an
+outlier, the value is large and shows as a spike. The spike followed by
+the first valley shows the jump the start the second cluster, which
+corresponds to the corner of a diagonal block.</p>
 </div>
 <div class="section level2">
 <h2 id="diagonal-band-an-elongated-cluster-that-forms-a-chain">Diagonal band: an elongated cluster that forms a chain<a class="anchor" aria-label="anchor" href="#diagonal-band-an-elongated-cluster-that-forms-a-chain"></a>
@@ -209,14 +228,16 @@ the objects are arranged along the chain. Dissimilarity is small near
 the diagonal and increases gradually with the distance from the
 diagonal. This forms a dark band instead of a block. We create a compact
 Gaussian cluster and an elongated cluster that follows a curve.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">t</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">150</span>, <span class="fl">0</span>, <span class="va">pi</span><span class="op">)</span></span>
 <span><span class="va">chain</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fl">4</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Trig.html" class="external-link">cos</a></span><span class="op">(</span><span class="va">t</span><span class="op">)</span> <span class="op">+</span> <span class="fl">6</span>, y <span class="op">=</span> <span class="fl">4</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Trig.html" class="external-link">sin</a></span><span class="op">(</span><span class="va">t</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">300</span>, sd <span class="op">=</span> <span class="fl">.2</span><span class="op">)</span></span>
 <span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu">shuffle</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span><span class="va">chain</span>, <span class="fu">gauss</span><span class="op">(</span><span class="fl">75</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">6</span>, <span class="fl">7</span><span class="op">)</span>, <span class="fl">.4</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, pch <span class="op">=</span> <span class="fl">19</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/rgb.html" class="external-link">rgb</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">.5</span><span class="op">)</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
-<p><img src="visual_patterns_files/figure-html/band-1.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/band-2.png" class="r-plt" alt="" width="50%"></p>
+<span><span class="fu"><a href="../reference/dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/order_plot.html">order_plot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/profile_plot.html">profile_plot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
+<p><img src="visual_patterns_files/figure-html/band-1.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/band-2.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/band-3.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/band-4.png" class="r-plt" alt="" width="50%"></p>
 <p>The compact cluster is again a dark block. The elongated cluster is a
 band around the diagonal that fades to light toward the corners of its
 region, because its two ends are far from each other. The band is the
@@ -230,15 +251,17 @@ like k-means do not handle well.</p>
 <p>If clusters consist of smaller sub-clusters, we see dark blocks
 inside larger blocks. Here we create two clusters, and each consists of
 two smaller sub-clusters that are close together.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu">shuffle</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span></span>
 <span>  <span class="fu">gauss</span><span class="op">(</span><span class="fl">50</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span><span class="op">)</span>, <span class="fl">.25</span><span class="op">)</span>, <span class="fu">gauss</span><span class="op">(</span><span class="fl">50</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2.5</span>, <span class="fl">0</span><span class="op">)</span>, <span class="fl">.25</span><span class="op">)</span>,</span>
 <span>  <span class="fu">gauss</span><span class="op">(</span><span class="fl">50</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">10</span><span class="op">)</span>, <span class="fl">.25</span><span class="op">)</span>, <span class="fu">gauss</span><span class="op">(</span><span class="fl">50</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">12.5</span><span class="op">)</span>, <span class="fl">.25</span><span class="op">)</span></span>
 <span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, pch <span class="op">=</span> <span class="fl">19</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/rgb.html" class="external-link">rgb</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">.5</span><span class="op">)</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
-<p><img src="visual_patterns_files/figure-html/nested-1.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/nested-2.png" class="r-plt" alt="" width="50%"></p>
+<span><span class="fu"><a href="../reference/dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/order_plot.html">order_plot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/profile_plot.html">profile_plot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
+<p><img src="visual_patterns_files/figure-html/nested-1.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/nested-2.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/nested-3.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/nested-4.png" class="r-plt" alt="" width="50%"></p>
 <p>The plot has two large dark blocks on the diagonal. Each of them
 contains two smaller and slightly darker blocks. The darker color shows
 that dissimilarities within a sub-cluster are smaller than
@@ -256,12 +279,14 @@ closed loop, the two ends of the ordering are close in the data but far
 apart in the matrix. The loop is cut open somewhere, and the similarity
 between its two ends shows up in the corners of the matrix, away from
 the diagonal. We create a ring-shaped cluster.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu">shuffle</span><span class="op">(</span><span class="fu">ring</span><span class="op">(</span><span class="fl">300</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span><span class="op">)</span>, <span class="fl">3</span>, <span class="fl">.15</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, pch <span class="op">=</span> <span class="fl">19</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/rgb.html" class="external-link">rgb</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">.5</span><span class="op">)</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
-<p><img src="visual_patterns_files/figure-html/offdiag-1.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/offdiag-2.png" class="r-plt" alt="" width="50%"></p>
+<span><span class="fu"><a href="../reference/dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/order_plot.html">order_plot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/profile_plot.html">profile_plot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
+<p><img src="visual_patterns_files/figure-html/offdiag-1.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/offdiag-2.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/offdiag-3.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/offdiag-4.png" class="r-plt" alt="" width="50%"></p>
 <p>The ring appears as a band around the diagonal, as in the previous
 example. In the lower-left and upper-right corners, the dissimilarity
 gets darker again instead of continuing to grow lighter. These corners
@@ -278,15 +303,17 @@ parts into one cluster.</p>
 <p>An outlier is far away from all other objects. Its dissimilarity to
 every object is large, so its row and its column are light across the
 whole matrix. We add five outliers to two compact clusters.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">outliers</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">8</span>, <span class="fl">10</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">14</span>, <span class="op">-</span><span class="fl">6</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">15</span>, <span class="fl">14</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">6</span>, <span class="op">-</span><span class="fl">8</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="op">-</span><span class="fl">12</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu">shuffle</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span><span class="fu">gauss</span><span class="op">(</span><span class="fl">75</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span><span class="op">)</span>, <span class="fl">.5</span><span class="op">)</span>, <span class="fu">gauss</span><span class="op">(</span><span class="fl">75</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">5</span><span class="op">)</span>, <span class="fl">.5</span><span class="op">)</span>, <span class="va">outliers</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, pch <span class="op">=</span> <span class="fl">19</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/rgb.html" class="external-link">rgb</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">.5</span><span class="op">)</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">x</span>, options <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>threshold <span class="op">=</span> <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">x</span>, options <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>zlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>,<span class="fl">10</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="visual_patterns_files/figure-html/outliers-1.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/outliers-2.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/outliers-3.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/outliers-4.png" class="r-plt" alt="" width="50%"></p>
+<span><span class="fu"><a href="../reference/dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">x</span>, options <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>zlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>,<span class="fl">10</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/order_plot.html">order_plot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/profile_plot.html">profile_plot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
+<p><img src="visual_patterns_files/figure-html/outliers-1.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/outliers-2.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/outliers-3.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/outliers-4.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/outliers-5.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/outliers-6.png" class="r-plt" alt="" width="50%"></p>
 <p>The first dissimilarity plot uses the default color scale. The two
 clusters are visible as dark blocks, but the outliers are hard to see.
 They appear only as very thin, slightly lighter lines at the border of
@@ -318,12 +345,14 @@ outlier-robust method is needed.</p>
 </h2>
 <p>If the objects are spread out evenly, there are no groups. We create
 uniform random data.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu">noise</span><span class="op">(</span><span class="fl">300</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, pch <span class="op">=</span> <span class="fl">19</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/rgb.html" class="external-link">rgb</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">.5</span><span class="op">)</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
-<p><img src="visual_patterns_files/figure-html/uniform-1.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/uniform-2.png" class="r-plt" alt="" width="50%"></p>
+<span><span class="fu"><a href="../reference/dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/order_plot.html">order_plot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/profile_plot.html">profile_plot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
+<p><img src="visual_patterns_files/figure-html/uniform-1.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/uniform-2.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/uniform-3.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/uniform-4.png" class="r-plt" alt="" width="50%"></p>
 <p>The plot has no clear blocks or bands. It shows an irregular
 checkerboard of small light and dark patches, and it is darkest along
 the diagonal, where seriation puts the nearest neighbors. The patches

@@ -20,17 +20,19 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Implemented Methods</h6></li>
+    <li><a class="dropdown-item" href="../articles/seriation_methods.html">Seriation Methods implemented in the R package seriation</a></li>
+    <li><a class="dropdown-item" href="../articles/seriation_criteria.html">Seriation Criteria implemented in the R package seriation</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>About Seriation Methods</h6></li>
+    <li><a class="dropdown-item" href="../articles/comparison.html">A Comparison of Seriation Methods</a></li>
+    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Seriation Patterns in Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
+    <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
     <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Seriation Patterns in Dissimilarity Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Seriation Methods</h6></li>
-    <li><a class="dropdown-item" href="../articles/seriation_methods.html">Seriation Methods implemented in the R package seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/seriation_criteria.html">Seriation Criteria implemented in the R package seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/comparison.html">A Comparison of Seriation Methods</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -128,7 +130,7 @@
       </dl></div><div class="section level2">
       <h2 id="seriation-criterion">Seriation Criterion<a class="anchor" aria-label="anchor" href="#seriation-criterion"></a></h2>
 
-      <div class="section-desc"><p>Calculate seriation creteria for a seriation order.</p></div>
+      <div class="section-desc"><p>Calculate seriation criteria for a seriation order.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -218,17 +220,10 @@
 
       <dl><dt>
 
-          <code><a href="VAT.html">VAT()</a></code> <code><a href="VAT.html">iVAT()</a></code> <code><a href="VAT.html">path_dist()</a></code> <code><a href="VAT.html">ggVAT()</a></code> <code><a href="VAT.html">ggiVAT()</a></code>
+          <code><a href="pimage.html">pimage()</a></code> <code><a href="pimage.html">ggpimage()</a></code>
 
         </dt>
-        <dd>Visual Analysis for Cluster Tendency Assessment (VAT/iVAT)</dd>
-
-        <dt>
-
-          <code><a href="bertinplot.html">bertinplot()</a></code> <code><a href="bertinplot.html">panel.bars()</a></code> <code><a href="bertinplot.html">panel.circles()</a></code> <code><a href="bertinplot.html">panel.rectangles()</a></code> <code><a href="bertinplot.html">panel.squares()</a></code> <code><a href="bertinplot.html">panel.tiles()</a></code> <code><a href="bertinplot.html">panel.blocks()</a></code> <code><a href="bertinplot.html">panel.lines()</a></code> <code><a href="bertinplot.html">bertin_cut_line()</a></code> <code><a href="bertinplot.html">ggbertinplot()</a></code>
-
-        </dt>
-        <dd>Plot a Bertin Matrix</dd>
+        <dd>Permutation Image Plot</dd>
 
         <dt>
 
@@ -246,6 +241,34 @@
 
         <dt>
 
+          <code><a href="VAT.html">VAT()</a></code> <code><a href="VAT.html">iVAT()</a></code> <code><a href="VAT.html">path_dist()</a></code> <code><a href="VAT.html">ggVAT()</a></code> <code><a href="VAT.html">ggiVAT()</a></code>
+
+        </dt>
+        <dd>Visual Analysis for Cluster Tendency Assessment (VAT/iVAT)</dd>
+
+        <dt>
+
+          <code><a href="bertinplot.html">bertinplot()</a></code> <code><a href="bertinplot.html">panel.bars()</a></code> <code><a href="bertinplot.html">panel.circles()</a></code> <code><a href="bertinplot.html">panel.rectangles()</a></code> <code><a href="bertinplot.html">panel.squares()</a></code> <code><a href="bertinplot.html">panel.tiles()</a></code> <code><a href="bertinplot.html">panel.blocks()</a></code> <code><a href="bertinplot.html">panel.lines()</a></code> <code><a href="bertinplot.html">bertin_cut_line()</a></code> <code><a href="bertinplot.html">ggbertinplot()</a></code>
+
+        </dt>
+        <dd>Plot a Bertin Matrix</dd>
+
+        <dt>
+
+          <code><a href="copheneticVAT.html">copheneticVAT()</a></code> <code><a href="copheneticVAT.html">ggcopheneticVAT()</a></code> <code><a href="copheneticVAT.html">cophenetic_dist()</a></code>
+
+        </dt>
+        <dd>Cophenetic Visual Analysis for Cluster Tendency Assessment (copheneticVAT)</dd>
+
+        <dt>
+
+          <code><a href="order_plot.html">order_plot()</a></code> <code><a href="order_plot.html">ggorder_plot()</a></code>
+
+        </dt>
+        <dd>Order Plot: Show a Seriation Order in a 2D Projection of the Data</dd>
+
+        <dt>
+
           <code><a href="palette.html">bluered()</a></code> <code><a href="palette.html">greenred()</a></code> <code><a href="palette.html">reds()</a></code> <code><a href="palette.html">blues()</a></code> <code><a href="palette.html">greens()</a></code> <code><a href="palette.html">greys()</a></code> <code><a href="palette.html">grays()</a></code>
 
         </dt>
@@ -253,10 +276,10 @@
 
         <dt>
 
-          <code><a href="pimage.html">pimage()</a></code> <code><a href="pimage.html">ggpimage()</a></code>
+          <code><a href="profile_plot.html">profile_plot()</a></code> <code><a href="profile_plot.html">ggprofile_plot()</a></code> <code><a href="profile_plot.html">profile_values()</a></code>
 
         </dt>
-        <dd>Permutation Image Plot</dd>
+        <dd>Profile Plot: A 1D View of the Cluster Structure in a Seriation Order</dd>
       </dl></div><div class="section level2">
       <h2 id="data-sets">Data Sets<a class="anchor" aria-label="anchor" href="#data-sets"></a></h2>
 

@@ -20,6 +20,7 @@ set_criterion_method(
   description = NULL,
   merit = NA,
   control = list(),
+  details = NA_character_,
   verbose = FALSE,
   ...
 )
@@ -61,6 +62,12 @@ print(x, ...)
 - control:
 
   a list with control arguments and default values.
+
+- details:
+
+  a longer description of the criterion in Markdown (for example, its
+  definition and references). It is used in the vignette listing all
+  criteria. Criteria that belong together can share the same text.
 
 - verbose:
 

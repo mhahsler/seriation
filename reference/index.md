@@ -34,7 +34,7 @@ Create a seriation order which is a permutation of objects.
 
 ## Seriation Criterion
 
-Calculate seriation creteria for a seriation order.
+Calculate seriation criteria for a seriation order.
 
 - [`criterion()`](https://michael.hahsler.net/seriation/reference/criterion.md)
   : Criterion for a Loss/Merit Function for Data Given a Permutation
@@ -85,6 +85,17 @@ Work with permutations returned by seriation methods.
 
 Visualize seriated data to discover patterns.
 
+- [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
+  [`ggpimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
+  : Permutation Image Plot
+- [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+  [`plot(`*`<reordered_cluster_dissimilarity_matrix>`*`)`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+  [`print(`*`<reordered_cluster_dissimilarity_matrix>`*`)`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+  [`ggdissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+  : Dissimilarity Plot
+- [`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md)
+  [`gghmap()`](https://michael.hahsler.net/seriation/reference/hmap.md)
+  : Plot Heat Map Reordered Using Seriation
 - [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
   [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
   [`path_dist()`](https://michael.hahsler.net/seriation/reference/VAT.md)
@@ -102,14 +113,14 @@ Visualize seriated data to discover patterns.
   [`bertin_cut_line()`](https://michael.hahsler.net/seriation/reference/bertinplot.md)
   [`ggbertinplot()`](https://michael.hahsler.net/seriation/reference/bertinplot.md)
   : Plot a Bertin Matrix
-- [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
-  [`plot(`*`<reordered_cluster_dissimilarity_matrix>`*`)`](https://michael.hahsler.net/seriation/reference/dissplot.md)
-  [`print(`*`<reordered_cluster_dissimilarity_matrix>`*`)`](https://michael.hahsler.net/seriation/reference/dissplot.md)
-  [`ggdissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
-  : Dissimilarity Plot
-- [`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md)
-  [`gghmap()`](https://michael.hahsler.net/seriation/reference/hmap.md)
-  : Plot Heat Map Reordered Using Seriation
+- [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md)
+  [`ggcopheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md)
+  [`cophenetic_dist()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md)
+  : Cophenetic Visual Analysis for Cluster Tendency Assessment
+  (copheneticVAT)
+- [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+  [`ggorder_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+  : Order Plot: Show a Seriation Order in a 2D Projection of the Data
 - [`bluered()`](https://michael.hahsler.net/seriation/reference/palette.md)
   [`greenred()`](https://michael.hahsler.net/seriation/reference/palette.md)
   [`reds()`](https://michael.hahsler.net/seriation/reference/palette.md)
@@ -118,9 +129,11 @@ Visualize seriated data to discover patterns.
   [`greys()`](https://michael.hahsler.net/seriation/reference/palette.md)
   [`grays()`](https://michael.hahsler.net/seriation/reference/palette.md)
   : Different Useful Color Palettes
-- [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
-  [`ggpimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
-  : Permutation Image Plot
+- [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+  [`ggprofile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+  [`profile_values()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+  : Profile Plot: A 1D View of the Cluster Structure in a Seriation
+  Order
 
 ## Data Sets
 
