@@ -143,6 +143,10 @@ Plot the reordered dissimilarity matrices. Dark blocks along the main diagonal m
 
 To better compare them visually, we first align the seriation orders. The reason is that an order 1, 2, 3 and 3, 2, 1 are equivalent and just an artifact of the algorithm. Aligning will reverse some orders so they are better aligned.
 
+The orders can also be shown as a path through a 2D projection of the data
+(the objects are placed using MDS on the distances) using `order_plot()`.
+A good order keeps the line short and visits neighboring objects 
+consecutively. A poor order (e.g., `"Random"`) jumps back and forth.
 
 ```{r}
 #| fig-asp: 1
@@ -153,24 +157,13 @@ To better compare them visually, we first align the seriation orders. The reason
 orders_plot <- orders[order(criterion$AR_deviations)]
 orders_plot <- ser_align(orders_plot)
 
-for (n in names(orders_plot))
+for (n in names(orders_plot)) {
   pimage(d, orders_plot[[n]], main = n , key = FALSE)
-```
-
-The orders can also be shown as a path through a 2D projection of the data
-(the objects are placed using MDS on the distances) using `order_plot()`.
-A good order keeps the line short and visits neighboring objects 
-consecutively. A poor order (e.g., `"Random"`) jumps back and forth.
-
-```{r}
-#| fig-asp: 1
-#| fig-show: hold
-#| out-width: 50%
-#| layout-ncol: 2
-
-for (n in names(orders_plot))
   order_plot(d, orders_plot[[n]], main = n)
+}
 ```
+
+
 
 # Matrix seriation
 
