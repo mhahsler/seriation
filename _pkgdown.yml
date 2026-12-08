@@ -12,9 +12,9 @@ articles:
   contents:
   - seriation_methods
   - seriation_criteria
-- title: 
-  navbar: About Seriation Methods 
-  contents: About Seriation Methods
+- title: About Seriation Methods
+  navbar: About Seriation Methods
+  contents:
   - comparison
   - visual_patterns
   - tpPL
@@ -28,32 +28,32 @@ articles:
 reference:
 - title: Seriation Methods
   desc: Create a seriation order which is a permutation of objects.
-- contents: 
+  contents:
   - seriate
   - seriate_best
   - has_concept("seriation")
 - title: Seriation Criterion
-  desc: Calculate seriation creteria for a seriation order.
-- contents: 
+  desc: Calculate seriation criteria for a seriation order.
+  contents:
   - has_concept("criterion")
 - title: Permutations
   desc: Work with permutations returned by seriation methods.
-- contents: 
+  contents:
   - get_order
   - permute
   - has_concept("permutation")
 - title: Visualizations
   desc: Visualize seriated data to discover patterns.
-- contents: 
+  contents:
   - pimage
   - dissplot
   - hmap
   - VAT
   - has_concept("plots")
 - title: Data Sets
-- contents:
+  contents:
   - has_concept("data") 
 - title: Helper
-- contents: 
+  contents:
   - has_concept("helper")
   
