@@ -49,12 +49,19 @@ The scatter plot shows that the data points fall into four well defined groups.
 
 #### Clustering Tendency Assessment
 
+The following `dissplot()` shows just reordered disimilarities,
+`copheneticVAT()` shows in the upper triangle the cophenetic distance
+between points (the height in the dendrogram when two points are joined in 
+hierarchical clustering). This often reveals larger cluster structures.
+
+
 ```{r}
 #| fig-asp: 1
 #| fig-show: hold
 #| out-width: 50%
 #| layout-nrow: 1
 dissplot(ruspini)
+copheneticVAT(ruspini)
 ```
 
 If no cluster labels are 
@@ -229,14 +236,17 @@ size of 1000 observations. This speeds up the ordering. The visualization is not
 impacted because the display resolution is not large enough to show so many
 pixels.
 
-```{r lines1}
+```{r lines1, message=FALSE}
 #| fig-asp: 1
 #| fig-align: center
 #| out-width: 50%
 #| layout-nrow: 1
 dissplot(x_lines)
+copheneticVAT(x_lines)
 
+VAT(x_lines)
 iVAT(x_lines)
+
 order_plot(x_lines)
 profile_plot(x_lines, dist_measure = cophenetic_dist)
 ```
@@ -296,8 +306,11 @@ d_votes <- dist(x, method = "binary")
 #| out-width: 50%
 #| layout-nrow: 1
 dissplot(d_votes)
+copheneticVAT(d_votes)
 
-VAT(d_votes, main = "VAT plot")
+VAT(d_votes)
+iVAT(d_votes)
+
 order_plot(d_votes)
 profile_plot(d_votes)
 ```
