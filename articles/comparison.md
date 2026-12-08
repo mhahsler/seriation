@@ -84,41 +84,41 @@ for (m in methods) {
 }
 ```
 
-    ## ARSA took 0.898 sec.
-    ## DendSer_ARc took 0.963 sec.
-    ## DendSer_BAR took 1.142 sec.
-    ## DendSer_LPL took 1.079 sec.
-    ## DendSer_PL took 1.089 sec.
-    ## GW_average took 0.231 sec.
-    ## GW_complete took 0.229 sec.
-    ## GW_single took 0.229 sec.
-    ## GW_ward took 0.23 sec.
-    ## HC_average took 0.229 sec.
-    ## HC_complete took 0.226 sec.
-    ## HC_single took 0.231 sec.
-    ## HC_ward took 0.231 sec.
-    ## Identity took 0.23 sec.
-    ## isoMDS took 0.245 sec.
-    ## MDS took 0.231 sec.
-    ## MDS_angle took 0.232 sec.
-    ## MDS_smacof took 0.275 sec.
-    ## MST took 0.229 sec.
-    ## OLO_average took 0.234 sec.
-    ## OLO_complete took 0.231 sec.
-    ## OLO_single took 0.23 sec.
-    ## OLO_ward took 0.228 sec.
-    ## optics took 0.235 sec.
-    ## QAP_2SUM took 0.256 sec.
-    ## QAP_BAR took 0.276 sec.
-    ## QAP_Inertia took 0.263 sec.
-    ## QAP_LS took 0.261 sec.
-    ## R2E took 0.253 sec.
-    ## Random took 0.23 sec.
-    ## Reverse took 0.272 sec.
-    ## Sammon_mapping took 0.246 sec.
-    ## Spectral took 0.235 sec.
-    ## Spectral_norm took 0.243 sec.
-    ## TSP took 0.237 sec.
+    ## ARSA took 0.965 sec.
+    ## DendSer_ARc took 1.17 sec.
+    ## DendSer_BAR took 1.433 sec.
+    ## DendSer_LPL took 1.347 sec.
+    ## DendSer_PL took 1.338 sec.
+    ## GW_average took 0.186 sec.
+    ## GW_complete took 0.184 sec.
+    ## GW_single took 0.184 sec.
+    ## GW_ward took 0.185 sec.
+    ## HC_average took 0.192 sec.
+    ## HC_complete took 0.188 sec.
+    ## HC_single took 0.191 sec.
+    ## HC_ward took 0.185 sec.
+    ## Identity took 0.195 sec.
+    ## isoMDS took 0.434 sec.
+    ## MDS took 0.198 sec.
+    ## MDS_angle took 0.196 sec.
+    ## MDS_smacof took 0.26 sec.
+    ## MST took 0.185 sec.
+    ## OLO_average took 0.186 sec.
+    ## OLO_complete took 0.191 sec.
+    ## OLO_single took 0.19 sec.
+    ## OLO_ward took 0.186 sec.
+    ## optics took 0.192 sec.
+    ## QAP_2SUM took 0.219 sec.
+    ## QAP_BAR took 0.239 sec.
+    ## QAP_Inertia took 0.221 sec.
+    ## QAP_LS took 0.224 sec.
+    ## R2E took 0.213 sec.
+    ## Random took 0.189 sec.
+    ## Reverse took 0.192 sec.
+    ## Sammon_mapping took 0.257 sec.
+    ## Spectral took 0.202 sec.
+    ## Spectral_norm took 0.211 sec.
+    ## TSP took 0.197 sec.
 
 ``` r
 
@@ -207,17 +207,6 @@ The reason is that an order 1, 2, 3 and 3, 2, 1 are equivalent and just
 an artifact of the algorithm. Aligning will reverse some orders so they
 are better aligned.
 
-``` r
-
-orders_plot <- orders[order(criterion$AR_deviations)]
-orders_plot <- ser_align(orders_plot)
-
-for (n in names(orders_plot))
-  pimage(d, orders_plot[[n]], main = n , key = FALSE)
-```
-
-![](comparison_files/figure-html/unnamed-chunk-7-1.png)![](comparison_files/figure-html/unnamed-chunk-7-2.png)![](comparison_files/figure-html/unnamed-chunk-7-3.png)![](comparison_files/figure-html/unnamed-chunk-7-4.png)![](comparison_files/figure-html/unnamed-chunk-7-5.png)![](comparison_files/figure-html/unnamed-chunk-7-6.png)![](comparison_files/figure-html/unnamed-chunk-7-7.png)![](comparison_files/figure-html/unnamed-chunk-7-8.png)![](comparison_files/figure-html/unnamed-chunk-7-9.png)![](comparison_files/figure-html/unnamed-chunk-7-10.png)![](comparison_files/figure-html/unnamed-chunk-7-11.png)![](comparison_files/figure-html/unnamed-chunk-7-12.png)![](comparison_files/figure-html/unnamed-chunk-7-13.png)![](comparison_files/figure-html/unnamed-chunk-7-14.png)![](comparison_files/figure-html/unnamed-chunk-7-15.png)![](comparison_files/figure-html/unnamed-chunk-7-16.png)![](comparison_files/figure-html/unnamed-chunk-7-17.png)![](comparison_files/figure-html/unnamed-chunk-7-18.png)![](comparison_files/figure-html/unnamed-chunk-7-19.png)![](comparison_files/figure-html/unnamed-chunk-7-20.png)![](comparison_files/figure-html/unnamed-chunk-7-21.png)![](comparison_files/figure-html/unnamed-chunk-7-22.png)![](comparison_files/figure-html/unnamed-chunk-7-23.png)![](comparison_files/figure-html/unnamed-chunk-7-24.png)![](comparison_files/figure-html/unnamed-chunk-7-25.png)![](comparison_files/figure-html/unnamed-chunk-7-26.png)![](comparison_files/figure-html/unnamed-chunk-7-27.png)![](comparison_files/figure-html/unnamed-chunk-7-28.png)![](comparison_files/figure-html/unnamed-chunk-7-29.png)![](comparison_files/figure-html/unnamed-chunk-7-30.png)![](comparison_files/figure-html/unnamed-chunk-7-31.png)![](comparison_files/figure-html/unnamed-chunk-7-32.png)![](comparison_files/figure-html/unnamed-chunk-7-33.png)![](comparison_files/figure-html/unnamed-chunk-7-34.png)![](comparison_files/figure-html/unnamed-chunk-7-35.png)
-
 The orders can also be shown as a path through a 2D projection of the
 data (the objects are placed using MDS on the distances) using
 [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md).
@@ -226,11 +215,16 @@ consecutively. A poor order (e.g., `"Random"`) jumps back and forth.
 
 ``` r
 
-for (n in names(orders_plot))
+orders_plot <- orders[order(criterion$AR_deviations)]
+orders_plot <- ser_align(orders_plot)
+
+for (n in names(orders_plot)) {
+  pimage(d, orders_plot[[n]], main = n , key = FALSE)
   order_plot(d, orders_plot[[n]], main = n)
+}
 ```
 
-![](comparison_files/figure-html/unnamed-chunk-8-1.png)![](comparison_files/figure-html/unnamed-chunk-8-2.png)![](comparison_files/figure-html/unnamed-chunk-8-3.png)![](comparison_files/figure-html/unnamed-chunk-8-4.png)![](comparison_files/figure-html/unnamed-chunk-8-5.png)![](comparison_files/figure-html/unnamed-chunk-8-6.png)![](comparison_files/figure-html/unnamed-chunk-8-7.png)![](comparison_files/figure-html/unnamed-chunk-8-8.png)![](comparison_files/figure-html/unnamed-chunk-8-9.png)![](comparison_files/figure-html/unnamed-chunk-8-10.png)![](comparison_files/figure-html/unnamed-chunk-8-11.png)![](comparison_files/figure-html/unnamed-chunk-8-12.png)![](comparison_files/figure-html/unnamed-chunk-8-13.png)![](comparison_files/figure-html/unnamed-chunk-8-14.png)![](comparison_files/figure-html/unnamed-chunk-8-15.png)![](comparison_files/figure-html/unnamed-chunk-8-16.png)![](comparison_files/figure-html/unnamed-chunk-8-17.png)![](comparison_files/figure-html/unnamed-chunk-8-18.png)![](comparison_files/figure-html/unnamed-chunk-8-19.png)![](comparison_files/figure-html/unnamed-chunk-8-20.png)![](comparison_files/figure-html/unnamed-chunk-8-21.png)![](comparison_files/figure-html/unnamed-chunk-8-22.png)![](comparison_files/figure-html/unnamed-chunk-8-23.png)![](comparison_files/figure-html/unnamed-chunk-8-24.png)![](comparison_files/figure-html/unnamed-chunk-8-25.png)![](comparison_files/figure-html/unnamed-chunk-8-26.png)![](comparison_files/figure-html/unnamed-chunk-8-27.png)![](comparison_files/figure-html/unnamed-chunk-8-28.png)![](comparison_files/figure-html/unnamed-chunk-8-29.png)![](comparison_files/figure-html/unnamed-chunk-8-30.png)![](comparison_files/figure-html/unnamed-chunk-8-31.png)![](comparison_files/figure-html/unnamed-chunk-8-32.png)![](comparison_files/figure-html/unnamed-chunk-8-33.png)![](comparison_files/figure-html/unnamed-chunk-8-34.png)![](comparison_files/figure-html/unnamed-chunk-8-35.png)
+![](comparison_files/figure-html/unnamed-chunk-7-1.png)![](comparison_files/figure-html/unnamed-chunk-7-2.png)![](comparison_files/figure-html/unnamed-chunk-7-3.png)![](comparison_files/figure-html/unnamed-chunk-7-4.png)![](comparison_files/figure-html/unnamed-chunk-7-5.png)![](comparison_files/figure-html/unnamed-chunk-7-6.png)![](comparison_files/figure-html/unnamed-chunk-7-7.png)![](comparison_files/figure-html/unnamed-chunk-7-8.png)![](comparison_files/figure-html/unnamed-chunk-7-9.png)![](comparison_files/figure-html/unnamed-chunk-7-10.png)![](comparison_files/figure-html/unnamed-chunk-7-11.png)![](comparison_files/figure-html/unnamed-chunk-7-12.png)![](comparison_files/figure-html/unnamed-chunk-7-13.png)![](comparison_files/figure-html/unnamed-chunk-7-14.png)![](comparison_files/figure-html/unnamed-chunk-7-15.png)![](comparison_files/figure-html/unnamed-chunk-7-16.png)![](comparison_files/figure-html/unnamed-chunk-7-17.png)![](comparison_files/figure-html/unnamed-chunk-7-18.png)![](comparison_files/figure-html/unnamed-chunk-7-19.png)![](comparison_files/figure-html/unnamed-chunk-7-20.png)![](comparison_files/figure-html/unnamed-chunk-7-21.png)![](comparison_files/figure-html/unnamed-chunk-7-22.png)![](comparison_files/figure-html/unnamed-chunk-7-23.png)![](comparison_files/figure-html/unnamed-chunk-7-24.png)![](comparison_files/figure-html/unnamed-chunk-7-25.png)![](comparison_files/figure-html/unnamed-chunk-7-26.png)![](comparison_files/figure-html/unnamed-chunk-7-27.png)![](comparison_files/figure-html/unnamed-chunk-7-28.png)![](comparison_files/figure-html/unnamed-chunk-7-29.png)![](comparison_files/figure-html/unnamed-chunk-7-30.png)![](comparison_files/figure-html/unnamed-chunk-7-31.png)![](comparison_files/figure-html/unnamed-chunk-7-32.png)![](comparison_files/figure-html/unnamed-chunk-7-33.png)![](comparison_files/figure-html/unnamed-chunk-7-34.png)![](comparison_files/figure-html/unnamed-chunk-7-35.png)![](comparison_files/figure-html/unnamed-chunk-7-36.png)![](comparison_files/figure-html/unnamed-chunk-7-37.png)![](comparison_files/figure-html/unnamed-chunk-7-38.png)![](comparison_files/figure-html/unnamed-chunk-7-39.png)![](comparison_files/figure-html/unnamed-chunk-7-40.png)![](comparison_files/figure-html/unnamed-chunk-7-41.png)![](comparison_files/figure-html/unnamed-chunk-7-42.png)![](comparison_files/figure-html/unnamed-chunk-7-43.png)![](comparison_files/figure-html/unnamed-chunk-7-44.png)![](comparison_files/figure-html/unnamed-chunk-7-45.png)![](comparison_files/figure-html/unnamed-chunk-7-46.png)![](comparison_files/figure-html/unnamed-chunk-7-47.png)![](comparison_files/figure-html/unnamed-chunk-7-48.png)![](comparison_files/figure-html/unnamed-chunk-7-49.png)![](comparison_files/figure-html/unnamed-chunk-7-50.png)![](comparison_files/figure-html/unnamed-chunk-7-51.png)![](comparison_files/figure-html/unnamed-chunk-7-52.png)![](comparison_files/figure-html/unnamed-chunk-7-53.png)![](comparison_files/figure-html/unnamed-chunk-7-54.png)![](comparison_files/figure-html/unnamed-chunk-7-55.png)![](comparison_files/figure-html/unnamed-chunk-7-56.png)![](comparison_files/figure-html/unnamed-chunk-7-57.png)![](comparison_files/figure-html/unnamed-chunk-7-58.png)![](comparison_files/figure-html/unnamed-chunk-7-59.png)![](comparison_files/figure-html/unnamed-chunk-7-60.png)![](comparison_files/figure-html/unnamed-chunk-7-61.png)![](comparison_files/figure-html/unnamed-chunk-7-62.png)![](comparison_files/figure-html/unnamed-chunk-7-63.png)![](comparison_files/figure-html/unnamed-chunk-7-64.png)![](comparison_files/figure-html/unnamed-chunk-7-65.png)![](comparison_files/figure-html/unnamed-chunk-7-66.png)![](comparison_files/figure-html/unnamed-chunk-7-67.png)![](comparison_files/figure-html/unnamed-chunk-7-68.png)![](comparison_files/figure-html/unnamed-chunk-7-69.png)![](comparison_files/figure-html/unnamed-chunk-7-70.png)
 
 ## Matrix seriation
 
@@ -264,18 +258,18 @@ for (m in methods) {
 }
 ```
 
-    ## BEA took 0.732 sec.
-    ## BEA_TSP took 0.715 sec.
-    ## BK_unconstrained took 0.232 sec.
-    ## CA took 0.224 sec.
-    ## Heatmap took 0.719 sec.
-    ## Identity took 0.23 sec.
-    ## LLE took 0.272 sec.
-    ## Mean took 0.228 sec.
-    ## PCA took 0.226 sec.
-    ## PCA_angle took 0.234 sec.
-    ## Random took 0.227 sec.
-    ## Reverse took 0.225 sec.
+    ## BEA took 0.69 sec.
+    ## BEA_TSP took 0.632 sec.
+    ## BK_unconstrained took 0.212 sec.
+    ## CA took 0.223 sec.
+    ## Heatmap took 0.62 sec.
+    ## Identity took 0.206 sec.
+    ## LLE took 0.259 sec.
+    ## Mean took 0.202 sec.
+    ## PCA took 0.201 sec.
+    ## PCA_angle took 0.214 sec.
+    ## Random took 0.202 sec.
+    ## Reverse took 0.222 sec.
 
 ``` r
 
@@ -308,7 +302,7 @@ for (n in names(orders))
   pimage(x, orders[[n]], main = n , key = FALSE)
 ```
 
-![](comparison_files/figure-html/unnamed-chunk-13-1.png)![](comparison_files/figure-html/unnamed-chunk-13-2.png)![](comparison_files/figure-html/unnamed-chunk-13-3.png)![](comparison_files/figure-html/unnamed-chunk-13-4.png)![](comparison_files/figure-html/unnamed-chunk-13-5.png)![](comparison_files/figure-html/unnamed-chunk-13-6.png)![](comparison_files/figure-html/unnamed-chunk-13-7.png)![](comparison_files/figure-html/unnamed-chunk-13-8.png)![](comparison_files/figure-html/unnamed-chunk-13-9.png)![](comparison_files/figure-html/unnamed-chunk-13-10.png)![](comparison_files/figure-html/unnamed-chunk-13-11.png)![](comparison_files/figure-html/unnamed-chunk-13-12.png)
+![](comparison_files/figure-html/unnamed-chunk-12-1.png)![](comparison_files/figure-html/unnamed-chunk-12-2.png)![](comparison_files/figure-html/unnamed-chunk-12-3.png)![](comparison_files/figure-html/unnamed-chunk-12-4.png)![](comparison_files/figure-html/unnamed-chunk-12-5.png)![](comparison_files/figure-html/unnamed-chunk-12-6.png)![](comparison_files/figure-html/unnamed-chunk-12-7.png)![](comparison_files/figure-html/unnamed-chunk-12-8.png)![](comparison_files/figure-html/unnamed-chunk-12-9.png)![](comparison_files/figure-html/unnamed-chunk-12-10.png)![](comparison_files/figure-html/unnamed-chunk-12-11.png)![](comparison_files/figure-html/unnamed-chunk-12-12.png)
 
 ## References
 

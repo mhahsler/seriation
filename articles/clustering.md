@@ -60,6 +60,14 @@ groups.
 
 #### Clustering Tendency Assessment
 
+The following
+[`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+shows just reordered disimilarities,
+[`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md)
+shows in the upper triangle the cophenetic distance between points (the
+height in the dendrogram when two points are joined in hierarchical
+clustering). This often reveals larger cluster structures.
+
 ``` r
 
 dissplot(ruspini)
@@ -69,7 +77,12 @@ dissplot(ruspini)
     ##   method         from     
     ##   reorder.hclust seriation
 
-![](clustering_files/figure-html/unnamed-chunk-2-1.png)
+``` r
+
+copheneticVAT(ruspini)
+```
+
+![](clustering_files/figure-html/unnamed-chunk-2-1.png)![](clustering_files/figure-html/unnamed-chunk-2-2.png)
 
 If no cluster labels are provided, the whole distance matrix is
 reordered using seriation. The default seriation method is
@@ -273,36 +286,42 @@ many pixels.
 dissplot(x_lines)
 ```
 
-    ## Using a random sample of 1000 of 10000 objects. Use 'sample = NULL' to plot all objects.
-
 ![](clustering_files/figure-html/lines1-1.png)
+
+``` r
+
+copheneticVAT(x_lines)
+```
+
+![](clustering_files/figure-html/lines1-2.png)
+
+``` r
+
+VAT(x_lines)
+```
+
+![](clustering_files/figure-html/lines1-3.png)
 
 ``` r
 
 iVAT(x_lines)
 ```
 
-    ## Using a random sample of 1000 of 10000 objects. Use 'sample = NULL' to plot all objects.
-
-![](clustering_files/figure-html/lines1-2.png)
+![](clustering_files/figure-html/lines1-4.png)
 
 ``` r
 
 order_plot(x_lines)
 ```
 
-    ## Using a random sample of 1000 of 10000 objects. Use 'sample = NULL' to plot all objects.
-
-![](clustering_files/figure-html/lines1-3.png)
+![](clustering_files/figure-html/lines1-5.png)
 
 ``` r
 
 profile_plot(x_lines, dist_measure = cophenetic_dist)
 ```
 
-    ## Using a random sample of 1000 of 10000 objects. Use 'sample = NULL' to plot all objects.
-
-![](clustering_files/figure-html/lines1-4.png)
+![](clustering_files/figure-html/lines1-6.png)
 
 Structure is visible in the dissimilarity plot. It suggests three
 “banded” structures representing the three elongated clusters. The order
@@ -371,13 +390,16 @@ d_votes <- dist(x, method = "binary")
 ``` r
 
 dissplot(d_votes)
+copheneticVAT(d_votes)
 
-VAT(d_votes, main = "VAT plot")
+VAT(d_votes)
+iVAT(d_votes)
+
 order_plot(d_votes)
 profile_plot(d_votes)
 ```
 
-![](clustering_files/figure-html/unnamed-chunk-8-1.png)![](clustering_files/figure-html/unnamed-chunk-8-2.png)![](clustering_files/figure-html/unnamed-chunk-8-3.png)![](clustering_files/figure-html/unnamed-chunk-8-4.png)
+![](clustering_files/figure-html/unnamed-chunk-8-1.png)![](clustering_files/figure-html/unnamed-chunk-8-2.png)![](clustering_files/figure-html/unnamed-chunk-8-3.png)![](clustering_files/figure-html/unnamed-chunk-8-4.png)![](clustering_files/figure-html/unnamed-chunk-8-5.png)![](clustering_files/figure-html/unnamed-chunk-8-6.png)
 
 Both assessment tools show two blocks representing the two main parties.
 The many small blocks indicate that each party consist of many very
