@@ -18,6 +18,10 @@ Use ordering points to identify the clustering structure (OPTICS) for \code{\lin
 Registers the method \code{"optics"} for \code{\link[=seriate]{seriate()}}. This method applies
 the OPTICS ordering algorithm implemented in \code{\link[dbscan:optics]{dbscan::optics()}} to create an ordering.
 
+The distance of each object to the closest earlier object in the order can be
+shown with \code{\link[=profile_plot]{profile_plot()}}. For the \code{"MST"} order it is the same as the
+OPTICS reachability plot with \code{minPts = 2}.
+
 \strong{Note:} Package \pkg{dbscan} needs to be installed.
 }
 \examples{

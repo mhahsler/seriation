@@ -1,6 +1,6 @@
 #######################################################################
 # seriation - Infrastructure for seriation
-# Copyright (C) 2011 Michael Hahsler, Christian Buchta and Kurt Hornik
+# Copyright (C) 2011-2026 Michael Hahsler, Christian Buchta and Kurt Hornik
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -82,7 +82,8 @@
 #'   on to the seriation method, otherwise they are ignored.
 #' @param newpage,pop,gp Start plot on a new page, pop the viewports after
 #' plotting, and use the supplied `gpar` object (see \pkg{grid}).
-#' @returns Nothing.
+#' @returns Invisibly returns the [ser_permutation] that was used to order the image
+#'   (the identity permutation if `order` is `NULL`).
 #'
 #' @author Christian Buchta and Michael Hahsler
 #' @keywords hplot
@@ -91,21 +92,17 @@
 #' data(iris)
 #' x <- as.matrix(iris[sample(nrow(iris), 20) , -5])
 #'
-#' pimage(x)
-#'
-#' # Show all labels and flip axes, reverse columns, or change colors
 #' pimage(x, prop = TRUE)
-#' pimage(x, flip_axes = TRUE)
-#' pimage(x, reverse_columns = TRUE)
-#' pimage(x, col = grays(100))
+#' 
+#' # default ordering is PCA
+#' pimage(x, order = TRUE, prop = TRUE)
+#' 
+#' # use heatmap with OLO for both margins instead
+#' pimage(x, order = "OLO", prop = TRUE)
 #'
 #' # A matrix with positive and negative values
 #' x_scaled <- scale(x)
-#' pimage(x_scaled)
-#'
-#' # Use reordering
-#' pimage(x_scaled, order = TRUE)
-#' pimage(x_scaled, order = "Heatmap")
+#' pimage(x_scaled, order = TRUE, prop = TRUE)
 #'
 #' ## Example: Distance Matrix
 #' # Show a reordered distance matrix (distances between rows).
@@ -113,8 +110,9 @@
 #' # using prop = TRUE
 #' d <- dist(x)
 #' pimage(d)
-#' pimage(d, order = TRUE)
-#'
+#' o <- pimage(d, order = TRUE)
+#' o
+#' 
 #' # Suppress the upper triangle and diagonal
 #' pimage(d, order = TRUE, upper_tri = FALSE, diag = FALSE)
 #'
@@ -188,32 +186,19 @@
 #' data(iris)
 #' x <- as.matrix(iris[sample(nrow(iris), 20) , -5])
 #'
-#' ggpimage(x)
-#'
-#' # Show all labels and flip axes, reverse columns
 #' ggpimage(x, prop = TRUE)
-#' ggpimage(x, flip_axes = TRUE)
-#' ggpimage(x, reverse_columns = TRUE)
 #'
 #'
 #' # A matrix with positive and negative values
 #' x_scaled <- scale(x)
-#' ggpimage(x_scaled)
-#'
-#' # Use reordering
-#' ggpimage(x_scaled, order = TRUE)
-#' ggpimage(x_scaled, order = "Heatmap")
+#' ggpimage(x_scaled, order = TRUE, prop = TRUE)
 #'
 #' ## Example: Distance Matrix
 #' # Show a reordered distance matrix (distances between rows).
 #' # Dark means low distance. The aspect ratio is automatically fixed to 1:1
 #' # using prop = TRUE
 #' d <- dist(x)
-#' ggpimage(d)
 #' ggpimage(d, order = TRUE)
-#'
-#' # Suppress the upper triangle and diagonal
-#' ggpimage(d, order = TRUE, upper_tri = FALSE, diag = FALSE)
 #'
 #' # Show only distances that are smaller than 2 using limits on z.
 #' ggpimage(d, order = TRUE, zlim = c(0, 2))
@@ -221,7 +206,7 @@
 #' ## Example: Correlation Matrix
 #' # we calculate correlation between rows and seriate the matrix
 #' r <- cor(t(x))
-#' o <- seriate(as.dist(sqrt(1 - r)))
+#' o <- seriate(as.dist(sqrt(1 - cor(t(x)))))
 #' ggpimage(r, order = c(o, o),
 #'   upper_tri = FALSE, diag = FALSE,
 #'   zlim = c(-1, 1),
@@ -239,20 +224,12 @@
 #'   geom_hline(yintercept = seq(0, nrow(x)) + .5) +
 #'   geom_vline(xintercept = seq(0, ncol(x)) + .5)
 #'
-#' # Use ggplot2 themes with theme_set
-#' old_theme <- theme_set(theme_linedraw())
-#' ggpimage(d)
-#' theme_set(old_theme)
-#'
 #' # Use custom color palettes: Gray scale, Colorbrewer (provided in ggplot2) and colorspace
 #' ggpimage(d, order = seriate(d), upper_tri = FALSE) +
 #'   scale_fill_gradient(low = "black", high = "white", na.value = "white")
 #'
 #' ggpimage(d, order = seriate(d), upper_tri = FALSE) +
 #'   scale_fill_distiller(palette = "Spectral", direction = +1, na.value = "white")
-#'
-#' ggpimage(d, order = seriate(d), upper_tri = FALSE) +
-#'   colorspace::scale_fill_continuous_sequential("Reds", rev = FALSE, na.value = "white")
 #' }
 #' @export
 pimage <-
@@ -332,8 +309,12 @@ pimage.matrix <-
 
 
     # reorder
-    if (!is.null(order))
-      x <- permute(x, order, ...)
+    if (is.null(order))
+      order <- seriate(x, method = "identity")
+    else {
+      order <- find_order(x, order, margin = seq(ndim(x)), ...)
+      x <- permute(x, order)
+    }
 
     # mask triangles
     if (any(!upper_tri ||
@@ -410,11 +391,21 @@ pimage.matrix <-
       grid.newpage()
 
     if (key) {
+      # unused width right of the key. The layout is centered, so only half of
+      # it is available right of the key for the axis labels and the key label.
+      key_margin <- unit(6, "lines")
+      if (!is.null(keylab) && nzchar(keylab) && diff(zlim) > 0) {
+        needed <- .colorkey_label_x(zlim, key_width = unit(1, "lines")) -
+          unit(1, "lines") + unit(0.8, "lines")
+        key_margin <- max(key_margin, 2 * needed)
+      }
+
       .grid_basic_layout_with_colorkey(
         main = main,
         left = left_mar,
         right = unit(0, "lines"),
         bottom = bottom_mar,
+        key_margin = key_margin,
         gp = gp
       )
        down <- downViewport("colorkey")
@@ -481,6 +472,8 @@ pimage.matrix <-
       popViewport(down)
     else
       upViewport(down)
+
+    invisible(order)
   }
 
 #' @export
@@ -535,8 +528,12 @@ pimage.dist <-
     if (is.null(prop))
       prop <- TRUE
 
-    if (!is.null(order))
-      x <- permute(x, order, ...)
+    if (is.null(order))
+      order <- seriate(x, method = "identity")
+    else {
+      order <- find_order(x, order, ...)
+      x <- permute(x, order)
+    }
 
     if (flip_axes) warning("flip_axes has no effect for distance matrices.")
 
@@ -564,4 +561,6 @@ pimage.dist <-
       pop = pop,
       gp = gp
     )
+
+    invisible(order)
   }

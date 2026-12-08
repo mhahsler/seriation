@@ -117,7 +117,7 @@ test_that("test if seriate.dist returns expected results", {
       "SPIN_NH",
       "SPIN_STS",
       "TSP",
-      "VAT",
+      "MST",
       extra_integer
     )
   )
@@ -177,7 +177,7 @@ test_that("test if seriate.dist returns expected results", {
     #"R2E",
     "Spectral",
     "Spectral_norm",
-    "VAT"
+    "MST"
   )
 
   # recreate with dput(lapply(os[deterMethods], get_order))
@@ -273,7 +273,7 @@ test_that("test if seriate.dist returns expected results", {
        ),
        Spectral_norm = c(c = 3L, d = 4L,
                          b = 2L, a = 1L),
-      VAT = c(c = 3L, d = 4L, b = 2L, a = 1L))
+      MST = c(c = 3L, d = 4L, b = 2L, a = 1L))
 
   # Notes:
   # * some systems may produce the reverse order for some methods!
@@ -460,7 +460,7 @@ test_that("test if optimizes in registry is a valid criterion", {
   })
 })
 
-test_that("VAT matches the straightforward Prim implementation", {
+test_that("MST matches the straightforward Prim implementation (VAT order)", {
   vat_ref <- function(x) {
     D <- as.matrix(x)
     N <- nrow(D)
@@ -481,19 +481,19 @@ test_that("VAT matches the straightforward Prim implementation", {
 
   set.seed(1234)
   d <- dist(matrix(rnorm(200), ncol = 2))
-  expect_identical(get_order(seriate(d, "VAT")), vat_ref(d))
+  expect_identical(get_order(seriate(d, "MST")), vat_ref(d))
 
   # ties
   d <- dist(matrix(sample(1:4, 60, replace = TRUE), ncol = 2))
-  expect_identical(get_order(seriate(d, "VAT")), vat_ref(d))
+  expect_identical(get_order(seriate(d, "MST")), vat_ref(d))
 
   # all distances are zero
   d <- dist(matrix(0, nrow = 5, ncol = 2))
-  expect_identical(get_order(seriate(d, "VAT")), vat_ref(d))
+  expect_identical(get_order(seriate(d, "MST")), vat_ref(d))
 
   # two objects
   d <- dist(matrix(c(0, 1), ncol = 1))
-  expect_identical(get_order(seriate(d, "VAT")), vat_ref(d))
+  expect_identical(get_order(seriate(d, "MST")), vat_ref(d))
 })
 
 test_that("SPIN_NH and SPIN_STS give the same results as the matrix-product implementation", {
@@ -712,3 +712,27 @@ test_that("VAT, iVAT, ggVAT and ggiVAT accept data sets and sample", {
   expect_equal(nlevels(g1$data$row), 40L)
 })
 
+
+test_that("the seriation method VAT was renamed to MST", {
+  set.seed(1234)
+  d <- dist(matrix(rnorm(60), ncol = 2))
+  expect_true("MST" %in% list_seriation_methods("dist"))
+  expect_false("VAT" %in% list_seriation_methods("dist"))
+
+  # the old name still works with a deprecation warning
+  expect_warning(o <- seriate(d, "VAT"), "renamed to 'MST'")
+  expect_identical(get_order(o), get_order(seriate(d, "MST")))
+})
+
+test_that("seriate.matrix uses Heatmap for distance methods", {
+  set.seed(1234)
+  m <- matrix(rnorm(60), 12, 5)
+  o1 <- seriate(m, "OLO")
+  o2 <- seriate(m, "Heatmap", control = list(seriation_method = "OLO"))
+  expect_equal(get_order(o1, 1), get_order(o2, 1))
+  expect_equal(get_order(o1, 2), get_order(o2, 2))
+  expect_length(get_order(seriate(m, "MDS", margin = 1)), 12)
+  # matrix methods are unchanged
+  expect_equal(get_order(seriate(m, "PCA"), 1), get_order(seriate(m, "PCA"), 1))
+  expect_error(seriate(m, "nonexistent_method"))
+})

@@ -1,6 +1,6 @@
 #######################################################################
 # seriation - Infrastructure for seriation
-# Copyright (C) 2011 Michael Hahsler, Christian Buchta and Kurt Hornik
+# Copyright (C) 2011-2026 Michael Hahsler, Christian Buchta and Kurt Hornik
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -28,6 +28,16 @@ seriate.matrix <- function(x,
   if (rep > 1L)
     return(seriate_rep(x, method, control, rep = rep, margin = margin, ...))
 
+  # a seriation method for distances: use the Heatmap method
+  if (.is_dist_only_method(method)) {
+    hm <- .dist_to_heatmap(method, control, list(...))
+    return(.seriate_array_helper(x,
+      "Heatmap",
+      hm,
+      margin,
+      datatype = "matrix"))
+  }
+
   .seriate_array_helper(x,
     method,
     control,
@@ -36,7 +46,25 @@ seriate.matrix <- function(x,
     ...)
   }
 
+# TRUE if method names a seriation method for distances but not for matrices.
+.is_dist_only_method <- function(method) {
+  if (!is.character(method) || length(method) != 1L)
+    return(FALSE)
+  is.null(registry_seriate$get_entry(kind = "matrix", name = method)) &&
+    !is.null(registry_seriate$get_entry(kind = "dist", name = method))
+}
 
-
-
-
+# Convert a call with a distance method into the control list of the
+# Heatmap method. Entries named like Heatmap parameters stay Heatmap
+# parameters. All others are control options for the distance method.
+.dist_to_heatmap <- function(method, control, dots) {
+  control <- c(as.list(control), dots)
+  hm_names <- names(get_seriation_method("matrix", "Heatmap")$control)
+  is_hm <- names(control) %in% hm_names
+  hm <- control[is_hm]
+  sc <- control[!is_hm]
+  hm$seriation_method <- method
+  if (length(sc) && is.null(hm$seriation_control))
+    hm$seriation_control <- sc
+  hm
+}

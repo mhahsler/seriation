@@ -66,6 +66,7 @@ Roxygen: list(markdown = TRUE)
 VignetteBuilder: knitr
 Config/testthat/edition: 3
 License: GPL-3
+Repository: CRAN
 Copyright: The code in src/bbwrcg.f, src/arsa.f and src/bburcg.f 
     are Copyright (C) 2005 M. Brusco, H.F. Koehn, and S. Stahl.
     All other code is Copyright (C) Michael Hahsler, Christian Buchta,
@@ -91,6 +92,7 @@ Collate:
     'Wood.R'
     'Zoo.R'
     'bertinplot.R'
+    'copheneticVAT.R'
     'criterion.R'
     'criterion.array.R'
     'criterion.dist.R'
@@ -107,7 +109,9 @@ Collate:
     'grid_helpers.R'
     'lines_and_ordered_data.R'
     'lle.R'
+    'order_plot.R'
     'permute.R'
+    'profile_plot.R'
     'register_DendSer.R'
     'register_GA.R'
     'register_optics.R'
@@ -137,13 +141,13 @@ Collate:
     'seriate_HC.R'
     'seriate_LLE.R'
     'seriate_MDS.R'
+    'seriate_MST.R'
     'seriate_Mean.R'
     'seriate_PCA.R'
     'seriate_QAP.R'
     'seriate_R2E.R'
     'seriate_SGLS.R'
     'seriate_SPIN.R'
-    'seriate_VAT.R'
     'seriate_best.R'
     'seriate_enumerate.R'
     'seriate_heatmap.R'

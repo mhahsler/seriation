@@ -1,6 +1,6 @@
 #######################################################################
 # seriation - Infrastructure for seriation
-# Copyright (C) 2015 Michael Hahsler, Christian Buchta and Kurt Hornik
+# Copyright (C) 2015-2026 Michael Hahsler, Christian Buchta and Kurt Hornik
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -23,6 +23,10 @@
 #'
 #' Registers the method `"optics"` for [seriate()]. This method applies
 #' the OPTICS ordering algorithm implemented in [`dbscan::optics()`] to create an ordering.
+#'
+#' The distance of each object to the closest earlier object in the order can be
+#' shown with [profile_plot()]. For the `"MST"` order it is the same as the
+#' OPTICS reachability plot with `minPts = 2`.
 #'
 #' **Note:** Package \pkg{dbscan} needs to be installed.
 #'
@@ -72,6 +76,7 @@ register_optics <- function() {
     optics_order,
     "Use ordering points to identify the clustering structure (OPTICS) to create an order",
     .contr,
-    verbose = TRUE
+    verbose = TRUE,
+    details = "OPTICS uses the order in which the objects are added to a minimum spanning tree (MST) based on the mutual-reachability distance."
   )
 }

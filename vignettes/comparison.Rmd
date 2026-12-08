@@ -157,6 +157,21 @@ for (n in names(orders_plot))
   pimage(d, orders_plot[[n]], main = n , key = FALSE)
 ```
 
+The orders can also be shown as a path through a 2D projection of the data
+(the objects are placed using MDS on the distances) using `order_plot()`.
+A good order keeps the line short and visits neighboring objects 
+consecutively. A poor order (e.g., `"Random"`) jumps back and forth.
+
+```{r}
+#| fig-asp: 1
+#| fig-show: hold
+#| out-width: 50%
+#| layout-ncol: 2
+
+for (n in names(orders_plot))
+  order_plot(d, orders_plot[[n]], main = n)
+```
+
 # Matrix seriation
 
 Matrix seriation reorders rows and columns of a data matrix. We perform the same steps as for distances in the previous section.

@@ -222,10 +222,13 @@ SoftStat '97 (Advances in Statistical Software 6), 11--20.
 \seealso{
 Other plots:
 \code{\link[=VAT]{VAT()}},
+\code{\link[=copheneticVAT]{copheneticVAT()}},
 \code{\link[=dissplot]{dissplot()}},
 \code{\link[=hmap]{hmap()}},
+\code{\link[=order_plot]{order_plot()}},
 \code{\link{palette}},
-\code{\link[=pimage]{pimage()}}
+\code{\link[=pimage]{pimage()}},
+\code{\link[=profile_plot]{profile_plot()}}
 }
 \author{
 Michael Hahsler

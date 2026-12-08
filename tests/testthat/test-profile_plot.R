@@ -1,0 +1,97 @@
+test_that("profile_plot() works", {
+  pdf(NULL)
+  on.exit(dev.off())
+  set.seed(1234)
+  x <- rbind(
+    cbind(rnorm(40, 0, .3), rnorm(40, 0, .3)),
+    cbind(rnorm(40, 5, .3), rnorm(40, 5, .3)),
+    cbind(rnorm(40, 10, .3), rnorm(40, 0, .3))
+  )
+  x <- x[sample(nrow(x)), ]
+  d <- dist(x)
+
+  pdf(NULL)
+  on.exit(dev.off())
+
+  # data and dist give the same profile, the first element is NA
+  r <- profile_plot(x)
+  expect_named(r, c("profile", "order", "sample"))
+  p <- r$profile
+  expect_equal(length(p), 120L)
+  expect_equal(r$sample, 1:120)
+  expect_setequal(r$order, 1:120)
+  expect_true(is.na(p[1]))
+  expect_equal(r, profile_plot(d))
+
+  # the VAT profile contains the MST edges, so the 2 edges between the three
+  # well separated clusters are the largest values and much larger than the rest
+  s <- sort(p, decreasing = TRUE)
+  expect_gt(s[2] / s[3], 3)
+
+  # types
+  expect_no_error(profile_plot(x, type = "l"))
+  expect_no_error(profile_plot(x, type = "h", log = "y"))
+  expect_error(profile_plot(x, type = "p"))
+
+  # order given as a method name, a permutation, or an integer vector
+  expect_no_error(profile_plot(x, order = "OLO"))
+  o <- seriate(d, "GW")
+  expect_equal(profile_plot(d, order = o), profile_plot(d, order = get_order(o)))
+  expect_equal(profile_plot(d, order = o), profile_plot(d, order = "GW"))
+
+  # wrong length
+  expect_error(profile_plot(d, order = 1:10))
+})
+
+test_that(".profile() matches a brute-force calculation", {
+  set.seed(1)
+  d <- dist(matrix(rnorm(60), ncol = 2))
+  o <- sample(30)
+  m <- as.matrix(d)
+  expected <- c(NA, vapply(2:30, function(i) min(m[o[i], o[1:(i - 1)]]), numeric(1)))
+  expect_equal(seriation:::.profile(d, o), expected)
+})
+
+test_that("profile_values() returns the profile without plotting", {
+  set.seed(1234)
+  x <- rbind(matrix(rnorm(40, 0, .3), ncol = 2), matrix(rnorm(40, 5, .3), ncol = 2))
+  d <- dist(x)
+  p <- profile_values(d, order = "GW")
+  expect_length(p, 40L)
+  expect_true(is.na(p[1]))
+  expect_equal(p, profile_plot(d, order = "GW")$profile)
+  expect_equal(profile_values(x, order = seq_len(40)), seriation:::.profile(d, 1:40))
+  expect_error(profile_values(d, order = 1:10))
+})
+
+test_that("ggprofile_plot() works", {
+  skip_if_not_installed("ggplot2")
+  set.seed(1234)
+  x <- rbind(matrix(rnorm(40, 0, .3), ncol = 2), matrix(rnorm(40, 5, .3), ncol = 2))
+
+  for (type in c("h", "l")) {
+    g <- ggprofile_plot(x, type = type)
+    expect_s3_class(g, "ggplot")
+    expect_no_error(ggplot2::ggplot_build(g))
+  }
+  # plotted values are the profile (without the NA)
+  g <- ggprofile_plot(x, order = "GW", type = "l", color = "blue")
+  expect_equal(ggplot2::layer_data(g)$y, na.omit(profile_values(x, order = "GW")), ignore_attr = TRUE)
+  expect_error(ggprofile_plot(x, type = "p"))
+})
+
+test_that("profile_plot() returns the sample", {
+  set.seed(1234)
+  x <- matrix(rnorm(200), ncol = 2)
+  pdf(NULL)
+  on.exit(dev.off())
+
+  expect_message(r <- profile_plot(x, sample = 30), "random sample")
+  expect_length(r$sample, 30L)
+  expect_true(all(r$sample %in% 1:100))
+  expect_false(anyDuplicated(r$sample) > 0)
+  # the profile is the profile of the sampled objects in the returned order
+  d <- dist(x[r$sample, ])
+  expect_equal(r$profile, seriation:::.profile(d, r$order))
+  expect_equal(r$profile, profile_values(x[r$sample, ], order = r$order))
+})

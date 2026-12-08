@@ -1,6 +1,6 @@
 #######################################################################
 # seriation - Infrastructure for seriation
-# Copyright (C) 2011 Michael Hahsler, Christian Buchta and Kurt Hornik
+# Copyright (C) 2011-2026 Michael Hahsler, Christian Buchta and Kurt Hornik
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -46,6 +46,9 @@
 #' If no criterion is mentioned, then the method does not directly optimize a criterion.
 #' A definition of the different seriation criteria can be found on the [criterion()] manual page.
 #'
+#' A seriation order can be visualized with [pimage()], [dissplot()], 
+#' [profile_plot()], and [order_plot()].
+#'
 #' The available methods are described in the sections below.
 #' Methods for distance matrices are listed first, followed by methods for
 #' general matrices. For general **arrays** no built-in methods are
@@ -61,6 +64,10 @@
 #' @param x the data.
 #' @param method a character string with the name of the seriation method
 #' (default: varies by data type).
+#' For matrices, the name of a seriation method for distance matrices (e.g., `"OLO"`)
+#' can also be given. In this case, the `"Heatmap"` method is used with this method
+#' to seriate rows and columns. Unrecognized `control` options are passed on to the
+#' distance seriation method.
 #' @param control a list of control options passed on to the seriation
 #' algorithm.
 #' @param margin an integer vector giving the margin indices (dimensions) to be

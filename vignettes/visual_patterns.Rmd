@@ -11,14 +11,18 @@ vignette: >
 
 ## Introduction
 
-A dissimilarity plot shows the reordered dissimilarity matrix of a data set as 
+A dissimilarity plot (`dissplot()`) shows the reordered dissimilarity matrix of a data set as 
 an image. Small dissimilarities are dark and large dissimilarities are light. 
 Seriation places similar objects next to each other, so the structure of the 
 data appears as patterns of dark and light regions. 
 This vignette compares different typical patterns seen when reordering 
 dissimilarity matrices and relates them to the original data. This is useful
 to __interpret seriation results__ and also to __assess the clustering tendency__ 
-of a dataset.
+of a dataset. To see the patterns better, we also 
+show `order_plot()` and `profile_plot()`.
+
+
+## Data creation
 
 ```{r setup, message=FALSE, warning=FALSE}
 library("seriation")
@@ -85,13 +89,26 @@ x <- shuffle(rbind(gauss(75, c(0, 0), .5), gauss(75, c(5, 5), .5)))
 
 plot(x, pch = 19, col = rgb(0, 0, 0, .5), asp = 1)
 dissplot(x)
+order_plot(x)
+profile_plot(x)
 ```
 
-The plot shows two dark squares along the diagonal, one for each cluster. 
+The dissplot shows two dark squares along the diagonal, one for each cluster. 
 The squares are uniform and have sharp edges, which means all objects in 
 a cluster are similar to each other. The region outside the squares is 
 light because the two clusters are far apart. The size of each square is 
 proportional to the number of objects in the cluster. 
+
+Below are the order plot which shows the order as a line connecting the 
+points. We see that the order visits the clusters one after the other with 
+a large jump between the clusters. 
+
+The profile plot shows for each object the distance to the nearest object 
+that comes earlier in the order. Objects inside a compact cluster have small 
+values. When the order jumps to a new cluster or to an outlier, the value is 
+large and shows as a spike. The spike followed by the first valley shows the 
+jump the start the second
+cluster, which corresponds to the corner of a diagonal block. 
 
 ## Diagonal band: an elongated cluster that forms a chain
 
@@ -113,6 +130,8 @@ x <- shuffle(rbind(chain, gauss(75, c(6, 7), .4)))
 
 plot(x, pch = 19, col = rgb(0, 0, 0, .5), asp = 1)
 dissplot(x)
+order_plot(x)
+profile_plot(x)
 ```
 
 The compact cluster is again a dark block. The elongated cluster is a band 
@@ -140,6 +159,8 @@ x <- shuffle(rbind(
 
 plot(x, pch = 19, col = rgb(0, 0, 0, .5), asp = 1)
 dissplot(x)
+order_plot(x)
+profile_plot(x)
 ```
 
 The plot has two large dark blocks on the diagonal. Each of them contains two 
@@ -167,6 +188,8 @@ x <- shuffle(ring(300, c(0, 0), 3, .15))
 
 plot(x, pch = 19, col = rgb(0, 0, 0, .5), asp = 1)
 dissplot(x)
+order_plot(x)
+profile_plot(x)
 ```
 
 The ring appears as a band around the diagonal, as in the previous example. 
@@ -196,6 +219,8 @@ plot(x, pch = 19, col = rgb(0, 0, 0, .5), asp = 1)
 dissplot(x)
 dissplot(x, options = list(threshold = 10))
 dissplot(x, options = list(zlim = c(0,10)))
+order_plot(x)
+profile_plot(x)
 ```
 
 The first dissimilarity plot uses the default color scale. The two clusters are 
@@ -234,6 +259,8 @@ x <- noise(300, c(0, 0), c(10, 10))
 
 plot(x, pch = 19, col = rgb(0, 0, 0, .5), asp = 1)
 dissplot(x)
+order_plot(x)
+profile_plot(x)
 ```
 
 The plot has no clear blocks or bands. It shows an irregular checkerboard of 

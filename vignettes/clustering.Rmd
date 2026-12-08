@@ -104,10 +104,34 @@ Visual Analysis for Cluster Tendency Assessment implemented in
 #| fig-show: hold
 #| out-width: 50%
 #| layout-nrow: 1
-VAT(ruspini, main = "VAT plot")
+VAT(ruspini)
+iVAT(ruspini)
 ```
 
 
+
+The order used by iVAT and `dissplot()` can also be shown in 1D with
+`profile_plot()`. It plots for each object the distance to the closest 
+object that comes earlier in the order. Moving on to the next cluster
+requires a large step, so cluster borders show up as tall spikes, 
+while objects inside a cluster have small values. `order_plot()` projects the 
+data into 2D and connects the objects in the order of the seriation, so you
+can see how the order moves through the clusters 
+(see [Visual Patterns in Dissimilarity Plots](visual_patterns.html)).
+
+```{r ruspini_profile}
+#| fig-asp: 1
+#| fig-show: hold
+#| out-width: 50%
+#| layout-nrow: 1
+profile_plot(ruspini)
+order_plot(ruspini)
+```
+
+The profile has three tall spikes, which are the three jumps between the
+four clusters. The smaller spikes are caused by objects inside the clusters 
+that are not close to the objects before them. The order plot shows that the 
+line visits all objects of one cluster before it moves to the next.
 
 #### Clustering Quality Assessment
 
@@ -212,10 +236,12 @@ pixels.
 #| layout-nrow: 1
 dissplot(x_lines)
 
-VAT(x_lines)
+iVAT(x_lines)
+order_plot(x_lines)
+profile_plot(x_lines, dist_measure = cophenetic_dist)
 ```
 
-Structure is visible. The dissimilarity plot suggests three "banded" 
+Structure is visible in the dissimilarity plot. It suggests three "banded" 
 structures representing the three elongated clusters. The order indicates that 
 there is a smaller cluster between two larger clusters. The off-diagonal
 bands show that the clusters run parallel to each other. The VAT visualization shows
@@ -272,6 +298,8 @@ d_votes <- dist(x, method = "binary")
 dissplot(d_votes)
 
 VAT(d_votes, main = "VAT plot")
+order_plot(d_votes)
+profile_plot(d_votes)
 ```
 
 Both assessment tools show two blocks representing the two main parties.
@@ -283,7 +311,14 @@ consistently with each other.
 
 Since our distances are not Euclidean now, we use PAM for clustering. [PAM](https://en.wikipedia.org/wiki/K-medoids) is similar to k-means, but accepts as input a distance matrix. We cluster with $k=2$, since we suspect two main political groups in the data.
 
-```{r votes2}
+```{r votes2_code, eval=FALSE}
+labels_votes2 <- pam(d_votes, k=2, cluster.only = TRUE)
+
+dissplot(d_votes, labels_votes2)
+clusplot(d_votes, diss = TRUE, labels_votes2, labels = 4)
+```
+
+```{r votes2_run, echo=FALSE}
 #| fig-asp: 1
 #| fig-show: hold
 #| out-width: 50%
@@ -292,7 +327,10 @@ labels_votes2 <- pam(d_votes, k=2, cluster.only = TRUE)
 
 dissplot(d_votes, labels_votes2)
 
-clusplot(d_votes, diss = TRUE, labels_votes2, labels = 4)
+# clusplot() takes about 20 seconds, so the plot was precomputed (see
+# figures/create_clusplot_figures.R):
+# clusplot(d_votes, diss = TRUE, labels_votes2, labels = 4)
+knitr::include_graphics("figures/clusplot_votes2.png")
 ```
 
 This clearly gives a good clustering result. The dissimilarity plot shows that the two groups are slightly different in size (number of representatives) and that the members of the smaller group vote slightly more similar with each other (a slightly darker color). We also see that the clusters are not completely clear inside with lighter streaks on one side.
@@ -300,7 +338,14 @@ This is harder to see in the `clusplot()` visualization.
 
 Maybe there are several sub-groups in each political party. We cluster again with $k = 12$.
 
-```{r votes12}
+```{r votes12_show, eval = FALSE}
+labels_votes12 <- pam(d_votes, k=12, cluster.only = TRUE)
+
+dissplot(d_votes, labels_votes12) 
+clusplot(d_votes, diss = TRUE, labels_votes12, labels = 4)
+```
+
+```{r votes12_run, echo = FALSE}
 #| fig-asp: 1
 #| fig-show: hold
 #| out-width: 50%
@@ -308,7 +353,11 @@ Maybe there are several sub-groups in each political party. We cluster again wit
 labels_votes12 <- pam(d_votes, k=12, cluster.only = TRUE)
 
 dissplot(d_votes, labels_votes12) 
-clusplot(d_votes, diss = TRUE, labels_votes12, labels = 4)
+
+# clusplot() takes about 20 seconds, so the plot was precomputed (see
+# figures/create_clusplot_figures.R): 
+# clusplot(d_votes, diss = TRUE, labels_votes12, labels = 4)
+knitr::include_graphics("figures/clusplot_votes12.png")
 ```
 
 The cluster plot gets too complicated, but the dissimilarity plot shows that one group has a very compact core (a dark square) with a few more clusters more loosely connected. The other group is slightly larger, but consists of many more diverse clusters. There are two clusters (9 and 3) with similarity to both groups. Analyzing the party affiliation shows that the more compact group consists of representatives of the republican party, while the more diverse group contains democrats.

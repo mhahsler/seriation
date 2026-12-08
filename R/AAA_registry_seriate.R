@@ -1,6 +1,6 @@
 #######################################################################
 # seriation - Infrastructure for seriation
-# Copyright (C) 2011 Michael Hahsler, Christian Buchta and Kurt Hornik
+# Copyright (C) 2011-2026 Michael Hahsler, Christian Buchta and Kurt Hornik
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -182,6 +182,11 @@ get_seriation_method <- function(kind, name) {
   if (tolower(name) == "mds_nonmetric") {
     name <- "isoMDS"
     warning("seriation method 'MDS_nonmetric' is now deprecated and will be removed in future releases. Using `isoMDS`")
+  }
+
+  if (identical(name, "VAT")) {
+    name <- "MST"
+    warning("seriation method 'VAT' was renamed to 'MST' (the order in which Prim's algorithm adds objects to the minimum spanning tree). Using `MST`.")
   }
 
   if (tolower(name) == "mds_metric") {

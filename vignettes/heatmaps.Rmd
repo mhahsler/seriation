@@ -215,7 +215,6 @@ The package creates interactive heatmaps. It already uses the package `seriation
 if (!suppressMessages(require("heatmaply"))) install.packages("heatmaply")
 
 library("heatmaply")
-heatmaply(Wood, seriate = "none", main = "HC")
 heatmaply(Wood, seriate = "OLO", main = "OLO")
 ```
 
@@ -228,7 +227,4 @@ Any dendrogram-based seriation method from `seriation` can be supplied.
 #| layout-ncol: 2 
 o <- seriate(Wood, method = "Heatmap", seriation_method = "OLO_ward")
 heatmaply(Wood, Rowv = o[[1]], Colv = o[[2]], main = "OLO (Ward)")
-
-o <- seriate(Wood, method = "Heatmap", seriation_method = "Spectral")
-heatmaply(Wood, Rowv = get_rank(o, 1), Colv = get_rank(o, 2), main = "Spectral")
 ```

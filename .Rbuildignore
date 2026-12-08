@@ -16,3 +16,4 @@ revdep
 ^docs$
 ^pkgdown$
 ^\.github$
+^vignettes/figures/.*\.R$

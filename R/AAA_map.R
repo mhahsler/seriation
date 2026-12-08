@@ -1,6 +1,6 @@
 #######################################################################
 # Code to map between ranges for continuous variables
-# Copyright (C) 2011 Michael Hahsler
+# Copyright (C) 2011-2026 Michael Hahsler
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by

@@ -168,8 +168,8 @@ print_method_group("Optimization",
 
 print_method_group("Other methods",
                    "",
-  c("Identity", "optics", "R2E", "Random", "Reverse", "SPIN_NH",
-    "SPIN_STS", "VAT"), l)
+  c("Identity", "MST", "optics", "R2E", "Random", "Reverse", "SPIN_NH",
+    "SPIN_STS"), l)
 ```
 
 ## Methods for data matrices, tables and data.frames

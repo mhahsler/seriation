@@ -1,26 +1,35 @@
 # seriation 1.6.1 (unreleased)
 
 ## Changes
-* New vignette "Visual Patterns in Dissimilarity Plots" with examples that show
-  how compact clusters, chains, nested clusters, related groups, outliers, and
-  structureless data appear in a dissimilarity plot. It is linked from the
-  help pages of `dissplot()` and `VAT()` and the package overview.
+* `pimage()` now invisibly returns the order (a `ser_permutation`) used to arrange the image.
+* `seriate()` for matrices now accepts the name of a distance seriation method (e.g., "OLO")
+  and automatically uses the "Heatmap" method with it for rows and columns.
+* New functions `copheneticVAT()`, `ggcopheneticVAT()` and `cophenetic_dist()`.
+* New function `profile_plot()` and `ggprofile_plot()` 
+  shows a 1D profile of a seriation order.
+* New function `order_plot()` shows the seriation order on projected data.
+* New vignette "Visual Patterns in Dissimilarity Plots"
 * `dissplot()` and `ggdissplot()`: Default now to the faster `"GW_single"` method.
 * `dissplot()`, `ggdissplot()`, `VAT()`, `iVAT()`, `ggVAT()` and `ggiVAT()` 
   gained the arguments `sample` (default 1000) to sample larger inputs, and
   `dist_measure` to accept data matrices and data.frames instead of distances.
 * `path_dist()` also gained `dist_measure` to accept data matrices and 
   data.frames instead of distances.
-* VAT seriation now uses an O(N^2) implementation of Prim's algorithm in C.
+* VAT seriation is now called "MST"seriation and uses a faster  O(N^2) 
+  implementation of Prim's algorithm in C.
 * SPIN_NH and SPIN_STS are faster.
-* `pimage()`, `hmap()` and `dissplot()` are much faster for large matrices
-  (color mapping no longer converts the data to character first).
-
+* `pimage()`, `hmap()` and `dissplot()` use now faster color mapping.
+* seriation and criterion man page and vignettes are now build from the registry.
 
 ## Bug Fixes
 * `dissplot()`: The space on the right of the plot now adapts to the width of the
   row labels (`axes = "y"`), so long labels are no longer cut off.
 * stress.c: Use `R_xlen_t` to prevent integer overflows in large distance matrices.
+* The seriation method `"VAT"` was renamed to `"MST"` since it creates the order in
+  which Prim's algorithm adds the objects to a minimum spanning tree. The plot
+  functions `VAT()`, `iVAT()`, `ggVAT()`, and `ggiVAT()` keep their names. The old
+  method name still works, but gives a deprecation warning.
+* `pimage()` now leaves enough space right of the color key for the key label.
 
 
 # seriation 1.6.0 (10/06/2026)

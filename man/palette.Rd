@@ -81,9 +81,12 @@ pimage(m,
 Other plots:
 \code{\link[=VAT]{VAT()}},
 \code{\link[=bertinplot]{bertinplot()}},
+\code{\link[=copheneticVAT]{copheneticVAT()}},
 \code{\link[=dissplot]{dissplot()}},
 \code{\link[=hmap]{hmap()}},
-\code{\link[=pimage]{pimage()}}
+\code{\link[=order_plot]{order_plot()}},
+\code{\link[=pimage]{pimage()}},
+\code{\link[=profile_plot]{profile_plot()}}
 }
 \author{
 Michael Hahsler

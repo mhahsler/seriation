@@ -1,6 +1,6 @@
 #######################################################################
 # Basic Grid helpers
-# Copyright (C) 2011 Michael Hahsler
+# Copyright (C) 2011-2026 Michael Hahsler
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -73,6 +73,7 @@
   right = unit(0, "lines"),
   top = unit(3, "lines"),
   bottom = unit(4, "lines"),
+  key_margin = unit(6, "lines"),
   gp = gpar()) {
   pushViewport(viewport(
     layout = grid.layout(
@@ -116,8 +117,8 @@
     1,
     3,
     widths = unit.c(
-      # plot
-      unit(1, "npc") - unit(8, "lines"),
+      # plot (leave space for the colorkey, its axis and label)
+      unit(1, "npc") - key_margin - unit(2, "lines"),
       # space
       unit(1, "lines"),
       # colorkey
@@ -249,6 +250,18 @@
   upViewport(1)
 }
 
+## x position (from the left edge of a vertical color key) of the key label.
+## The label is placed right of the tick labels of the key axis. For narrow tick
+## labels, this is the traditional position of 4 lines.
+.colorkey_label_x <- function(range, key_width = unit(1, "npc")) {
+  at <- pretty(range)
+  at <- at[at >= min(range) & at <= max(range)]
+  if (length(at) < 1L)
+    return(unit(4, "lines"))
+  max(unit(4, "lines"),
+    key_width + unit(0.5, "lines") + max(stringWidth(format(at))) + unit(1.3, "lines"))
+}
+
 .grid_colorkey <- function(range,
   col,
   threshold = NULL,
@@ -334,7 +347,7 @@
   if (horizontal)
     grid.text(lab, y = unit(-2.5, "lines"))
   else
-    grid.text(lab, x = unit(4, "lines"), rot = 90)
+    grid.text(lab, x = .colorkey_label_x(range), rot = 90)
 
   upViewport(1)
 }

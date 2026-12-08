@@ -1,6 +1,6 @@
 #######################################################################
 # seriation - Infrastructure for seriation
-# Copyright (C) 2011 Michael Hahsler, Christian Buchta and Kurt Hornik
+# Copyright (C) 2011-2026 Michael Hahsler, Christian Buchta and Kurt Hornik
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -131,7 +131,7 @@
 #' d <- dist(x)
 #'
 #' ## Create a list of different seriations
-#' methods <- c("HC_complete", "OLO", "GW", "VAT",
+#' methods <- c("HC_complete", "OLO", "GW", "MST",
 #'   "TSP", "Spectral", "MDS", "Identity", "Random")
 #'
 #' os <- sapply(methods, function(m) {

@@ -43,7 +43,11 @@ seriate(x, ...)
 \item{...}{further arguments are added to the \code{control} list.}
 
 \item{method}{a character string with the name of the seriation method
-(default: varies by data type).}
+(default: varies by data type).
+For matrices, the name of a seriation method for distance matrices (e.g., \code{"OLO"})
+can also be given. In this case, the \code{"Heatmap"} method is used with this method
+to seriate rows and columns. Unrecognized \code{control} options are passed on to the
+distance seriation method.}
 
 \item{control}{a list of control options passed on to the seriation
 algorithm.}
@@ -88,6 +92,9 @@ calculated using \code{\link[=criterion]{criterion()}}. In this manual page, we
 list the criterion that is optimized by each method after its description.
 If no criterion is mentioned, then the method does not directly optimize a criterion.
 A definition of the different seriation criteria can be found on the \code{\link[=criterion]{criterion()}} manual page.
+
+A seriation order can be visualized with \code{\link[=pimage]{pimage()}}, \code{\link[=dissplot]{dissplot()}},
+\code{\link[=profile_plot]{profile_plot()}}, and \code{\link[=order_plot]{order_plot()}}.
 
 The available methods are described in the sections below.
 Methods for distance matrices are listed first, followed by methods for
@@ -583,7 +590,7 @@ Control parameters:
 }
 \item \strong{\code{"Enumerate"}}: Enumerate all permutations
 
-Finds the optimal permutation given a seriation criterion by complete enumeration of all permutations. The criterion is specified as the \code{control} parameter \code{"criterion"}. Default is the weighted gradient measure. Use \code{"verbose = TRUE"} to see the progress.
+Finds the optimal permutation given a seriation criterion by complete enumeration of all permutations.
 
 Note: The number of permutations for \eqn{n} objects is \eqn{n!}. Complete enumeration is only possible for tiny problems (< 10 objects) and is limited on most systems to a problem size of up to 12 objects.
 
@@ -806,7 +813,24 @@ Properties:
 }
 
 Control parameters: none
+\item \strong{\code{"MST"}}: Order in which the objects are added to a minimum spanning tree (MST) by Prim's algorithm. This is the order used by VAT (visual assessment of clustering tendency; Bezdek and Hathaway, 2002).
+
+The method creates a minimum spanning tree (MST) of the complete graph that has the objects as vertices and the distances as edge weights. The MST is the set of edges that connects all objects with the smallest possible total weight. It is grown with Prim's algorithm: It starts with one of the two objects that have the largest distance between them and repeatedly adds the object that is closest to any object already in the tree. The order is the order in which the objects are added to the tree.
+
+Since the tree enters a tight group of objects, the closest remaining objects are the other members of that group. All objects of a compact cluster are therefore added one after the other before the tree needs to make a long jump to the next cluster. The weight of the edge used to add an object (its distance to the closest earlier object in the order) can be plotted with \code{\link[=profile_plot]{profile_plot()}}. Clusters are valleys separated by spikes. The MST contains all information for single-linkage clustering, so clusters found this way are single-linkage clusters.
+
+This is the order used by the visual assessment of (clustering) tendency (VAT) of Bezdek and Hathaway (2002). Use \code{\link[=VAT]{VAT()}} or \code{\link[=iVAT]{iVAT()}} to plot the reordered dissimilarity matrix.
+
+Properties:
+\itemize{
+\item optimizes: N/A
+\item randomized: FALSE
+}
+
+Control parameters: none
 \item \strong{\code{"optics"}}: Use ordering points to identify the clustering structure (OPTICS) to create an order
+
+OPTICS uses the order in which the objects are added to a minimum spanning tree (MST) based on the mutual-reachability distance.
 
 Properties:
 \itemize{
@@ -891,17 +915,6 @@ Control parameters:
 \item \code{X} (default: a function): matrix to calculate the W matrix
 \item \code{verbose} (default: \code{FALSE})
 }
-\item \strong{\code{"VAT"}}: Visual assessment of clustering tendency (Bezdek and Hathaway (2002). Creates an order based on Prim's algorithm for finding a minimum spanning tree (MST) in a weighted connected graph representing the distance matrix. The order is given by the order in which the nodes (objects) are added to the MST.
-
-Visual assessment of (clustering) tendency (Bezdek and Hathaway, 2002) creates an order based on Prim's algorithm for finding a minimum spanning tree (MST) in a weighted connected graph representing the distance matrix. The order is given by the order in which the nodes (objects) are added to the MST.
-
-Properties:
-\itemize{
-\item optimizes: N/A
-\item randomized: FALSE
-}
-
-Control parameters: none
 }
 }
 }

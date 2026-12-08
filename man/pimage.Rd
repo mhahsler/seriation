@@ -153,7 +153,8 @@ displayed.}
 plotting, and use the supplied \code{gpar} object (see \pkg{grid}).}
 }
 \value{
-Nothing.
+Invisibly returns the \link{ser_permutation} that was used to order the image
+(the identity permutation if \code{order} is \code{NULL}).
 }
 \description{
 Provides methods for matrix shading, i.e., displaying a color image for
@@ -182,17 +183,12 @@ set.seed(1234)
 data(iris)
 x <- as.matrix(iris[sample(nrow(iris), 20) , -5])
 
-pimage(x)
-
-# Show all labels and flip axes, reverse columns, or change colors
 pimage(x, prop = TRUE)
-pimage(x, flip_axes = TRUE)
-pimage(x, reverse_columns = TRUE)
-pimage(x, col = grays(100))
+pimage(x, order = TRUE, prop = TRUE)
 
 # A matrix with positive and negative values
 x_scaled <- scale(x)
-pimage(x_scaled)
+pimage(x_scaled, order = TRUE, prop = TRUE)
 
 # Use reordering
 pimage(x_scaled, order = TRUE)
@@ -279,20 +275,15 @@ set.seed(1234)
 data(iris)
 x <- as.matrix(iris[sample(nrow(iris), 20) , -5])
 
-ggpimage(x)
-
-# Show all labels and flip axes, reverse columns
 ggpimage(x, prop = TRUE)
-ggpimage(x, flip_axes = TRUE)
-ggpimage(x, reverse_columns = TRUE)
 
 
 # A matrix with positive and negative values
 x_scaled <- scale(x)
-ggpimage(x_scaled)
+ggpimage(x_scaled, prop = TRUE)
 
 # Use reordering
-ggpimage(x_scaled, order = TRUE)
+ggpimage(x_scaled, order = "OLO")
 ggpimage(x_scaled, order = "Heatmap")
 
 ## Example: Distance Matrix
@@ -350,9 +341,12 @@ ggpimage(d, order = seriate(d), upper_tri = FALSE) +
 Other plots:
 \code{\link[=VAT]{VAT()}},
 \code{\link[=bertinplot]{bertinplot()}},
+\code{\link[=copheneticVAT]{copheneticVAT()}},
 \code{\link[=dissplot]{dissplot()}},
 \code{\link[=hmap]{hmap()}},
-\code{\link{palette}}
+\code{\link[=order_plot]{order_plot()}},
+\code{\link{palette}},
+\code{\link[=profile_plot]{profile_plot()}}
 }
 \author{
 Christian Buchta and Michael Hahsler

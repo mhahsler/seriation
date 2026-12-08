@@ -111,7 +111,6 @@ data("Wood")
 # ordered top-down in the seriation order (stats::heatmap orders in reverse)
 hmap(Wood, main = "Wood (opt. leaf ordering)")
 hmap(Wood, plot_margins = "distances", main = "Wood (opt. leaf ordering)")
-hmap(Wood, plot_margins = "none", main = "Wood (opt. leaf ordering)")
 
 # Heatmap with correlation-based distance, green-red color (greenred is
 # predefined) and optimal leaf ordering and no row label
@@ -146,9 +145,6 @@ if (require("ggplot2")) {
 
   gghmap(Wood) + labs(title = "Wood", subtitle = "Optimal leaf ordering")
 
-  gghmap(Wood, flip_axes = TRUE, prop = TRUE) +
-    labs(title = "Wood", subtitle = "Optimal leaf ordering")
-
   dist_cor <- function(x) as.dist(sqrt(1 - cor(t(x))))
   gghmap(Wood, distfun = dist_cor) +
     labs(title = "Wood", subtitle = "Reordered by correlation between observations") +
@@ -156,25 +152,18 @@ if (require("ggplot2")) {
 
   gghmap(d, prop = TRUE) +
     labs(title = "Wood", subtitle = "Euclidean distances, reordered")
-
-  # Note: the ggplot2-based version currently cannot show distance matrices
-  #      in the same plot.
-
-  # Manually seriate and plot as pimage.
-  o <- seriate(Wood, method = "heatmap", control = list(dist_fun = dist,
-    seriation_method = "OLO_ward"))
-  o
-
-  ggpimage(Wood, o)
 }
 }
 \seealso{
 Other plots:
 \code{\link[=VAT]{VAT()}},
 \code{\link[=bertinplot]{bertinplot()}},
+\code{\link[=copheneticVAT]{copheneticVAT()}},
 \code{\link[=dissplot]{dissplot()}},
+\code{\link[=order_plot]{order_plot()}},
 \code{\link{palette}},
-\code{\link[=pimage]{pimage()}}
+\code{\link[=pimage]{pimage()}},
+\code{\link[=profile_plot]{profile_plot()}}
 }
 \author{
 Michael Hahsler

@@ -4,6 +4,7 @@
 \alias{get_order}
 \alias{get_order.ser_permutation_vector}
 \alias{get_order.ser_permutation}
+\alias{get_order.list}
 \alias{get_order.hclust}
 \alias{get_order.dendrogram}
 \alias{get_order.integer}
@@ -17,6 +18,8 @@ get_order(x, ...)
 \method{get_order}{ser_permutation_vector}(x, ...)
 
 \method{get_order}{ser_permutation}(x, dim = 1, ...)
+
+\method{get_order}{list}(x, dim = 1, ...)
 
 \method{get_order}{hclust}(x, ...)
 

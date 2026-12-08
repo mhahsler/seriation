@@ -1,6 +1,6 @@
 #######################################################################
 # seriation - Infrastructure for seriation
-# Copyright (C) 2011 Michael Hahsler, Christian Buchta and Kurt Hornik
+# Copyright (C) 2011-2026 Michael Hahsler, Christian Buchta and Kurt Hornik
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -27,7 +27,7 @@ ggVAT <- function(x,
   # make x a (sampled) dist object
   x <- .dissplot_input(x, sample = sample, dist_measure = dist_measure)$x
   ggpimage(x,
-    seriate(x, "VAT"),
+    seriate(x, "MST"),
     upper_tri = upper_tri,
     lower_tri = lower_tri,
     ...)
@@ -45,7 +45,7 @@ ggiVAT <- function(x,
   x <- .dissplot_input(x, sample = sample, dist_measure = dist_measure)$x
   x <- path_dist(x)
   ggpimage(x,
-    seriate(x, "VAT"),
+    seriate(x, "MST"),
     upper_tri = upper_tri,
     lower_tri = lower_tri,
     ...)

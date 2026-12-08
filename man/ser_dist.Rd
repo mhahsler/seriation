@@ -111,7 +111,7 @@ rownames(x) <- 1:50
 d <- dist(x)
 
 ## Create a list of different seriations
-methods <- c("HC_complete", "OLO", "GW", "VAT",
+methods <- c("HC_complete", "OLO", "GW", "MST",
   "TSP", "Spectral", "MDS", "Identity", "Random")
 
 os <- sapply(methods, function(m) {

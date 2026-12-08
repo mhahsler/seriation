@@ -81,12 +81,12 @@ by minimizing a stress measure or the reconstruction error.
 ### Other Methods
 
  *  **Identity** permutation 
+ *  **MST** - Order in which Prim's algorithm adds the objects to a minimum spanning tree (the order used by VAT)
  *  **OPTICS** - Order of ordering points to identify the clustering structure
  *  **R2E** - Rank-two ellipse seriation 
  *  **Random** permutation
  *  **Reverse** order
  *  **SPIN** - Sorting points into neighborhoods (neighborhood algorithm, side-to-side algorithm)
- *  **VAT** - Order of the visual assessment of clustering tendency
   
 A detailed comparison of the most popular methods is available in the paper 
 [An experimental comparison of seriation methods for one-mode two-way data.](http://dx.doi.org/10.1016/j.ejor.2016.08.066) (read the [preprint](https://michael.hahsler.net/research/paper/EJOR_seriation_2016.pdf)).

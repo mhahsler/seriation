@@ -86,6 +86,12 @@ get_order.ser_permutation <-
   function(x, dim = 1, ...)
     get_order(x[[dim]])
 
+#' @rdname get_order
+#' @export
+get_order.list <-
+  function(x, dim = 1, ...)
+    get_order(x$order, dim = dim, ...)
+
 
 #' @rdname get_order
 #' @export

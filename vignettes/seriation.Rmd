@@ -117,6 +117,21 @@ Different methods optimize different criteria, and a method that performs
 well for one goal need not be best for another. Use `criterion()` to compare
 orders using measures that match the purpose of the analysis.
 
+An order can also be inspected visually. `order_plot()` projects the objects
+into 2D (using MDS for a `dist` object) and connects them in the order of the
+permutation, and `profile_plot()` shows for each object the distance
+to the closest object that comes earlier in the order.
+
+```{r plot-order}
+#| fig-width: 9
+#| fig-height: 4
+#| fig-show: hold
+par(mfrow = c(1, 2))
+order_plot(d, o)
+profile_plot(d, o)
+par(mfrow = c(1, 1))
+```
+
 ## Seriate a data matrix
 
 For a rectangular matrix, rows and columns can be seriated separately. The
@@ -202,7 +217,9 @@ The package includes more focused guides:
 - [Correlation matrices](correlation_matrix.html) shows methods designed for
   correlations.
 - [Seriation and clustering](clustering.html) demonstrates reordered
-  dissimilarity plots and cluster visualization.
+  dissimilarity plots, profile plots, and cluster visualization.
+- [Visual patterns in dissimilarity plots](visual_patterns.html) shows how
+  clusters, chains, and outliers look in dissimilarity, profile, and order plots.
 
 The help pages `?seriate`, `?permute`, `?criterion`, and `?pimage` provide the
 complete function reference.
