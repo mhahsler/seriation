@@ -24,8 +24,8 @@ to create an ordering.
 The distance of each object to the closest earlier object in the order
 can be shown with
 [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md).
-For the `"MST"` order it is the same as the OPTICS reachability plot
-with `minPts = 2`.
+For the `"MST_OPTICS"` order it is the same as the OPTICS reachability
+plot with `minPts = 2`.
 
 **Note:** Package dbscan needs to be installed.
 

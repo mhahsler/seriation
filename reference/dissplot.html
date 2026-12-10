@@ -228,7 +228,8 @@ lines and labels (see <code><a href="https://rdrr.io/r/grid/gpar.html" class="ex
     <p><code>dissplot()</code> returns an invisible object of class
 <code>cluster_proximity_matrix</code> with the following elements:</p>
 <dl><dt>order</dt>
-<dd><p><code>NULL</code> or integer vector giving the order used to plot <code>x</code>.</p></dd>
+<dd><p><code>NULL</code> or a <a href="ser_permutation_vector.html">ser_permutation_vector</a> giving the order used to plot <code>x</code>.
+The object labels are its names and <code><a href="ser_permutation_vector.html">get_method()</a></code> gives the seriation method.</p></dd>
 
 <dt>cluster_order</dt>
 <dd><p><code>NULL</code> or integer vector giving the order of the

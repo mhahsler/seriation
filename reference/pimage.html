@@ -79,6 +79,7 @@ Implementations based on the
 <span>  order <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  col <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  main <span class="op">=</span> <span class="st">""</span>,</span>
+<span>  sub <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  xlab <span class="op">=</span> <span class="st">""</span>,</span>
 <span>  ylab <span class="op">=</span> <span class="st">""</span>,</span>
 <span>  zlim <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -111,6 +112,7 @@ Implementations based on the
 <span>  order <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  col <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  main <span class="op">=</span> <span class="st">""</span>,</span>
+<span>  sub <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  xlab <span class="op">=</span> <span class="st">""</span>,</span>
 <span>  ylab <span class="op">=</span> <span class="st">""</span>,</span>
 <span>  zlim <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -197,6 +199,11 @@ palette is used.</p></dd>
 
 <dt id="arg-main">main<a class="anchor" aria-label="anchor" href="#arg-main"></a></dt>
 <dd><p>plot title.</p></dd>
+
+
+<dt id="arg-sub">sub<a class="anchor" aria-label="anchor" href="#arg-sub"></a></dt>
+<dd><p>plot subtitle shown right below the title in a smaller, non-bold font.
+<code>NULL</code> (default) shows no subtitle.</p></dd>
 
 
 <dt id="arg-xlab-ylab">xlab, ylab<a class="anchor" aria-label="anchor" href="#arg-xlab-ylab"></a></dt>
@@ -297,19 +304,19 @@ and other visual aspects can be added using standard ggplot2 functions
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">x</span>, prop <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="pimage-1.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># default ordering is PCA</span></span></span>
 <span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="cn">TRUE</span>, prop <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="pimage-2.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># use heatmap with OLO for both margins instead</span></span></span>
+<span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="st">"OLO"</span>, prop <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="pimage-3.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># A matrix with positive and negative values</span></span></span>
 <span class="r-in"><span><span class="va">x_scaled</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/scale.html" class="external-link">scale</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">x_scaled</span>, order <span class="op">=</span> <span class="cn">TRUE</span>, prop <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="pimage-3.png" alt="" width="700" height="433"></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Use reordering</span></span></span>
-<span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">x_scaled</span>, order <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="pimage-4.png" alt="" width="700" height="433"></span>
-<span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">x_scaled</span>, order <span class="op">=</span> <span class="st">"Heatmap"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="pimage-5.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Example: Distance Matrix</span></span></span>
 <span class="r-in"><span><span class="co"># Show a reordered distance matrix (distances between rows).</span></span></span>
@@ -317,17 +324,23 @@ and other visual aspects can be added using standard ggplot2 functions
 <span class="r-in"><span><span class="co"># using prop = TRUE</span></span></span>
 <span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="pimage-5.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu">pimage</span><span class="op">(</span><span class="va">d</span>, order <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="pimage-6.png" alt="" width="700" height="433"></span>
-<span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">d</span>, order <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="pimage-7.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span><span class="va">o</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> object of class ‘ser_permutation’, ‘list’</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> contains permutation vectors for 1-mode data</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   vector length seriation method</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1            20         Spectral</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Suppress the upper triangle and diagonal</span></span></span>
 <span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">d</span>, order <span class="op">=</span> <span class="cn">TRUE</span>, upper_tri <span class="op">=</span> <span class="cn">FALSE</span>, diag <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="pimage-8.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="pimage-7.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Show only distances that are smaller than 2 using limits on z.</span></span></span>
 <span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">d</span>, order <span class="op">=</span> <span class="cn">TRUE</span>, zlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="pimage-9.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="pimage-8.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Example: Correlation Matrix</span></span></span>
 <span class="r-in"><span><span class="co"># we calculate correlation between rows and seriate the matrix</span></span></span>
@@ -340,6 +353,10 @@ and other visual aspects can be added using standard ggplot2 functions
 <span class="r-in"><span>  zlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  reverse_columns <span class="op">=</span> <span class="cn">TRUE</span>,</span></span>
 <span class="r-in"><span>  main <span class="op">=</span> <span class="st">"Correlation matrix"</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="pimage-9.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Add a subtitle below the title</span></span></span>
+<span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">d</span>, order <span class="op">=</span> <span class="cn">TRUE</span>, main <span class="op">=</span> <span class="st">"Distances"</span>, sub <span class="op">=</span> <span class="st">"seriated with the default method"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="pimage-10.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Add to the plot using functions in package grid</span></span></span>
@@ -349,7 +366,7 @@ and other visual aspects can be added using standard ggplot2 functions
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># available viewports are: "main", "colorkey", "plot", "image"</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/current.viewport.html" class="external-link">current.vpTree</a></span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> viewport[ROOT]-&gt;(viewport[GRID.VP.316]-&gt;(viewport[main], viewport[GRID.VP.317]-&gt;(viewport[GRID.VP.318]-&gt;(viewport[colorkey]-&gt;(viewport[colorkey]), viewport[plot]-&gt;(viewport[image]))))) </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> viewport[ROOT]-&gt;(viewport[GRID.VP.322]-&gt;(viewport[main], viewport[GRID.VP.323]-&gt;(viewport[GRID.VP.324]-&gt;(viewport[colorkey]-&gt;(viewport[colorkey]), viewport[plot]-&gt;(viewport[image]))))) </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Highlight cell 2/2 with a red arrow</span></span></span>
 <span class="r-in"><span><span class="co"># Note: columns are x and rows are y.</span></span></span>
@@ -405,22 +422,14 @@ and other visual aspects can be added using standard ggplot2 functions
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># A matrix with positive and negative values</span></span></span>
 <span class="r-in"><span><span class="va">x_scaled</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/scale.html" class="external-link">scale</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">ggpimage</span><span class="op">(</span><span class="va">x_scaled</span>, prop <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Use reordering</span></span></span>
-<span class="r-in"><span><span class="fu">ggpimage</span><span class="op">(</span><span class="va">x_scaled</span>, order <span class="op">=</span> <span class="st">"OLO"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">ggpimage</span><span class="op">(</span><span class="va">x_scaled</span>, order <span class="op">=</span> <span class="st">"Heatmap"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">ggpimage</span><span class="op">(</span><span class="va">x_scaled</span>, order <span class="op">=</span> <span class="cn">TRUE</span>, prop <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Example: Distance Matrix</span></span></span>
 <span class="r-in"><span><span class="co"># Show a reordered distance matrix (distances between rows).</span></span></span>
 <span class="r-in"><span><span class="co"># Dark means low distance. The aspect ratio is automatically fixed to 1:1</span></span></span>
 <span class="r-in"><span><span class="co"># using prop = TRUE</span></span></span>
 <span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">ggpimage</span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">ggpimage</span><span class="op">(</span><span class="va">d</span>, order <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Suppress the upper triangle and diagonal</span></span></span>
-<span class="r-in"><span><span class="fu">ggpimage</span><span class="op">(</span><span class="va">d</span>, order <span class="op">=</span> <span class="cn">TRUE</span>, upper_tri <span class="op">=</span> <span class="cn">FALSE</span>, diag <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Show only distances that are smaller than 2 using limits on z.</span></span></span>
 <span class="r-in"><span><span class="fu">ggpimage</span><span class="op">(</span><span class="va">d</span>, order <span class="op">=</span> <span class="cn">TRUE</span>, zlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></span>
@@ -428,7 +437,7 @@ and other visual aspects can be added using standard ggplot2 functions
 <span class="r-in"><span><span class="co">## Example: Correlation Matrix</span></span></span>
 <span class="r-in"><span><span class="co"># we calculate correlation between rows and seriate the matrix</span></span></span>
 <span class="r-in"><span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu"><a href="seriate.html">seriate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">as.dist</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">r</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu"><a href="seriate.html">seriate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">as.dist</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">ggpimage</span><span class="op">(</span><span class="va">r</span>, order <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">o</span>, <span class="va">o</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  upper_tri <span class="op">=</span> <span class="cn">FALSE</span>, diag <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
 <span class="r-in"><span>  zlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span>,</span></span>
@@ -446,23 +455,13 @@ and other visual aspects can be added using standard ggplot2 functions
 <span class="r-in"><span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fl">.5</span><span class="op">)</span> <span class="op">+</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fl">.5</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Use ggplot2 themes with theme_set</span></span></span>
-<span class="r-in"><span><span class="va">old_theme</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html" class="external-link">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_linedraw</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">ggpimage</span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html" class="external-link">theme_set</a></span><span class="op">(</span><span class="va">old_theme</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Use custom color palettes: Gray scale, Colorbrewer (provided in ggplot2) and colorspace</span></span></span>
 <span class="r-in"><span><span class="fu">ggpimage</span><span class="op">(</span><span class="va">d</span>, order <span class="op">=</span> <span class="fu"><a href="seriate.html">seriate</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span>, upper_tri <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_gradient.html" class="external-link">scale_fill_gradient</a></span><span class="op">(</span>low <span class="op">=</span> <span class="st">"black"</span>, high <span class="op">=</span> <span class="st">"white"</span>, na.value <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">ggpimage</span><span class="op">(</span><span class="va">d</span>, order <span class="op">=</span> <span class="fu"><a href="seriate.html">seriate</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span>, upper_tri <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_brewer.html" class="external-link">scale_fill_distiller</a></span><span class="op">(</span>palette <span class="op">=</span> <span class="st">"Spectral"</span>, direction <span class="op">=</span> <span class="op">+</span><span class="fl">1</span>, na.value <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu">ggpimage</span><span class="op">(</span><span class="va">d</span>, order <span class="op">=</span> <span class="fu"><a href="seriate.html">seriate</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span>, upper_tri <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span></span>
-<span class="r-in"><span>  <span class="fu">colorspace</span><span class="fu">::</span><span class="fu"><a href="https://zeileis.codeberg.page/colorspace/reference/scale_colour_continuous_sequential.html" class="external-link">scale_fill_continuous_sequential</a></span><span class="op">(</span><span class="st">"Reds"</span>, rev <span class="op">=</span> <span class="cn">FALSE</span>, na.value <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Scale for <span style="color: #00BB00;">fill</span> is already present.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Adding another scale for <span style="color: #00BB00;">fill</span>, which will replace the existing scale.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Scale for <span style="color: #00BB00;">fill</span> is already present.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Adding another scale for <span style="color: #00BB00;">fill</span>, which will replace the existing scale.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Scale for <span style="color: #00BB00;">fill</span> is already present.</span>

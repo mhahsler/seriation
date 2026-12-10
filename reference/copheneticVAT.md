@@ -13,19 +13,20 @@ clustering. Dark cells represent small distances.
 copheneticVAT(
   x,
   hclust_method = "single",
-  reordering = "OLO",
+  order = "OLO",
   sample = 1000,
   dist_measure = "euclidean",
   transform = "stretch",
   col = rev(blues(100)),
   main = "copheneticVAT plot",
+  sub = NULL,
   ...
 )
 
 ggcopheneticVAT(
   x,
   hclust_method = "single",
-  reordering = "OLO",
+  order = "OLO",
   sample = 1000,
   dist_measure = "euclidean",
   transform = "stretch",
@@ -53,12 +54,13 @@ cophenetic_dist(x, dist_measure = "euclidean", hclust_method = "single")
   [`stats::hclust()`](https://rdrr.io/r/stats/hclust.html) can be used.
   Default `"single"`.
 
-- reordering:
+- order:
 
   the seriation method used to reorder the leaves of the dendrogram:
   `"OLO"` (optimal leaf ordering), `"GW"` (Gruvaeus-Wainer heuristic) or
   `"HC"` (the order of
-  [`stats::hclust()`](https://rdrr.io/r/stats/hclust.html)).
+  [`stats::hclust()`](https://rdrr.io/r/stats/hclust.html)). The name is
+  not case sensitive.
 
 - sample:
 
@@ -89,6 +91,14 @@ cophenetic_dist(x, dist_measure = "euclidean", hclust_method = "single")
 
   title of the plot.
 
+- sub:
+
+  subtitle of the plot shown below the title (see
+  [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)).
+  The default `NULL` shows the used distance measure, the linkage method
+  and the leaf reordering method (e.g., "Euclidean distance · single
+  link · OLO order"). Use `""` to show no subtitle.
+
 - ...:
 
   further arguments are passed on to
@@ -100,13 +110,17 @@ cophenetic_dist(x, dist_measure = "euclidean", hclust_method = "single")
 ## Value
 
 `copheneticVAT()` returns invisibly a list with the elements `order`
-(the order shown, as indices of the used objects), `sample` (the row
-numbers of the objects in `x` that were used, so `sample[order]` is the
-order in terms of the rows of `x`; all rows if no sample is used),
-`hclust` (the [stats::hclust](https://rdrr.io/r/stats/hclust.html)
-object) and `cophenetic` (the [dist](https://rdrr.io/r/stats/dist.html)
-object with the cophenetic distances for the used objects in their
-original order). `ggcopheneticVAT()` returns a
+(the order shown as indices of the used objects, a
+[ser_permutation_vector](https://michael.hahsler.net/seriation/reference/ser_permutation_vector.md)
+(the object labels are its names and
+[`get_method()`](https://michael.hahsler.net/seriation/reference/ser_permutation_vector.md)
+gives the seriation method)), `sample` (the row numbers of the objects
+in `x` that were used, so `sample[order]` is the order in terms of the
+rows of `x`; all rows if no sample is used), `hclust` (the
+[stats::hclust](https://rdrr.io/r/stats/hclust.html) object) and
+`cophenetic` (the [dist](https://rdrr.io/r/stats/dist.html) object with
+the cophenetic distances for the used objects in their original order).
+`ggcopheneticVAT()` returns a
 [`ggplot2::ggplot()`](https://ggplot2.tidyverse.org/reference/ggplot.html)
 object. `cophenetic_dist()` returns a
 [dist](https://rdrr.io/r/stats/dist.html) object with the cophenetic
@@ -182,7 +196,7 @@ or
 to cut off the color range instead.
 
 The order is created by reordering the leaves of the dendrogram with the
-seriation method `reordering` (e.g., `"OLO"`), see
+seriation method `order` (e.g., `"OLO"`), see
 [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md).
 It uses the same dendrogram for the cophenetic distances, so the order
 is consistent with them. Any linkage method of

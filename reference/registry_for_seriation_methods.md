@@ -149,7 +149,7 @@ Michael Hahsler
 ``` r
 # Registry
 registry_seriate
-#> An object of class 'registry' with 56 entries.
+#> An object of class 'registry' with 57 entries.
 
 # List all seriation methods by type
 list_seriation_methods()
@@ -161,12 +161,13 @@ list_seriation_methods()
 #>  [5] "GSA"            "GW"             "GW_average"     "GW_complete"   
 #>  [9] "GW_single"      "GW_ward"        "HC"             "HC_average"    
 #> [13] "HC_complete"    "HC_single"      "HC_ward"        "Identity"      
-#> [17] "MDS"            "MDS_angle"      "MST"            "OLO"           
-#> [21] "OLO_average"    "OLO_complete"   "OLO_single"     "OLO_ward"      
-#> [25] "QAP_2SUM"       "QAP_BAR"        "QAP_Inertia"    "QAP_LS"        
-#> [29] "R2E"            "Random"         "Reverse"        "SGD"           
-#> [33] "SGLS"           "SPIN_NH"        "SPIN_STS"       "Sammon_mapping"
-#> [37] "Spectral"       "Spectral_norm"  "TSP"            "isoMDS"        
+#> [17] "MDS"            "MDS_angle"      "MST_OPTICS"     "MST_VAT"       
+#> [21] "OLO"            "OLO_average"    "OLO_complete"   "OLO_single"    
+#> [25] "OLO_ward"       "QAP_2SUM"       "QAP_BAR"        "QAP_Inertia"   
+#> [29] "QAP_LS"         "R2E"            "Random"         "Reverse"       
+#> [33] "SGD"            "SGLS"           "SPIN_NH"        "SPIN_STS"      
+#> [37] "Sammon_mapping" "Spectral"       "Spectral_norm"  "TSP"           
+#> [41] "isoMDS"        
 #> 
 #> $matrix
 #>  [1] "AOE"              "BEA"              "BEA_TSP"          "BK_unconstrained"

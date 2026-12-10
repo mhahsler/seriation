@@ -2045,38 +2045,116 @@ best cutting point (it lies between the most distant cities).</p>
 <hr>
 </div>
 <div class="section level5">
-<h5 id="mst">MST<a class="anchor" aria-label="anchor" href="#mst"></a>
+<h5 id="mst_vat">MST_VAT<a class="anchor" aria-label="anchor" href="#mst_vat"></a>
 </h5>
 <p>Order in which the objects are added to a minimum spanning tree (MST)
-by Prim’s algorithm. This is the order used by VAT (visual assessment of
-clustering tendency; Bezdek and Hathaway, 2002).</p>
+by Prim’s algorithm as done by VAT (visual assessment of clustering
+tendency; Bezdek and Hathaway, 2002): start with an object of the
+largest distance and break ties by preferring objects closest to the
+most recently added object.</p>
 <p><strong>Details</strong></p>
-<p>The method creates a minimum spanning tree (MST) of the complete
-graph that has the objects as vertices and the distances as edge
-weights. The MST is the set of edges that connects all objects with the
-smallest possible total weight. It is grown with Prim’s algorithm: It
-starts with one of the two objects that have the largest distance
-between them and repeatedly adds the object that is closest to any
-object already in the tree. The order is the order in which the objects
-are added to the tree.</p>
-<p>Since the tree enters a tight group of objects, the closest remaining
-objects are the other members of that group. All objects of a compact
-cluster are therefore added one after the other before the tree needs to
-make a long jump to the next cluster. The weight of the edge used to add
-an object (its distance to the closest earlier object in the order) can
-be plotted with [profile_plot()]. Clusters are valleys separated by
-spikes. The MST contains all information for single-linkage clustering,
-so clusters found this way are single-linkage clusters.</p>
-<p>This is the order used by the visual assessment of (clustering)
-tendency (VAT) of Bezdek and Hathaway (2002). Use [VAT()] or [iVAT()] to
-plot the reordered dissimilarity matrix.</p>
+<p>Computes the order in which the objects are added to a minimum
+spanning tree (MST) by Prim’s algorithm: It starts with an object and
+repeatedly adds the object that is closest to any object already in the
+tree. When the tree enters a tight group of objects, the closest
+remaining objects are the other members of that group. All objects of a
+compact cluster are therefore added one after the other before the tree
+needs to make a long jump to the next cluster.</p>
+<p><code>"MST_VAT"</code> is the order used by the visual assessment of
+(clustering) tendency (VAT) of Bezdek and Hathaway (2002). To prevent
+zigzagging, it starts with one of the two objects that have the largest
+pair-wise distance. Ties are broken by prefering the object clostest to
+the most resently added object.</p>
 <p><strong>Properties</strong></p>
 <ul>
 <li>optimizes: N/A</li>
 <li>randomized: FALSE</li>
 </ul>
 <p><strong>Control parameters</strong></p>
-<p>no parameters</p>
+<table class="table">
+<colgroup>
+<col width="3%">
+<col width="10%">
+<col width="86%">
+</colgroup>
+<thead><tr class="header">
+<th align="left"></th>
+<th align="left">default</th>
+<th align="left">help</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">start</td>
+<td align="left">“largest_distance”</td>
+<td align="left">start object: “largest_distance” (an object of the
+longest edge, alias “VAT”) or the id (index) of an object (e.g., 1 for
+the first object as in OPTICS)</td>
+</tr>
+<tr class="even">
+<td align="left">ties</td>
+<td align="left">“closest_to_last”</td>
+<td align="left">tie-breaking: “lower_id” (smallest id/index, alias
+“optics”) or “closest_to_last” (prefer objects closest to the most
+recently added object, alias “VAT”)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</div>
+<div class="section level5">
+<h5 id="mst_optics">MST_OPTICS<a class="anchor" aria-label="anchor" href="#mst_optics"></a>
+</h5>
+<p>Order in which the objects are added to a minimum spanning tree (MST)
+by Prim’s algorithm as done by OPTICS with minPts = 2 and unrestricted
+eps (Ankerst et al, 1999): start with the first object and break ties by
+the smallest index.</p>
+<p><strong>Details</strong></p>
+<p>Computes the order in which the objects are added to a minimum
+spanning tree (MST) by Prim’s algorithm: It starts with an object and
+repeatedly adds the object that is closest to any object already in the
+tree. When the tree enters a tight group of objects, the closest
+remaining objects are the other members of that group. All objects of a
+compact cluster are therefore added one after the other before the tree
+needs to make a long jump to the next cluster.</p>
+<p><code>"MST_OPTICS"</code> is the order of OPTICS (Ankerst et al,
+1999) for <code>minPts = 2</code> and an unrestricted neighborhood
+(<code>eps = Inf</code>). This version always starts with the first
+object in the data and breaks ties by prefering objects with lower id,
+i.e., that are earlier in the original data set.</p>
+<p><strong>Properties</strong></p>
+<ul>
+<li>optimizes: N/A</li>
+<li>randomized: FALSE</li>
+</ul>
+<p><strong>Control parameters</strong></p>
+<table class="table">
+<colgroup>
+<col width="3%">
+<col width="6%">
+<col width="90%">
+</colgroup>
+<thead><tr class="header">
+<th align="left"></th>
+<th align="left">default</th>
+<th align="left">help</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">start</td>
+<td align="left">1L</td>
+<td align="left">start object: “largest_distance” (an object of the
+longest edge, alias “VAT”) or the id (index) of an object (e.g., 1 for
+the first object as in OPTICS)</td>
+</tr>
+<tr class="even">
+<td align="left">ties</td>
+<td align="left">“lower_id”</td>
+<td align="left">tie-breaking: “lower_id” (smallest id/index, alias
+“optics”) or “closest_to_last” (prefer objects closest to the most
+recently added object, alias “VAT”)</td>
+</tr>
+</tbody>
+</table>
 <hr>
 </div>
 <div class="section level5">

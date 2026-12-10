@@ -74,19 +74,20 @@ cells represent small distances.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">copheneticVAT</span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  hclust_method <span class="op">=</span> <span class="st">"single"</span>,</span>
-<span>  reordering <span class="op">=</span> <span class="st">"OLO"</span>,</span>
+<span>  order <span class="op">=</span> <span class="st">"OLO"</span>,</span>
 <span>  sample <span class="op">=</span> <span class="fl">1000</span>,</span>
 <span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>,</span>
 <span>  transform <span class="op">=</span> <span class="st">"stretch"</span>,</span>
 <span>  col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rev.html" class="external-link">rev</a></span><span class="op">(</span><span class="fu"><a href="palette.html">blues</a></span><span class="op">(</span><span class="fl">100</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  main <span class="op">=</span> <span class="st">"copheneticVAT plot"</span>,</span>
+<span>  sub <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">ggcopheneticVAT</span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  hclust_method <span class="op">=</span> <span class="st">"single"</span>,</span>
-<span>  reordering <span class="op">=</span> <span class="st">"OLO"</span>,</span>
+<span>  order <span class="op">=</span> <span class="st">"OLO"</span>,</span>
 <span>  sample <span class="op">=</span> <span class="fl">1000</span>,</span>
 <span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>,</span>
 <span>  transform <span class="op">=</span> <span class="st">"stretch"</span>,</span>
@@ -113,10 +114,11 @@ calculate the cophenetic distances. Any
 method supported by <code><a href="https://rdrr.io/r/stats/hclust.html" class="external-link">stats::hclust()</a></code> can be used. Default <code>"single"</code>.</p></dd>
 
 
-<dt id="arg-reordering">reordering<a class="anchor" aria-label="anchor" href="#arg-reordering"></a></dt>
+<dt id="arg-order">order<a class="anchor" aria-label="anchor" href="#arg-order"></a></dt>
 <dd><p>the seriation method used to reorder the leaves of the
 dendrogram: <code>"OLO"</code> (optimal leaf ordering), <code>"GW"</code> (Gruvaeus-Wainer
-heuristic) or <code>"HC"</code> (the order of <code><a href="https://rdrr.io/r/stats/hclust.html" class="external-link">stats::hclust()</a></code>).</p></dd>
+heuristic) or <code>"HC"</code> (the order of <code><a href="https://rdrr.io/r/stats/hclust.html" class="external-link">stats::hclust()</a></code>). The name is not
+case sensitive.</p></dd>
 
 
 <dt id="arg-sample">sample<a class="anchor" aria-label="anchor" href="#arg-sample"></a></dt>
@@ -146,6 +148,13 @@ original distances). The default is <code>"stretch"</code>.</p></dd>
 <dd><p>title of the plot.</p></dd>
 
 
+<dt id="arg-sub">sub<a class="anchor" aria-label="anchor" href="#arg-sub"></a></dt>
+<dd><p>subtitle of the plot shown below the title (see <code><a href="pimage.html">pimage()</a></code>).
+The default <code>NULL</code> shows the used distance measure, the linkage method and the
+leaf reordering method (e.g., "Euclidean distance · single link · OLO order").
+Use <code>""</code> to show no subtitle.</p></dd>
+
+
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>further arguments are passed on to <code><a href="pimage.html">pimage()</a></code> for <code>copheneticVAT()</code> and
 to <code><a href="pimage.html">ggpimage()</a></code> for <code>ggcopheneticVAT()</code>.</p></dd>
@@ -154,7 +163,7 @@ to <code><a href="pimage.html">ggpimage()</a></code> for <code>ggcopheneticVAT()
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p><code>copheneticVAT()</code> returns invisibly a list with the elements
-<code>order</code> (the order shown, as indices of the used objects), <code>sample</code> (the
+<code>order</code> (the order shown as indices of the used objects, a <a href="ser_permutation_vector.html">ser_permutation_vector</a> (the object labels are its names and <code><a href="ser_permutation_vector.html">get_method()</a></code> gives the seriation method)), <code>sample</code> (the
 row numbers of the objects in <code>x</code> that were used, so <code>sample[order]</code> is the
 order in terms of the rows of <code>x</code>; all rows if no sample is used),
 <code>hclust</code> (the <a href="https://rdrr.io/r/stats/hclust.html" class="external-link">stats::hclust</a> object) and <code>cophenetic</code> (the <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> object with
@@ -213,7 +222,7 @@ distances). Use the argument <code>keylab</code> to change the label (<code>coph
 or <code><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">ggplot2::labs()</a></code> with <code>fill</code> (<code>ggcopheneticVAT()</code>). Use <code>zlim</code> (passed on
 to <code><a href="pimage.html">pimage()</a></code> or <code><a href="pimage.html">ggpimage()</a></code>) to cut off the color range instead.</p>
 <p>The order is created by reordering the leaves of the dendrogram with the
-seriation method <code>reordering</code> (e.g., <code>"OLO"</code>), see <code><a href="seriate.html">seriate()</a></code>. It uses
+seriation method <code>order</code> (e.g., <code>"OLO"</code>), see <code><a href="seriate.html">seriate()</a></code>. It uses
 the same dendrogram for the cophenetic distances, so the order is
 consistent with them. Any linkage method of <code><a href="https://rdrr.io/r/stats/hclust.html" class="external-link">stats::hclust()</a></code> can be used.
 The cophenetic distances do not depend on the order.</p>

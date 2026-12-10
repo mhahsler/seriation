@@ -192,7 +192,11 @@ ggdissplot(
 
 - order:
 
-  `NULL` or integer vector giving the order used to plot `x`.
+  `NULL` or a
+  [ser_permutation_vector](https://michael.hahsler.net/seriation/reference/ser_permutation_vector.md)
+  giving the order used to plot `x`. The object labels are its names and
+  [`get_method()`](https://michael.hahsler.net/seriation/reference/ser_permutation_vector.md)
+  gives the seriation method.
 
 - cluster_order:
 

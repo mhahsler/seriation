@@ -18,7 +18,8 @@ profile_plot(
   type = c("h", "l"),
   sample = 1000,
   dist_measure = "euclidean",
-  main = "Cluster profile plot",
+  main = "Seriation profile plot",
+  sub = NULL,
   ...
 )
 
@@ -87,6 +88,13 @@ profile_values(
   no `main` argument: add a title with
   [`ggplot2::labs()`](https://ggplot2.tidyverse.org/reference/labs.html).
 
+- sub:
+
+  subtitle of the plot created by `profile_plot()` shown below the
+  title. The default `NULL` shows the distance measure and the seriation
+  method (e.g., "Euclidean distance · GW_single order"). Use `""` to
+  show no subtitle.
+
 - ...:
 
   further arguments are passed on to
@@ -102,11 +110,19 @@ profile_values(
 
 ## Value
 
-`profile_plot()` returns invisibly a list with the elements `profile`
-(the heights of the bars: one value for each object in the order, where
-the first value is `NA` since the first object has no earlier objects),
-`order` (the order used, as indices of the used objects), and `sample`
-(the row numbers of the objects in `x` that were used, so
+`profile_plot()` returns invisibly a list with the elements `order` (the
+order used as indices of the used objects; a
+[ser_permutation_vector](https://michael.hahsler.net/seriation/reference/ser_permutation_vector.md)
+with the object labels as names and the seriation method, see
+[`get_method()`](https://michael.hahsler.net/seriation/reference/ser_permutation_vector.md)),
+`profile` (the heights of the bars: one value for each object in the
+order, where the first value is `NA` since the first object has no
+earlier objects), `dist_measure` (the name of the distance measure used:
+the name of the measure for data, the method of a
+[dist](https://rdrr.io/r/stats/dist.html) object, `"custom"` for a
+function or `"given"` if the method of a
+[dist](https://rdrr.io/r/stats/dist.html) object is not known), and
+`sample` (the row numbers of the objects in `x` that were used, so
 `sample[order]` is the order in terms of the rows of `x`; all rows if no
 sample is used). `ggprofile_plot()` returns a
 [`ggplot2::ggplot()`](https://ggplot2.tidyverse.org/reference/ggplot.html)
@@ -126,14 +142,14 @@ as a peak followed by a valley.
 
 The profile can be calculated for any order, but it is only informative
 for orders that place the objects of a cluster next to each other (like
-the orders created by `"MST"`, `"OLO"`, `"GW"`, or `"TSP"`). For orders
-that mix clusters, the profile has many spikes. For data with low
+the orders created by `"MST_VAT"`, `"OLO"`, `"GW"`, or `"TSP"`). For
+orders that mix clusters, the profile has many spikes. For data with low
 clustering tendency, no clear peaks will be visible.
 
 **Relationship to other methods:**
 
 - OPTICS (Ankerst et al, 1999) produces similar cluster profiles. If the
-  order is created by method `"MST"` (the order used by
+  order is created by method `"MST_VAT"` (the order used by
   [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)),
   the profile contains the weights of the edges of the minimum spanning
   tree in the order they are added by Prim's algorithm. Cutting the
@@ -198,8 +214,16 @@ plot(x, col=rep(1:4, times = 100), asp = 1)
 
 
 # Spikes in the profile mark the borders between the 4 clusters shown as 
-# valleys
+# valleys. The plot returns the used order which can be used in other plots. 
 o <- profile_plot(x)
+
+str(o)
+#> List of 4
+#>  $ order       : 'ser_permutation_vector' int [1:400] 269 325 75 307 233 400 24 296 312 40 ...
+#>   ..- attr(*, "method")= chr "GW_single"
+#>  $ profile     : num [1:400] NA 0.4209 0.4284 0.0179 0.2899 ...
+#>  $ sample      : int [1:400] 1 2 3 4 5 6 7 8 9 10 ...
+#>  $ dist_measure: chr "euclidean"
 
 order_plot(x, order = o)
 
@@ -215,15 +239,28 @@ profile_plot(x, dist_measure =
                 function(x) cophenetic_dist(x, hclust_method = "complete"))
 
 
-# Use the MST order
+# Use the MST order of OPTICS
+profile_plot(x, order = "MST_OPTICS")
+
 # Equivalent to: plot(dbscan::optics(x, minPts = 2))
-profile_plot(x, order = "MST")
 
-
-# dbscan's mutual-reachability distance + MST = OPTICS
 if (require("dbscan")) {
-profile_plot(x, order = "MST", dist_measure = function(x)
-        dbscan::mrdist(x, minPts = 5))
+### Reachability distance is not symmetric and a matrix
+# rd(o, q) = max(core(o), d(o, q))
+reachability_dist <- function(x, minPts = 4) {
+  d  <- as.matrix(dist(x))
+  cd <- matrix(dbscan::coredist(x, minPts), nrow = nrow(d), ncol = ncol(d))
+  pmax(d, cd)
+}
+
+# seriation's MST only works with symmertic distances, so we use onlt the 
+# upper triangles.
+profile_plot(x, order = "MST_OPTICS", dist_measure = function(x)
+        as.dist(reachability_dist(x, minPts = 5), upper = TRUE))
+
+# the plot is comparable to the reachability plot from OPTICS which uses
+# the whole matrix
+plot(dbscan::optics(x, minPts = 5))
 }
 #> Loading required package: dbscan
 #> 
@@ -231,4 +268,6 @@ profile_plot(x, order = "MST", dist_measure = function(x)
 #> The following object is masked from ‘package:stats’:
 #> 
 #>     as.dendrogram
+
+
 ```

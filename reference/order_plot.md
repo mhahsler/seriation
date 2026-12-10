@@ -16,6 +16,7 @@ order_plot(
   dist_measure = "euclidean",
   line_args = NULL,
   main = "Order plot",
+  sub = NULL,
   ...
 )
 
@@ -77,24 +78,40 @@ ggorder_plot(
   no `main` argument: add a title with
   [`ggplot2::labs()`](https://ggplot2.tidyverse.org/reference/labs.html).
 
+- sub:
+
+  subtitle of the plot created by `order_plot()` shown below the title.
+  The default `NULL` shows the distance measure and the seriation method
+  (e.g., "Euclidean distance · GW_single order"). Use `""` to show no
+  subtitle. The explained variance of a projection is shown at the
+  bottom of the plot.
+
 - ...:
 
   further arguments are passed on to
   [`graphics::plot()`](https://rdrr.io/r/graphics/plot.default.html)
-  which draws the objects (e.g., `pch`, `col`, `main`, `sub`). For
+  which draws the objects (e.g., `pch`, `col`, `main`). For
   `ggorder_plot()`, they are passed on to
   [`ggplot2::geom_point()`](https://ggplot2.tidyverse.org/reference/geom_point.html)
   (e.g., `color`, `size`).
 
 ## Value
 
-`order_plot()` returns invisibly a list with the elements `coordinates`
-(the 2D coordinates of the plotted objects, one row per object), `order`
-(the order shown, as row indices of `coordinates`), `sample` (the row
-numbers of the objects in `x` that were used, so `sample[order]` is the
-order in terms of the rows of `x`; all rows if no sample is used), and
-`explained` (the proportion of explained variance, `NA` if the data are
-not projected). `ggorder_plot()` returns a
+`order_plot()` returns invisibly a list with the elements `order` (the
+order shown as row indices of `coordinates`; a
+[ser_permutation_vector](https://michael.hahsler.net/seriation/reference/ser_permutation_vector.md)
+with the object labels as names and the seriation method, see
+[`get_method()`](https://michael.hahsler.net/seriation/reference/ser_permutation_vector.md)),
+`coordinates` (the 2D coordinates of the plotted objects, one row per
+object), `sample` (the row numbers of the objects in `x` that were used,
+so `sample[order]` is the order in terms of the rows of `x`; all rows if
+no sample is used), and `explained` (the proportion of explained
+variance, `NA` if the data are not projected), and `dist_measure` (the
+name of the distance measure used: the name of the measure for data, the
+method of a [dist](https://rdrr.io/r/stats/dist.html) object, `"custom"`
+for a function or `"given"` if the method of a
+[dist](https://rdrr.io/r/stats/dist.html) object is not known).
+`ggorder_plot()` returns a
 [`ggplot2::ggplot()`](https://ggplot2.tidyverse.org/reference/ggplot.html)
 object.
 
@@ -157,9 +174,17 @@ order_plot(x, order = "Identity")
 
 
 # Data are plotted as they are (2 columns); the path visits one cluster
-# after the other
-order_plot(x, order = "TSP")
+# after the other. The plot invisibly returns the found order.
+o <- order_plot(x, order = "TSP")
 
+str(o)
+#> List of 5
+#>  $ order       : 'ser_permutation_vector' int [1:150] 68 150 93 20 86 35 97 26 60 14 ...
+#>   ..- attr(*, "method")= chr "TSP"
+#>  $ coordinates : num [1:150, 1:2] 10.20223 10.33871 10.211 10.38023 -0.00757 ...
+#>  $ sample      : int [1:150] 1 2 3 4 5 6 7 8 9 10 ...
+#>  $ explained   : num NA
+#>  $ dist_measure: chr "euclidean"
 
 # Distance matrix: the projection uses MDS
 d <- dist(x)

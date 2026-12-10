@@ -53,22 +53,29 @@
 <h2 class="pkg-version" data-toc-text="1.6.1" id="seriation-161-unreleased">seriation 1.6.1 (unreleased)<a class="anchor" aria-label="anchor" href="#seriation-161-unreleased"></a></h2>
 <div class="section level3">
 <h3 id="changes-1-6-1">Changes<a class="anchor" aria-label="anchor" href="#changes-1-6-1"></a></h3>
-<ul><li>
+<ul><li>New seriation methods <code>"MST_VAT"</code> and <code>"MST_OPTICS"</code>: the order in which Prim’s algorithm adds objects.</li>
+<li>
+<code><a href="../reference/VAT.html">VAT()</a></code>, <code><a href="../reference/VAT.html">iVAT()</a></code>, <code><a href="../reference/VAT.html">ggVAT()</a></code> and <code><a href="../reference/VAT.html">ggiVAT()</a></code> use <code>"MST_VAT"</code>. <code><a href="../reference/VAT.html">iVAT()</a></code> orders the objects using the path distances.</li>
+<li>New functions <code><a href="../reference/VAT.html">gaussian_kernel_dist()</a></code> and <code><a href="../reference/VAT.html">isolation_kernel_dist()</a></code> for use in <code><a href="../reference/VAT.html">VAT()</a></code>/<code><a href="../reference/VAT.html">iVAT()</a></code>.</li>
+<li>New functions <code><a href="../reference/copheneticVAT.html">copheneticVAT()</a></code>, <code><a href="../reference/copheneticVAT.html">ggcopheneticVAT()</a></code> and <code><a href="../reference/copheneticVAT.html">cophenetic_dist()</a></code>.</li>
+<li>New functions <code><a href="../reference/profile_plot.html">profile_plot()</a></code>, <code><a href="../reference/profile_plot.html">ggprofile_plot()</a></code> and <code><a href="../reference/order_plot.html">order_plot()</a></code>, <code><a href="../reference/order_plot.html">ggorder_plot()</a></code> show a 1D profile of a seriation order and the order on projected data.</li>
+<li>
+<code><a href="../reference/VAT.html">VAT()</a></code>, <code><a href="../reference/VAT.html">iVAT()</a></code>, <code><a href="../reference/copheneticVAT.html">copheneticVAT()</a></code>, <code><a href="../reference/profile_plot.html">profile_plot()</a></code>, <code><a href="../reference/order_plot.html">order_plot()</a></code> and <code><a href="../reference/dissplot.html">dissplot()</a></code> return the order as a <code>ser_permutation_vector</code> with labels and method. <code><a href="../reference/profile_plot.html">profile_plot()</a></code> and <code><a href="../reference/order_plot.html">order_plot()</a></code> also return <code>dist_measure</code>.</li>
+<li>
+<code><a href="../reference/pimage.html">pimage()</a></code> gained the argument <code>sub</code> for a subtitle. <code><a href="../reference/copheneticVAT.html">copheneticVAT()</a></code>, <code><a href="../reference/profile_plot.html">profile_plot()</a></code> and <code><a href="../reference/order_plot.html">order_plot()</a></code> show the used distance and method as the default subtitle.</li>
+<li>
 <code><a href="../reference/pimage.html">pimage()</a></code> now invisibly returns the order (a <code>ser_permutation</code>) used to arrange the image.</li>
 <li>
 <code><a href="../reference/seriate.html">seriate()</a></code> for matrices now accepts the name of a distance seriation method (e.g., “OLO”) and automatically uses the “Heatmap” method with it for rows and columns.</li>
-<li>New functions <code><a href="../reference/copheneticVAT.html">copheneticVAT()</a></code>, <code><a href="../reference/copheneticVAT.html">ggcopheneticVAT()</a></code> and <code><a href="../reference/copheneticVAT.html">cophenetic_dist()</a></code>.</li>
-<li>New function <code><a href="../reference/profile_plot.html">profile_plot()</a></code> and <code><a href="../reference/profile_plot.html">ggprofile_plot()</a></code> shows a 1D profile of a seriation order.</li>
-<li>New function <code><a href="../reference/order_plot.html">order_plot()</a></code> shows the seriation order on projected data.</li>
-<li>New vignette “Visual Patterns in Dissimilarity Plots”</li>
-<li>
-<code><a href="../reference/dissplot.html">dissplot()</a></code> and <code><a href="../reference/dissplot.html">ggdissplot()</a></code>: Default now to the faster <code>"GW_single"</code> method.</li>
 <li>
 <code><a href="../reference/dissplot.html">dissplot()</a></code>, <code><a href="../reference/dissplot.html">ggdissplot()</a></code>, <code><a href="../reference/VAT.html">VAT()</a></code>, <code><a href="../reference/VAT.html">iVAT()</a></code>, <code><a href="../reference/VAT.html">ggVAT()</a></code> and <code><a href="../reference/VAT.html">ggiVAT()</a></code> gained the arguments <code>sample</code> (default 1000) to sample larger inputs, and <code>dist_measure</code> to accept data matrices and data.frames instead of distances.</li>
 <li>
 <code><a href="../reference/VAT.html">path_dist()</a></code> also gained <code>dist_measure</code> to accept data matrices and data.frames instead of distances.</li>
-<li>VAT seriation is now called “MST”seriation and uses a faster O(N^2) implementation of Prim’s algorithm in C.</li>
-<li>SPIN_NH and SPIN_STS are faster.</li>
+<li>
+<code><a href="../reference/dissplot.html">dissplot()</a></code> and <code><a href="../reference/dissplot.html">ggdissplot()</a></code>: Default now to the faster <code>"GW_single"</code> method.</li>
+<li>New vignette “Visual Patterns in Dissimilarity Plots”</li>
+<li>
+<code><a href="../reference/seriate.html">seriate()</a></code> is faster (no garbage collection for timing). SPIN_NH and SPIN_STS are faster.</li>
 <li>
 <code><a href="../reference/pimage.html">pimage()</a></code>, <code><a href="../reference/hmap.html">hmap()</a></code> and <code><a href="../reference/dissplot.html">dissplot()</a></code> use now faster color mapping.</li>
 <li>seriation and criterion man page and vignettes are now build from the registry.</li>
@@ -77,10 +84,13 @@
 <h3 id="bug-fixes-1-6-1">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-6-1"></a></h3>
 <ul><li>
 <code><a href="../reference/dissplot.html">dissplot()</a></code>: The space on the right of the plot now adapts to the width of the row labels (<code>axes = "y"</code>), so long labels are no longer cut off.</li>
-<li>stress.c: Use <code>R_xlen_t</code> to prevent integer overflows in large distance matrices.</li>
-<li>The seriation method <code>"VAT"</code> was renamed to <code>"MST"</code> since it creates the order in which Prim’s algorithm adds the objects to a minimum spanning tree. The plot functions <code><a href="../reference/VAT.html">VAT()</a></code>, <code><a href="../reference/VAT.html">iVAT()</a></code>, <code><a href="../reference/VAT.html">ggVAT()</a></code>, and <code><a href="../reference/VAT.html">ggiVAT()</a></code> keep their names. The old method name still works, but gives a deprecation warning.</li>
 <li>
 <code><a href="../reference/pimage.html">pimage()</a></code> now leaves enough space right of the color key for the key label.</li>
+<li>
+<code><a href="../reference/VAT.html">path_dist()</a></code> keeps the object labels.</li>
+<li>
+<code><a href="../reference/seriate.html">seriate()</a></code> with method <code>"GSA"</code> no longer warns for very small problems.</li>
+<li>stress.c: Use <code>R_xlen_t</code> to prevent integer overflows in large distance matrices.</li>
 </ul></div>
 </div>
     <div class="section level2">

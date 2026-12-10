@@ -4,6 +4,54 @@
 
 ### Changes
 
+- New seriation methods `"MST_VAT"` and `"MST_OPTICS"`: the order in
+  which Prim’s algorithm adds objects.
+- [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`ggVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
+  and
+  [`ggiVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
+  use `"MST_VAT"`.
+  [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
+  orders the objects using the path distances.
+- New functions
+  [`gaussian_kernel_dist()`](https://michael.hahsler.net/seriation/reference/VAT.md)
+  and
+  [`isolation_kernel_dist()`](https://michael.hahsler.net/seriation/reference/VAT.md)
+  for use in
+  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)/[`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md).
+- New functions
+  [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
+  [`ggcopheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md)
+  and
+  [`cophenetic_dist()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md).
+- New functions
+  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md),
+  [`ggprofile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+  and
+  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
+  [`ggorder_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+  show a 1D profile of a seriation order and the order on projected
+  data.
+- [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
+  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md),
+  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+  and
+  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+  return the order as a `ser_permutation_vector` with labels and method.
+  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+  and
+  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+  also return `dist_measure`.
+- [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
+  gained the argument `sub` for a subtitle.
+  [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
+  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+  and
+  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+  show the used distance and method as the default subtitle.
 - [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
   now invisibly returns the order (a `ser_permutation`) used to arrange
   the image.
@@ -11,24 +59,6 @@
   for matrices now accepts the name of a distance seriation method
   (e.g., “OLO”) and automatically uses the “Heatmap” method with it for
   rows and columns.
-- New functions
-  [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
-  [`ggcopheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md)
-  and
-  [`cophenetic_dist()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md).
-- New function
-  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
-  and
-  [`ggprofile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
-  shows a 1D profile of a seriation order.
-- New function
-  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
-  shows the seriation order on projected data.
-- New vignette “Visual Patterns in Dissimilarity Plots”
-- [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
-  and
-  [`ggdissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md):
-  Default now to the faster `"GW_single"` method.
 - [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
   [`ggdissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
   [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
@@ -42,9 +72,14 @@
 - [`path_dist()`](https://michael.hahsler.net/seriation/reference/VAT.md)
   also gained `dist_measure` to accept data matrices and data.frames
   instead of distances.
-- VAT seriation is now called “MST”seriation and uses a faster O(N^2)
-  implementation of Prim’s algorithm in C.
-- SPIN_NH and SPIN_STS are faster.
+- [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+  and
+  [`ggdissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md):
+  Default now to the faster `"GW_single"` method.
+- New vignette “Visual Patterns in Dissimilarity Plots”
+- [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)
+  is faster (no garbage collection for timing). SPIN_NH and SPIN_STS are
+  faster.
 - [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
   [`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md)
   and
@@ -58,20 +93,14 @@
 - [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md):
   The space on the right of the plot now adapts to the width of the row
   labels (`axes = "y"`), so long labels are no longer cut off.
-- stress.c: Use `R_xlen_t` to prevent integer overflows in large
-  distance matrices.
-- The seriation method `"VAT"` was renamed to `"MST"` since it creates
-  the order in which Prim’s algorithm adds the objects to a minimum
-  spanning tree. The plot functions
-  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
-  [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
-  [`ggVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
-  and
-  [`ggiVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
-  keep their names. The old method name still works, but gives a
-  deprecation warning.
 - [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
   now leaves enough space right of the color key for the key label.
+- [`path_dist()`](https://michael.hahsler.net/seriation/reference/VAT.md)
+  keeps the object labels.
+- [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)
+  with method `"GSA"` no longer warns for very small problems.
+- stress.c: Use `R_xlen_t` to prevent integer overflows in large
+  distance matrices.
 
 ## seriation 1.6.0 (10/06/2026)
 

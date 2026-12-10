@@ -1231,35 +1231,25 @@ using a heuristic approach.
 
   Control parameters: none
 
-- **`"MST"`**: Order in which the objects are added to a minimum
-  spanning tree (MST) by Prim's algorithm. This is the order used by VAT
-  (visual assessment of clustering tendency; Bezdek and Hathaway, 2002).
+- **`"MST_VAT"`**: Order in which the objects are added to a minimum
+  spanning tree (MST) by Prim's algorithm as done by VAT (visual
+  assessment of clustering tendency; Bezdek and Hathaway, 2002): start
+  with an object of the largest distance and break ties by preferring
+  objects closest to the most recently added object.
 
-  The method creates a minimum spanning tree (MST) of the complete graph
-  that has the objects as vertices and the distances as edge weights.
-  The MST is the set of edges that connects all objects with the
-  smallest possible total weight. It is grown with Prim's algorithm: It
-  starts with one of the two objects that have the largest distance
-  between them and repeatedly adds the object that is closest to any
-  object already in the tree. The order is the order in which the
-  objects are added to the tree.
+  Computes the order in which the objects are added to a minimum
+  spanning tree (MST) by Prim's algorithm: It starts with an object and
+  repeatedly adds the object that is closest to any object already in
+  the tree. When the tree enters a tight group of objects, the closest
+  remaining objects are the other members of that group. All objects of
+  a compact cluster are therefore added one after the other before the
+  tree needs to make a long jump to the next cluster.
 
-  Since the tree enters a tight group of objects, the closest remaining
-  objects are the other members of that group. All objects of a compact
-  cluster are therefore added one after the other before the tree needs
-  to make a long jump to the next cluster. The weight of the edge used
-  to add an object (its distance to the closest earlier object in the
-  order) can be plotted with
-  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md).
-  Clusters are valleys separated by spikes. The MST contains all
-  information for single-linkage clustering, so clusters found this way
-  are single-linkage clusters.
-
-  This is the order used by the visual assessment of (clustering)
-  tendency (VAT) of Bezdek and Hathaway (2002). Use
-  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md) or
-  [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md) to
-  plot the reordered dissimilarity matrix.
+  `"MST_VAT"` is the order used by the visual assessment of (clustering)
+  tendency (VAT) of Bezdek and Hathaway (2002). To prevent zigzagging,
+  it starts with one of the two objects that have the largest pair-wise
+  distance. Ties are broken by prefering the object clostest to the most
+  resently added object.
 
   Properties:
 
@@ -1267,7 +1257,51 @@ using a heuristic approach.
 
   - randomized: FALSE
 
-  Control parameters: none
+  Control parameters:
+
+  - `start` (default: `"largest_distance"`): start object:
+    "largest_distance" (an object of the longest edge, alias "VAT") or
+    the id (index) of an object (e.g., 1 for the first object as in
+    OPTICS)
+
+  - `ties` (default: `"closest_to_last"`): tie-breaking: "lower_id"
+    (smallest id/index, alias "optics") or "closest_to_last" (prefer
+    objects closest to the most recently added object, alias "VAT")
+
+- **`"MST_OPTICS"`**: Order in which the objects are added to a minimum
+  spanning tree (MST) by Prim's algorithm as done by OPTICS with minPts
+  = 2 and unrestricted eps (Ankerst et al, 1999): start with the first
+  object and break ties by the smallest index.
+
+  Computes the order in which the objects are added to a minimum
+  spanning tree (MST) by Prim's algorithm: It starts with an object and
+  repeatedly adds the object that is closest to any object already in
+  the tree. When the tree enters a tight group of objects, the closest
+  remaining objects are the other members of that group. All objects of
+  a compact cluster are therefore added one after the other before the
+  tree needs to make a long jump to the next cluster.
+
+  `"MST_OPTICS"` is the order of OPTICS (Ankerst et al, 1999) for
+  `minPts = 2` and an unrestricted neighborhood (`eps = Inf`). This
+  version always starts with the first object in the data and breaks
+  ties by prefering objects with lower id, i.e., that are earlier in the
+  original data set.
+
+  Properties:
+
+  - optimizes: N/A
+
+  - randomized: FALSE
+
+  Control parameters:
+
+  - `start` (default: `1L`): start object: "largest_distance" (an object
+    of the longest edge, alias "VAT") or the id (index) of an object
+    (e.g., 1 for the first object as in OPTICS)
+
+  - `ties` (default: `"lower_id"`): tie-breaking: "lower_id" (smallest
+    id/index, alias "optics") or "closest_to_last" (prefer objects
+    closest to the most recently added object, alias "VAT")
 
 - **`"optics"`**: Use ordering points to identify the clustering
   structure (OPTICS) to create an order
@@ -1836,6 +1870,12 @@ ACM/IEEE Conference on Supercomputing,* 493–502. Supercomputing '93. New
 York, NY, USA: ACM.
 [doi:10.1145/169627.169790](https://doi.org/10.1145/169627.169790)
 
+Ankerst, M., Breunig, M.M., Kriegel, H.-P., and Sander, J. (1999):
+OPTICS: Ordering Points To Identify the Clustering Structure.
+*Proceedings of the 1999 ACM SIGMOD International Conference on
+Management of Data,* 49–60.
+[doi:10.1145/304181.304187](https://doi.org/10.1145/304181.304187)
+
 Bezdek, J.C. and Hathaway, R.J. (2002): VAT: a tool for visual
 assessment of (cluster) tendency. *Proceedings of the 2002 International
 Joint Conference on Neural Networks (IJCNN '02),* Volume: 3, 2225–2230.
@@ -1961,12 +2001,13 @@ list_seriation_methods()
 #>  [5] "GSA"            "GW"             "GW_average"     "GW_complete"   
 #>  [9] "GW_single"      "GW_ward"        "HC"             "HC_average"    
 #> [13] "HC_complete"    "HC_single"      "HC_ward"        "Identity"      
-#> [17] "MDS"            "MDS_angle"      "MST"            "OLO"           
-#> [21] "OLO_average"    "OLO_complete"   "OLO_single"     "OLO_ward"      
-#> [25] "QAP_2SUM"       "QAP_BAR"        "QAP_Inertia"    "QAP_LS"        
-#> [29] "R2E"            "Random"         "Reverse"        "SGD"           
-#> [33] "SGLS"           "SPIN_NH"        "SPIN_STS"       "Sammon_mapping"
-#> [37] "Spectral"       "Spectral_norm"  "TSP"            "isoMDS"        
+#> [17] "MDS"            "MDS_angle"      "MST_OPTICS"     "MST_VAT"       
+#> [21] "OLO"            "OLO_average"    "OLO_complete"   "OLO_single"    
+#> [25] "OLO_ward"       "QAP_2SUM"       "QAP_BAR"        "QAP_Inertia"   
+#> [29] "QAP_LS"         "R2E"            "Random"         "Reverse"       
+#> [33] "SGD"            "SGLS"           "SPIN_NH"        "SPIN_STS"      
+#> [37] "Sammon_mapping" "Spectral"       "Spectral_norm"  "TSP"           
+#> [41] "isoMDS"        
 #> 
 #> $matrix
 #>  [1] "AOE"              "BEA"              "BEA_TSP"          "BK_unconstrained"

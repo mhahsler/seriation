@@ -152,7 +152,7 @@ rownames(x) <- 1:50
 d <- dist(x)
 
 ## Create a list of different seriations
-methods <- c("HC_complete", "OLO", "GW", "MST",
+methods <- c("HC_complete", "OLO", "GW", "MST_VAT",
   "TSP", "Spectral", "MDS", "Identity", "Random")
 
 os <- sapply(methods, function(m) {
@@ -161,15 +161,15 @@ os <- sapply(methods, function(m) {
   cat("took", tm[3],"s.\n")
   o
 })
-#> Doing HC_complete ... took 0.259 s.
-#> Doing OLO ... took 0.265 s.
-#> Doing GW ... took 0.263 s.
-#> Doing MST ... took 0.261 s.
-#> Doing TSP ... took 0.262 s.
-#> Doing Spectral ... took 0.264 s.
-#> Doing MDS ... took 0.255 s.
-#> Doing Identity ... took 0.249 s.
-#> Doing Random ... took 0.255 s.
+#> Doing HC_complete ... took 0.001 s.
+#> Doing OLO ... took 0.002 s.
+#> Doing GW ... took 0.002 s.
+#> Doing MST_VAT ... took 0.002 s.
+#> Doing TSP ... took 0.003 s.
+#> Doing Spectral ... took 0.002 s.
+#> Doing MDS ... took 0.001 s.
+#> Doing Identity ... took 0.001 s.
+#> Doing Random ... took 0.001 s.
 
 ## Compare the methods using distances. Default is based on
 ## Spearman's rank correlation coefficient where reverse orders are

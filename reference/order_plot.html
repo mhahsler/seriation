@@ -75,6 +75,7 @@ along a curve follows the curve.</p>
 <span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>,</span>
 <span>  line_args <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  main <span class="op">=</span> <span class="st">"Order plot"</span>,</span>
+<span>  sub <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -129,21 +130,34 @@ red line. For <code>ggorder_plot()</code>, the list is passed on to
 has no <code>main</code> argument: add a title with <code><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">ggplot2::labs()</a></code>.</p></dd>
 
 
+<dt id="arg-sub">sub<a class="anchor" aria-label="anchor" href="#arg-sub"></a></dt>
+<dd><p>subtitle of the plot created by <code>order_plot()</code> shown below the
+title. The default <code>NULL</code> shows the distance measure and the seriation method
+(e.g., "Euclidean distance · GW_single order"). Use <code>""</code> to show no subtitle.
+The explained variance of a projection is shown at the bottom of the plot.</p></dd>
+
+
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>further arguments are passed on to <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">graphics::plot()</a></code> which draws
-the objects (e.g., <code>pch</code>, <code>col</code>, <code>main</code>, <code>sub</code>). For <code>ggorder_plot()</code>, they are
+the objects (e.g., <code>pch</code>, <code>col</code>, <code>main</code>). For <code>ggorder_plot()</code>, they are
 passed on to <code><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">ggplot2::geom_point()</a></code> (e.g., <code>color</code>, <code>size</code>).</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p><code>order_plot()</code> returns invisibly a list with the elements
+<code>order</code> (the order shown as row indices of <code>coordinates</code>; a
+<a href="ser_permutation_vector.html">ser_permutation_vector</a> with the object labels as names and the seriation
+method, see <code><a href="ser_permutation_vector.html">get_method()</a></code>),
 <code>coordinates</code> (the 2D coordinates of the plotted objects, one row per object),
-<code>order</code> (the order shown, as row indices of <code>coordinates</code>), <code>sample</code> (the
-row numbers of the objects in <code>x</code> that were used, so <code>sample[order]</code>
-is the order in terms of the rows of <code>x</code>; all rows if no sample is used), and
+<code>sample</code> (the row numbers of the objects in <code>x</code> that were used, so
+<code>sample[order]</code> is the order in terms of the rows of <code>x</code>; all rows if no
+sample is used), and
 <code>explained</code> (the proportion of explained variance, <code>NA</code> if the data are not
-projected). <code>ggorder_plot()</code> returns a <code><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot2::ggplot()</a></code> object.</p>
+projected), and <code>dist_measure</code> (the name of the distance measure used: the
+name of the measure for data, the method of a <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> object, <code>"custom"</code> for a
+function or <code>"given"</code> if the method of a <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> object is not known).
+<code>ggorder_plot()</code> returns a <code><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot2::ggplot()</a></code> object.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -194,9 +208,17 @@ You can replace the subtitle with the argument <code>sub</code> (<code>ggorder_p
 <span class="r-plt img"><img src="order_plot-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Data are plotted as they are (2 columns); the path visits one cluster</span></span></span>
-<span class="r-in"><span><span class="co"># after the other</span></span></span>
-<span class="r-in"><span><span class="fu">order_plot</span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="st">"TSP"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># after the other. The plot invisibly returns the found order.</span></span></span>
+<span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu">order_plot</span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="st">"TSP"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="order_plot-2.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">o</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> List of 5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ order       : 'ser_permutation_vector' int [1:150] 68 150 93 20 86 35 97 26 60 14 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ..- attr(*, "method")= chr "TSP"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ coordinates : num [1:150, 1:2] 10.20223 10.33871 10.211 10.38023 -0.00757 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ sample      : int [1:150] 1 2 3 4 5 6 7 8 9 10 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ explained   : num NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ dist_measure: chr "euclidean"</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Distance matrix: the projection uses MDS</span></span></span>
 <span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>

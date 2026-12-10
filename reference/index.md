@@ -99,6 +99,8 @@ Visualize seriated data to discover patterns.
 - [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
   [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
   [`path_dist()`](https://michael.hahsler.net/seriation/reference/VAT.md)
+  [`gaussian_kernel_dist()`](https://michael.hahsler.net/seriation/reference/VAT.md)
+  [`isolation_kernel_dist()`](https://michael.hahsler.net/seriation/reference/VAT.md)
   [`ggVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
   [`ggiVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md) :
   Visual Analysis for Cluster Tendency Assessment (VAT/iVAT)
