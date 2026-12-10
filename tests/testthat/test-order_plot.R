@@ -23,7 +23,9 @@ test_that("order_plot() works", {
   # existing order, options
   o <- seriate(d, "GW")
   r <- order_plot(d, order = o, line_args = list(col = "blue", lwd = 2), main = "x")
-  expect_equal(r$order, as.integer(get_order(o)))
+  expect_s3_class(r$order, "ser_permutation_vector")
+  expect_identical(get_method(r$order), "GW")
+  expect_equal(as.integer(r$order), as.integer(get_order(o)))
   expect_no_error(order_plot(x, order = 40:1))
   expect_error(order_plot(d, order = 1:10))
   expect_error(order_plot(1:10))
@@ -84,7 +86,7 @@ test_that("order_plot() returns the sample and order", {
   on.exit(dev.off())
 
   r <- order_plot(x[, 1:2], order = "OLO")
-  expect_named(r, c("coordinates", "order", "sample", "explained"))
+  expect_named(r, c("order", "coordinates", "sample", "explained", "dist_measure"))
   expect_equal(r$sample, 1:100)
 
   expect_message(r <- order_plot(x, sample = 30), "random sample")
@@ -97,4 +99,37 @@ test_that("order_plot() returns the sample and order", {
   d <- dist(x)
   expect_message(r <- order_plot(d, sample = 20), "random sample")
   expect_length(r$sample, 20L)
+})
+
+test_that("order_plot() returns the distance measure and shows a subtitle", {
+  set.seed(1234)
+  x <- matrix(rnorm(80), ncol = 4)
+  pdf(NULL)
+  on.exit(dev.off())
+
+  expect_identical(order_plot(x)$dist_measure, "euclidean")
+  expect_identical(order_plot(x, dist_measure = "manhattan")$dist_measure, "manhattan")
+  expect_identical(order_plot(x, dist_measure = function(x) dist(x))$dist_measure, "custom")
+  expect_identical(order_plot(dist(x, "manhattan"))$dist_measure, "manhattan")
+
+  # the subtitle is drawn with mtext(): trace the calls to find the text
+  texts <- function(...) {
+    options(seriation_test_mtext = NULL)
+    suppressMessages(trace("mtext",
+      quote(options(seriation_test_mtext =
+          c(getOption("seriation_test_mtext"), text))),
+      where = asNamespace("graphics"), print = FALSE))
+    on.exit({
+      suppressMessages(untrace("mtext", where = asNamespace("graphics")))
+      options(seriation_test_mtext = NULL)
+    })
+    order_plot(...)
+    getOption("seriation_test_mtext")
+  }
+  expect_identical(texts(x), "Euclidean distance \u00b7 GW_single order")
+  expect_identical(texts(x, order = "OLO", dist_measure = "manhattan"),
+    "Manhattan distance \u00b7 OLO order")
+  expect_identical(texts(x, order = 20:1), "Euclidean distance \u00b7 given order")
+  expect_identical(texts(x, sub = "My subtitle"), "My subtitle")
+  expect_null(texts(x, sub = ""))
 })

@@ -12,6 +12,7 @@ order_plot(
   dist_measure = "euclidean",
   line_args = NULL,
   main = "Order plot",
+  sub = NULL,
   ...
 )
 
@@ -50,18 +51,29 @@ red line. For \code{ggorder_plot()}, the list is passed on to
 \item{main}{title of the plot created by \code{order_plot()}. The ggplot2 version
 has no \code{main} argument: add a title with \code{\link[ggplot2:labs]{ggplot2::labs()}}.}
 
+\item{sub}{subtitle of the plot created by \code{order_plot()} shown below the
+title. The default \code{NULL} shows the distance measure and the seriation method
+(e.g., "Euclidean distance · GW_single order"). Use \code{""} to show no subtitle.
+The explained variance of a projection is shown at the bottom of the plot.}
+
 \item{...}{further arguments are passed on to \code{\link[graphics:plot]{graphics::plot()}} which draws
-the objects (e.g., \code{pch}, \code{col}, \code{main}, \code{sub}). For \code{ggorder_plot()}, they are
+the objects (e.g., \code{pch}, \code{col}, \code{main}). For \code{ggorder_plot()}, they are
 passed on to \code{\link[ggplot2:geom_point]{ggplot2::geom_point()}} (e.g., \code{color}, \code{size}).}
 }
 \value{
 \code{order_plot()} returns invisibly a list with the elements
+\code{order} (the order shown as row indices of \code{coordinates}; a
+\link{ser_permutation_vector} with the object labels as names and the seriation
+method, see \code{get_method()}),
 \code{coordinates} (the 2D coordinates of the plotted objects, one row per object),
-\code{order} (the order shown, as row indices of \code{coordinates}), \code{sample} (the
-row numbers of the objects in \code{x} that were used, so \code{sample[order]}
-is the order in terms of the rows of \code{x}; all rows if no sample is used), and
+\code{sample} (the row numbers of the objects in \code{x} that were used, so
+\code{sample[order]} is the order in terms of the rows of \code{x}; all rows if no
+sample is used), and
 \code{explained} (the proportion of explained variance, \code{NA} if the data are not
-projected). \code{ggorder_plot()} returns a \code{\link[ggplot2:ggplot]{ggplot2::ggplot()}} object.
+projected), and \code{dist_measure} (the name of the distance measure used: the
+name of the measure for data, the method of a \link{dist} object, \code{"custom"} for a
+function or \code{"given"} if the method of a \link{dist} object is not known).
+\code{ggorder_plot()} returns a \code{\link[ggplot2:ggplot]{ggplot2::ggplot()}} object.
 }
 \description{
 Projects the objects into two dimensions and draws the seriation order as a
@@ -104,8 +116,9 @@ x <- x[sample(nrow(x)), ]
 order_plot(x, order = "Identity")
 
 # Data are plotted as they are (2 columns); the path visits one cluster
-# after the other
-order_plot(x, order = "TSP")
+# after the other. The plot invisibly returns the found order.
+o <- order_plot(x, order = "TSP")
+str(o)
 
 # Distance matrix: the projection uses MDS
 d <- dist(x)

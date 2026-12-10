@@ -98,6 +98,11 @@
 #' York, NY, USA: ACM.
 #' \doi{10.1145/169627.169790}
 #'
+#' Ankerst, M., Breunig, M.M., Kriegel, H.-P., and Sander, J. (1999): OPTICS:
+#' Ordering Points To Identify the Clustering Structure. _Proceedings of the
+#' 1999 ACM SIGMOD International Conference on Management of Data,_ 49--60.
+#' \doi{10.1145/304181.304187}
+#'
 #' Bezdek, J.C. and Hathaway, R.J. (2002): VAT: a tool for visual assessment of
 #' (cluster) tendency. _Proceedings of the 2002 International Joint
 #' Conference on Neural Networks (IJCNN '02),_ Volume: 3, 2225--2230.

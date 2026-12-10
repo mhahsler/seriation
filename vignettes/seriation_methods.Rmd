@@ -168,7 +168,7 @@ print_method_group("Optimization",
 
 print_method_group("Other methods",
                    "",
-  c("Identity", "MST", "optics", "R2E", "Random", "Reverse", "SPIN_NH",
+  c("Identity", "MST_VAT", "MST_OPTICS", "optics", "R2E", "Random", "Reverse", "SPIN_NH",
     "SPIN_STS"), l)
 ```
 

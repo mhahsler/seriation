@@ -868,7 +868,8 @@ Hierarchical clustering & \code{"HC"}
 Rank-two ellipse seriation  & \code{"R2E"} & Other& \code{dist} \\
 Sorting Points Into Neighborhoods & \code{"SPIN_NH"}
 \code{"SPIN_STS"} & Other& \code{dist} \\
-Minimum spanning tree order (used by VAT) & \code{"MST"}& Other& \code{dist} \\
+Minimum spanning tree order (used by VAT) & \code{"MST\_VAT"}& Other& \code{dist} \\
+Minimum spanning tree order (used by OPTICS) & \code{"MST\_OPTICS"}& Other& \code{dist} \\
         \hline
 Bond Energy Algorithm & \code{"BEA"} &
     Measure of effectiveness & \code{matrix} \\

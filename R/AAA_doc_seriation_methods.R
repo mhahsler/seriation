@@ -51,7 +51,7 @@
       list(
         title = "Other methods",
         desc = "",
-        methods = c("Identity", "MST", "optics", "R2E", "Random", "Reverse",
+        methods = c("Identity", "MST_VAT", "MST_OPTICS", "optics", "R2E", "Random", "Reverse",
                     "SPIN_NH", "SPIN_STS")
       )
     )

@@ -139,7 +139,8 @@ lines and labels (see \code{\link[=gpar]{gpar()}}.
 \value{
 \code{dissplot()} returns an invisible object of class
 \code{cluster_proximity_matrix} with the following elements:
-\item{order}{\code{NULL} or integer vector giving the order used to plot \code{x}.}
+\item{order}{\code{NULL} or a \link{ser_permutation_vector} giving the order used to plot \code{x}.
+The object labels are its names and \code{get_method()} gives the seriation method.}
 \item{cluster_order}{ \code{NULL} or integer vector giving the order of the
 clusters as plotted.}
 \item{method}{ vector of character strings indicating

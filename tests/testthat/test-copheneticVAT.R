@@ -63,9 +63,9 @@ test_that("copheneticVAT() works", {
 
   for (h in c("single", "average", "complete", "ward.D2", "mcquitty"))
     expect_no_error(copheneticVAT(d, hclust_method = h))
-  expect_no_error(copheneticVAT(x, reordering = "GW"))
+  expect_no_error(copheneticVAT(x, order = "GW"))
   expect_error(copheneticVAT(d, hclust_method = "nope"))
-  expect_error(copheneticVAT(d, reordering = "nope"))
+  expect_error(copheneticVAT(d, order = "nope"))
   expect_error(copheneticVAT(1:10))
 
   # cophenetic distance of the clustering used for the order
@@ -93,17 +93,67 @@ test_that("copheneticVAT() returns the order, sample, and dendrogram", {
   pdf(NULL)
   on.exit(dev.off())
 
-  r <- copheneticVAT(x, hclust_method = "average", reordering = "GW")
+  r <- copheneticVAT(x, hclust_method = "average", order = "GW")
   expect_named(r, c("order", "sample", "hclust", "cophenetic"))
   expect_equal(r$sample, 1:40)
   expect_setequal(r$order, 1:40)
   expect_s3_class(r$hclust, "hclust")
   expect_s3_class(r$cophenetic, "dist")
   expect_equal(r$cophenetic, cophenetic(hclust(dist(x), "average")))
-  expect_equal(r$order, as.integer(get_order(reorder(hclust(dist(x), "average"), dist(x), method = "GW"))))
+  expect_s3_class(r$order, "ser_permutation_vector")
+  expect_identical(get_method(r$order), "GW")
+  expect_equal(as.integer(r$order), as.integer(get_order(reorder(hclust(dist(x), "average"), dist(x), method = "GW"))))
 
   expect_message(r <- copheneticVAT(x, sample = 25), "random sample")
   expect_length(r$sample, 25L)
   expect_s3_class(r$hclust, "hclust")
   expect_equal(attr(r$cophenetic, "Size"), 25L)
+})
+
+test_that("copheneticVAT() shows the used methods as the default subtitle", {
+  set.seed(1234)
+  x <- matrix(rnorm(40), ncol = 2)
+  sub_text <- seriation:::.copheneticVAT_sub
+
+  expect_identical(sub_text(x, "single", "OLO", "euclidean"),
+    "Euclidean distance \u00b7 single link \u00b7 OLO order")
+  expect_identical(sub_text(x, "ward.D2", "GW", "manhattan"),
+    "Manhattan distance \u00b7 Ward's method (D2) \u00b7 GW order")
+  expect_match(sub_text(x, "average", "HC", function(x) dist(x)), "^Custom distance")
+  expect_match(sub_text(dist(x, "manhattan"), "single", "OLO", "euclidean"),
+    "^Manhattan distance")
+
+  pdf(NULL)
+  on.exit(dev.off())
+  get_labels <- function() {
+    g <- grid::grid.get(grid::gPath(".*"), grep = TRUE, global = TRUE)
+    unlist(lapply(g, function(g) if (inherits(g, "text")) g$label))
+  }
+  copheneticVAT(x, pop = FALSE)
+  expect_true("Euclidean distance \u00b7 single link \u00b7 OLO order" %in% get_labels())
+  copheneticVAT(x, sub = "My subtitle", pop = FALSE)
+  expect_true("My subtitle" %in% get_labels())
+  copheneticVAT(x, sub = "", pop = FALSE)
+  expect_false(any(grepl("link", get_labels())))
+})
+
+test_that("copheneticVAT() accepts the order method ignoring case", {
+  set.seed(1234)
+  x <- matrix(rnorm(40), ncol = 2)
+  pdf(NULL)
+  on.exit(dev.off())
+
+  for (o in c("gw", "Gw", "GW")) {
+    r <- copheneticVAT(x, order = o)
+    expect_identical(get_method(r$order), "GW")
+  }
+  expect_identical(get_method(copheneticVAT(x, order = "olo")$order), "OLO")
+  expect_identical(get_method(copheneticVAT(x, order = "hc")$order), "HC")
+  expect_identical(seriation:::.copheneticVAT_sub(x, "single", "olo", "euclidean"),
+    seriation:::.copheneticVAT_sub(x, "single", "OLO", "euclidean"))
+  expect_error(copheneticVAT(x, order = "nope"), "order")
+  expect_error(copheneticVAT(x, order = c("OLO", "GW")), "order")
+  expect_error(copheneticVAT(x, order = NA), "order")
+  skip_if_not_installed("ggplot2")
+  expect_s3_class(ggcopheneticVAT(x, order = "gw"), "ggplot")
 })

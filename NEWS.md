@@ -1,35 +1,41 @@
 # seriation 1.6.1 (unreleased)
 
 ## Changes
+* New seriation methods `"MST_VAT"` and `"MST_OPTICS"`: the order in which
+  Prim's algorithm adds objects.
+* `VAT()`, `iVAT()`, `ggVAT()` and `ggiVAT()` use `"MST_VAT"`. `iVAT()` orders the objects
+  using the path distances.
+* New functions `gaussian_kernel_dist()` and `isolation_kernel_dist()` for use 
+  in `VAT()`/`iVAT()`.
+* New functions `copheneticVAT()`, `ggcopheneticVAT()` and `cophenetic_dist()`.
+* New functions `profile_plot()`, `ggprofile_plot()` and `order_plot()`, `ggorder_plot()` 
+  show a 1D profile of a seriation order and the order on projected data.
+* `VAT()`, `iVAT()`, `copheneticVAT()`, `profile_plot()`, `order_plot()` and `dissplot()` 
+  return the order as a `ser_permutation_vector` with labels and method.
+  `profile_plot()` and `order_plot()` also return `dist_measure`.
+* `pimage()` gained the argument `sub` for a subtitle. `copheneticVAT()`, `profile_plot()` 
+  and `order_plot()` show the used distance and method as the default subtitle.
 * `pimage()` now invisibly returns the order (a `ser_permutation`) used to arrange the image.
 * `seriate()` for matrices now accepts the name of a distance seriation method (e.g., "OLO")
   and automatically uses the "Heatmap" method with it for rows and columns.
-* New functions `copheneticVAT()`, `ggcopheneticVAT()` and `cophenetic_dist()`.
-* New function `profile_plot()` and `ggprofile_plot()` 
-  shows a 1D profile of a seriation order.
-* New function `order_plot()` shows the seriation order on projected data.
-* New vignette "Visual Patterns in Dissimilarity Plots"
-* `dissplot()` and `ggdissplot()`: Default now to the faster `"GW_single"` method.
 * `dissplot()`, `ggdissplot()`, `VAT()`, `iVAT()`, `ggVAT()` and `ggiVAT()` 
   gained the arguments `sample` (default 1000) to sample larger inputs, and
   `dist_measure` to accept data matrices and data.frames instead of distances.
 * `path_dist()` also gained `dist_measure` to accept data matrices and 
   data.frames instead of distances.
-* VAT seriation is now called "MST"seriation and uses a faster  O(N^2) 
-  implementation of Prim's algorithm in C.
-* SPIN_NH and SPIN_STS are faster.
+* `dissplot()` and `ggdissplot()`: Default now to the faster `"GW_single"` method.
+* New vignette "Visual Patterns in Dissimilarity Plots"
+* `seriate()` is faster (no garbage collection for timing). SPIN_NH and SPIN_STS are faster.
 * `pimage()`, `hmap()` and `dissplot()` use now faster color mapping.
 * seriation and criterion man page and vignettes are now build from the registry.
 
 ## Bug Fixes
 * `dissplot()`: The space on the right of the plot now adapts to the width of the
   row labels (`axes = "y"`), so long labels are no longer cut off.
-* stress.c: Use `R_xlen_t` to prevent integer overflows in large distance matrices.
-* The seriation method `"VAT"` was renamed to `"MST"` since it creates the order in
-  which Prim's algorithm adds the objects to a minimum spanning tree. The plot
-  functions `VAT()`, `iVAT()`, `ggVAT()`, and `ggiVAT()` keep their names. The old
-  method name still works, but gives a deprecation warning.
 * `pimage()` now leaves enough space right of the color key for the key label.
+* `path_dist()` keeps the object labels.
+* `seriate()` with method `"GSA"` no longer warns for very small problems.
+* stress.c: Use `R_xlen_t` to prevent integer overflows in large distance matrices.
 
 
 # seriation 1.6.0 (10/06/2026)

@@ -18,7 +18,7 @@
 
 
 
-## MST order (the order used by VAT and OPTICS)
+## MST orders (the orders used by VAT and OPTICS)
 ## VAT: a tool for visual assessment of (cluster) tendency
 ## Bezdek, J.C., Hathaway, R.J.
 ## Proceedings of the 2002 International Joint Conference on
@@ -28,29 +28,83 @@
 ## of Prim’s minimum spanning tree (MST) algorithm using the order 
 ## in which data points are added to the tree. 
 
-seriate_dist_MST <- function(x, control = NULL) {
-  #param <- .get_parameters(control, NULL)
-  .get_parameters(control, NULL)
+## defaults for the orders of VAT and OPTICS
+.mst_vat_control <- list(start = "largest_distance", ties = "closest_to_last")
+.mst_optics_control <- list(start = 1L, ties = "lower_id")
+
+.mst_help <- list(
+  start = "start object: \"largest_distance\" (an object of the longest edge, alias \"VAT\") or the id (index) of an object (e.g., 1 for the first object as in OPTICS)",
+  ties = "tie-breaking: \"lower_id\" (smallest id/index, alias \"optics\") or \"closest_to_last\" (prefer objects closest to the most recently added object, alias \"VAT\")")
+attr(.mst_vat_control, "help") <- .mst_help
+attr(.mst_optics_control, "help") <- .mst_help
+
+## match a control value (spaces are the same as underscores, ignoring case)
+## to the choices. aliases is a named vector alias = choice.
+.mst_match <- function(value, aliases, name) {
+  v <- tolower(gsub(" ", "_", as.character(value)[1L]))
+  if (is.na(v) || !v %in% tolower(names(aliases)))
+    stop("MST: control parameter ", sQuote(name), " needs to be one of ",
+      paste(dQuote(names(aliases), FALSE), collapse = ", "), call. = FALSE)
+  unname(aliases[match(v, tolower(names(aliases)))])
+}
+
+.seriate_mst <- function(x, control, defaults) {
+  control <- .get_parameters(control, defaults)
 
   x <- as.dist(x)
   storage.mode(x) <- "double"
+  n <- attr(x, "Size")
+
+  # start: 0 = object with the largest distance, otherwise the object id
+  start <- control$start
+  if (is.numeric(start)) {
+    if (length(start) != 1L || is.na(start) || start != round(start) ||
+        start < 1 || start > n)
+      stop("MST: control parameter ", sQuote("start"),
+        " needs to be \"largest_distance\" or an object id between 1 and ", n,
+        call. = FALSE)
+    start <- as.integer(start)
+  } else {
+    start <- .mst_match(start,
+      c(largest_distance = 0L, VAT = 0L), "start")
+  }
+
+  ties <- .mst_match(control$ties,
+    c(lower_id = "lower_id", optics = "lower_id",
+      closest_to_last = "closest_to_last", VAT = "closest_to_last"), "ties")
 
   # Prim's algorithm in C (O(N^2), works directly on the dist vector)
-  P <- .Call("vat_prim", x, attr(x, "Size"), PACKAGE = "seriation")
-
-  P
+  .Call("MST_prim", x, n, ties == "closest_to_last", start,
+    PACKAGE = "seriation")
 }
 
-.mst_details <- r"-(The method creates a minimum spanning tree (MST) of the complete graph that has the objects as vertices and the distances as edge weights. The MST is the set of edges that connects all objects with the smallest possible total weight. It is grown with Prim's algorithm: It starts with one of the two objects that have the largest distance between them and repeatedly adds the object that is closest to any object already in the tree. The order is the order in which the objects are added to the tree.
-
-Since the tree enters a tight group of objects, the closest remaining objects are the other members of that group. All objects of a compact cluster are therefore added one after the other before the tree needs to make a long jump to the next cluster. The weight of the edge used to add an object (its distance to the closest earlier object in the order) can be plotted with [profile_plot()]. Clusters are valleys separated by spikes. The MST contains all information for single-linkage clustering, so clusters found this way are single-linkage clusters.
-
-This is the order used by the visual assessment of (clustering) tendency (VAT) of Bezdek and Hathaway (2002). Use [VAT()] or [iVAT()] to plot the reordered dissimilarity matrix.)-"
+seriate_dist_MST_VAT <- function(x, control = NULL)
+  .seriate_mst(x, control, .mst_vat_control)
+seriate_dist_MST_OPTICS <- function(x, control = NULL)
+  .seriate_mst(x, control, .mst_optics_control)
 
 set_seriation_method(
   "dist",
-  "MST",
-  seriate_dist_MST,
-  "Order in which the objects are added to a minimum spanning tree (MST) by Prim's algorithm. This is the order used by VAT (visual assessment of clustering tendency; Bezdek and Hathaway, 2002).",
-  details = .mst_details
+  "MST_VAT",
+  seriate_dist_MST_VAT,
+  "Order in which the objects are added to a minimum spanning tree (MST) by Prim's algorithm as done by VAT (visual assessment of clustering tendency; Bezdek and Hathaway, 2002): start with an object of the largest distance and break ties by preferring objects closest to the most recently added object.",
+  .mst_vat_control,
+  details = r"-(Computes the order in which the objects are added to a minimum spanning tree (MST) by Prim's algorithm: It starts with an object and repeatedly adds the object that is closest to any object already in the tree. When the tree enters a tight group of objects, the closest remaining objects are the other members of that group. All objects of a compact cluster are therefore added one after the other before the tree needs to make a long jump to the next cluster.
+  
+`"MST_VAT"` is the order used by the visual assessment of (clustering) tendency (VAT) of Bezdek and Hathaway (2002). To prevent zigzagging, it
+starts with one of the two objects that have the largest pair-wise distance. Ties are broken by prefering the object clostest to the most resently added object.)-"
+)
+
+set_seriation_method(
+  "dist",
+  "MST_OPTICS",
+  seriate_dist_MST_OPTICS,
+  "Order in which the objects are added to a minimum spanning tree (MST) by Prim's algorithm as done by OPTICS with minPts = 2 and unrestricted eps (Ankerst et al, 1999): start with the first object and break ties by the smallest index.",
+  .mst_optics_control,
+  details = r"-(Computes the order in which the objects are added to a minimum spanning tree (MST) by Prim's algorithm: It starts with an object and repeatedly adds the object that is closest to any object already in the tree. When the tree enters a tight group of objects, the closest remaining objects are the other members of that group. All objects of a compact cluster are therefore added one after the other before the tree needs to make a long jump to the next cluster.
+  
+`"MST_OPTICS"` is the order of OPTICS (Ankerst et al, 1999) for `minPts = 2` and an unrestricted neighborhood (`eps = Inf`). This version always starts with the 
+first object in the data and breaks ties by prefering objects with lower id, i.e., that are earlier in the original data set.)-"
+
+
 )

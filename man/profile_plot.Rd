@@ -12,7 +12,8 @@ profile_plot(
   type = c("h", "l"),
   sample = 1000,
   dist_measure = "euclidean",
-  main = "Cluster profile plot",
+  main = "Seriation profile plot",
+  sub = NULL,
   ...
 )
 
@@ -58,6 +59,10 @@ name of a measure supported by \code{\link[stats:dist]{stats::dist()}} or a func
 \item{main}{title of the plot created by \code{profile_plot()}. The ggplot2
 version has no \code{main} argument: add a title with \code{\link[ggplot2:labs]{ggplot2::labs()}}.}
 
+\item{sub}{subtitle of the plot created by \code{profile_plot()} shown below the
+title. The default \code{NULL} shows the distance measure and the seriation method
+(e.g., "Euclidean distance · GW_single order"). Use \code{""} to show no subtitle.}
+
 \item{...}{further arguments are passed on to \code{\link[graphics:plot]{graphics::plot()}}. For
 example, \code{log = "y"} shows the profile on a logarithmic scale. For
 \code{ggprofile_plot()}, they are passed on to \code{\link[ggplot2:geom_linerange]{ggplot2::geom_linerange()}}
@@ -66,11 +71,17 @@ example, \code{log = "y"} shows the profile on a logarithmic scale. For
 }
 \value{
 \code{profile_plot()} returns invisibly a list with the elements
+\code{order} (the order used as indices of the used objects; a
+\link{ser_permutation_vector} with the object labels as names and the seriation
+method, see \code{get_method()}),
 \code{profile} (the heights of the bars: one value for each object in the order,
 where the first value is \code{NA} since the first object has no earlier objects),
-\code{order} (the order used, as indices of the used objects), and \code{sample} (the
-row numbers of the objects in \code{x} that were used, so \code{sample[order]} is the
-order in terms of the rows of \code{x}; all rows if no sample is used).
+\code{dist_measure} (the name of the distance measure used: the name of the measure
+for data, the method of a \link{dist} object, \code{"custom"} for a function or \code{"given"}
+if the method of a \link{dist} object is not known),
+and \code{sample} (the row numbers of the objects in \code{x} that were used, so
+\code{sample[order]} is the order in terms of the rows of \code{x}; all rows if no
+sample is used).
 \code{ggprofile_plot()} returns a \code{\link[ggplot2:ggplot]{ggplot2::ggplot()}} object. \code{profile_values()}
 returns only the profile as a numeric vector.
 }
@@ -95,14 +106,14 @@ shows as a peak followed by a valley.
 
 The profile can be calculated for any order, but it is only
 informative for orders that place the objects of a cluster next to
-each other (like the orders created by \code{"MST"}, \code{"OLO"}, \code{"GW"}, or \code{"TSP"}).
+each other (like the orders created by \code{"MST_VAT"}, \code{"OLO"}, \code{"GW"}, or \code{"TSP"}).
 For orders that mix clusters, the profile has many spikes. For data with low
 clustering tendency, no clear peaks will be visible.
 
 \strong{Relationship to other methods:}
 \itemize{
 \item OPTICS (Ankerst et al, 1999) produces similar cluster profiles.
-If the order is created by method \code{"MST"} (the order used by \code{\link[=VAT]{VAT()}}), the profile contains the
+If the order is created by method \code{"MST_VAT"} (the order used by \code{\link[=VAT]{VAT()}}), the profile contains the
 weights of the edges of the minimum spanning tree in the order they
 are added by Prim's algorithm. Cutting the largest of these edges results in
 single-link clusters. The profile is equivalent to the reachability plot of
@@ -134,8 +145,10 @@ x <- cbind(
 plot(x, col=rep(1:4, times = 100), asp = 1)
 
 # Spikes in the profile mark the borders between the 4 clusters shown as 
-# valleys
+# valleys. The plot returns the used order which can be used in other plots. 
 o <- profile_plot(x)
+str(o)
+
 order_plot(x, order = o)
 
 # Use a line
@@ -146,15 +159,29 @@ profile_plot(x, dist_measure = cophenetic_dist)
 profile_plot(x, dist_measure = 
                 function(x) cophenetic_dist(x, hclust_method = "complete"))
 
-# Use the MST order
+# Use the MST order of OPTICS
+profile_plot(x, order = "MST_OPTICS")
 # Equivalent to: plot(dbscan::optics(x, minPts = 2))
-profile_plot(x, order = "MST")
 
-# dbscan's mutual-reachability distance + MST = OPTICS
 if (require("dbscan")) {
-profile_plot(x, order = "MST", dist_measure = function(x)
-        dbscan::mrdist(x, minPts = 5))
+### Reachability distance is not symmetric and a matrix
+# rd(o, q) = max(core(o), d(o, q))
+reachability_dist <- function(x, minPts = 4) {
+  d  <- as.matrix(dist(x))
+  cd <- matrix(dbscan::coredist(x, minPts), nrow = nrow(d), ncol = ncol(d))
+  pmax(d, cd)
 }
+
+# seriation's MST only works with symmertic distances, so we use onlt the 
+# upper triangles.
+profile_plot(x, order = "MST_OPTICS", dist_measure = function(x)
+        as.dist(reachability_dist(x, minPts = 5), upper = TRUE))
+
+# the plot is comparable to the reachability plot from OPTICS which uses
+# the whole matrix
+plot(dbscan::optics(x, minPts = 5))
+}
+
 }
 \references{
 Hu, Y. (2012): VATdt: Visual Assessment of Cluster Tendency Using

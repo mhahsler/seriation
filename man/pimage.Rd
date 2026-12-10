@@ -18,6 +18,7 @@ pimage(x, order = FALSE, ...)
   order = FALSE,
   col = NULL,
   main = "",
+  sub = NULL,
   xlab = "",
   ylab = "",
   zlim = NULL,
@@ -47,6 +48,7 @@ pimage(x, order = FALSE, ...)
   order = NULL,
   col = NULL,
   main = "",
+  sub = NULL,
   xlab = "",
   ylab = "",
   zlim = NULL,
@@ -119,6 +121,9 @@ palette is used.}
 
 \item{main}{plot title.}
 
+\item{sub}{plot subtitle shown right below the title in a smaller, non-bold font.
+\code{NULL} (default) shows no subtitle.}
+
 \item{xlab, ylab}{labels for the x and y axes.}
 
 \item{zlim}{vector with two elements giving the range (min, max) for
@@ -184,15 +189,16 @@ data(iris)
 x <- as.matrix(iris[sample(nrow(iris), 20) , -5])
 
 pimage(x, prop = TRUE)
+
+# default ordering is PCA
 pimage(x, order = TRUE, prop = TRUE)
+
+# use heatmap with OLO for both margins instead
+pimage(x, order = "OLO", prop = TRUE)
 
 # A matrix with positive and negative values
 x_scaled <- scale(x)
 pimage(x_scaled, order = TRUE, prop = TRUE)
-
-# Use reordering
-pimage(x_scaled, order = TRUE)
-pimage(x_scaled, order = "Heatmap")
 
 ## Example: Distance Matrix
 # Show a reordered distance matrix (distances between rows).
@@ -200,7 +206,8 @@ pimage(x_scaled, order = "Heatmap")
 # using prop = TRUE
 d <- dist(x)
 pimage(d)
-pimage(d, order = TRUE)
+o <- pimage(d, order = TRUE)
+o
 
 # Suppress the upper triangle and diagonal
 pimage(d, order = TRUE, upper_tri = FALSE, diag = FALSE)
@@ -219,6 +226,9 @@ pimage(r, order = c(o, o),
   zlim = c(-1, 1),
   reverse_columns = TRUE,
   main = "Correlation matrix")
+
+# Add a subtitle below the title
+pimage(d, order = TRUE, main = "Distances", sub = "seriated with the default method")
 
 # Add to the plot using functions in package grid
 # Note: pop = FALSE allows us to manipulate viewports
@@ -280,22 +290,14 @@ ggpimage(x, prop = TRUE)
 
 # A matrix with positive and negative values
 x_scaled <- scale(x)
-ggpimage(x_scaled, prop = TRUE)
-
-# Use reordering
-ggpimage(x_scaled, order = "OLO")
-ggpimage(x_scaled, order = "Heatmap")
+ggpimage(x_scaled, order = TRUE, prop = TRUE)
 
 ## Example: Distance Matrix
 # Show a reordered distance matrix (distances between rows).
 # Dark means low distance. The aspect ratio is automatically fixed to 1:1
 # using prop = TRUE
 d <- dist(x)
-ggpimage(d)
 ggpimage(d, order = TRUE)
-
-# Suppress the upper triangle and diagonal
-ggpimage(d, order = TRUE, upper_tri = FALSE, diag = FALSE)
 
 # Show only distances that are smaller than 2 using limits on z.
 ggpimage(d, order = TRUE, zlim = c(0, 2))
@@ -303,7 +305,7 @@ ggpimage(d, order = TRUE, zlim = c(0, 2))
 ## Example: Correlation Matrix
 # we calculate correlation between rows and seriate the matrix
 r <- cor(t(x))
-o <- seriate(as.dist(sqrt(1 - r)))
+o <- seriate(as.dist(sqrt(1 - cor(t(x)))))
 ggpimage(r, order = c(o, o),
   upper_tri = FALSE, diag = FALSE,
   zlim = c(-1, 1),
@@ -321,20 +323,12 @@ ggpimage(x) +
   geom_hline(yintercept = seq(0, nrow(x)) + .5) +
   geom_vline(xintercept = seq(0, ncol(x)) + .5)
 
-# Use ggplot2 themes with theme_set
-old_theme <- theme_set(theme_linedraw())
-ggpimage(d)
-theme_set(old_theme)
-
 # Use custom color palettes: Gray scale, Colorbrewer (provided in ggplot2) and colorspace
 ggpimage(d, order = seriate(d), upper_tri = FALSE) +
   scale_fill_gradient(low = "black", high = "white", na.value = "white")
 
 ggpimage(d, order = seriate(d), upper_tri = FALSE) +
   scale_fill_distiller(palette = "Spectral", direction = +1, na.value = "white")
-
-ggpimage(d, order = seriate(d), upper_tri = FALSE) +
-  colorspace::scale_fill_continuous_sequential("Reds", rev = FALSE, na.value = "white")
 }
 }
 \seealso{

@@ -27,7 +27,7 @@ ggVAT <- function(x,
   # make x a (sampled) dist object
   x <- .dissplot_input(x, sample = sample, dist_measure = dist_measure)$x
   ggpimage(x,
-    seriate(x, "MST"),
+    seriate(x, "MST_VAT"),
     upper_tri = upper_tri,
     lower_tri = lower_tri,
     ...)
@@ -45,7 +45,7 @@ ggiVAT <- function(x,
   x <- .dissplot_input(x, sample = sample, dist_measure = dist_measure)$x
   x <- path_dist(x)
   ggpimage(x,
-    seriate(x, "MST"),
+    seriate(x, "MST_VAT"),
     upper_tri = upper_tri,
     lower_tri = lower_tri,
     ...)

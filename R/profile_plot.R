@@ -37,14 +37,14 @@
 #'
 #' The profile can be calculated for any order, but it is only
 #' informative for orders that place the objects of a cluster next to
-#' each other (like the orders created by `"MST"`, `"OLO"`, `"GW"`, or `"TSP"`).
+#' each other (like the orders created by `"MST_VAT"`, `"OLO"`, `"GW"`, or `"TSP"`).
 #' For orders that mix clusters, the profile has many spikes. For data with low
 #' clustering tendency, no clear peaks will be visible.
 #' 
 #' __Relationship to other methods:__
 #' 
 #' * OPTICS (Ankerst et al, 1999) produces similar cluster profiles. 
-#'   If the order is created by method `"MST"` (the order used by [VAT()]), the profile contains the
+#'   If the order is created by method `"MST_VAT"` (the order used by [VAT()]), the profile contains the
 #'   weights of the edges of the minimum spanning tree in the order they
 #'   are added by Prim's algorithm. Cutting the largest of these edges results in
 #'   single-link clusters. The profile is equivalent to the reachability plot of
@@ -83,6 +83,9 @@
 #' [dist] object for the rows of a data matrix.
 #' @param main title of the plot created by `profile_plot()`. The ggplot2
 #' version has no `main` argument: add a title with [ggplot2::labs()].
+#' @param sub subtitle of the plot created by `profile_plot()` shown below the
+#' title. The default `NULL` shows the distance measure and the seriation method
+#' (e.g., "Euclidean distance · GW_single order"). Use `""` to show no subtitle.
 #' @param ... further arguments are passed on to [graphics::plot()]. For
 #' example, `log = "y"` shows the profile on a logarithmic scale. For
 #' `ggprofile_plot()`, they are passed on to [ggplot2::geom_linerange()]
@@ -90,11 +93,17 @@
 #' `linewidth`. Use [ggplot2::scale_y_log10()] for a logarithmic scale.
 #'
 #' @returns `profile_plot()` returns invisibly a list with the elements
+#' `order` (the order used as indices of the used objects; a
+#' [ser_permutation_vector] with the object labels as names and the seriation
+#' method, see `get_method()`),
 #' `profile` (the heights of the bars: one value for each object in the order,
 #' where the first value is `NA` since the first object has no earlier objects),
-#' `order` (the order used, as indices of the used objects), and `sample` (the
-#' row numbers of the objects in `x` that were used, so `sample[order]` is the
-#' order in terms of the rows of `x`; all rows if no sample is used).
+#' `dist_measure` (the name of the distance measure used: the name of the measure
+#' for data, the method of a [dist] object, `"custom"` for a function or `"given"`
+#' if the method of a [dist] object is not known),
+#' and `sample` (the row numbers of the objects in `x` that were used, so
+#' `sample[order]` is the order in terms of the rows of `x`; all rows if no
+#' sample is used).
 #' `ggprofile_plot()` returns a [ggplot2::ggplot()] object. `profile_values()`
 #' returns only the profile as a numeric vector.
 #'
@@ -122,8 +131,10 @@
 #' plot(x, col=rep(1:4, times = 100), asp = 1)
 #'
 #' # Spikes in the profile mark the borders between the 4 clusters shown as 
-#' # valleys
+#' # valleys. The plot returns the used order which can be used in other plots. 
 #' o <- profile_plot(x)
+#' str(o)
+#' 
 #' order_plot(x, order = o)
 #' 
 #' # Use a line
@@ -134,22 +145,37 @@
 #' profile_plot(x, dist_measure = 
 #'                 function(x) cophenetic_dist(x, hclust_method = "complete"))
 #'
-#' # Use the MST order
+#' # Use the MST order of OPTICS
+#' profile_plot(x, order = "MST_OPTICS")
 #' # Equivalent to: plot(dbscan::optics(x, minPts = 2))
-#' profile_plot(x, order = "MST")
 #'
-#' # dbscan's mutual-reachability distance + MST = OPTICS
 #' if (require("dbscan")) {
-#' profile_plot(x, order = "MST", dist_measure = function(x)
-#'         dbscan::mrdist(x, minPts = 5))
+#' ### Reachability distance is not symmetric and a matrix
+#' # rd(o, q) = max(core(o), d(o, q))
+#' reachability_dist <- function(x, minPts = 4) {
+#'   d  <- as.matrix(dist(x))
+#'   cd <- matrix(dbscan::coredist(x, minPts), nrow = nrow(d), ncol = ncol(d))
+#'   pmax(d, cd)
 #' }
+#' 
+#' # seriation's MST only works with symmertic distances, so we use onlt the 
+#' # upper triangles.
+#' profile_plot(x, order = "MST_OPTICS", dist_measure = function(x)
+#'         as.dist(reachability_dist(x, minPts = 5), upper = TRUE))
+#' 
+#' # the plot is comparable to the reachability plot from OPTICS which uses
+#' # the whole matrix
+#' plot(dbscan::optics(x, minPts = 5))
+#' }
+#' 
 #' @export
 profile_plot <- function(x,
   order = "GW_single",
   type = c("h", "l"),
   sample = 1000,
   dist_measure = "euclidean",
-  main = "Cluster profile plot",
+  main = "Seriation profile plot",
+  sub = NULL,
   ...) {
   type <- match.arg(type)
 
@@ -160,13 +186,18 @@ profile_plot <- function(x,
   args <- list(...)
   defaults <- list(
     xlab = "Position in the order",
-    ylab = "Distance to the nearest earlier object",
+    ylab = "Reachability distance",
     main = main
   )
   args <- c(args, defaults[setdiff(names(defaults), names(args))])
   do.call(graphics::plot, c(list(x = seq_along(p), y = p, type = type), args))
 
-  invisible(r)
+  if (is.null(sub))
+    sub <- .profile_sub(r$dist_measure, .order_method(order))
+  if (!is.null(sub) && any(nzchar(sub)))
+    graphics::mtext(sub, side = 3, line = 0.4, cex = 0.85)
+
+  invisible(r[c("order", "profile", "sample", "dist_measure")])
 }
 
 #' @rdname profile_plot
@@ -196,7 +227,7 @@ ggprofile_plot <- function(x,
   }
 
   g + ggplot2::labs(x = "Position in the order",
-      y = "Distance to the nearest earlier object") +
+      y = "Reachability distance") +
     ggplot2::theme_minimal()
 }
 
@@ -226,8 +257,18 @@ profile_values <- function(x,
       stop("The length of 'order' does not match the number of objects in 'x'.")
   }
 
-  list(profile = .profile(d, o), order = o,
-    sample = .sample_index(s$take, attr(d, "Size")))
+  list(profile = .profile(d, o),
+    order = .order_vector(o, attr(d, "Labels"), method = .order_method(order)),
+    sample = .sample_index(s$take, attr(d, "Size")),
+    dist_measure = .dist_label(x, dist_measure))
+}
+
+## Subtitle with the distance measure and the seriation method (separated by a
+## middle dot).
+.profile_sub <- function(dist_measure, method = NULL) {
+  paste(.dist_label_sub(dist_measure),
+    if (is.null(method)) "given order" else paste(method, "order"),
+    sep = " \u00b7 ")
 }
 
 ## Distance of each object to the closest object earlier in the order.

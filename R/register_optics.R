@@ -25,7 +25,7 @@
 #' the OPTICS ordering algorithm implemented in [`dbscan::optics()`] to create an ordering.
 #'
 #' The distance of each object to the closest earlier object in the order can be
-#' shown with [profile_plot()]. For the `"MST"` order it is the same as the
+#' shown with [profile_plot()]. For the `"MST_OPTICS"` order it is the same as the
 #' OPTICS reachability plot with `minPts = 2`.
 #'
 #' **Note:** Package \pkg{dbscan} needs to be installed.

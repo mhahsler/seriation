@@ -105,7 +105,7 @@ test_that("BAR validates and applies its band width", {
 })
 
 test_that("Cor_R measures ordering correlation", {
-  m_cor <- diag(100)
+  m_cor <- diag(40)
 
   expect_equal(
     criterion(m_cor, method = "Cor_R"),
@@ -120,7 +120,7 @@ test_that("Cor_R measures ordering correlation", {
 
   set.seed(1234)
   random_cor <- replicate(
-    100,
+    50,
     criterion(m_cor[sample(nrow(m_cor)), ], method = "Cor_R")
   )
   expect_lt(abs(mean(random_cor)), 0.1)

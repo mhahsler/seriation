@@ -201,7 +201,8 @@
 #'   `ggdissplot()` further arguments are passed on to [ggpimage()].
 #' @return `dissplot()` returns an invisible object of class
 #' `cluster_proximity_matrix` with the following elements:
-#' \item{order}{`NULL` or integer vector giving the order used to plot `x`.}
+#' \item{order}{`NULL` or a [ser_permutation_vector] giving the order used to plot `x`.
+#'   The object labels are its names and `get_method()` gives the seriation method.}
 #' \item{cluster_order}{ `NULL` or integer vector giving the order of the
 #'   clusters as plotted.}
 #' \item{method}{ vector of character strings indicating
@@ -437,6 +438,26 @@ dissplot <- function(x,
   }
 
   stop("Argument 'x' needs to be a dist object, a data.frame or a matrix.")
+}
+
+## Name of the distance measure for plot subtitles and return values: the name
+## of dist_measure for data, the method attribute of a dist object, "custom"
+## for a function and "given" for a dist object with unknown method.
+.dist_label <- function(x, dist_measure = "euclidean") {
+  if (inherits(x, "dist")) {
+    m <- attr(x, "method")
+    if (is.character(m) && length(m) == 1L) m else "given"
+  } else if (is.character(dist_measure) && length(dist_measure) == 1L)
+    dist_measure
+  else
+    "custom"
+}
+
+## distance measure for subtitles: first letter capitalized (e.g., "Euclidean distance")
+.dist_label_sub <- function(label) {
+  label <- as.character(label)
+  paste(paste0(toupper(substr(label, 1L, 1L)), substr(label, 2L, nchar(label))),
+    "distance")
 }
 
 ## calculate a dist object from a data matrix or data.frame
@@ -752,8 +773,13 @@ dissplot <- function(x,
       )
     }
 
-    ## clean order from names, etc.
+    ## clean order from names, etc. and return it as a ser_permutation_vector
+    ## with the labels of the objects as names
     attributes(order) <- NULL
+    if (!is.null(order))
+      order <- .order_vector(order, attr(x, "Labels"),
+        method = if (is.null(labels)) as.character(method$intra_cluster)[1L]
+        else "dissplot")
 
     structure(
       list(

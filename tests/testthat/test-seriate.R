@@ -58,7 +58,7 @@ test_that("test if seriate.dist returns expected results", {
     expect_length(o[[1]], 1L)
 
     # check example with timing
-    tm <- system.time(o <- seriate(d, method = m))
+    tm <- system.time(o <- seriate(d, method = m), gcFirst = FALSE)
     if (interactive())
       cat("took", formatC(tm[3], digits = 4), "s.\n")
     o
@@ -117,7 +117,8 @@ test_that("test if seriate.dist returns expected results", {
       "SPIN_NH",
       "SPIN_STS",
       "TSP",
-      "MST",
+      "MST_VAT",
+      "MST_OPTICS",
       extra_integer
     )
   )
@@ -177,7 +178,8 @@ test_that("test if seriate.dist returns expected results", {
     #"R2E",
     "Spectral",
     "Spectral_norm",
-    "MST"
+    "MST_VAT",
+    "MST_OPTICS"
   )
 
   # recreate with dput(lapply(os[deterMethods], get_order))
@@ -273,7 +275,8 @@ test_that("test if seriate.dist returns expected results", {
        ),
        Spectral_norm = c(c = 3L, d = 4L,
                          b = 2L, a = 1L),
-      MST = c(c = 3L, d = 4L, b = 2L, a = 1L))
+      MST_VAT = c(c = 3L, d = 4L, b = 2L, a = 1L),
+      MST_OPTICS = c(c = 3L, d = 4L, b = 2L, a = 1L))
 
   # Notes:
   # * some systems may produce the reverse order for some methods!
@@ -343,7 +346,7 @@ test_that("test if seriate.matrix returns expected results", {
     else
       o <- seriate(x1, method = m)
 
-    tm <- system.time(o <- seriate(x, method = m))
+    tm <- system.time(o <- seriate(x, method = m), gcFirst = FALSE)
     if (interactive())
       cat("took", formatC(tm[3], digits = 4), "s.\n")
     o
@@ -407,7 +410,7 @@ test_that("test if seriate.matrix with margin returns expected results", {
     if (interactive())
       cat("   -> testing", format(m, width = 13), "... ")
 
-    tm <- system.time(o <- seriate(x, method = m, margin = 2))
+    tm <- system.time(o <- seriate(x, method = m, margin = 2), gcFirst = FALSE)
 
     if (interactive())
       cat("took", formatC(tm[3], digits = 4), "s.\n")
@@ -460,40 +463,96 @@ test_that("test if optimizes in registry is a valid criterion", {
   })
 })
 
-test_that("MST matches the straightforward Prim implementation (VAT order)", {
-  vat_ref <- function(x) {
+test_that("MST_VAT and MST_OPTICS match the straightforward Prim implementation", {
+  # start: largest distance (VAT) or the id of an object (1 for OPTICS).
+  # ties: smallest id (OPTICS) or, if closest_to_last = TRUE, prefer the object
+  # closest to the most recently added object (Bezdek and Hathaway, 2002)
+  prim_ref <- function(x, start = NULL, closest_to_last = FALSE) {
     D <- as.matrix(x)
     N <- nrow(D)
     P <- rep(NA_integer_, N)
     I <- rep(FALSE, N)
-    i <- which(D == max(D, na.rm = TRUE), arr.ind = TRUE)[1, 1]
+    i <- if (!is.null(start)) as.integer(start) else
+      which(D == max(D, na.rm = TRUE), arr.ind = TRUE)[1, 1]
     P[1] <- i
     I[i] <- TRUE
-    for (r in 2:N) {
-      D2 <- D[I, !I, drop = FALSE]
-      j <- which(D2 == min(D2, na.rm = TRUE), arr.ind = TRUE)[1, 2]
-      j <- which(!I)[j]
+    for (r in seq_len(N)[-1]) {
+      cand <- which(!I)
+      D2 <- D[P[seq_len(r - 1L)], cand, drop = FALSE]
+      key <- apply(D2, 2, min, na.rm = TRUE)
+      tied <- which(key == min(key))
+      if (closest_to_last) {
+        last <- apply(D2 == rep(key, each = r - 1L), 2,
+          function(z) max(which(z), 0L, na.rm = TRUE))
+        tied <- tied[last[tied] == max(last[tied])]
+      }
+      j <- cand[tied[1]]
       P[r] <- j
       I[j] <- TRUE
     }
     P
   }
 
+  check <- function(d) {
+    n <- attr(d, "Size")
+    for (start in list("largest_distance", 1, ceiling(n / 2)))
+      for (last in c(FALSE, TRUE)) {
+        ctrl <- list(
+          start = start,
+          ties = if (last) "closest_to_last" else "lower_id")
+        for (m in c("MST_VAT", "MST_OPTICS"))
+          expect_identical(get_order(seriate(d, m, control = ctrl)),
+            prim_ref(d, if (is.character(start)) NULL else start, last))
+      }
+    # defaults of VAT: start with the largest distance, ties closest to last
+    expect_identical(get_order(seriate(d, "MST_VAT")), prim_ref(d, NULL, TRUE))
+    # defaults of OPTICS: start with the first object, ties by lower id
+    expect_identical(get_order(seriate(d, "MST_OPTICS")), prim_ref(d, 1, FALSE))
+  }
+
   set.seed(1234)
-  d <- dist(matrix(rnorm(200), ncol = 2))
-  expect_identical(get_order(seriate(d, "MST")), vat_ref(d))
+  check(dist(matrix(rnorm(60), ncol = 2)))
 
   # ties
-  d <- dist(matrix(sample(1:4, 60, replace = TRUE), ncol = 2))
-  expect_identical(get_order(seriate(d, "MST")), vat_ref(d))
+  check(dist(matrix(sample(1:4, 60, replace = TRUE), ncol = 2)))
 
   # all distances are zero
-  d <- dist(matrix(0, nrow = 5, ncol = 2))
-  expect_identical(get_order(seriate(d, "MST")), vat_ref(d))
+  check(dist(matrix(0, nrow = 5, ncol = 2)))
 
   # two objects
-  d <- dist(matrix(c(0, 1), ncol = 1))
-  expect_identical(get_order(seriate(d, "MST")), vat_ref(d))
+  check(dist(matrix(c(0, 1), ncol = 1)))
+})
+
+test_that("MST_VAT control parameters accept aliases", {
+  set.seed(1234)
+  d <- dist(matrix(sample(1:4, 60, replace = TRUE), ncol = 2))
+  o <- function(...) get_order(seriate(d, "MST_VAT", control = list(...)))
+
+  expect_identical(o(start = "VAT"), o(start = "largest_distance"))
+  expect_identical(o(start = "largest distance"), o(start = "largest_distance"))
+  expect_identical(o(start = 1), o(start = 1L))
+  expect_identical(o(ties = "optics"), o(ties = "lower_id"))
+  expect_identical(o(ties = "lower id"), o(ties = "lower_id"))
+  expect_identical(o(ties = "VAT"), o(ties = "closest_to_last"))
+  expect_identical(o(ties = "closest to last"), o(ties = "closest_to_last"))
+
+  expect_error(o(start = "x"), "start")
+  expect_error(o(start = "id"), "start")
+  expect_error(o(start = 0), "start")
+  expect_error(o(start = 31), "start")
+  expect_error(o(start = 1.5), "start")
+  expect_error(o(start = c(1, 2)), "start")
+  expect_error(o(ties = "id"), "ties")
+  expect_error(o(ties = "x"), "ties")
+})
+
+test_that("MST_OPTICS is the order of dbscan::optics()", {
+  skip_if_not_installed("dbscan")
+  set.seed(1234)
+  x <- matrix(rnorm(200), ncol = 2)
+  op <- dbscan::optics(x, minPts = 2)
+  expect_equal(as.integer(get_order(seriate(dist(x), "MST_OPTICS"))),
+    as.integer(op$order))
 })
 
 test_that("SPIN_NH and SPIN_STS give the same results as the matrix-product implementation", {
@@ -713,15 +772,14 @@ test_that("VAT, iVAT, ggVAT and ggiVAT accept data sets and sample", {
 })
 
 
-test_that("the seriation method VAT was renamed to MST", {
+test_that("the seriation method VAT is an alias for MST_VAT", {
   set.seed(1234)
   d <- dist(matrix(rnorm(60), ncol = 2))
-  expect_true("MST" %in% list_seriation_methods("dist"))
-  expect_false("VAT" %in% list_seriation_methods("dist"))
+  expect_true(all(c("MST_VAT", "MST_OPTICS") %in% list_seriation_methods("dist")))
+  expect_false(any(c("MST", "VAT") %in% list_seriation_methods("dist")))
 
-  # the old name still works with a deprecation warning
-  expect_warning(o <- seriate(d, "VAT"), "renamed to 'MST'")
-  expect_identical(get_order(o), get_order(seriate(d, "MST")))
+  expect_no_warning(o <- seriate(d, "VAT"))
+  expect_identical(get_order(o), get_order(seriate(d, "MST_VAT")))
 })
 
 test_that("seriate.matrix uses Heatmap for distance methods", {
@@ -735,4 +793,35 @@ test_that("seriate.matrix uses Heatmap for distance methods", {
   # matrix methods are unchanged
   expect_equal(get_order(seriate(m, "PCA"), 1), get_order(seriate(m, "PCA"), 1))
   expect_error(seriate(m, "nonexistent_method"))
+})
+
+
+test_that("MST_VAT and MST_OPTICS differ only in the default start and tie-breaking", {
+  set.seed(1234)
+  # ties
+  d <- dist(matrix(sample(1:4, 60, replace = TRUE), ncol = 2))
+  o <- function(m, ...) get_order(seriate(d, m, ...))
+
+  expect_identical(o("MST_VAT"),
+    o("MST_OPTICS", control = list(start = "VAT", ties = "VAT")))
+  expect_identical(o("MST_OPTICS"),
+    o("MST_VAT", control = list(start = 1, ties = "optics")))
+
+  # same tree: the sets of objects are the same permutations
+  expect_equal(sort(as.integer(o("MST_VAT"))), 1:30)
+  expect_equal(sort(as.integer(o("MST_OPTICS"))), 1:30)
+
+  # MST_OPTICS is the order of OPTICS with minPts = 2
+  skip_if_not_installed("dbscan")
+  x <- matrix(rnorm(200), ncol = 2)
+  expect_equal(as.integer(get_order(seriate(dist(x), "MST_OPTICS"))),
+    as.integer(dbscan::optics(x, minPts = 2)$order))
+})
+
+test_that("GSA works for very small problems without warnings", {
+  # no uphill moves exist: the starting temperature is 0
+  d <- dist(matrix(c(1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1),
+    byrow = TRUE, ncol = 5))
+  expect_no_warning(o <- seriate(d, "GSA"))
+  expect_setequal(as.integer(get_order(o)), 1:4)
 })

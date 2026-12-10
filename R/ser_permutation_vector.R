@@ -244,3 +244,37 @@ summary.ser_permutation_vector <- function(object, ...) {
 
   invisible(TRUE)
 }
+
+
+## Internal helper to wrap an order into a ser_permutation_vector for the
+## return values of plot functions. o can be an integer order, a
+## ser_permutation (the first vector is used) or a ser_permutation_vector.
+## The names are the labels of the objects in the order. The method is
+## taken from o if it is not specified.
+.order_vector <- function(o, labels = NULL, method = NULL) {
+  if (is.null(o))
+    return(NULL)
+  if (is.null(method))
+    method <- .order_method(o)
+
+  o <- as.integer(get_order(o))
+  names(o) <- if (!is.null(labels)) labels[o] else NULL
+  ser_permutation_vector(o, method = method)
+}
+
+## method name of an order: the method name (with the capitalization used in
+## the registry) or the method attribute (NULL if unknown).
+.order_method <- function(o) {
+  if (is.character(o) && length(o) == 1L)
+    return(.registry_name(o))
+  if (inherits(o, "ser_permutation") && length(o) == 1L)
+    o <- o[[1L]]
+  get_method(o)
+}
+
+## Name of a distance seriation method with the capitalization used in the
+## registry (names are matched ignoring case). Unknown names are returned as is.
+.registry_name <- function(method) {
+  m <- tryCatch(get_seriation_method("dist", method), error = function(e) NULL)
+  if (is.null(m)) method else m$name
+}

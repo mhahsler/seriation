@@ -100,7 +100,7 @@ seriate_sa <- function(x, control = NULL) {
   if (!is.function(localsearch))
     localsearch <- get(localsearch)
 
-  crit <- param$crit
+  crit <- param$criterion
 
   if (is.ser_permutation(param$warmstart)) {
     .check_dist_perm(x, order = param$warmstart)
@@ -143,12 +143,12 @@ seriate_sa <- function(x, control = NULL) {
     t0 <- avg_delta / log(param$p_initial_accept)
   }
 
-  nloop <- as.integer((log(param$t_min) - log(t0)) / log(param$cool))
-
-  if (t0 <= 0) {
+  # no uphill moves (e.g., for very small problems) result in t0 = 0 or NA
+  if (is.na(t0) || t0 <= 0) {
     t0 <- 0
     nloop <- 1L
-  }
+  } else
+    nloop <- as.integer((log(param$t_min) - log(t0)) / log(param$cool))
 
   if (param$verbose)
     cat("Use t0 =",

@@ -21,7 +21,32 @@
 ## grid helpers
 ## requires map.R
 
+## Draw the title (bold) and the optional subtitle (smaller, plain) right
+## below it in the current viewport (the "main" viewport is 3 lines high).
+.grid_title <- function(main = "", sub = NULL, gp = gpar()) {
+  has_sub <- !is.null(sub) && length(sub) > 0L && any(nzchar(sub))
+
+  gp_main <- gp
+  gp_main$cex <- 1.3
+  gp_main$fontface <- "bold"
+
+  if (!has_sub) {
+    grid.text(main, gp = gp_main)
+    return(invisible())
+  }
+
+  # move the title up and place the subtitle right below it
+  grid.text(main, y = unit(0.5, "npc") + unit(0.45, "lines"), gp = gp_main)
+
+  gp_sub <- gp
+  gp_sub$cex <- 0.9
+  gp_sub$fontface <- "plain"
+  grid.text(sub, y = unit(0.5, "npc") - unit(0.7, "lines"), gp = gp_sub)
+  invisible()
+}
+
 .grid_basic_layout <- function(main = "",
+  sub = NULL,
   left = unit(4, "lines"),
   right = unit(4, "lines"),
   top = unit(3, "lines"),
@@ -54,10 +79,7 @@
     name = "main"
   ))
 
-  gp$cex <- 1.3
-  gp$fontface <- "bold"
-
-  grid.text(main, gp = gp)
+  .grid_title(main, sub, gp)
   upViewport(1)
 
   pushViewport(viewport(
@@ -69,6 +91,7 @@
 }
 
 .grid_basic_layout_with_colorkey <- function(main = "",
+  sub = NULL,
   left = unit(4, "lines"),
   right = unit(0, "lines"),
   top = unit(3, "lines"),
@@ -106,9 +129,7 @@
     name = "main"
   ))
 
-  gp$cex <- 1.3
-  gp$fontface <- "bold"
-  grid.text(main, gp = gp)
+  .grid_title(main, sub, gp)
   upViewport(1)
 
   pushViewport(viewport(layout.pos.col = 2, layout.pos.row = 3))

@@ -43,7 +43,7 @@
     cat("Using seriation method: ", method$name, "\n",
         method$description, "\n\n", sep = "")
 
-  tm <- system.time(order <- method$fun(x, control, margin))
+  tm <- system.time(order <- method$fun(x, control, margin), gcFirst = FALSE)
 
   if (!is.null(control$verbose) &&
       control$verbose)

@@ -15,7 +15,7 @@ test_that("profile_plot() works", {
 
   # data and dist give the same profile, the first element is NA
   r <- profile_plot(x)
-  expect_named(r, c("profile", "order", "sample"))
+  expect_named(r, c("order", "profile", "sample", "dist_measure"))
   p <- r$profile
   expect_equal(length(p), 120L)
   expect_equal(r$sample, 1:120)
@@ -36,8 +36,11 @@ test_that("profile_plot() works", {
   # order given as a method name, a permutation, or an integer vector
   expect_no_error(profile_plot(x, order = "OLO"))
   o <- seriate(d, "GW")
-  expect_equal(profile_plot(d, order = o), profile_plot(d, order = get_order(o)))
   expect_equal(profile_plot(d, order = o), profile_plot(d, order = "GW"))
+  expect_equal(profile_plot(d, order = o)$profile,
+    profile_plot(d, order = get_order(o))$profile)
+  expect_equal(as.integer(profile_plot(d, order = o)$order),
+    as.integer(profile_plot(d, order = get_order(o))$order))
 
   # wrong length
   expect_error(profile_plot(d, order = 1:10))
@@ -94,4 +97,40 @@ test_that("profile_plot() returns the sample", {
   d <- dist(x[r$sample, ])
   expect_equal(r$profile, seriation:::.profile(d, r$order))
   expect_equal(r$profile, profile_values(x[r$sample, ], order = r$order))
+})
+
+test_that("profile_plot() returns the distance measure and shows a subtitle", {
+  set.seed(1234)
+  x <- matrix(rnorm(80), ncol = 2)
+  pdf(NULL)
+  on.exit(dev.off())
+
+  expect_identical(profile_plot(x)$dist_measure, "euclidean")
+  expect_identical(profile_plot(x, dist_measure = "manhattan")$dist_measure, "manhattan")
+  expect_identical(profile_plot(x, dist_measure = function(x) dist(x))$dist_measure, "custom")
+  expect_identical(profile_plot(dist(x, "manhattan"))$dist_measure, "manhattan")
+
+  sub_text <- seriation:::.profile_sub
+  expect_identical(sub_text("euclidean", "GW_single"), "Euclidean distance \u00b7 GW_single order")
+  expect_identical(sub_text("custom", NULL), "Custom distance \u00b7 given order")
+
+  # the subtitle is drawn with mtext(): trace the calls to find the text
+  texts <- function(...) {
+    options(seriation_test_mtext = NULL)
+    suppressMessages(trace("mtext",
+      quote(options(seriation_test_mtext =
+          c(getOption("seriation_test_mtext"), text))),
+      where = asNamespace("graphics"), print = FALSE))
+    on.exit({
+      suppressMessages(untrace("mtext", where = asNamespace("graphics")))
+      options(seriation_test_mtext = NULL)
+    })
+    profile_plot(...)
+    getOption("seriation_test_mtext")
+  }
+  expect_identical(texts(x), "Euclidean distance \u00b7 GW_single order")
+  expect_identical(texts(x, order = "OLO", dist_measure = "manhattan"),
+    "Manhattan distance \u00b7 OLO order")
+  expect_identical(texts(x, sub = "My subtitle"), "My subtitle")
+  expect_null(texts(x, sub = ""))
 })

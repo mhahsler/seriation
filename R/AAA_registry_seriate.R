@@ -184,10 +184,9 @@ get_seriation_method <- function(kind, name) {
     warning("seriation method 'MDS_nonmetric' is now deprecated and will be removed in future releases. Using `isoMDS`")
   }
 
-  if (identical(name, "VAT")) {
-    name <- "MST"
-    warning("seriation method 'VAT' was renamed to 'MST' (the order in which Prim's algorithm adds objects to the minimum spanning tree). Using `MST`.")
-  }
+  ## "VAT" is an alias for "MST_VAT"
+  if (identical(name, "VAT"))
+    name <- "MST_VAT"
 
   if (tolower(name) == "mds_metric") {
     name <- "MDS"

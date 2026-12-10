@@ -82,7 +82,7 @@
 #' to [pimage()] or [ggpimage()]) to cut off the color range instead.
 #'
 #' The order is created by reordering the leaves of the dendrogram with the
-#' seriation method `reordering` (e.g., `"OLO"`), see [seriate()]. It uses
+#' seriation method `order` (e.g., `"OLO"`), see [seriate()]. It uses
 #' the same dendrogram for the cophenetic distances, so the order is
 #' consistent with them. Any linkage method of [stats::hclust()] can be used. 
 #' The cophenetic distances do not depend on the order.
@@ -101,9 +101,10 @@
 #' @param hclust_method the linkage method for hierarchical clustering used to 
 #' calculate the cophenetic distances. Any
 #' method supported by [stats::hclust()] can be used. Default `"single"`.
-#' @param reordering the seriation method used to reorder the leaves of the
+#' @param order the seriation method used to reorder the leaves of the
 #' dendrogram: `"OLO"` (optimal leaf ordering), `"GW"` (Gruvaeus-Wainer
-#' heuristic) or `"HC"` (the order of [stats::hclust()]).
+#' heuristic) or `"HC"` (the order of [stats::hclust()]). The name is not
+#' case sensitive.
 #' @param sample integer; number of objects to sample for larger data sets
 #' (`NULL` means no sampling). A message is shown when a sample is used.
 #' @param dist_measure used only if `x` is a data matrix or a data.frame. Either
@@ -116,11 +117,15 @@
 #' original distances). The default is `"stretch"`.
 #' @param col colors used for the image. Small distances are dark by default.
 #' @param main title of the plot.
+#' @param sub subtitle of the plot shown below the title (see [pimage()]).
+#' The default `NULL` shows the used distance measure, the linkage method and the
+#' leaf reordering method (e.g., "Euclidean distance · single link · OLO order").
+#' Use `""` to show no subtitle.
 #' @param ... further arguments are passed on to [pimage()] for `copheneticVAT()` and
 #' to [ggpimage()] for `ggcopheneticVAT()`.
 #'
 #' @returns `copheneticVAT()` returns invisibly a list with the elements
-#' `order` (the order shown, as indices of the used objects), `sample` (the
+#' `order` (the order shown as indices of the used objects, a [ser_permutation_vector] (the object labels are its names and `get_method()` gives the seriation method)), `sample` (the
 #' row numbers of the objects in `x` that were used, so `sample[order]` is the
 #' order in terms of the rows of `x`; all rows if no sample is used),
 #' `hclust` (the [stats::hclust] object) and `cophenetic` (the [dist] object with
@@ -158,20 +163,24 @@
 #' @export
 copheneticVAT <- function(x,
   hclust_method = "single",
-  reordering = "OLO",
+  order = "OLO",
   sample = 1000,
   dist_measure = "euclidean",
   transform = "stretch",
   col = rev(blues(100)),
   main = "copheneticVAT plot",
+  sub = NULL,
   ...) {
-  r <- .copheneticVAT_data(x, hclust_method, reordering, sample, dist_measure,
+  r <- .copheneticVAT_data(x, hclust_method, order, sample, dist_measure,
     transform)
+
+  if (is.null(sub))
+    sub <- .copheneticVAT_sub(x, hclust_method, order, dist_measure)
 
   args <- list(...)
   if (is.null(args$keylab))
     args$keylab <- .copheneticVAT_keylab(transform)
-  do.call(pimage, c(list(r$matrix, col = col, prop = 1, main = main), args))
+  do.call(pimage, c(list(r$matrix, col = col, prop = 1, main = main, sub = sub), args))
 
   invisible(r[c("order", "sample", "hclust", "cophenetic")])
 }
@@ -180,14 +189,14 @@ copheneticVAT <- function(x,
 #' @export
 ggcopheneticVAT <- function(x,
   hclust_method = "single",
-  reordering = "OLO",
+  order = "OLO",
   sample = 1000,
   dist_measure = "euclidean",
   transform = "stretch",
   ...) {
   check_installed("ggplot2")
   
-  m <- .copheneticVAT_matrix(x, hclust_method, reordering, sample, dist_measure,
+  m <- .copheneticVAT_matrix(x, hclust_method, order, sample, dist_measure,
     transform)
   g <- ggpimage(m, prop = TRUE, ...)
 
@@ -209,13 +218,13 @@ ggcopheneticVAT <- function(x,
 ## the plotted matrix and the information returned by copheneticVAT()
 .copheneticVAT_data <- function(x,
   hclust_method = "single",
-  reordering = "OLO",
+  order = "OLO",
   sample = 1000,
   dist_measure = "euclidean",
   transform = "none") {
   transform <- match.arg(transform, c("stretch", "none", "rank", "sqrt"))
   hclust_method <- match.arg(hclust_method, .hclust_methods)
-  reordering <- match.arg(reordering, c("OLO", "GW", "HC"))
+  order <- .copheneticVAT_order(order)
 
   s <- .dissplot_input(x, sample = sample, dist_measure = dist_measure)
   d <- s$x
@@ -223,7 +232,7 @@ ggcopheneticVAT <- function(x,
   # use the same dendrogram for the order and the cophenetic distances
   hc <- hclust(d, method = hclust_method)
   coph <- stats::cophenetic(hc)
-  o <- seriate(d, method = reordering, control = list(hclust = hc))
+  o <- seriate(d, method = order, control = list(hclust = hc))
   d <- permute(d, o)
 
   m_d <- as.matrix(d)
@@ -252,10 +261,40 @@ ggcopheneticVAT <- function(x,
   }
 
   list(matrix = m,
-    order = as.integer(get_order(o)),
+    order = .order_vector(o, attr(s$x, "Labels"), method = order),
     sample = .sample_index(s$take, attr(s$x, "Size")),
     hclust = hc,
     cophenetic = coph)
+}
+
+## match the leaf order method ignoring case (partial matching is allowed)
+.copheneticVAT_order <- function(order) {
+  choices <- c("OLO", "GW", "HC")
+  i <- if (is.character(order) && length(order) == 1L)
+    pmatch(tolower(order), tolower(choices))
+  else
+    NA_integer_
+  if (is.na(i))
+    stop("'order' needs to be one of ", paste(dQuote(choices, FALSE), collapse = ", "),
+      " (ignoring case).", call. = FALSE)
+  choices[i]
+}
+
+## Subtitle with the distance measure, the linkage and the reordering method
+## (separated by a middle dot).
+.copheneticVAT_sub <- function(x, hclust_method, order, dist_measure) {
+  hclust_method <- match.arg(hclust_method, .hclust_methods)
+  order <- .copheneticVAT_order(order)
+
+  dist_label <- .dist_label(x, dist_measure)
+
+  link_label <- switch(hclust_method,
+    ward.D = "Ward's method (D)",
+    ward.D2 = "Ward's method (D2)",
+    paste(hclust_method, "link"))
+
+  paste(.dist_label_sub(dist_label), link_label, paste(order, "order"),
+    sep = " \u00b7 ")
 }
 
 .copheneticVAT_keylab <- function(transform) {

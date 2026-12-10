@@ -58,6 +58,8 @@
 #' is used. For matrices containing negative values a symmetric diverging color
 #' palette is used.
 #' @param main plot title.
+#' @param sub plot subtitle shown right below the title in a smaller, non-bold font.
+#' `NULL` (default) shows no subtitle.
 #' @param xlab,ylab labels for the x and y axes.
 #' @param zlim vector with two elements giving the range (min, max) for
 #' representing the values in the matrix.
@@ -130,6 +132,9 @@
 #'   zlim = c(-1, 1),
 #'   reverse_columns = TRUE,
 #'   main = "Correlation matrix")
+#'
+#' # Add a subtitle below the title
+#' pimage(d, order = TRUE, main = "Distances", sub = "seriated with the default method")
 #'
 #' # Add to the plot using functions in package grid
 #' # Note: pop = FALSE allows us to manipulate viewports
@@ -246,6 +251,7 @@ pimage.matrix <-
     order = FALSE,
     col = NULL,
     main = "",
+    sub = NULL,
     xlab = "",
     ylab = "",
     zlim = NULL,
@@ -402,6 +408,7 @@ pimage.matrix <-
 
       .grid_basic_layout_with_colorkey(
         main = main,
+        sub = sub,
         left = left_mar,
         right = unit(0, "lines"),
         bottom = bottom_mar,
@@ -418,6 +425,7 @@ pimage.matrix <-
     } else
       .grid_basic_layout(
         main = main,
+        sub = sub,
         left = left_mar,
         right = unit(0, "lines"),
         bottom = bottom_mar,
@@ -502,6 +510,7 @@ pimage.dist <-
     order = NULL,
     col = NULL,
     main = "",
+    sub = NULL,
     xlab = "",
     ylab = "",
     zlim = NULL,
@@ -541,6 +550,7 @@ pimage.dist <-
       x,
       order = NULL,  # already reordered
       main = main,
+      sub = sub,
       xlab = xlab,
       ylab = ylab,
       col = col,

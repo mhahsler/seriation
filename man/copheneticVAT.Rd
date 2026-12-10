@@ -9,19 +9,20 @@
 copheneticVAT(
   x,
   hclust_method = "single",
-  reordering = "OLO",
+  order = "OLO",
   sample = 1000,
   dist_measure = "euclidean",
   transform = "stretch",
   col = rev(blues(100)),
   main = "copheneticVAT plot",
+  sub = NULL,
   ...
 )
 
 ggcopheneticVAT(
   x,
   hclust_method = "single",
-  reordering = "OLO",
+  order = "OLO",
   sample = 1000,
   dist_measure = "euclidean",
   transform = "stretch",
@@ -40,9 +41,10 @@ Note that only objects of class \link{dist} are interpreted as distances.}
 calculate the cophenetic distances. Any
 method supported by \code{\link[stats:hclust]{stats::hclust()}} can be used. Default \code{"single"}.}
 
-\item{reordering}{the seriation method used to reorder the leaves of the
+\item{order}{the seriation method used to reorder the leaves of the
 dendrogram: \code{"OLO"} (optimal leaf ordering), \code{"GW"} (Gruvaeus-Wainer
-heuristic) or \code{"HC"} (the order of \code{\link[stats:hclust]{stats::hclust()}}).}
+heuristic) or \code{"HC"} (the order of \code{\link[stats:hclust]{stats::hclust()}}). The name is not
+case sensitive.}
 
 \item{sample}{integer; number of objects to sample for larger data sets
 (\code{NULL} means no sampling). A message is shown when a sample is used.}
@@ -61,12 +63,17 @@ original distances). The default is \code{"stretch"}.}
 
 \item{main}{title of the plot.}
 
+\item{sub}{subtitle of the plot shown below the title (see \code{\link[=pimage]{pimage()}}).
+The default \code{NULL} shows the used distance measure, the linkage method and the
+leaf reordering method (e.g., "Euclidean distance · single link · OLO order").
+Use \code{""} to show no subtitle.}
+
 \item{...}{further arguments are passed on to \code{\link[=pimage]{pimage()}} for \code{copheneticVAT()} and
 to \code{\link[=ggpimage]{ggpimage()}} for \code{ggcopheneticVAT()}.}
 }
 \value{
 \code{copheneticVAT()} returns invisibly a list with the elements
-\code{order} (the order shown, as indices of the used objects), \code{sample} (the
+\code{order} (the order shown as indices of the used objects, a \link{ser_permutation_vector} (the object labels are its names and \code{get_method()} gives the seriation method)), \code{sample} (the
 row numbers of the objects in \code{x} that were used, so \code{sample[order]} is the
 order in terms of the rows of \code{x}; all rows if no sample is used),
 \code{hclust} (the \link[stats:hclust]{stats::hclust} object) and \code{cophenetic} (the \link{dist} object with
@@ -140,7 +147,7 @@ or \code{\link[ggplot2:labs]{ggplot2::labs()}} with \code{fill} (\code{ggcophene
 to \code{\link[=pimage]{pimage()}} or \code{\link[=ggpimage]{ggpimage()}}) to cut off the color range instead.
 
 The order is created by reordering the leaves of the dendrogram with the
-seriation method \code{reordering} (e.g., \code{"OLO"}), see \code{\link[=seriate]{seriate()}}. It uses
+seriation method \code{order} (e.g., \code{"OLO"}), see \code{\link[=seriate]{seriate()}}. It uses
 the same dendrogram for the cophenetic distances, so the order is
 consistent with them. Any linkage method of \code{\link[stats:hclust]{stats::hclust()}} can be used.
 The cophenetic distances do not depend on the order.

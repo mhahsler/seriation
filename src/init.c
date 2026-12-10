@@ -8,6 +8,7 @@ extern SEXP ar(SEXP, SEXP, SEXP);
 extern SEXP bar(SEXP, SEXP, SEXP);
 extern SEXP gradient(SEXP, SEXP, SEXP);
 extern SEXP inertia_criterion(SEXP, SEXP);
+extern SEXP isolation_dist(SEXP);
 extern SEXP lazy_path_length(SEXP, SEXP);
 extern SEXP least_squares_criterion(SEXP, SEXP);
 extern SEXP measure_of_effectiveness(SEXP, SEXP, SEXP);
@@ -17,7 +18,7 @@ extern SEXP pathdist_floyd(SEXP);
 extern SEXP reorder_dist(SEXP, SEXP);
 extern SEXP rgar(SEXP, SEXP, SEXP, SEXP);
 extern SEXP stress(SEXP, SEXP, SEXP, SEXP);
-extern SEXP vat_prim(SEXP, SEXP);
+extern SEXP MST_prim(SEXP, SEXP, SEXP, SEXP);
 extern void isMon(void *, void *, void *, void *);
 extern void permNext(void *, void *);
 
@@ -32,6 +33,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"bar",                     (DL_FUNC) &bar,                     3},
     {"gradient",                (DL_FUNC) &gradient,                3},
     {"inertia_criterion",       (DL_FUNC) &inertia_criterion,       2},
+    {"isolation_dist",          (DL_FUNC) &isolation_dist,          1},
     {"lazy_path_length",        (DL_FUNC) &lazy_path_length,        2},
     {"least_squares_criterion", (DL_FUNC) &least_squares_criterion, 2},
     {"measure_of_effectiveness",(DL_FUNC) &measure_of_effectiveness,3},
@@ -41,7 +43,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"reorder_dist",            (DL_FUNC) &reorder_dist,            2},
     {"rgar",                    (DL_FUNC) &rgar,                    4},
     {"stress",                  (DL_FUNC) &stress,                  4},
-    {"vat_prim",                (DL_FUNC) &vat_prim,                2},
+    {"MST_prim",                (DL_FUNC) &MST_prim,                4},
     {NULL, NULL, 0}
 };
 

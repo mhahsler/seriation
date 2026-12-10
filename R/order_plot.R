@@ -64,17 +64,27 @@
 #' [ggplot2::geom_path()] (e.g., `color`, `linewidth`).
 #' @param main title of the plot created by `order_plot()`. The ggplot2 version
 #' has no `main` argument: add a title with [ggplot2::labs()].
+#' @param sub subtitle of the plot created by `order_plot()` shown below the
+#' title. The default `NULL` shows the distance measure and the seriation method
+#' (e.g., "Euclidean distance · GW_single order"). Use `""` to show no subtitle.
+#' The explained variance of a projection is shown at the bottom of the plot.
 #' @param ... further arguments are passed on to [graphics::plot()] which draws
-#' the objects (e.g., `pch`, `col`, `main`, `sub`). For `ggorder_plot()`, they are
+#' the objects (e.g., `pch`, `col`, `main`). For `ggorder_plot()`, they are
 #' passed on to [ggplot2::geom_point()] (e.g., `color`, `size`).
 #'
 #' @returns `order_plot()` returns invisibly a list with the elements
+#' `order` (the order shown as row indices of `coordinates`; a
+#' [ser_permutation_vector] with the object labels as names and the seriation
+#' method, see `get_method()`),
 #' `coordinates` (the 2D coordinates of the plotted objects, one row per object),
-#' `order` (the order shown, as row indices of `coordinates`), `sample` (the
-#' row numbers of the objects in `x` that were used, so `sample[order]`
-#' is the order in terms of the rows of `x`; all rows if no sample is used), and
+#' `sample` (the row numbers of the objects in `x` that were used, so
+#' `sample[order]` is the order in terms of the rows of `x`; all rows if no
+#' sample is used), and
 #' `explained` (the proportion of explained variance, `NA` if the data are not
-#' projected). `ggorder_plot()` returns a [ggplot2::ggplot()] object.
+#' projected), and `dist_measure` (the name of the distance measure used: the
+#' name of the measure for data, the method of a [dist] object, `"custom"` for a
+#' function or `"given"` if the method of a [dist] object is not known).
+#' `ggorder_plot()` returns a [ggplot2::ggplot()] object.
 #'
 #' @author Michael Hahsler
 #'
@@ -91,8 +101,9 @@
 #' order_plot(x, order = "Identity")
 #' 
 #' # Data are plotted as they are (2 columns); the path visits one cluster
-#' # after the other
-#' order_plot(x, order = "TSP")
+#' # after the other. The plot invisibly returns the found order.
+#' o <- order_plot(x, order = "TSP")
+#' str(o)
 #'
 #' # Distance matrix: the projection uses MDS
 #' d <- dist(x)
@@ -109,21 +120,30 @@ order_plot <- function(x,
   dist_measure = "euclidean",
   line_args = NULL,
   main = "Order plot",
+  sub = NULL,
   ...) {
   r <- .order_plot_data(x, order, sample, dist_measure)
   coords <- r$coordinates
   o <- r$order
 
   args <- c(list(main = main), list(...))
-  defaults <- list(xlab = r$xlab, ylab = r$ylab, pch = 19, col = "gray40",
-    sub = .explained_subtitle(r$explained))
+  defaults <- list(xlab = r$xlab, ylab = r$ylab, pch = 19, col = "gray40")
+  # the explained variance is shown at the bottom
+  if (is.null(args$sub))
+    args$sub <- .explained_subtitle(r$explained)
   args <- c(args, defaults[setdiff(names(defaults), names(args))])
   do.call(graphics::plot, c(list(x = coords[, 1L], y = coords[, 2L]), args))
 
   largs <- c(line_args, list(col = "red")[setdiff("col", names(line_args))])
   do.call(graphics::lines, c(list(x = coords[o, 1L], y = coords[o, 2L]), largs))
 
-  invisible(r[c("coordinates", "order", "sample", "explained")])
+  if (is.null(sub))
+    sub <- .profile_sub(r$dist_measure, r$method)
+  if (!is.null(sub) && any(nzchar(sub)))
+    graphics::mtext(sub, side = 3, line = 0.4, cex = 0.85)
+
+  r$order <- .order_vector(r$order, r$labels, method = r$method)
+  invisible(r[c("order", "coordinates", "sample", "explained", "dist_measure")])
 }
 
 #' @rdname order_plot
@@ -157,6 +177,7 @@ ggorder_plot <- function(x,
 ## Projection and order for order_plot() and ggorder_plot()
 .order_plot_data <- function(x, order, sample, dist_measure) {
   is_dist <- inherits(x, "dist")
+  dist_label <- .dist_label(x, dist_measure)
 
   if (!is_dist && !(is.data.frame(x) || is.matrix(x)))
     stop("Argument 'x' needs to be a dist object, a data.frame or a matrix.")
@@ -169,10 +190,12 @@ ggorder_plot <- function(x,
     x <- s$x
     d <- if (is_dist) x else .dist_data(x, dist_measure)
     o <- as.integer(get_order(seriate(d, method = order)))
+    method <- .order_method(order)
   } else {
     take <- NULL
     d <- if (is_dist) x else .dist_data(x, dist_measure)
     o <- as.integer(get_order(order))
+    method <- .order_method(order)
     if (length(o) != attr(d, "Size"))
       stop("The length of 'order' does not match the number of objects in 'x'.")
   }
@@ -201,6 +224,7 @@ ggorder_plot <- function(x,
   if (is.null(ylab)) ylab <- "y"
 
   list(coordinates = unname(coords), order = o,
+    method = method, labels = attr(d, "Labels"), dist_measure = dist_label,
     sample = .sample_index(take, attr(d, "Size")), explained = explained,
     xlab = xlab, ylab = ylab)
 }
