@@ -262,9 +262,9 @@ print.criterion_method <- function(x, ...) {
 
   writeLines(c(
     strwrap(
-      gettextf("description:   %s", x$description),
-      prefix = "              ",
-      initial = ""
+      x$description,
+      prefix = "               ",
+      initial = "description:   "
     )
   ))
 

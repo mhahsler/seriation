@@ -323,28 +323,19 @@ print.seriation_method <- function(x, ...) {
 .print_control <- function(control,
                            label = "default values",
                            help = TRUE,
-                           trim_values = 30L) {
+                           trim_values = 60L,
+                           width = getOption("width", 80L)) {
   if (length(control) < 1L) {
     writeLines("no parameters")
-  } else{
-    contr <- lapply(
-      control,
-      FUN = function(x)
-        strtrim(paste(deparse(x), collapse = ""), trim_values)
-    )
-
-    contr <- as.data.frame(t(as.data.frame(contr)))
-    colnames(contr) <- c(label)
-
-    contr <- cbind(contr, help = "N/A")
-    if (!is.null(attr(control, "help")))
-      for (i in seq(nrow(contr))) {
-        hlp <- attr(control, "help")[[rownames(contr)[i]]]
-        if (!is.null(hlp))
-        contr[["help"]][i] <- hlp
-      }
-
-    print(contr, quote = FALSE)
+  } else {
+    hlp <- attr(control, "help")
+    for (nm in names(control)) {
+      val <- strtrim(paste(deparse(control[[nm]]), collapse = ""), trim_values)
+      writeLines(paste0("  ", nm, " = ", val))
+      h <- if (help) hlp[[nm]] else NULL
+      if (!is.null(h))
+        writeLines(strwrap(h, width = width, indent = 6L, exdent = 6L))
+    }
   }
 
   cat("\n")
