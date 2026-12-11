@@ -149,7 +149,15 @@ importFrom(foreach,
   times
 )
 importFrom(graphics,
+  axis,
+  box,
+  image,
+  layout,
+  lcm,
+  mtext,
+  par,
   plot,
+  strwidth,
   text,
   title
 )

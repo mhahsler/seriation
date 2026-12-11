@@ -1,6 +1,8 @@
 # seriation 1.6.1 (unreleased)
 
 ## Changes
+* `dissplot()` shows a subtitle with the distance measure and the seriation methods (option `sub`).
+  The returned object contains `dist_measure`.
 * New `pimage_base()` alternative to `pimage()`.
 * New seriation methods `"MST_VAT"` and `"MST_OPTICS"`.
 * `VAT()`, `iVAT()`, `ggVAT()` and `ggiVAT()` use `"MST_VAT"`. `iVAT()` orders the objects

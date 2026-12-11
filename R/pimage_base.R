@@ -28,6 +28,7 @@
 #' `newpage = FALSE` for multi-plot pages. The grid-specific arguments `newpage`,
 #' `pop` and `gp` are not available. With `prop = TRUE` no box is drawn around
 #' the image.
+#' @importFrom graphics axis box image layout lcm mtext par strwidth
 #' @export
 pimage_base <- function(x,
   order = FALSE,

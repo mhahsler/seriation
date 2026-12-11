@@ -38,7 +38,9 @@
 #'   or `\(d) seriate(d, "MST_VAT", control = list(start = "largest_distance_lower_id"))`.
 #' * An existing order: an object of class [ser_permutation],
 #'   [ser_permutation_vector], or any data that can be coerced to these classes
-#'   (e.g., an integer vector).
+#'   (e.g., an integer vector). A list with an element `order` (e.g., the
+#'   value returned by [profile_plot()] or [order_plot()]) is also accepted and
+#'   its `order` element is used.
 #'
 #' @family permutation
 #'
@@ -71,6 +73,12 @@
 find_order <- function(x, order, ...) {
   if (is.null(order))
     stop("'order' cannot be NULL.")
+
+  # unpack the result of a plot function (e.g., profile_plot()): a list with
+  # an element order
+  if (is.list(order) && !inherits(order, "ser_permutation") &&
+      !is.null(order[["order"]]))
+    order <- order[["order"]]
 
   if (is.function(order))
     order <- order(x)

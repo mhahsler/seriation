@@ -61,7 +61,9 @@ distances.}
 \item{labels}{\code{NULL} or an integer vector of the same length as
 rows/columns in \code{x} indicating the cluster membership for each object
 in \code{x} as consecutive integers starting with one. The labels are used
-to reorder the matrix.}
+to reorder the matrix. The result of a clustering function can also be
+used: a list with an element \code{cluster} (e.g., from \code{\link[stats:kmeans]{stats::kmeans()}} or
+\code{dbscan::dbscan()}) or \code{clustering} (e.g., from \code{cluster::pam()}) is unpacked.}
 
 \item{method}{a list with three named elements
 \itemize{
@@ -125,6 +127,10 @@ purpose.
 \item \code{zlim} range of values to display (defaults to range \code{x}).
 \item \code{axes} \code{"auto"} (default; enabled for less than 25 objects), \code{"y"} or \code{"none"}.
 \item \code{main} title for the plot.
+\item \code{sub} subtitle shown right below the title in a smaller, non-bold font. The default \code{NULL}
+shows the distance measure and the seriation methods
+(e.g., "Euclidean distance · QAP_LS cluster order · GW_single within clusters").
+Use \code{""} to show no subtitle.
 \item \code{newpage} a logical indicating whether to start plot on a new page
 (see \code{\link[=grid.newpage]{grid.newpage()}}.
 \item \code{pop} a logical indicating whether to pop the created viewports?
@@ -145,6 +151,7 @@ The object labels are its names and \code{get_method()} gives the seriation meth
 clusters as plotted.}
 \item{method}{ vector of character strings indicating
 the seriation methods used for plotting \code{x}.}
+\item{dist_measure}{ name of the distance measure used (e.g., \code{"euclidean"}).}
 \item{k}{ \code{NULL} or integer scalar giving the number of clusters generated.}
 \item{description}{ a \code{data.frame} containing information (label, size, average
 intra-cluster dissimilarity and the average silhouette) for the clusters as

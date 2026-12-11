@@ -22,6 +22,10 @@ test_that("find_order() handles all kinds of order specifications", {
   expect_error(find_order(d, NULL))
   expect_error(find_order(d, c("OLO", "GW")))
   expect_error(find_order(d, NA))
+
+  # lists with an element order (returned by plot functions) are unpacked
+  expect_equal(get_order(find_order(d, list(order = 20:1, sample = 1:20))), 20:1)
+  expect_identical(find_order(d, list(order = o)), o)
 })
 
 test_that("profile_plot() and order_plot() accept functions and TRUE/FALSE", {

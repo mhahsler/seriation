@@ -39,7 +39,9 @@ parameters, e.g., \code{function(d) seriate(d, "MST_VAT", control = list(start =
 or \verb{\\(d) seriate(d, "MST_VAT", control = list(start = "largest_distance_lower_id"))}.
 \item An existing order: an object of class \link{ser_permutation},
 \link{ser_permutation_vector}, or any data that can be coerced to these classes
-(e.g., an integer vector).
+(e.g., an integer vector). A list with an element \code{order} (e.g., the
+value returned by \code{\link[=profile_plot]{profile_plot()}} or \code{\link[=order_plot]{order_plot()}}) is also accepted and
+its \code{order} element is used.
 }
 }
 \examples{

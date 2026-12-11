@@ -138,7 +138,9 @@
 #' @param labels `NULL` or an integer vector of the same length as
 #' rows/columns in `x` indicating the cluster membership for each object
 #' in `x` as consecutive integers starting with one. The labels are used
-#' to reorder the matrix.
+#' to reorder the matrix. The result of a clustering function can also be
+#' used: a list with an element `cluster` (e.g., from [stats::kmeans()] or
+#' `dbscan::dbscan()`) or `clustering` (e.g., from `cluster::pam()`) is unpacked.
 #' @param sample `NULL` or a single integer. If `x` contains more than `sample`
 #' objects (rows for data), then a random sample of `sample` objects (and their `labels`) is
 #' drawn and plotted instead of all objects. This keeps the runtime and the size
@@ -191,6 +193,10 @@
 #' - `zlim` range of values to display (defaults to range `x`).
 #' - `axes` `"auto"` (default; enabled for less than 25 objects), `"y"` or `"none"`.
 #' - `main` title for the plot.
+#' - `sub` subtitle shown right below the title in a smaller, non-bold font. The default `NULL`
+#'   shows the distance measure and the seriation methods
+#'   (e.g., "Euclidean distance · QAP_LS cluster order · GW_single within clusters").
+#'   Use `""` to show no subtitle.
 #' - `newpage` a logical indicating whether to start plot on a new page
 #'   (see [grid.newpage()].
 #' - `pop` a logical indicating whether to pop the created viewports?
@@ -207,6 +213,7 @@
 #'   clusters as plotted.}
 #' \item{method}{ vector of character strings indicating
 #'   the seriation methods used for plotting `x`.}
+#' \item{dist_measure}{ name of the distance measure used (e.g., `"euclidean"`).}
 #' \item{k}{ `NULL` or integer scalar giving the number of clusters generated.}
 #' \item{description}{ a `data.frame` containing information (label, size, average
 #'   intra-cluster dissimilarity and the average silhouette) for the clusters as
@@ -402,6 +409,7 @@ dissplot <- function(x,
   options$reverse_columns <- reverse_columns
 
   ## make x a (sampled) dist object
+  x_in <- x
   s <- .dissplot_input(x, labels, sample, dist_measure)
   x <- s$x
   labels <- s$labels
@@ -410,6 +418,7 @@ dissplot <- function(x,
     labels = labels,
     method = method,
     control = control)
+  a$dist_measure <- .dist_label(x_in, dist_measure, x)
 
   if (is.null(options$plot) || options$plot)
     plot(a, lower_tri, upper_tri, diag, options)
@@ -417,6 +426,18 @@ dissplot <- function(x,
   invisible(a)
 }
 
+
+## Cluster labels can be the result of a clustering function: a list with an
+## element cluster (e.g., kmeans) or clustering (e.g., pam).
+.unpack_labels <- function(labels) {
+  if (is.list(labels) && !is.data.frame(labels)) {
+    if (!is.null(labels[["cluster"]]))
+      labels <- labels[["cluster"]]
+    else if (!is.null(labels[["clustering"]]))
+      labels <- labels[["clustering"]]
+  }
+  labels
+}
 
 ## Prepare the input for dissplot() and ggdissplot().
 ## x can be a dist object or a data matrix/data.frame (objects are rows).
@@ -427,6 +448,8 @@ dissplot <- function(x,
   labels = NULL,
   sample = NULL,
   dist_measure = "euclidean") {
+  labels <- .unpack_labels(labels)
+
   if (inherits(x, "dist"))
     return(.sample_dist(x, labels, sample))
 
@@ -807,6 +830,34 @@ dissplot <- function(x,
   }
 
 
+## Default subtitle of dissplot(): the distance measure and the seriation methods
+## (separated by a middle dot).
+.dissplot_sub <- function(a) {
+  name <- function(m) {
+    m <- tryCatch(as.character(m), error = function(e) character())
+    if (length(m) < 1L || is.na(m[1L]) || !nzchar(m[1L])) NULL else m[1L]
+  }
+
+  dist_measure <- if (!is.null(a$dist_measure)) a$dist_measure else a$diss_measure
+  parts <- if (!is.null(dist_measure) && !is.na(dist_measure))
+    .dist_label_sub(dist_measure)
+  else
+    NULL
+
+  m <- a$seriation_methods
+  if (is.null(a$labels)) {
+    if (!is.null(i <- name(m$intra_cluster)))
+      parts <- c(parts, paste(i, "order"))
+  } else {
+    if (!is.null(a$k) && a$k > 2L && !is.null(i <- name(m$inter_cluster)))
+      parts <- c(parts, paste(i, "cluster order"))
+    if (!is.null(i <- name(m$intra_cluster)))
+      parts <- c(parts, paste(i, "within clusters"))
+  }
+
+  paste(parts, collapse = " \u00b7 ")
+}
+
 ## create panels with avg. dissimilarity
 ## a is an arrangement
 .average_tri <- function(a,
@@ -928,6 +979,7 @@ plot.reordered_cluster_dissimilarity_matrix <-
         zlim           = NULL,
         key            = TRUE,
         main           = "Dissimilarity Plot",
+        sub            = NULL,
         axes           = "auto",
         gp             = gpar(),
         gp_lines       = gpar(),
@@ -946,6 +998,13 @@ plot.reordered_cluster_dissimilarity_matrix <-
     if (is.na(i))
       stop("Illegal vaule for axes. Use: 'auto', 'x', 'y', 'both' or 'none'!")
     options$axes <- c("auto", "x", "y", "both", "none")[i]
+
+    ## subtitle: distance measure and seriation methods
+    if (is.null(options$sub))
+      options$sub <- .dissplot_sub(x)
+    has_sub <- any(nzchar(options$sub))
+    ## extra space for the subtitle (in lines)
+    extra <- if (has_sub) 1 else 0
 
     ## clear page
     if (options$newpage)
@@ -978,16 +1037,16 @@ plot.reordered_cluster_dissimilarity_matrix <-
           widths = unit.c(
             unit(2, "lines"),
             # space
-            unit(1, "snpc") - unit(5, "lines") - right_space,
+            unit(1, "snpc") - unit(5 + extra, "lines") - right_space,
             # image
             right_space                             # space (labels)
           ),
           heights = unit.c(
-            unit(2, "lines"),
+            unit(2 + extra, "lines"),
             # title
             unit(1, "lines"),
             # space
-            unit(1, "snpc") - unit(7, "lines"),
+            unit(1, "snpc") - unit(7 + extra, "lines"),
             # image
             unit(1, "lines"),
             # space
@@ -1030,11 +1089,11 @@ plot.reordered_cluster_dissimilarity_matrix <-
             unit(2, "lines")                        # space
           ),
           heights = unit.c(
-            unit(2, "lines"),
+            unit(2 + extra, "lines"),
             # title
             unit(2, "lines"),
             # space
-            unit(0.7, "snpc") - unit(2.5, "lines"),
+            unit(0.7, "snpc") - unit(2.5 + extra, "lines"),
             # image
             unit(1, "lines"),
             # space
@@ -1070,7 +1129,7 @@ plot.reordered_cluster_dissimilarity_matrix <-
 
     ## main
     pushViewport(main_vp)
-    grid.text(options$main, gp = gpar(cex = 1.3, fontface = "bold"))
+    .grid_title(options$main, options$sub)
     upViewport(1)
 
     ## silhouette
