@@ -47,12 +47,14 @@ test_that("VAT() and iVAT() return the order, sample, and distances", {
   expect_equal(r$sample, 1:40)
   expect_equal(as.matrix(r$dist), as.matrix(d), ignore_attr = TRUE)
 
+  set.seed(1)
   ri <- iVAT(x, sample = NULL)
   expect_named(ri, c("order", "sample", "path_dist"))
   expect_equal(as.matrix(ri$path_dist), as.matrix(path_dist(d)), ignore_attr = TRUE)
   expect_equal(sort(as.integer(ri$order)), 1:40)
   expect_s3_class(ri$order, "ser_permutation_vector")
   expect_identical(get_method(ri$order), "MST_VAT")
+  set.seed(1)
   expect_equal(as.integer(ri$order), as.integer(get_order(seriate(path_dist(d), "MST_VAT"))))
 
   # sampling
@@ -73,10 +75,10 @@ test_that("MST ties = \"closest_to_last\" breaks ties by the most recently added
   m[5, 4] <- m[4, 5] <- 5
   m[2, 4] <- m[4, 2] <- 5 # 4 is tied with 3 but close to the last added (2)
   d <- as.dist(m)
-  expect_equal(as.integer(get_order(seriate(d, "MST_VAT"))), c(5L, 2L, 4L, 3L, 1L))
+  expect_equal(as.integer(get_order(seriate(d, "MST_VAT", control = list(start = 5)))), c(5L, 2L, 4L, 3L, 1L))
   # smallest index (as OPTICS)
   expect_equal(as.integer(get_order(seriate(d, "MST_VAT",
-    control = list(ties = "lower_id")))), c(5L, 2L, 3L, 4L, 1L))
+    control = list(start = 5, ties = "lower_id")))), c(5L, 2L, 3L, 4L, 1L))
   expect_error(seriate(d, "MST_VAT", control = list(ties = "x")))
 })
 
@@ -95,8 +97,9 @@ test_that("gaussian_kernel_dist() works", {
   expect_equal(c(gaussian_kernel_dist(d)), c(gaussian_kernel_dist(d, sigma = median(d))))
 
   # monotone transform: same MST order
-  expect_equal(as.integer(get_order(seriate(g, "MST_VAT"))),
-    as.integer(get_order(seriate(d, "MST_VAT"))))
+  expect_equal(
+    as.integer(get_order(seriate(g, "MST_VAT", control = list(start = 1)))),
+    as.integer(get_order(seriate(d, "MST_VAT", control = list(start = 1)))))
 
   # use as dist_measure
   r <- iVAT(x, sample = NULL, dist_measure = function(x) gaussian_kernel_dist(x, sigma = .5))

@@ -109,6 +109,7 @@ ip
 }
 \seealso{
 Other permutation:
+\code{\link[=find_order]{find_order()}},
 \code{\link[=get_order]{get_order()}},
 \code{\link[=permutation_vector2matrix]{permutation_vector2matrix()}},
 \code{\link[=permute]{permute()}},

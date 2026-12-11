@@ -29,11 +29,11 @@
 ## in which data points are added to the tree. 
 
 ## defaults for the orders of VAT and OPTICS
-.mst_vat_control <- list(start = "largest_distance", ties = "closest_to_last")
+.mst_vat_control <- list(start = "largest_distance_random_id", ties = "closest_to_last")
 .mst_optics_control <- list(start = 1L, ties = "lower_id")
 
 .mst_help <- list(
-  start = "start object: \"largest_distance\" (an object of the longest edge, alias \"VAT\") or the id (index) of an object (e.g., 1 for the first object as in OPTICS)",
+  start = "start object: an object of the longest edge (\"largest_distance_random_id\", \"largest_distance_lower_id\" or \"largest_distance_higher_id\") or the id (index) of an object (e.g., 1 for the first object as in OPTICS)",
   ties = "tie-breaking: \"lower_id\" (smallest id/index, alias \"optics\") or \"closest_to_last\" (prefer objects closest to the most recently added object, alias \"VAT\")")
 attr(.mst_vat_control, "help") <- .mst_help
 attr(.mst_optics_control, "help") <- .mst_help
@@ -55,18 +55,24 @@ attr(.mst_optics_control, "help") <- .mst_help
   storage.mode(x) <- "double"
   n <- attr(x, "Size")
 
-  # start: 0 = object with the largest distance, otherwise the object id
+  # start: -1/0 = lower/higher id of the largest distance pair, otherwise the object id
   start <- control$start
   if (is.numeric(start)) {
     if (length(start) != 1L || is.na(start) || start != round(start) ||
         start < 1 || start > n)
       stop("MST: control parameter ", sQuote("start"),
-        " needs to be \"largest_distance\" or an object id between 1 and ", n,
+        " needs to be \"largest_distance_random_id\", \"largest_distance_lower_id\", \"largest_distance_higher_id\" or an object id between 1 and ", n,
         call. = FALSE)
     start <- as.integer(start)
   } else {
     start <- .mst_match(start,
-      c(largest_distance = 0L, VAT = 0L), "start")
+      c(largest_distance_random_id = NA_integer_,
+        largest_distance = NA_integer_, VAT = NA_integer_,
+        largest_distance_lower_id = -1L,
+        largest_distance_higher_id = 0L), "start")
+    # random: choose one of the two objects of the pair (uses the R RNG)
+    if (is.na(start))
+      start <- sample(c(-1L, 0L), 1L)
   }
 
   ties <- .mst_match(control$ties,
@@ -89,10 +95,13 @@ set_seriation_method(
   seriate_dist_MST_VAT,
   "Order in which the objects are added to a minimum spanning tree (MST) by Prim's algorithm as done by VAT (visual assessment of clustering tendency; Bezdek and Hathaway, 2002): start with an object of the largest distance and break ties by preferring objects closest to the most recently added object.",
   .mst_vat_control,
+  randomized = TRUE,
   details = r"-(Computes the order in which the objects are added to a minimum spanning tree (MST) by Prim's algorithm: It starts with an object and repeatedly adds the object that is closest to any object already in the tree. When the tree enters a tight group of objects, the closest remaining objects are the other members of that group. All objects of a compact cluster are therefore added one after the other before the tree needs to make a long jump to the next cluster.
   
 `"MST_VAT"` is the order used by the visual assessment of (clustering) tendency (VAT) of Bezdek and Hathaway (2002). To prevent zigzagging, it
-starts with one of the two objects that have the largest pair-wise distance. Ties are broken by prefering the object clostest to the most resently added object.)-"
+starts with one of the two objects that have the largest pair-wise distance. Ties are broken by prefering the object clostest to the most resently added object.
+
+The VAT paper does not specify which of the two objects with the largest distance is used. The control parameter `start` therefore offers `"largest_distance_random_id"` (default; one of the two objects chosen at random), `"largest_distance_lower_id"` and `"largest_distance_higher_id"` (the object with the lower or higher id of the pair; if several pairs have the largest distance, the first one in the distance matrix is used). For replicable results use one of the last two or set the random number seed with `set.seed()`. `start` can also be the id of an object.)-"
 )
 
 set_seriation_method(

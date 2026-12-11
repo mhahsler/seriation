@@ -29,9 +29,9 @@
  * objects are added to the tree (1-based).
  *
  * Start object: if R_start is a positive object id (1-based), that object (e.g.,
- * 1 for the first object as OPTICS). If R_start is 0, then
- * the object with the largest distance to another object (ties: first pair in
- * dist order, using the second object of the pair).
+ * 1 for the first object as OPTICS). Otherwise, the start is an object of the
+ * first pair (in dist order) with the largest distance: R_start = -1 uses the
+ * first (lower id) and R_start = 0 the second (higher id) object of the pair.
  * Ties during growth: the object with the smallest index (consistent with
  * OPTICS). If R_recent is TRUE, then objects whose minimal distance to the tree
  * is to the most recently added object are preferred (tie-breaking suggested by
@@ -51,8 +51,8 @@ SEXP MST_prim(SEXP R_x, SEXP R_n, SEXP R_recent, SEXP R_start) {
 
   if (TYPEOF(R_x) != REALSXP)
     error("x needs to be a numeric dist object");
-  if (start == NA_INTEGER || start < 0 || start > n)
-    error("start needs to be 0 (largest distance) or an object id");
+  if (start == NA_INTEGER || start < -1 || start > n)
+    error("start needs to be -1, 0 (largest distance) or an object id");
   if (n == NA_INTEGER || n < 0 || xlength(R_x) != n * (n - 1) / 2)
     error("length of x does not match the number of objects");
 
@@ -64,7 +64,7 @@ SEXP MST_prim(SEXP R_x, SEXP R_n, SEXP R_recent, SEXP R_start) {
     return R_p;
   }
 
-  /* start object: first maximum in dist order, take the second object. */
+  /* start object: first maximum in dist order, take the first (-1) or second (0) object. */
   /* If no distance is positive, the (zero) diagonal is the maximum.     */
   u = 1;
   maxd = 0.0;
@@ -76,7 +76,7 @@ SEXP MST_prim(SEXP R_x, SEXP R_n, SEXP R_recent, SEXP R_start) {
       for (j = i + 1; j <= n; j++, k++)
         if (!ISNAN(x[k]) && x[k] > maxd) {
           maxd = x[k];
-          u = j;
+          u = (start == -1) ? i : j;
         }
   }
 

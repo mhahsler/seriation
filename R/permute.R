@@ -21,26 +21,6 @@
 ndim <- function(x)
   length(dim(x))
 
-find_order <- function(x, order, ...) {
-  if (is.logical(order)) {
-    if(order)
-      order <- seriate(x, ...)
-    else
-      order <- seriate(x, method = "identity", ...)
-  }
-
-  if (is.character(order))
-    order <- seriate(x, method = order, ...)
-
-  if (!inherits(order, "ser_permutation"))
-    order <- ser_permutation(order)
-
-  # for debugging
-  #print(order)
-
-  order
-}
-
 #' Permute the Order in Various Objects
 #'
 #' Provides the generic function and methods for permuting the order of various
@@ -73,7 +53,7 @@ find_order <- function(x, order, ...) {
 #' suitable permutation vectors for \code{x}. Alternatively, a character string with the
 #' name of a seriation method appropriate for `x` can be specified (see [seriate()]).
 #' This will perform seriation and permute `x`. The value `TRUE` will permute using the
-#' default seriation method.
+#' default seriation method. See [find_order()] for all options.
 #' @param margin specifies the dimensions to be permuted as a vector with dimension indices.
 #' If `NULL`, \code{order} needs to contain a permutation for all dimensions.
 #' If a single margin is specified, then \code{order} can also contain

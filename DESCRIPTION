@@ -99,6 +99,7 @@ Collate:
     'criterion.matrix.R'
     'dissplot.R'
     'dist_transform.R'
+    'find_order.R'
     'get_order.R'
     'ggVAT.R'
     'ggbertinplot.R'

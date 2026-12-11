@@ -1,10 +1,10 @@
 # seriation 1.6.1 (unreleased)
 
 ## Changes
-* New `pimage_base()` with the same interface as `pimage()` that uses base graphics
-  `image(useRaster = TRUE)`.
-* New seriation methods `"MST_VAT"` and `"MST_OPTICS"`: the order in which
-  Prim's algorithm adds objects.
+* New exported function `find_order()` that converts the
+  `order` argument consistently.
+* New `pimage_base()` alternative to `pimage()`.
+* New seriation methods `"MST_VAT"` and `"MST_OPTICS"`.
 * `VAT()`, `iVAT()`, `ggVAT()` and `ggiVAT()` use `"MST_VAT"`. `iVAT()` orders the objects
   using the path distances.
 * The `dist` objects returned by `path_dist()`, `cophenetic_dist()`, `gaussian_kernel_dist()`,

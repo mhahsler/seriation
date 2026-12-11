@@ -45,9 +45,9 @@
 #' @param x a matrix, a data.frame, or an object of class `dist`.
 #' @param order a logical where `FALSE` means no reordering and `TRUE` applies
 #'  a permutation using the default seriation method for the type of `x`. Alternatively,
-#'  the name of a seriation method or 
+#'  the name of a seriation method, a function that creates the order, or
 #'  any object that can be coerced to class `ser_permutation`
-#'  can be supplied.
+#'  can be supplied. See [find_order()].
 #' @param col a list of colors used. If `NULL`, a gray scale is used (for
 #' matrix larger values are displayed darker and for `dist` smaller
 #' distances are darker). For matrices containing logical data, black and white

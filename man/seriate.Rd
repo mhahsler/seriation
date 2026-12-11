@@ -820,15 +820,17 @@ Computes the order in which the objects are added to a minimum spanning tree (MS
 \code{"MST_VAT"} is the order used by the visual assessment of (clustering) tendency (VAT) of Bezdek and Hathaway (2002). To prevent zigzagging, it
 starts with one of the two objects that have the largest pair-wise distance. Ties are broken by prefering the object clostest to the most resently added object.
 
+The VAT paper does not specify which of the two objects with the largest distance is used. The control parameter \code{start} therefore offers \code{"largest_distance_random_id"} (default; one of the two objects chosen at random), \code{"largest_distance_lower_id"} and \code{"largest_distance_higher_id"} (the object with the lower or higher id of the pair; if several pairs have the largest distance, the first one in the distance matrix is used). For replicable results use one of the last two or set the random number seed with \code{set.seed()}. \code{start} can also be the id of an object.
+
 Properties:
 \itemize{
 \item optimizes: N/A
-\item randomized: FALSE
+\item randomized: TRUE
 }
 
 Control parameters:
 \itemize{
-\item \code{start} (default: \code{"largest_distance"}): start object: "largest_distance" (an object of the longest edge, alias "VAT") or the id (index) of an object (e.g., 1 for the first object as in OPTICS)
+\item \code{start} (default: \code{"largest_distance_random_id"}): start object: an object of the longest edge ("largest_distance_random_id", "largest_distance_lower_id" or "largest_distance_higher_id") or the id (index) of an object (e.g., 1 for the first object as in OPTICS)
 \item \code{ties} (default: \code{"closest_to_last"}): tie-breaking: "lower_id" (smallest id/index, alias "optics") or "closest_to_last" (prefer objects closest to the most recently added object, alias "VAT")
 }
 \item \strong{\code{"MST_OPTICS"}}: Order in which the objects are added to a minimum spanning tree (MST) by Prim's algorithm as done by OPTICS with minPts = 2 and unrestricted eps (Ankerst et al, 1999): start with the first object and break ties by the smallest index.
@@ -846,7 +848,7 @@ Properties:
 
 Control parameters:
 \itemize{
-\item \code{start} (default: \code{1L}): start object: "largest_distance" (an object of the longest edge, alias "VAT") or the id (index) of an object (e.g., 1 for the first object as in OPTICS)
+\item \code{start} (default: \code{1L}): start object: an object of the longest edge ("largest_distance_random_id", "largest_distance_lower_id" or "largest_distance_higher_id") or the id (index) of an object (e.g., 1 for the first object as in OPTICS)
 \item \code{ties} (default: \code{"lower_id"}): tie-breaking: "lower_id" (smallest id/index, alias "optics") or "closest_to_last" (prefer objects closest to the most recently added object, alias "VAT")
 }
 \item \strong{\code{"optics"}}: Use ordering points to identify the clustering structure (OPTICS) to create an order

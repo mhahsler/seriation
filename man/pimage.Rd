@@ -130,9 +130,9 @@ pimage_base(
 
 \item{order}{a logical where \code{FALSE} means no reordering and \code{TRUE} applies
 a permutation using the default seriation method for the type of \code{x}. Alternatively,
-the name of a seriation method or
+the name of a seriation method, a function that creates the order, or
 any object that can be coerced to class \code{ser_permutation}
-can be supplied.}
+can be supplied. See \code{\link[=find_order]{find_order()}}.}
 
 \item{\dots}{if \code{order} is the name of a seriation method then further arguments are passed
 on to the seriation method, otherwise they are ignored.}

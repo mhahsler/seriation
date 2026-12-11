@@ -472,8 +472,9 @@ test_that("MST_VAT and MST_OPTICS match the straightforward Prim implementation"
     N <- nrow(D)
     P <- rep(NA_integer_, N)
     I <- rep(FALSE, N)
-    i <- if (!is.null(start)) as.integer(start) else
-      which(D == max(D, na.rm = TRUE), arr.ind = TRUE)[1, 1]
+    i <- if (is.numeric(start)) as.integer(start) else
+      which(D == max(D, na.rm = TRUE), arr.ind = TRUE)[1,
+        if (identical(start, "lower")) 2 else 1]
     P[1] <- i
     I[i] <- TRUE
     for (r in seq_len(N)[-1]) {
@@ -495,17 +496,24 @@ test_that("MST_VAT and MST_OPTICS match the straightforward Prim implementation"
 
   check <- function(d) {
     n <- attr(d, "Size")
-    for (start in list("largest_distance", 1, ceiling(n / 2)))
+    for (start in list("largest_distance_lower_id", "largest_distance_higher_id",
+      1, ceiling(n / 2)))
       for (last in c(FALSE, TRUE)) {
         ctrl <- list(
           start = start,
           ties = if (last) "closest_to_last" else "lower_id")
         for (m in c("MST_VAT", "MST_OPTICS"))
           expect_identical(get_order(seriate(d, m, control = ctrl)),
-            prim_ref(d, if (is.character(start)) NULL else start, last))
+            prim_ref(d, if (is.character(start))
+              if (grepl("higher", start)) "higher" else "lower" else start, last))
       }
-    # defaults of VAT: start with the largest distance, ties closest to last
-    expect_identical(get_order(seriate(d, "MST_VAT")), prim_ref(d, NULL, TRUE))
+    # defaults of VAT: random object of the largest distance, ties closest to last
+    set.seed(1)
+    o <- get_order(seriate(d, "MST_VAT"))
+    expect_true(identical(o, prim_ref(d, "lower", TRUE)) ||
+        identical(o, prim_ref(d, "higher", TRUE)))
+    set.seed(1)
+    expect_identical(get_order(seriate(d, "MST_VAT")), o)
     # defaults of OPTICS: start with the first object, ties by lower id
     expect_identical(get_order(seriate(d, "MST_OPTICS")), prim_ref(d, 1, FALSE))
   }
@@ -526,10 +534,17 @@ test_that("MST_VAT and MST_OPTICS match the straightforward Prim implementation"
 test_that("MST_VAT control parameters accept aliases", {
   set.seed(1234)
   d <- dist(matrix(sample(1:4, 60, replace = TRUE), ncol = 2))
-  o <- function(...) get_order(seriate(d, "MST_VAT", control = list(...)))
+  # fixed start so that only the tested parameter varies
+  o <- function(...) get_order(seriate(d, "MST_VAT",
+    control = modifyList(list(start = "largest_distance_lower_id"), list(...))))
 
-  expect_identical(o(start = "VAT"), o(start = "largest_distance"))
-  expect_identical(o(start = "largest distance"), o(start = "largest_distance"))
+  set.seed(1); a <- o(start = "VAT")
+  set.seed(1); expect_identical(o(start = "largest_distance"), a)
+  set.seed(1); expect_identical(o(start = "largest distance random id"), a)
+  set.seed(1); expect_identical(get_order(seriate(d, "MST_VAT")), a)  # default
+  expect_identical(o(start = "largest distance lower id"),
+    o(start = "largest_distance_lower_id"))
+  expect_error(o(start = "largest"), "largest_distance_random_id")
   expect_identical(o(start = 1), o(start = 1L))
   expect_identical(o(ties = "optics"), o(ties = "lower_id"))
   expect_identical(o(ties = "lower id"), o(ties = "lower_id"))
@@ -778,7 +793,9 @@ test_that("the seriation method VAT is an alias for MST_VAT", {
   expect_true(all(c("MST_VAT", "MST_OPTICS") %in% list_seriation_methods("dist")))
   expect_false(any(c("MST", "VAT") %in% list_seriation_methods("dist")))
 
+  set.seed(1)
   expect_no_warning(o <- seriate(d, "VAT"))
+  set.seed(1)
   expect_identical(get_order(o), get_order(seriate(d, "MST_VAT")))
 })
 

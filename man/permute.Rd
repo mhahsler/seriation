@@ -45,7 +45,7 @@ with \code{"["}).}
 suitable permutation vectors for \code{x}. Alternatively, a character string with the
 name of a seriation method appropriate for \code{x} can be specified (see \code{\link[=seriate]{seriate()}}).
 This will perform seriation and permute \code{x}. The value \code{TRUE} will permute using the
-default seriation method.}
+default seriation method. See \code{\link[=find_order]{find_order()}} for all options.}
 
 \item{...}{if \code{order} is the name of a seriation method, then additional arguments are
 passed on to \code{\link[=seriate]{seriate()}}.}
@@ -140,6 +140,7 @@ plot(permute(hc, "TSP", dist = d))
 }
 \seealso{
 Other permutation:
+\code{\link[=find_order]{find_order()}},
 \code{\link[=get_order]{get_order()}},
 \code{\link[=permutation_vector2matrix]{permutation_vector2matrix()}},
 \code{\link[=reorder.hclust]{reorder.hclust()}},

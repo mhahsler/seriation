@@ -30,14 +30,15 @@ ggorder_plot(
 with objects as rows). Note that only objects of class \link{dist} are
 interpreted as distances.}
 
-\item{order}{the order shown. Either the name of a seriation method for
-distance matrices (see \code{\link[=list_seriation_methods]{list_seriation_methods()}}), or an existing order as a
-\link{ser_permutation_vector}, \link{ser_permutation} or an integer vector with the
-order of the objects.}
+\item{order}{the order shown: the name of a seriation method for
+distance matrices (see \code{\link[=list_seriation_methods]{list_seriation_methods()}}), \code{TRUE} (default method),
+\code{FALSE} (identity), a function that creates the order from a \code{dist} object,
+or an existing order (e.g., a \link{ser_permutation_vector} or an integer vector).
+See \code{\link[=find_order]{find_order()}}.}
 
 \item{sample}{integer; number of objects to sample for larger data sets
-(\code{NULL} means no sampling). Sampling is only used if \code{order} is the name of
-a seriation method.}
+(\code{NULL} means no sampling). Sampling is only used if \code{order} is created
+by seriation (not for an existing order).}
 
 \item{dist_measure}{distance measure used to seriate if \code{x} is a data set.
 Either the name of a measure supported by \code{\link[stats:dist]{stats::dist()}} or a function that

@@ -47,7 +47,7 @@ Journal of Statistical Software, 25(3):1--34, March 2008.
 Useful links:
 \itemize{
   \item \url{https://github.com/mhahsler/seriation}
-  \item \url{http://michael.hahsler.net/seriation/}
+  \item \url{https://michael.hahsler.net/seriation/}
   \item Report bugs at \url{https://github.com/mhahsler/seriation/issues}
 }
 

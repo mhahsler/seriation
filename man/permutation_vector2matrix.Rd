@@ -37,6 +37,7 @@ permutation_matrix2vector(pm)
 }
 \seealso{
 Other permutation:
+\code{\link[=find_order]{find_order()}},
 \code{\link[=get_order]{get_order()}},
 \code{\link[=permute]{permute()}},
 \code{\link[=reorder.hclust]{reorder.hclust()}},

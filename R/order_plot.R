@@ -48,13 +48,14 @@
 #' @param x a \code{dist} object or a data set (a data matrix or a data.frame
 #' with objects as rows). Note that only objects of class [dist] are
 #' interpreted as distances.
-#' @param order the order shown. Either the name of a seriation method for
-#' distance matrices (see [list_seriation_methods()]), or an existing order as a
-#' [ser_permutation_vector], [ser_permutation] or an integer vector with the
-#' order of the objects.
+#' @param order the order shown: the name of a seriation method for
+#' distance matrices (see [list_seriation_methods()]), `TRUE` (default method),
+#' `FALSE` (identity), a function that creates the order from a `dist` object,
+#' or an existing order (e.g., a [ser_permutation_vector] or an integer vector).
+#' See [find_order()].
 #' @param sample integer; number of objects to sample for larger data sets
-#' (`NULL` means no sampling). Sampling is only used if `order` is the name of
-#' a seriation method.
+#' (`NULL` means no sampling). Sampling is only used if `order` is created
+#' by seriation (not for an existing order).
 #' @param dist_measure distance measure used to seriate if `x` is a data set.
 #' Either the name of a measure supported by [stats::dist()] or a function that
 #' returns a [dist] object for the rows of a data matrix.
@@ -182,23 +183,17 @@ ggorder_plot <- function(x,
   if (!is_dist && !(is.data.frame(x) || is.matrix(x)))
     stop("Argument 'x' needs to be a dist object, a data.frame or a matrix.")
 
-  if (is.character(order)) {
-    if (length(order) != 1L)
-      stop("'order' needs to be a single seriation method name or a permutation.")
+  # sampling is only used if the order is created by seriation
+  take <- NULL
+  if (.order_needs_seriation(order)) {
     s <- if (is_dist) .sample_dist(x, NULL, sample) else .sample_data(x, NULL, sample)
     take <- s$take
     x <- s$x
-    d <- if (is_dist) x else .dist_data(x, dist_measure)
-    o <- as.integer(get_order(seriate(d, method = order)))
-    method <- .order_method(order)
-  } else {
-    take <- NULL
-    d <- if (is_dist) x else .dist_data(x, dist_measure)
-    o <- as.integer(get_order(order))
-    method <- .order_method(order)
-    if (length(o) != attr(d, "Size"))
-      stop("The length of 'order' does not match the number of objects in 'x'.")
   }
+  d <- if (is_dist) x else .dist_data(x, dist_measure)
+  o <- .find_order_vector(order, d)
+  method <- attr(o, "method")
+  o <- as.integer(o)
 
   if (is_dist) {
     cm <- stats::cmdscale(d, k = 2, eig = TRUE)

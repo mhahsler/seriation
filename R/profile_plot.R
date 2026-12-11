@@ -68,16 +68,17 @@
 #' with objects as rows). For a data set, the distances between objects are
 #' calculated internally using `dist_measure` (after sampling, see `sample`).
 #' Note that only objects of class [dist] are interpreted as distances.
-#' @param order the order used for the profile. Either the name of a
+#' @param order the order used for the profile: the name of a
 #' seriation method for distance matrices (see [list_seriation_methods()]),
-#' or an existing order as a [ser_permutation_vector],
-#' [ser_permutation] or an integer vector with the order of the objects.
+#' `TRUE` (default method), `FALSE` (identity), a function that
+#' creates the order from a `dist` object, or an existing order (e.g., a
+#' [ser_permutation_vector] or an integer vector). See [find_order()].
 #' @param type what type of plot should be drawn: `"h"` draws vertical lines
 #' (histogram-like, makes the spikes easy to see) and `"l"` draws a
 #' line. See the argument `type` in [graphics::plot()].
 #' @param sample integer; number of objects to sample for larger data sets
-#' (`NULL` means no sampling). Sampling is only used if `order` is the name of
-#' a seriation method.
+#' (`NULL` means no sampling). Sampling is only used if `order` is created
+#' by seriation (not for an existing order).
 #' @param dist_measure distance measure used if `x` is a data set. Either the
 #' name of a measure supported by [stats::dist()] or a function that returns a
 #' [dist] object for the rows of a data matrix.
@@ -194,7 +195,7 @@ profile_plot <- function(x,
   do.call(graphics::plot, c(list(x = seq_along(p), y = p, type = type), args))
 
   if (is.null(sub))
-    sub <- .profile_sub(r$dist_measure, .order_method(order))
+    sub <- .profile_sub(r$dist_measure, get_method(r$order))
   if (!is.null(sub) && any(nzchar(sub)))
     graphics::mtext(sub, side = 3, line = 0.4, cex = 0.85)
 
@@ -244,22 +245,16 @@ profile_values <- function(x,
 
 ## order, sampled objects and profile for profile_plot() and profile_values()
 .profile_data <- function(x, order, sample, dist_measure) {
-  if (is.character(order)) {
-    if (length(order) != 1L)
-      stop("'order' needs to be a single seriation method name or a permutation.")
-    s <- .dissplot_input(x, sample = sample, dist_measure = dist_measure)
-    d <- s$x
-    o <- as.integer(get_order(seriate(d, method = order)))
-  } else {
-    s <- .dissplot_input(x, sample = NULL, dist_measure = dist_measure)
-    d <- s$x
-    o <- as.integer(get_order(order))
-    if (length(o) != attr(d, "Size"))
-      stop("The length of 'order' does not match the number of objects in 'x'.")
-  }
+  # sampling is only used if the order is created by seriation
+  s <- .dissplot_input(x, sample = if (.order_needs_seriation(order)) sample else NULL,
+    dist_measure = dist_measure)
+  d <- s$x
+  o <- .find_order_vector(order, d)
+  method <- attr(o, "method")
+  o <- as.integer(o)
 
   list(profile = .profile(d, o),
-    order = .order_vector(o, attr(d, "Labels"), method = .order_method(order)),
+    order = .order_vector(o, attr(d, "Labels"), method = method),
     sample = .sample_index(s$take, attr(d, "Size")),
     dist_measure = .dist_label(x, dist_measure, d))
 }

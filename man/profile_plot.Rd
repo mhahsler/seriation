@@ -39,18 +39,19 @@ with objects as rows). For a data set, the distances between objects are
 calculated internally using \code{dist_measure} (after sampling, see \code{sample}).
 Note that only objects of class \link{dist} are interpreted as distances.}
 
-\item{order}{the order used for the profile. Either the name of a
+\item{order}{the order used for the profile: the name of a
 seriation method for distance matrices (see \code{\link[=list_seriation_methods]{list_seriation_methods()}}),
-or an existing order as a \link{ser_permutation_vector},
-\link{ser_permutation} or an integer vector with the order of the objects.}
+\code{TRUE} (default method), \code{FALSE} (identity), a function that
+creates the order from a \code{dist} object, or an existing order (e.g., a
+\link{ser_permutation_vector} or an integer vector). See \code{\link[=find_order]{find_order()}}.}
 
 \item{type}{what type of plot should be drawn: \code{"h"} draws vertical lines
 (histogram-like, makes the spikes easy to see) and \code{"l"} draws a
 line. See the argument \code{type} in \code{\link[graphics:plot]{graphics::plot()}}.}
 
 \item{sample}{integer; number of objects to sample for larger data sets
-(\code{NULL} means no sampling). Sampling is only used if \code{order} is the name of
-a seriation method.}
+(\code{NULL} means no sampling). Sampling is only used if \code{order} is created
+by seriation (not for an existing order).}
 
 \item{dist_measure}{distance measure used if \code{x} is a data set. Either the
 name of a measure supported by \code{\link[stats:dist]{stats::dist()}} or a function that returns a
@@ -147,8 +148,6 @@ plot(x, col=rep(1:4, times = 100), asp = 1)
 # Spikes in the profile mark the borders between the 4 clusters shown as 
 # valleys. The plot returns the used order which can be used in other plots. 
 o <- profile_plot(x)
-str(o)
-
 order_plot(x, order = o)
 
 # Use a line
@@ -158,6 +157,9 @@ profile_plot(x, type = "l")
 profile_plot(x, dist_measure = cophenetic_dist)
 profile_plot(x, dist_measure = 
                 function(x) cophenetic_dist(x, hclust_method = "complete"))
+
+o <- profile_plot(x, order = "TSP")
+order_plot(x, order = o)
 
 # Use the MST order of OPTICS
 profile_plot(x, order = "MST_OPTICS")
@@ -172,7 +174,7 @@ reachability_dist <- function(x, minPts = 4) {
   pmax(d, cd)
 }
 
-# seriation's MST only works with symmertic distances, so we use onlt the 
+# seriation's MST only works with symmetric distances, so we use only the 
 # upper triangles.
 profile_plot(x, order = "MST_OPTICS", dist_measure = function(x)
         as.dist(reachability_dist(x, minPts = 5), upper = TRUE))
