@@ -109,7 +109,8 @@
 #' @param test a logical indicating if a correlation test should be performed.
 #' @param ... Further arguments passed on to the method.
 #' @return
-#' - `ser_dist()` returns an object of class [stats::dist].
+#' - `ser_dist()` returns an object of class [stats::dist] with the attribute
+#'   `method` set to the used distance `method`.
 #' - `ser_align()` returns a new list with elements of class
 #'   [ser_permutation].
 #' @author Michael Hahsler
@@ -184,7 +185,7 @@ function(x,
   else
     x <- lapply(x, ser_permutation_vector)
 
-  if (!reverse)
+  d <- if (!reverse)
     switch(
       method,
       spearman = stats::as.dist(1 - ser_cor(
@@ -233,6 +234,9 @@ function(x,
       )),
       aprd      = stats::as.dist(.aprd(x, ...))
     )
+
+  attr(d, "method") <- method
+  d
 }
 
 #' @rdname ser_dist

@@ -40,10 +40,6 @@
 #' `"plot"`, `"image"` and `"colorkey"`.  Use \pkg{grid} functions
 #' to manipulate the plots (see Examples section).
 #'
-#' **ggplot2-based plot:** A ggplot2 object is returned. Colors, axis limits
-#' and other visual aspects can be added using standard ggplot2 functions
-#' (`labs`, `scale_fill_continuous`, `labs`, etc.).
-#'
 #' @family plots
 #'
 #' @param x a matrix, a data.frame, or an object of class `dist`.
@@ -180,6 +176,11 @@
 #'   newpage = FALSE)
 #'
 #' popViewport(0)
+#'
+#' ##-------------------------------------------------------------
+#' ## base R version using R's image()
+#' pimage_base(d, order = TRUE, upper_tri = FALSE, diag = FALSE)
+#'
 #'
 #' ##-------------------------------------------------------------
 #' ## ggplot2 Examples

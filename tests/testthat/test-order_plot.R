@@ -109,7 +109,9 @@ test_that("order_plot() returns the distance measure and shows a subtitle", {
 
   expect_identical(order_plot(x)$dist_measure, "euclidean")
   expect_identical(order_plot(x, dist_measure = "manhattan")$dist_measure, "manhattan")
-  expect_identical(order_plot(x, dist_measure = function(x) dist(x))$dist_measure, "custom")
+  # a function: the method of the returned dist object is used (or "custom")
+  expect_identical(order_plot(x, dist_measure = function(x) dist(x))$dist_measure, "euclidean")
+  expect_identical(order_plot(x, dist_measure = function(x) as.dist(as.matrix(dist(x))))$dist_measure, "custom")
   expect_identical(order_plot(dist(x, "manhattan"))$dist_measure, "manhattan")
 
   # the subtitle is drawn with mtext(): trace the calls to find the text

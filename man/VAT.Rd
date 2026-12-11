@@ -3,9 +3,6 @@
 \name{VAT}
 \alias{VAT}
 \alias{iVAT}
-\alias{path_dist}
-\alias{gaussian_kernel_dist}
-\alias{isolation_kernel_dist}
 \alias{ggVAT}
 \alias{ggiVAT}
 \title{Visual Analysis for Cluster Tendency Assessment (VAT/iVAT)}
@@ -29,12 +26,6 @@ iVAT(
   main = "iVAT plot",
   ...
 )
-
-path_dist(x, dist_measure = "euclidean")
-
-gaussian_kernel_dist(x, sigma = NULL, dist_measure = "euclidean")
-
-isolation_kernel_dist(x, psi = 16, t = 200, dist_measure = "euclidean")
 
 ggVAT(
   x,
@@ -84,13 +75,6 @@ versions have no \code{main} argument: add a title with \code{\link[ggplot2:labs
 
 \item{...}{further arguments are passed on to \code{\link{pimage}} for the
 regular plots and \code{\link{ggpimage}} for the ggplot2 plots.}
-
-\item{sigma}{bandwidth of the Gaussian kernel. The default \code{NULL} uses the
-median of the non-zero pairwise distances.}
-
-\item{psi}{number of randomly sampled objects (cells) for each partition.}
-
-\item{t}{number of random partitions.}
 }
 \value{
 \code{VAT()} and \code{iVAT()} return invisibly a list with the elements
@@ -100,9 +84,6 @@ order in terms of the rows of \code{x}; all rows if no sample is used), and
 \code{dist} (the \link{dist} object of the used objects in their original order;
 for \code{iVAT()} this element is called \code{path_dist} and contains the minimax path
 distances). \code{ggVAT()} and \code{ggiVAT()} return a \code{\link[ggplot2:ggplot]{ggplot2::ggplot()}} object.
-\code{path_dist()} returns a \link{dist} object with the minimax path distances.
-\code{gaussian_kernel_dist()} and \code{isolation_kernel_dist()} return a \link{dist} object with
-the kernel dissimilarities.
 }
 \description{
 Implements Visual Analysis for Cluster Tendency Assessment (VAT; Bezdek and
@@ -139,15 +120,13 @@ as a path through a 2D projection of the data.
 
 \subsection{iVAT}{
 
-iVAT uses \code{path_dist()} to redefine the distance between two objects
-by the minimax (bottleneck) path distance (Fischer et al, 2001; Havens and
-Bezdek, 2012). It is the minimum, over all possible paths between the
-two objects, of the maximum edge weight along the path:
-\deqn{d'_{ij} = \min_{p \in P_{ij}} \max_{1 \le h < |p|} d_{p[h]p[h+1]},}{d'_ij = min_{p in P_ij} max_{1 <= h < |p|} d_{p[h] p[h+1]},}
-where \eqn{P_{ij}} is the set of all paths between objects \eqn{i} and \eqn{j}.
+iVAT uses \code{\link[=path_dist]{path_dist()}} to redefine the distance between two objects
+by the minimax (bottleneck) path distance (Havens and Bezdek, 2012).
 Two points in the same chain-like cluster get a small distance, because
-every hop along the chain is small. The same distance equals the largest
-edge on the path between them in the minimum spanning tree.
+every hop along the chain is small. See \code{\link[=path_dist]{path_dist()}} for details and for
+the relationship to single-linkage clustering. Other distance transformations
+(e.g., kernels) can be used with the argument \code{dist_measure}, see
+\code{\link[=gaussian_kernel_dist]{gaussian_kernel_dist()}} and \code{\link[=isolation_kernel_dist]{isolation_kernel_dist()}}.
 
 \code{iVAT()} orders the objects with the VAT order (see above) of the transformed
 distances \code{path_dist(d)}, so the order can differ from the order used by \code{VAT()}
@@ -168,53 +147,6 @@ The transformation just makes the block structure more visible.
 The transformation chains points in a cluster of any shape together and makes the
 separation of clusters more pronounced. An issue is that overlapping clusters
 and noise points can be adversely affected by chaining.
-
-\strong{Relationship to single-linkage clustering:} The minimax path distance is
-the cophenetic distance of single-linkage hierarchical clustering. That is,
-the height at which two objects are first merged in the dendrogram created by
-\code{hclust(d, method = "single")} is their minimax path distance, so
-\code{path_dist(d)} is equal to \code{cophenetic(hclust(d, method = "single"))}, which
-is also available as \code{\link[=cophenetic_dist]{cophenetic_dist()}}.
-This follows from the fact that the single-linkage dendrogram can be
-obtained from the minimum spanning tree (Gower and Ross, 1969). The
-iVAT image is therefore the VAT-ordered single-linkage cophenetic
-distance matrix, and the clusters shown are single-linkage clusters.
-The minimax path distance is also known as the bottleneck distance
-(Hu, 1961) and is used in machine learning as the minimax distance
-(Kim and Choi, 2007).
-}
-
-\subsection{Kernel dissimilarities}{
-
-\code{gaussian_kernel_dist()} calculates the dissimilarity \eqn{1 - K(x, y)} for the
-Gaussian kernel (Zhang et al, 2024)
-\deqn{K(x, y) = \exp\left(-\frac{d(x, y)^2}{2\sigma^2}\right),}{K(x, y) = exp(-d(x, y)^2 / (2 sigma^2)),}
-where \eqn{d(x, y)} is the distance between the objects \eqn{x} and \eqn{y}
-and \eqn{\sigma} is the bandwidth of the kernel (argument \code{sigma}).
-Objects farther apart than about \eqn{\sigma} have a dissimilarity close to 1,
-which makes the separation between clusters more pronounced. Since the
-transformation is monotone in the distance, the MST order of the kernel
-dissimilarities is the same as for the original distances, except for
-ties that are created when the dissimilarities of distant objects
-reach 1 (see the discussion of ties for iVAT above). The overall visible
-structure stays the same and mostly the contrast of the image changes.
-Use it with the argument \code{dist_measure}, e.g.,
-\code{iVAT(x, dist_measure = function(x) gaussian_kernel_dist(x, sigma = 0.5))}.
-
-\code{isolation_kernel_dist()} calculates the dissimilarity \eqn{1 - K_\psi(x, y)}
-for the Isolation kernel (Ting et al, 2018; Zhang et al, 2024)
-\deqn{K_\psi(x, y) = \frac{1}{t} \sum_{k=1}^{t} \mathbb{1}\left(x, y \text{ are in the same cell of partition } H_k\right),}{K(x, y) = (1/t) sum_k 1(x and y are in the same cell of partition H_k),}
-where each of the \eqn{t} partitions \eqn{H_k} is a Voronoi diagram
-created from a random sample of \eqn{\psi} objects (arguments \code{psi} and \code{t}).
-Cells are small in dense regions and large in sparse regions. Therefore,
-objects in dense clusters get a larger dissimilarity and objects in sparse
-clusters a smaller dissimilarity than with the Euclidean distance. This helps
-with clusters of different density. In contrast to the Gaussian kernel,
-it is not a monotone transformation of the distances and can change the MST order
-and the structure shown. Since the partitions are random, use
-\code{\link[=set.seed]{set.seed()}} for reproducible results. The calculation needs time in
-\eqn{O(n^2 t)} and works with any \link{dist} object, since only the
-distances to the sampled objects are used.
 
 A related visualization of clustering tendency is available as
 \code{\link[=dissplot]{dissplot()}}. The patterns in VAT images can be interpreted like those in
@@ -247,14 +179,7 @@ iVAT(x, main = "iVAT for Lines")
 VAT(x, dist_measure = path_dist)
 pimage(path_dist(x), order = "MST_VAT")
 
-## cophenetic distance for single linkage is equivalent to path_dist
-pimage(cophenetic_dist(x), order = "MST_VAT")
-
-## Gaussian kernel dissimilarity (same order, different contrast)
-iVAT(x, dist_measure = function(x) gaussian_kernel_dist(x, sigma = .3),
-  main = "iVAT with Gaussian kernel")
-
-## Isolation kernel dissimilarity (data-dependent, changes the order)
+## other distance transformations (e.g., kernels) are available, see ? path_dist
 iVAT(x, dist_measure = function(x) isolation_kernel_dist(x, psi = 16),
   main = "iVAT with Isolation kernel")
 
@@ -272,42 +197,9 @@ assessment of (cluster) tendency. \emph{Proceedings of the 2002
 International Joint Conference on Neural Networks (IJCNN '02)}, Volume: 3,
 2225--2230.
 
-Fischer, B., T. Zöller, and J.M. Buhmann (2001): Path Based Pairwise Data
-Clustering with Application to Texture Segmentation. In: \emph{Energy
-Minimization Methods in Computer Vision and Pattern Recognition (EMMCVPR
-2001), LNCS 2134,} 235--250.
-
-Fischer, B. and J.M. Buhmann (2003): Path-Based Clustering for Grouping of
-Smooth Curves and Texture Segmentation, \emph{IEEE Transactions on Pattern
-Analysis and Machine Intelligence,} \bold{25}(4), 513--518.
-\doi{10.1109/TPAMI.2003.1190577}
-
-Gower, J.C. and G.J.S. Ross (1969): Minimum Spanning Trees and Single
-Linkage Cluster Analysis, \emph{Journal of the Royal Statistical Society,
-Series C (Applied Statistics),} \bold{18}(1), 54--64.
-\doi{10.2307/2346439}
-
 Havens, T.C. and Bezdek, J.C. (2012): An Efficient Formulation of the
 Improved Visual Assessment of Cluster Tendency (iVAT) Algorithm, \emph{IEEE
 Transactions on Knowledge and Data Engineering,} \bold{24}(5), 813--822.
-
-Hu, T.C. (1961): The Maximum Capacity Route Problem, \emph{Operations
-Research,} \bold{9}(6), 898--900. \doi{10.1287/opre.9.6.898}
-
-Kim, K.-H. and S. Choi (2007): Neighbor Search with Global Geometry: A
-Minimax Message Passing Algorithm, \emph{Proceedings of the 24th
-International Conference on Machine Learning (ICML 2007),} 401--408.
-\doi{10.1145/1273496.1273547}
-
-Zhang, B., Y. Zhu, Y. Cao, S. Rajasegarar, G. Li and G. Liu (2024):
-Kernel-based iVAT with adaptive cluster extraction, \emph{Knowledge and
-Information Systems,} \bold{66}, 7057--7076.
-\doi{10.1007/s10115-024-02189-1}
-
-Ting, K.M., Y. Zhu and Z.-H. Zhou (2018): Isolation Kernel and Its Effect
-on SVM, \emph{Proceedings of the 24th ACM SIGKDD International Conference on
-Knowledge Discovery & Data Mining (KDD '18),} 2329--2337.
-\doi{10.1145/3219819.3219990}
 
 Wang L., U.T.V. Nguyen, J.C. Bezdek, C.A. Leckie and K. Ramamohanarao
 (2010): iVAT and aVAT: Enhanced Visual Analysis for Cluster Tendency

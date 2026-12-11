@@ -440,17 +440,24 @@ dissplot <- function(x,
   stop("Argument 'x' needs to be a dist object, a data.frame or a matrix.")
 }
 
-## Name of the distance measure for plot subtitles and return values: the name
-## of dist_measure for data, the method attribute of a dist object, "custom"
-## for a function and "given" for a dist object with unknown method.
-.dist_label <- function(x, dist_measure = "euclidean") {
-  if (inherits(x, "dist")) {
-    m <- attr(x, "method")
-    if (is.character(m) && length(m) == 1L) m else "given"
-  } else if (is.character(dist_measure) && length(dist_measure) == 1L)
-    dist_measure
-  else
-    "custom"
+## Name of the distance measure for plot subtitles and return values: the
+## method attribute of a dist object, the name of dist_measure for data, the
+## method attribute of the dist object d created by a function in dist_measure
+## (if it is available), "custom" for a function without a method and "given" for
+## a dist object with unknown method.
+.dist_label <- function(x, dist_measure = "euclidean", d = NULL) {
+  method <- function(d) {
+    m <- attr(d, "method")
+    if (is.character(m) && length(m) == 1L) m else NULL
+  }
+
+  if (inherits(x, "dist"))
+    return(if (!is.null(m <- method(x))) m else "given")
+  if (is.character(dist_measure) && length(dist_measure) == 1L)
+    return(dist_measure)
+  if (!is.null(d) && !is.null(m <- method(d)))
+    return(m)
+  "custom"
 }
 
 ## distance measure for subtitles: first letter capitalized (e.g., "Euclidean distance")

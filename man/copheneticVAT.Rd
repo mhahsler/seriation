@@ -3,7 +3,6 @@
 \name{copheneticVAT}
 \alias{copheneticVAT}
 \alias{ggcopheneticVAT}
-\alias{cophenetic_dist}
 \title{Cophenetic Visual Analysis for Cluster Tendency Assessment (copheneticVAT)}
 \usage{
 copheneticVAT(
@@ -28,8 +27,6 @@ ggcopheneticVAT(
   transform = "stretch",
   ...
 )
-
-cophenetic_dist(x, dist_measure = "euclidean", hclust_method = "single")
 }
 \arguments{
 \item{x}{a \code{dist} object or a data set (a data matrix or a data.frame
@@ -79,7 +76,6 @@ order in terms of the rows of \code{x}; all rows if no sample is used),
 \code{hclust} (the \link[stats:hclust]{stats::hclust} object) and \code{cophenetic} (the \link{dist} object with
 the cophenetic distances for the used objects in their original order).
 \code{ggcopheneticVAT()} returns a \code{\link[ggplot2:ggplot]{ggplot2::ggplot()}} object.
-\code{cophenetic_dist()} returns a \link{dist} object with the cophenetic distances.
 }
 \description{
 Shows the dissimilarities between objects and their cophenetic distances
@@ -90,7 +86,7 @@ shows the cophenetic distances of the same hierarchical clustering. Dark
 cells represent small distances.
 }
 \details{
-The iper triangle shows the larger structure of the data by using
+The upper triangle shows the larger structure of the data by using
 the cophenetic distance between objects.
 The cophenetic distance between two objects is the height at which they are
 merged in the dendrogram (see \code{\link[=cophenetic_dist]{cophenetic_dist()}}). For \code{"single"} linkage
@@ -152,10 +148,7 @@ the same dendrogram for the cophenetic distances, so the order is
 consistent with them. Any linkage method of \code{\link[stats:hclust]{stats::hclust()}} can be used.
 The cophenetic distances do not depend on the order.
 
-\code{cophenetic_dist()} calculates only the cophenetic distances between objects
-as a \link{dist} object. It accepts a \link{dist} object or a data set, and any
-linkage method of \code{\link[stats:hclust]{stats::hclust()}}. With the default \code{hclust_method = "single"},
-the result is equal to the minimax path distance calculated by \code{\link[=path_dist]{path_dist()}}.
+The cophenetic distances alone can be calculated with \code{\link[=cophenetic_dist]{cophenetic_dist()}}.
 }
 \examples{
 ## lines data set
@@ -163,20 +156,20 @@ set.seed(1234)
 x <- create_lines_data(250)
 plot(x)
 
-## single linkage: the upper triangle is the iVAT image.
+## The upper triangle shows the three clusters as blocks with sharp edges.
 ## The lower triangle shows the pattern of three elongated clusters (chains):
-## three diagonal bands that fade away from the diagonal. The upper triangle
-## shows the three clusters as blocks with sharp edges.
-copheneticVAT(x)
-copheneticVAT(x, hclust_method = "complete")
-
+## three diagonal bands that fade away from the diagonal. 
+o <- copheneticVAT(x)
+order_plot(x, o)
 
 ## do not stretch the scale for the cophenetic distances
 copheneticVAT(x, transform = "none")
 
-## The iris data set
+## The iris data set using distances shows two separated groups
 data(iris)
-copheneticVAT(scale(iris[, 1:4]), hclust_method = "average")
+d <- dist(scale(iris[, 1:4]))
+o <- copheneticVAT(d, hclust_method = "average")
+order_plot(d, o)
 }
 \references{
 Hahsler M, Buchta C, Hornik K (2026).

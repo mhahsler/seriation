@@ -35,7 +35,8 @@ for rank-based methods.}
 }
 \value{
 \itemize{
-\item \code{ser_dist()} returns an object of class \link[stats:dist]{stats::dist}.
+\item \code{ser_dist()} returns an object of class \link[stats:dist]{stats::dist} with the attribute
+\code{method} set to the used distance \code{method}.
 \item \code{ser_align()} returns a new list with elements of class
 \link{ser_permutation}.
 }

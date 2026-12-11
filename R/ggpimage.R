@@ -22,6 +22,10 @@
 
 #' @rdname pimage
 #' @include pimage.R
+#' @details
+#' **ggplot2-based plot:** A ggplot2 object is returned. Colors, axis limits
+#' and other visual aspects can be added using standard ggplot2 functions
+#' (`labs`, `scale_fill_continuous`, `labs`, etc.).
 #' @export
 ggpimage <- function(x,
   order = NULL,

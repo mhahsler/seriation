@@ -25,7 +25,7 @@
 #' shows the cophenetic distances of the same hierarchical clustering. Dark
 #' cells represent small distances.
 #'
-#' The iper triangle shows the larger structure of the data by using
+#' The upper triangle shows the larger structure of the data by using
 #' the cophenetic distance between objects.
 #' The cophenetic distance between two objects is the height at which they are
 #' merged in the dendrogram (see [cophenetic_dist()]). For `"single"` linkage
@@ -87,10 +87,7 @@
 #' consistent with them. Any linkage method of [stats::hclust()] can be used. 
 #' The cophenetic distances do not depend on the order.
 #'
-#' `cophenetic_dist()` calculates only the cophenetic distances between objects
-#' as a [dist] object. It accepts a [dist] object or a data set, and any
-#' linkage method of [stats::hclust()]. With the default `hclust_method = "single"`,
-#' the result is equal to the minimax path distance calculated by [path_dist()].
+#' The cophenetic distances alone can be calculated with [cophenetic_dist()].
 #'
 #' @family plots
 #'
@@ -131,7 +128,6 @@
 #' `hclust` (the [stats::hclust] object) and `cophenetic` (the [dist] object with
 #' the cophenetic distances for the used objects in their original order).
 #' `ggcopheneticVAT()` returns a [ggplot2::ggplot()] object.
-#' `cophenetic_dist()` returns a [dist] object with the cophenetic distances.
 #'
 #' @seealso [VAT()], [iVAT()], [cophenetic_dist()], [path_dist()],
 #' [dissplot()]
@@ -146,20 +142,20 @@
 #' x <- create_lines_data(250)
 #' plot(x)
 #'
-#' ## single linkage: the upper triangle is the iVAT image.
+#' ## The upper triangle shows the three clusters as blocks with sharp edges.
 #' ## The lower triangle shows the pattern of three elongated clusters (chains):
-#' ## three diagonal bands that fade away from the diagonal. The upper triangle
-#' ## shows the three clusters as blocks with sharp edges.
-#' copheneticVAT(x)
-#' copheneticVAT(x, hclust_method = "complete")
-#'
-#'
+#' ## three diagonal bands that fade away from the diagonal. 
+#' o <- copheneticVAT(x)
+#' order_plot(x, o)
+#' 
 #' ## do not stretch the scale for the cophenetic distances
 #' copheneticVAT(x, transform = "none")
 #'
-#' ## The iris data set
+#' ## The iris data set using distances shows two separated groups
 #' data(iris)
-#' copheneticVAT(scale(iris[, 1:4]), hclust_method = "average")
+#' d <- dist(scale(iris[, 1:4]))
+#' o <- copheneticVAT(d, hclust_method = "average")
+#' order_plot(d, o)
 #' @export
 copheneticVAT <- function(x,
   hclust_method = "single",
@@ -175,7 +171,7 @@ copheneticVAT <- function(x,
     transform)
 
   if (is.null(sub))
-    sub <- .copheneticVAT_sub(x, hclust_method, order, dist_measure)
+    sub <- .copheneticVAT_sub(r$dist_measure, hclust_method, order)
 
   args <- list(...)
   if (is.null(args$keylab))
@@ -264,7 +260,8 @@ ggcopheneticVAT <- function(x,
     order = .order_vector(o, attr(s$x, "Labels"), method = order),
     sample = .sample_index(s$take, attr(s$x, "Size")),
     hclust = hc,
-    cophenetic = coph)
+    cophenetic = coph,
+    dist_measure = .dist_label(x, dist_measure, s$x))
 }
 
 ## match the leaf order method ignoring case (partial matching is allowed)
@@ -282,11 +279,9 @@ ggcopheneticVAT <- function(x,
 
 ## Subtitle with the distance measure, the linkage and the reordering method
 ## (separated by a middle dot).
-.copheneticVAT_sub <- function(x, hclust_method, order, dist_measure) {
+.copheneticVAT_sub <- function(dist_label, hclust_method, order) {
   hclust_method <- match.arg(hclust_method, .hclust_methods)
   order <- .copheneticVAT_order(order)
-
-  dist_label <- .dist_label(x, dist_measure)
 
   link_label <- switch(hclust_method,
     ward.D = "Ward's method (D)",
@@ -306,19 +301,3 @@ ggcopheneticVAT <- function(x,
     stretch = "distance (cophenetic stretched)")
 }
   
-## Calculate the cophenetic distance of a hierarchical clustering.
-## For single linkage this is the same as the path distance used by iVAT.
-
-#' @rdname copheneticVAT
-#' @export
-cophenetic_dist <- function(x,
-  dist_measure = "euclidean",
-  hclust_method = "single") {
-  if (!inherits(x, "dist"))
-    x <- dist(x, method = dist_measure)
-
-  if (any(is.na(x)))
-    stop("NAs not allowed in x.")
-
-  stats::cophenetic(stats::hclust(x, method = hclust_method))
-}

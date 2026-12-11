@@ -133,8 +133,6 @@
 #' # Spikes in the profile mark the borders between the 4 clusters shown as 
 #' # valleys. The plot returns the used order which can be used in other plots. 
 #' o <- profile_plot(x)
-#' str(o)
-#' 
 #' order_plot(x, order = o)
 #' 
 #' # Use a line
@@ -144,6 +142,9 @@
 #' profile_plot(x, dist_measure = cophenetic_dist)
 #' profile_plot(x, dist_measure = 
 #'                 function(x) cophenetic_dist(x, hclust_method = "complete"))
+#'
+#' o <- profile_plot(x, order = "TSP")
+#' order_plot(x, order = o)
 #'
 #' # Use the MST order of OPTICS
 #' profile_plot(x, order = "MST_OPTICS")
@@ -158,7 +159,7 @@
 #'   pmax(d, cd)
 #' }
 #' 
-#' # seriation's MST only works with symmertic distances, so we use onlt the 
+#' # seriation's MST only works with symmetric distances, so we use only the 
 #' # upper triangles.
 #' profile_plot(x, order = "MST_OPTICS", dist_measure = function(x)
 #'         as.dist(reachability_dist(x, minPts = 5), upper = TRUE))
@@ -260,7 +261,7 @@ profile_values <- function(x,
   list(profile = .profile(d, o),
     order = .order_vector(o, attr(d, "Labels"), method = .order_method(order)),
     sample = .sample_index(s$take, attr(d, "Size")),
-    dist_measure = .dist_label(x, dist_measure))
+    dist_measure = .dist_label(x, dist_measure, d))
 }
 
 ## Subtitle with the distance measure and the seriation method (separated by a

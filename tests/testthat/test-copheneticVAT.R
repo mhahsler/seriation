@@ -115,13 +115,12 @@ test_that("copheneticVAT() shows the used methods as the default subtitle", {
   x <- matrix(rnorm(40), ncol = 2)
   sub_text <- seriation:::.copheneticVAT_sub
 
-  expect_identical(sub_text(x, "single", "OLO", "euclidean"),
+  expect_identical(sub_text("euclidean", "single", "OLO"),
     "Euclidean distance \u00b7 single link \u00b7 OLO order")
-  expect_identical(sub_text(x, "ward.D2", "GW", "manhattan"),
+  expect_identical(sub_text("manhattan", "ward.D2", "GW"),
     "Manhattan distance \u00b7 Ward's method (D2) \u00b7 GW order")
-  expect_match(sub_text(x, "average", "HC", function(x) dist(x)), "^Custom distance")
-  expect_match(sub_text(dist(x, "manhattan"), "single", "OLO", "euclidean"),
-    "^Manhattan distance")
+  expect_identical(sub_text("custom", "average", "HC"),
+    "Custom distance \u00b7 average link \u00b7 HC order")
 
   pdf(NULL)
   on.exit(dev.off())
@@ -149,8 +148,8 @@ test_that("copheneticVAT() accepts the order method ignoring case", {
   }
   expect_identical(get_method(copheneticVAT(x, order = "olo")$order), "OLO")
   expect_identical(get_method(copheneticVAT(x, order = "hc")$order), "HC")
-  expect_identical(seriation:::.copheneticVAT_sub(x, "single", "olo", "euclidean"),
-    seriation:::.copheneticVAT_sub(x, "single", "OLO", "euclidean"))
+  expect_identical(seriation:::.copheneticVAT_sub("euclidean", "single", "olo"),
+    seriation:::.copheneticVAT_sub("euclidean", "single", "OLO"))
   expect_error(copheneticVAT(x, order = "nope"), "order")
   expect_error(copheneticVAT(x, order = c("OLO", "GW")), "order")
   expect_error(copheneticVAT(x, order = NA), "order")

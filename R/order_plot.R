@@ -177,7 +177,7 @@ ggorder_plot <- function(x,
 ## Projection and order for order_plot() and ggorder_plot()
 .order_plot_data <- function(x, order, sample, dist_measure) {
   is_dist <- inherits(x, "dist")
-  dist_label <- .dist_label(x, dist_measure)
+  x_in <- x
 
   if (!is_dist && !(is.data.frame(x) || is.matrix(x)))
     stop("Argument 'x' needs to be a dist object, a data.frame or a matrix.")
@@ -224,7 +224,7 @@ ggorder_plot <- function(x,
   if (is.null(ylab)) ylab <- "y"
 
   list(coordinates = unname(coords), order = o,
-    method = method, labels = attr(d, "Labels"), dist_measure = dist_label,
+    method = method, labels = attr(d, "Labels"), dist_measure = .dist_label(x_in, dist_measure, d),
     sample = .sample_index(take, attr(d, "Size")), explained = explained,
     xlab = xlab, ylab = ylab)
 }

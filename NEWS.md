@@ -1,12 +1,17 @@
 # seriation 1.6.1 (unreleased)
 
 ## Changes
+* New `pimage_base()` with the same interface as `pimage()` that uses base graphics
+  `image(useRaster = TRUE)`.
 * New seriation methods `"MST_VAT"` and `"MST_OPTICS"`: the order in which
   Prim's algorithm adds objects.
 * `VAT()`, `iVAT()`, `ggVAT()` and `ggiVAT()` use `"MST_VAT"`. `iVAT()` orders the objects
   using the path distances.
+* The `dist` objects returned by `path_dist()`, `cophenetic_dist()`, `gaussian_kernel_dist()`,
+  `isolation_kernel_dist()` and `ser_dist()` have the attribute `method` set.
 * New functions `gaussian_kernel_dist()` and `isolation_kernel_dist()` for use 
-  in `VAT()`/`iVAT()`.
+  in `VAT()`/`iVAT()`. They are documented with `path_dist()` and `cophenetic_dist()`
+  on the new help page `?dist_transform`.
 * New functions `copheneticVAT()`, `ggcopheneticVAT()` and `cophenetic_dist()`.
 * New functions `profile_plot()`, `ggprofile_plot()` and `order_plot()`, `ggorder_plot()` 
   show a 1D profile of a seriation order and the order on projected data.

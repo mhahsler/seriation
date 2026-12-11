@@ -50,6 +50,10 @@ reference:
   - hmap
   - VAT
   - has_concept("plots")
+- title: Distance Transformations
+  desc: Dissimilarities that make cluster structure easier to see.
+  contents:
+  - dist_transform
 - title: Data Sets
   contents:
   - has_concept("data") 
