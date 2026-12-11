@@ -139,6 +139,7 @@ register_umap <- function() {
     }
 
   set_seriation_method(
+  complexity = "O(n^2 log n + n * n_neighbors * n_epochs)",
     "dist",
     "umap",
     umap_order,
@@ -149,6 +150,7 @@ register_umap <- function() {
   )
 
   set_seriation_method(
+  complexity = "O(n^3 + n * n_neighbors * n_epochs)",
     "matrix",
     "umap",
     umap_order_matrix_2,

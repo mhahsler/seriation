@@ -62,11 +62,12 @@ seriate_bku <- function(x, control = NULL, margin = NULL){
 }
 
 set_seriation_method(
+  complexity = "O(T * n^2)",
   kind = "matrix",
   name = "BK_unconstrained",
   definition = seriate_bku,
   description = "Implements the method for binary matrices described in Brower and Kile (1988). Reorders using the mean row and column position of presences (1s).",
-  details = r"-(Unconstrained Brower and Kile seriation (Brower and Kile, 1988) reorders 0-1 matrices to create a block structure along the diagonal. It iteratively reorders by the mean row indices of 1s and mean column indices of 1s until the orders become stable.
+  details = r"-(Unconstrained Brower and Kile seriation (Brower and Kile, 1988) reorders 0-1 matrices to create a block structure along the diagonal. It iteratively reorders by the mean row indices of 1s and mean column indices of 1s until the orders become stable. The time complexity is given in terms of $T$, the number of reordering passes needed until the orders are stable.
 
 `control` parameter: None)-"
 )

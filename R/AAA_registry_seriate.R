@@ -70,6 +70,16 @@
 #'   the algorithm several times will lead to different results (see: [seriate_rep()]).
 #' @param optimizes what criterion does the algorithm try to optimize
 #'   (see: [list_criterion_methods()]).
+#' @param complexity a character string with the worst-case time complexity of the
+#'   method in big O notation, e.g., `"O(n^2)"`. Use `n` for the number of objects
+#'   (the size of a `dist` object) or, for a matrix, the larger of the number
+#'   of rows and the number of columns. Use the names of control parameters
+#'   (e.g., `iter`) for
+#'   algorithms with a run time that depends on them, written like
+#'   `"O(n^2 * iter)"`. Use `"O(n!)"` or `"O(2^n)"` for exponential methods. If a
+#'   method calls an external implementation, then the complexity of the
+#'   implementation is given for the default settings. Symbols that are not
+#'   control parameters are explained in the details of the method.
 #' @param x an object of class  "seriation_method" to be printed.
 #' @param verbose logical; print a message when a new method is registered.
 #' @param ... further information that is stored for the method in the
@@ -142,6 +152,9 @@ registry_seriate$set_field("randomized", type = "logical",
                            is_key = FALSE)
 
 registry_seriate$set_field("optimizes", type = "character",
+                           is_key = FALSE)
+
+registry_seriate$set_field("complexity", type = "character",
                            is_key = FALSE)
 
 registry_seriate$set_field("registered_by", type = "character",
@@ -223,6 +236,7 @@ set_seriation_method <- function(kind,
                                  randomized = FALSE,
                                  optimizes = NA_character_,
                                  details = NA_character_,
+                                 complexity = NA_character_,
                                  verbose = FALSE,
                                  ...) {
   ## check formals
@@ -258,6 +272,7 @@ set_seriation_method <- function(kind,
       randomized = randomized,
       optimizes = optimizes,
       details = details,
+      complexity = complexity,
       registered_by = caller
     )
   } else {
@@ -270,6 +285,7 @@ set_seriation_method <- function(kind,
       randomized = randomized,
       optimizes = optimizes,
       details = details,
+      complexity = complexity,
       registered_by = caller
     )
   }
@@ -299,7 +315,9 @@ print.seriation_method <- function(x, ...) {
     gettextf("name:        %s", x$name),
     gettextf("kind:        %s", x$kind),
     gettextf("optimizes:   %s", opt),
-    gettextf("randomized:  %s", x$randomized)
+    gettextf("randomized:  %s", x$randomized),
+    gettextf("complexity:  %s", if (is.null(x$complexity) || is.na(x$complexity))
+      "N/A" else x$complexity)
   ))
 
   if(!is.na(x$registered_by))

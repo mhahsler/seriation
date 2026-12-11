@@ -71,6 +71,7 @@ register_optics <- function() {
   }
 
   set_seriation_method(
+  complexity = "O(n^2)",
     "dist",
     "optics",
     optics_order,

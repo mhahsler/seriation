@@ -56,7 +56,8 @@ seriate_dist_chen <- function(x, control = NULL) {
 #set_seriation_method("dist", "Chen", seriate_dist_chen,
 #  "Rank-two ellipse seriation")
 
-set_seriation_method("dist",
+set_seriation_method(complexity = "O(k * n^3)",
+  "dist",
                      "R2E",
                      seriate_dist_chen,
                      "Rank-two ellipse seriation (Chen 2002)",
@@ -64,5 +65,7 @@ set_seriation_method("dist",
 
 The rank of the matrix $R^n$ falls with increasing $n$. The first $R^n$ in the sequence, which has a rank of 2, is found. Projecting all points in this matrix on the first two eigenvectors, all points fall on an ellipse. The order of the points on this ellipse is the resulting order.
 
-The ellipse can be cut at the two interception points (top or bottom) of the vertical axis with the ellipse. In this implementation, the topmost cutting point is used.)-"
+The ellipse can be cut at the two interception points (top or bottom) of the vertical axis with the ellipse. In this implementation, the topmost cutting point is used.
+
+The time complexity is given in terms of $k$, the number of correlation matrices that need to be calculated until the rank is 2.)-"
 )

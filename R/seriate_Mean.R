@@ -49,5 +49,6 @@ set_seriation_method(
   seriate_matrix_mean,
   "Reorders rows and columns by row and column means.",
   .seriate_mean_control,
+  complexity = "O(n^2)",
   details = r"-(Orders by the row/column mean. A transformation can be applied before calculating the means. The function is specified as control parameter `"transformation"`. Any function that takes as an input a matrix and returns the transformed matrix can be used. Examples are `scale` or `\(x) x^.5`.)-"
 )

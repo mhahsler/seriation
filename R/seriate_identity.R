@@ -38,16 +38,19 @@ set_seriation_method("matrix",
                      "Identity",
                      seriate_matrix_identity,
                      "Identity permutation",
-                     optimized = "None")
+                     optimized = "None",
+                     complexity = "O(n)")
 
 set_seriation_method("array",
                      "Identity",
                      seriate_matrix_identity,
                      "Identity permutation",
-                     optimized = "None")
+                     optimized = "None",
+                     complexity = "O(n)")
 
 set_seriation_method("dist",
                      "Identity",
                      seriate_dist_identity,
                      "Identity permutation",
-                     optimized = "None")
+                     optimized = "None",
+                     complexity = "O(n)")

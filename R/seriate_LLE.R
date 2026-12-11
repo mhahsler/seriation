@@ -48,6 +48,7 @@ seriate_lle <- function(x, control = NULL, margin) {
 }
 
 set_seriation_method(
+  complexity = "O(n^3)",
   "matrix",
   "LLE",
   seriate_lle,

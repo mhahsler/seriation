@@ -108,6 +108,7 @@ seriate_matrix_angle <- function(x, control = NULL, margin) {
 }
 
 set_seriation_method(
+  complexity = "O(n^3)",
   "matrix",
   "PCA",
   seriate_matrix_fpc,
@@ -120,6 +121,7 @@ Note that for a distance matrix calculated from `x` with Euclidean distance, thi
 )
 
 set_seriation_method(
+  complexity = "O(n^3)",
   "matrix",
   "PCA_angle",
   seriate_matrix_angle,

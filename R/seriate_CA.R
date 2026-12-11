@@ -50,6 +50,7 @@ seriate_matrix_ca <- function(x, control = NULL, margin = seq_along(dim(x))) {
 
 
 set_seriation_method(
+  complexity = "O(n^3)",
   "matrix",
   "CA",
   seriate_matrix_ca,

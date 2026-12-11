@@ -89,6 +89,7 @@ seriate_sgls <- function(x, control = NULL) {
 }
 
 set_seriation_method(
+  complexity = "O(max_iter * n^3)",
   "dist",
   "SGLS",
   seriate_sgls,
@@ -114,6 +115,7 @@ seriate_sgd <- function(x, control = NULL) {
 }
 
 set_seriation_method(
+  complexity = "O(max_iter * n^3)",
   "dist",
   "SGD",
   seriate_sgd,

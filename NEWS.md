@@ -1,6 +1,7 @@
 # seriation 1.6.1 (unreleased)
 
 ## Changes
+* Seriation methods have a new field `complexity` with the worst-case time complexity.
 * `dissplot()` shows a subtitle with the distance measure and the seriation methods (option `sub`).
   The returned object contains `dist_measure`.
 * New `pimage_base()` alternative to `pimage()`.

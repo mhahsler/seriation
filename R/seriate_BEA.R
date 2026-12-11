@@ -69,6 +69,7 @@ seriate_matrix_bea <- function(x, control = NULL, margin = NULL) {
 
 ## register methods
 set_seriation_method(
+  complexity = "O(n^3)",
   "matrix",
   "BEA",
   seriate_matrix_bea,
@@ -90,6 +91,7 @@ Arabie and Hubert (1990) question its use with non-binary data if the objective 
 )
 
 set_seriation_method(
+  complexity = "O(n^3 + rep * n^2)",
   "matrix",
   "BEA_TSP",
   seriate_matrix_bea_tsp,

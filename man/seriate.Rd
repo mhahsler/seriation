@@ -105,7 +105,7 @@ method registry (see \link{registry_for_seriation_methods}).
 \section{Seriation methods for distance matrices (dist)}{
 
 
-One-mode two-way data must be provided as a dist object (not a symmetric matrix). Similarities have to be transformed into dissimilarities. Seriation algorithms fall into different groups based on the approach. A list with all methods and the available parameters is available \href{https://michael.hahsler.net/seriation/articles/seriation_methods.html}{here}. \href{https://michael.hahsler.net/research/paper/EJOR_seriation_2016.pdf}{Hahsler (2017)} gives a more detailed description and an experimental comparison of the most popular methods.
+One-mode two-way data must be provided as a dist object (not a symmetric matrix). Similarities have to be transformed into dissimilarities. Seriation algorithms fall into different groups based on the approach. A list with all methods and the available parameters is available \href{https://michael.hahsler.net/seriation/articles/seriation_methods.html}{here}. \href{https://michael.hahsler.net/research/paper/EJOR_seriation_2016.pdf}{Hahsler (2017)} gives a more detailed description and an experimental comparison of the most popular methods. The time complexity of a method is given for the default settings, where \eqn{n} is the number of objects.
 \subsection{Dendrogram leaf order}{
 
 These methods create a dendrogram using hierarchical clustering and then derive the seriation order from the leaf order in the dendrogram. Leaf reordering may be applied.
@@ -118,6 +118,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 }
 
 Control parameters:
@@ -131,6 +132,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 }
 
 Control parameters: none
@@ -140,6 +142,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 }
 
 Control parameters: none
@@ -149,6 +152,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 }
 
 Control parameters: none
@@ -158,6 +162,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 }
 
 Control parameters: none
@@ -173,6 +178,7 @@ Properties:
 \itemize{
 \item optimizes: \code{Path_length} (restricted by dendrogram)
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 }
 
 Control parameters:
@@ -186,6 +192,7 @@ Properties:
 \itemize{
 \item optimizes: \code{Path_length} (restricted by dendrogram)
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 }
 
 Control parameters: none
@@ -195,6 +202,7 @@ Properties:
 \itemize{
 \item optimizes: \code{Path_length} (restricted by dendrogram)
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 }
 
 Control parameters: none
@@ -204,6 +212,7 @@ Properties:
 \itemize{
 \item optimizes: \code{Path_length} (restricted by dendrogram)
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 }
 
 Control parameters: none
@@ -213,6 +222,7 @@ Properties:
 \itemize{
 \item optimizes: \code{Path_length} (restricted by dendrogram)
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 }
 
 Control parameters: none
@@ -224,6 +234,7 @@ Properties:
 \itemize{
 \item optimizes: \code{Path_length} (restricted by dendrogram)
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 }
 
 Control parameters:
@@ -237,6 +248,7 @@ Properties:
 \itemize{
 \item optimizes: \code{Path_length} (restricted by dendrogram)
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 }
 
 Control parameters: none
@@ -246,6 +258,7 @@ Properties:
 \itemize{
 \item optimizes: \code{Path_length} (restricted by dendrogram)
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 }
 
 Control parameters: none
@@ -255,6 +268,7 @@ Properties:
 \itemize{
 \item optimizes: \code{Path_length} (restricted by dendrogram)
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 }
 
 Control parameters: none
@@ -264,6 +278,7 @@ Properties:
 \itemize{
 \item optimizes: \code{Path_length} (restricted by dendrogram)
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 }
 
 Control parameters: none
@@ -275,6 +290,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 \item registered by: \code{register_DendSer()}
 }
 
@@ -292,6 +308,7 @@ Properties:
 \itemize{
 \item optimizes: \code{ARc} (Anti-Robinson form cost restricted by dendrogram)
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 \item registered by: \code{register_DendSer()}
 }
 
@@ -309,6 +326,7 @@ Properties:
 \itemize{
 \item optimizes: \code{BAR} (banded anti-Robinson form restricted by dendrogram)
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 \item registered by: \code{register_DendSer()}
 }
 
@@ -326,6 +344,7 @@ Properties:
 \itemize{
 \item optimizes: \code{Lazy_path_length} (restricted by dendrogram)
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 \item registered by: \code{register_DendSer()}
 }
 
@@ -343,6 +362,7 @@ Properties:
 \itemize{
 \item optimizes: \code{Path_length} (restricted by dendrogram)
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 \item registered by: \code{register_DendSer()}
 }
 
@@ -371,6 +391,7 @@ Properties:
 \itemize{
 \item optimizes: \code{MDS_stress} (Euclidean distances)
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 }
 
 Control parameters:
@@ -385,6 +406,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 }
 
 Control parameters:
@@ -399,6 +421,7 @@ Properties:
 \itemize{
 \item optimizes: \code{MDS_stress} (with monotonic transformation)
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3 + n^2 \cdot maxit)}
 }
 
 Control parameters:
@@ -417,6 +440,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 \item registered by: \code{register_vegan()}
 }
 
@@ -431,6 +455,7 @@ Properties:
 \itemize{
 \item optimizes: \code{MDS_stress} (Kruskal's monotone regression stress)
 \item randomized: TRUE
+\item time complexity: \eqn{O(n^2 \cdot maxit)}
 \item registered by: \code{register_vegan()}
 }
 
@@ -454,6 +479,7 @@ Properties:
 \itemize{
 \item optimizes: \code{MDS_stress} (Kruskal's monotone regression stress)
 \item randomized: FALSE
+\item time complexity: \eqn{O(trymax \cdot n^2 \cdot maxit)}
 \item registered by: \code{register_vegan()}
 }
 
@@ -480,6 +506,7 @@ Properties:
 \itemize{
 \item optimizes: \code{MDS_stress} (scale free, weighted stress called Sammon's error)
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3 + n^2 \cdot niter)}
 }
 
 Control parameters:
@@ -498,6 +525,7 @@ Properties:
 \itemize{
 \item optimizes: \code{smacof_stress0} (MDS stress)
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3 + n^2 \cdot itmax)}
 \item registered by: \code{register_smacof()}
 }
 
@@ -517,6 +545,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: TRUE
+\item time complexity: \eqn{O(n^3 + n log n \cdot max\_iter)}
 \item registered by: \code{register_tsne()}
 }
 
@@ -535,6 +564,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: TRUE
+\item time complexity: \eqn{O(n^2 log n + n \cdot n\_neighbors \cdot n\_epochs)}
 \item registered by: \code{register_umap()}
 }
 
@@ -572,12 +602,13 @@ These methods try to optimize a seriation criterion directly, typically using a 
 \itemize{
 \item \strong{\code{"ARSA"}}: Minimize the linear seriation criterion using simulated annealing (Brusco et al, 2008).
 
-Anti-Robinson seriation by simulated annealing (Brusco et al., 2008). The algorithm automatically finds a suitable start temperature and calculates the needed number of iterations. The algorithm gets slow for a large number of objects. The speed can be improved by lowering the cooling parameter \code{"cool"} or increasing the minimum temperature \code{"tmin"}. However, this will decrease the seriation quality.
+Anti-Robinson seriation by simulated annealing (Brusco et al., 2008). The algorithm automatically finds a suitable start temperature and calculates the needed number of iterations. The algorithm gets slow for a large number of objects. The speed can be improved by lowering the cooling parameter \code{"cool"} or increasing the minimum temperature \code{"tmin"}. However, this will decrease the seriation quality. The run time is proportional to the number of cooling steps \code{nloop}, which is determined by the automatically found start temperature, \code{"tmin"} and \code{"cool"}.
 
 Properties:
 \itemize{
 \item optimizes: \code{LS} (Linear seriation criterion)
 \item randomized: TRUE
+\item time complexity: \eqn{O(try\_multiplier \cdot n^2 \cdot nloop)}
 }
 
 Control parameters:
@@ -598,6 +629,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: FALSE
+\item time complexity: \eqn{O(n! \cdot n^3)}
 }
 
 Control parameters:
@@ -615,6 +647,7 @@ Properties:
 \itemize{
 \item optimizes: \code{Gradient_raw} (Unweighted gradient condition)
 \item randomized: FALSE
+\item time complexity: \eqn{O(n!)}
 }
 
 Control parameters:
@@ -628,6 +661,7 @@ Properties:
 \itemize{
 \item optimizes: \code{Gradient_weighted} (Weighted gradient condition)
 \item randomized: FALSE
+\item time complexity: \eqn{O(n!)}
 }
 
 Control parameters:
@@ -643,6 +677,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: TRUE
+\item time complexity: \eqn{O(maxiter \cdot popSize \cdot n^2)}
 \item registered by: \code{register_GA()}
 }
 
@@ -667,7 +702,7 @@ General simulated annealing (Hahsler, Hornik, and Buchta, 2023) implements simul
 
 Use \code{warmstart = "random"} for no warm start.
 
-The initial temperature \code{t0} and minimum temperature \code{tmin} can be set. If \code{t0} is not set, then it is estimated by sampling uphill moves and setting \code{t0} such that the median uphill move has a probability of \code{tinitialaccept}. Using the cooling rate \code{cool}, the number of iterations to go from \code{t0} to \code{tmin} is calculated.
+The initial temperature \code{t0} and minimum temperature \code{tmin} can be set. If \code{t0} is not set, then it is estimated by sampling uphill moves and setting \code{t0} such that the median uphill move has a probability of \code{tinitialaccept}. Using the cooling rate \code{cool}, the number of iterations (cooling steps) \code{nloop} to go from \code{t0} to \code{tmin} is calculated. The time complexity is given for the default criterion (the raw gradient measure).
 
 Several popular local neighborhood functions are provided, and new ones can be defined (see \code{?LS}). Local moves are tried in each iteration \code{nlocal} times the number of objects.
 
@@ -677,6 +712,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: TRUE
+\item time complexity: \eqn{O(nloop \cdot n^4)}
 }
 
 Control parameters:
@@ -706,6 +742,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: TRUE
+\item time complexity: \eqn{O(max\_iter \cdot n^3)}
 }
 
 Control parameters:
@@ -720,12 +757,13 @@ Control parameters:
 
 Quadratic assignment problem seriation (Hahsler, 2017). The methods \code{"QAP_LS"}, \code{"QAP_2SUM"}, \code{"QAP_BAR"} and \code{"QAP_Inertia"} formulate the seriation problem as a quadratic assignment problem and apply a simulated annealing solver to find a good solution. These methods minimize the Linear Seriation Problem (LS) formulation (Hubert and Schultz, 1976), the 2-Sum Problem formulation (Barnard, Pothen, and Simon, 1993), the banded anti-Robinson form (BAR), or the inertia criterion.
 
-\code{control} parameters are passed on to \code{qap::qap()}. An important parameter is \code{rep} to return the best result from the given number of repetitions with random restarts. The default is 1, but bigger numbers result in better and more stable results.
+\code{control} parameters are passed on to \code{qap::qap()}. The time complexity is given for the default solver of \code{qap::qap()} (simulated annealing). An important parameter is \code{rep} to return the best result from the given number of repetitions with random restarts. The default is 1, but bigger numbers result in better and more stable results.
 
 Properties:
 \itemize{
 \item optimizes: \code{LS} (Linear seriation criterion)
 \item randomized: TRUE
+\item time complexity: \eqn{O(rep \cdot n^2)}
 }
 
 Control parameters: none
@@ -735,6 +773,7 @@ Properties:
 \itemize{
 \item optimizes: \verb{2SUM} (2-sum criterion)
 \item randomized: TRUE
+\item time complexity: \eqn{O(rep \cdot n^2)}
 }
 
 Control parameters: none
@@ -744,6 +783,7 @@ Properties:
 \itemize{
 \item optimizes: \code{BAR} (Banded anti-robinson form)
 \item randomized: TRUE
+\item time complexity: \eqn{O(rep \cdot n^2)}
 }
 
 Control parameters:
@@ -756,6 +796,7 @@ Properties:
 \itemize{
 \item optimizes: \code{Inertia}
 \item randomized: TRUE
+\item time complexity: \eqn{O(rep \cdot n^2)}
 }
 
 Control parameters: none
@@ -769,6 +810,7 @@ Properties:
 \itemize{
 \item optimizes: \verb{2SUM} (2-sum criterion)
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 }
 
 Control parameters: none
@@ -778,12 +820,13 @@ Properties:
 \itemize{
 \item optimizes: \verb{2SUM} (2-sum criterion)
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 }
 
 Control parameters: none
 \item \strong{\code{"TSP"}}: Minimize Hamiltonian path length with a TSP solver.
 
-Uses a traveling salesperson problem solver to minimize the Hamiltonian path length. The solvers in \code{TSP} are used (see \code{TSP::solve_TSP()}). The solver method can be passed on via the \code{control} argument, e.g., \code{control = list(method = "two_opt")}. The default is the best of 10 runs of the arbitrary insertion heuristic with 2-opt improvement.
+Uses a traveling salesperson problem solver to minimize the Hamiltonian path length. The solvers in \code{TSP} are used (see \code{TSP::solve_TSP()}). The time complexity is given for the default solver (arbitrary insertion followed by 2-opt improvement, see the \code{TSP} documentation). Other solvers have different complexities (exact solvers like Concorde need exponential time in the worst case). The solver method can be passed on via the \code{control} argument, e.g., \code{control = list(method = "two_opt")}. The default is the best of 10 runs of the arbitrary insertion heuristic with 2-opt improvement.
 
 Since a tour returned by a TSP solver is a connected circle and we are looking for a path representing a linear order, we need to find the best cutting point. Climer and Zhang (2006) suggest adding a dummy city with equal distance to each other city before generating the tour. The place of this dummy city in an optimal tour with minimal length is the best cutting point (it lies between the most distant cities).
 
@@ -791,6 +834,7 @@ Properties:
 \itemize{
 \item optimizes: \code{Path_length}
 \item randomized: TRUE
+\item time complexity: \eqn{O(rep \cdot n^2)}
 }
 
 Control parameters:
@@ -810,6 +854,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: FALSE
+\item time complexity: \eqn{O(n)}
 }
 
 Control parameters: none
@@ -826,6 +871,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: TRUE
+\item time complexity: \eqn{O(n^2)}
 }
 
 Control parameters:
@@ -844,6 +890,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^2)}
 }
 
 Control parameters:
@@ -859,6 +906,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^2)}
 \item registered by: \code{register_optics()}
 }
 
@@ -875,10 +923,13 @@ The rank of the matrix \eqn{R^n} falls with increasing \eqn{n}. The first \eqn{R
 
 The ellipse can be cut at the two interception points (top or bottom) of the vertical axis with the ellipse. In this implementation, the topmost cutting point is used.
 
+The time complexity is given in terms of \eqn{k}, the number of correlation matrices that need to be calculated until the rank is 2.
+
 Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: FALSE
+\item time complexity: \eqn{O(k \cdot n^3)}
 }
 
 Control parameters: none
@@ -888,6 +939,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: TRUE
+\item time complexity: \eqn{O(n)}
 }
 
 Control parameters: none
@@ -897,6 +949,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: FALSE
+\item time complexity: \eqn{O(n)}
 }
 
 Control parameters: none
@@ -910,6 +963,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: FALSE
+\item time complexity: \eqn{O(length(sigma) \cdot step \cdot n^3)}
 }
 
 Control parameters:
@@ -929,6 +983,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: FALSE
+\item time complexity: \eqn{O(nstart \cdot step \cdot n^2)}
 }
 
 Control parameters:
@@ -945,7 +1000,7 @@ Control parameters:
 \section{Seriation methods for matrices (matrix)}{
 
 
-Two-mode two-way data are general matrices. Some methods also require that the matrix is positive. Data frames and contingency tables (\link[base:table]{base::table}) are converted into a matrix. However, the default methods are different. Some methods find the row and column order simultaneously, while others calculate them independently.
+Two-mode two-way data are general matrices. Some methods also require that the matrix is positive. Data frames and contingency tables (\link[base:table]{base::table}) are converted into a matrix. However, the default methods are different. Some methods find the row and column order simultaneously, while others calculate them independently. The time complexity of a method is given for the default settings, where \eqn{n} is the larger of the number of rows and the number of columns.
 \subsection{Seriating rows and columns simultaneously}{
 
 Row and column order influence each other.
@@ -969,6 +1024,7 @@ Properties:
 \itemize{
 \item optimizes: \code{ME} (Measure of effectiveness)
 \item randomized: TRUE
+\item time complexity: \eqn{O(n^3)}
 }
 
 Control parameters: none
@@ -986,6 +1042,7 @@ Properties:
 \itemize{
 \item optimizes: \code{ME} (Measure of effectiveness)
 \item randomized: TRUE
+\item time complexity: \eqn{O(n^3 + rep \cdot n^2)}
 }
 
 Control parameters:
@@ -996,7 +1053,7 @@ Control parameters:
 }
 \item \strong{\code{"BK_unconstrained"}}: Implements the method for binary matrices described in Brower and Kile (1988). Reorders using the mean row and column position of presences (1s).
 
-Unconstrained Brower and Kile seriation (Brower and Kile, 1988) reorders 0-1 matrices to create a block structure along the diagonal. It iteratively reorders by the mean row indices of 1s and mean column indices of 1s until the orders become stable.
+Unconstrained Brower and Kile seriation (Brower and Kile, 1988) reorders 0-1 matrices to create a block structure along the diagonal. It iteratively reorders by the mean row indices of 1s and mean column indices of 1s until the orders become stable. The time complexity is given in terms of \eqn{T}, the number of reordering passes needed until the orders are stable.
 
 \code{control} parameter: None
 
@@ -1004,6 +1061,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: FALSE
+\item time complexity: \eqn{O(T \cdot n^2)}
 }
 
 Control parameters: none
@@ -1023,6 +1081,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 }
 
 Control parameters:
@@ -1051,6 +1110,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 }
 
 Control parameters:
@@ -1076,6 +1136,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 }
 
 Control parameters:
@@ -1093,6 +1154,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 }
 
 Control parameters:
@@ -1111,6 +1173,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 }
 
 Control parameters:
@@ -1127,6 +1190,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^3)}
 }
 
 Control parameters: none
@@ -1138,6 +1202,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: FALSE
+\item time complexity: \eqn{O(n^2)}
 }
 
 Control parameters:
@@ -1150,6 +1215,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: TRUE
+\item time complexity: \eqn{O(n^3 + n log n \cdot max\_iter)}
 \item registered by: \code{register_tsne()}
 }
 
@@ -1167,6 +1233,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: TRUE
+\item time complexity: \eqn{O(n^3 + n \cdot n\_neighbors \cdot n\_epochs)}
 \item registered by: \code{register_umap()}
 }
 
@@ -1201,6 +1268,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: FALSE
+\item time complexity: \eqn{O(n)}
 }
 
 Control parameters: none
@@ -1210,6 +1278,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: FALSE
+\item time complexity: \eqn{O(n)}
 }
 
 Control parameters: none
@@ -1219,6 +1288,7 @@ Properties:
 \itemize{
 \item optimizes: N/A
 \item randomized: TRUE
+\item time complexity: \eqn{O(n)}
 }
 
 Control parameters: none

@@ -157,6 +157,7 @@ register_GA <- function() {
   }
 
   set_seriation_method(
+  complexity = "O(maxiter * popSize * n^2)",
     "dist",
     "GA",
     GA_helper,

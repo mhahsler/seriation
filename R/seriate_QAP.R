@@ -101,9 +101,10 @@ seriate_dist_BAR <- function(x, control = NULL) {
 .qap_details <-
   r"-(Quadratic assignment problem seriation (Hahsler, 2017). The methods `"QAP_LS"`, `"QAP_2SUM"`, `"QAP_BAR"` and `"QAP_Inertia"` formulate the seriation problem as a quadratic assignment problem and apply a simulated annealing solver to find a good solution. These methods minimize the Linear Seriation Problem (LS) formulation (Hubert and Schultz, 1976), the 2-Sum Problem formulation (Barnard, Pothen, and Simon, 1993), the banded anti-Robinson form (BAR), or the inertia criterion.
 
-`control` parameters are passed on to `qap::qap()`. An important parameter is `rep` to return the best result from the given number of repetitions with random restarts. The default is 1, but bigger numbers result in better and more stable results.)-"
+`control` parameters are passed on to `qap::qap()`. The time complexity is given for the default solver of `qap::qap()` (simulated annealing). An important parameter is `rep` to return the best result from the given number of repetitions with random restarts. The default is 1, but bigger numbers result in better and more stable results.)-"
 
 set_seriation_method(
+  complexity = "O(rep * n^2)",
   "dist",
   "QAP_2SUM",
   seriate_dist_2SUM,
@@ -114,6 +115,7 @@ set_seriation_method(
 )
 
 set_seriation_method(
+  complexity = "O(rep * n^2)",
   "dist",
   "QAP_LS",
   seriate_dist_LS,
@@ -124,6 +126,7 @@ set_seriation_method(
 )
 
 set_seriation_method(
+  complexity = "O(rep * n^2)",
   "dist",
   "QAP_BAR",
   seriate_dist_BAR,
@@ -135,6 +138,7 @@ set_seriation_method(
 )
 
 set_seriation_method(
+  complexity = "O(rep * n^2)",
   "dist",
   "QAP_Inertia",
   seriate_dist_Inertia,

@@ -79,3 +79,19 @@ test_that("VAE seriation returns orders", {
   expect_equal(length(o[[1L]]), 4L)
   expect_equal(length(o[[2L]]), 5L)
 })
+
+
+test_that("methods from optional packages have a time complexity", {
+  for (r in c("register_DendSer", "register_GA", "register_smacof", "register_vegan",
+    "register_optics", "register_tsne", "register_umap"))
+    tryCatch(suppressWarnings(suppressMessages(do.call(r, list()))),
+      error = function(e) NULL)
+
+  for (kind in c("dist", "matrix")) {
+    for (m in list_seriation_methods(kind, names_only = FALSE)) {
+      info <- paste(kind, m$name)
+      expect_false(is.null(m$complexity) || is.na(m$complexity), info = info)
+      expect_match(m$complexity, "^O\\(.+\\)$", info = info)
+    }
+  }
+})

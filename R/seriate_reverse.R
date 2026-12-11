@@ -33,16 +33,19 @@ set_seriation_method("dist",
                      "Reverse",
                      seriate_dist_reverse,
                      "Reversed identity permutation",
-                     optimized = "None")
+                     optimized = "None",
+                     complexity = "O(n)")
 
 set_seriation_method("matrix",
                      "Reverse",
                      seriate_matrix_reverse,
                      "Reversed identity permutation",
-                     optimized = "None")
+                     optimized = "None",
+                     complexity = "O(n)")
 
 set_seriation_method("array",
                      "Reverse",
                      seriate_matrix_reverse,
                      "Reversed identity permutation",
-                     optimized = "None")
+                     optimized = "None",
+                     complexity = "O(n)")

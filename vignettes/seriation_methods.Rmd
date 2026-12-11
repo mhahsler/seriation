@@ -77,6 +77,10 @@ print_seriation_method_md <- function(x, add_link = TRUE, heading = 4L, ...) {
     cat("\n__Properties__\n\n")
     cat("* optimizes:", optimizes, "\n")
     cat("* randomized:", x$randomized, "\n")
+    if (!is.null(x$complexity) && !is.na(x$complexity))
+      cat("* time complexity: `", x$complexity, "`\n", sep = "")
+    else
+      cat("* time complexity: N/A\n")
     
     if (!is.na(x$registered_by)) {
       cat("* registered by: ", x$registered_by, "\n")
@@ -139,6 +143,8 @@ The list below shows what seriation criterion (if any) is optimized by the metho
 If the method uses randomization (see randomized below), then `rep` can be used to run the algorithms several times and return the best permutation.
 
 Available control parameters can be passed on as a list using the `control` argument.
+
+The worst-case time complexity of each method is given in big O notation for the default settings. Here, $n$ is the number of objects (for matrices, the larger of the number of rows and the number of columns). Other symbols are names of control parameters or are explained in the method description.
 
 ## Methods for dissimilarity data (dist)
 

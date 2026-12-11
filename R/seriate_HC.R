@@ -82,12 +82,14 @@ seriate_dist_olo_ward <- function(x, control = NULL)
 .hc_details <-
   r"-(Uses the order of the leaf nodes in a dendrogram obtained by hierarchical clustering as a simple seriation technique. This method applies hierarchical clustering (`stats::hclust()`) to `x`. The clustering method can be given using a `"linkage"` element in the `control` list. If omitted, the default `"complete"` is used. For convenience, the other methods (`"HC_single"`, `"HC_complete"`, `"HC_average"`, `"HC_ward"`) are provided as shortcuts.)-"
 
-set_seriation_method("dist", "HC", seriate_dist_hc,
+set_seriation_method(complexity = "O(n^3)",
+  "dist", "HC", seriate_dist_hc,
                      .hc_desc, .hc_control,
   details = .hc_details
 )
 
-set_seriation_method("dist",
+set_seriation_method(complexity = "O(n^3)",
+  "dist",
                      "HC_single",
                      seriate_dist_hc_single,
                      paste(.hc_desc, "(single link)"),
@@ -95,6 +97,7 @@ set_seriation_method("dist",
 )
 
 set_seriation_method(
+  complexity = "O(n^3)",
   "dist",
   "HC_complete",
   seriate_dist_hc_complete,
@@ -102,14 +105,16 @@ set_seriation_method(
   details = .hc_details
 )
 
-set_seriation_method("dist",
+set_seriation_method(complexity = "O(n^3)",
+  "dist",
                      "HC_average",
                      seriate_dist_hc_average,
                      paste(.hc_desc, "(avg. link)."),
   details = .hc_details
 )
 
-set_seriation_method("dist",
+set_seriation_method(complexity = "O(n^3)",
+  "dist",
                      "HC_ward",
                      seriate_dist_hc_ward,
                      paste(.hc_desc, "(Ward's method)."),
@@ -126,7 +131,8 @@ The methods start with a dendrogram created by `hclust()`. As the `"linkage"` el
 
 A dendrogram (binary tree) has $2^{n-1}$ internal nodes (subtrees) and the same number of leaf orderings. That is, at each internal node, the left and right subtree (or leaves) can be swapped or, in terms of a dendrogram, be flipped. The leaf-node reordering heuristic tries to minimize the Hamiltonian path length restricted by the dendrogram.)-"
 
-set_seriation_method("dist",
+set_seriation_method(complexity = "O(n^3)",
+  "dist",
                      "GW",
                      seriate_dist_gw,
                      .gw_desc,
@@ -136,6 +142,7 @@ set_seriation_method("dist",
 )
 
 set_seriation_method(
+  complexity = "O(n^3)",
   "dist",
   "GW_single",
   seriate_dist_gw_single,
@@ -145,6 +152,7 @@ set_seriation_method(
 )
 
 set_seriation_method(
+  complexity = "O(n^3)",
   "dist",
   "GW_average",
   seriate_dist_gw_average,
@@ -154,6 +162,7 @@ set_seriation_method(
 )
 
 set_seriation_method(
+  complexity = "O(n^3)",
   "dist",
   "GW_complete",
   seriate_dist_gw_complete,
@@ -163,6 +172,7 @@ set_seriation_method(
 )
 
 set_seriation_method(
+  complexity = "O(n^3)",
   "dist",
   "GW_ward",
   seriate_dist_gw_ward,
@@ -177,7 +187,8 @@ set_seriation_method(
 .olo_details <-
   r"-(The methods `"OLO"`, `"OLO_single"`, `"OLO_average"`, `"OLO_complete"` and `"OLO_ward"` start with a dendrogram and produce an optimal leaf ordering that minimizes the sum of the distances along the (Hamiltonian) path connecting the leaves in the given order (Bar-Joseph et al., 2001). The algorithm's time complexity is $O(n^3)$. Note that non-finite distance values are not allowed.)-"
 
-set_seriation_method("dist",
+set_seriation_method(complexity = "O(n^3)",
+  "dist",
                      "OLO",
                      seriate_dist_olo,
                      .olo_desc,
@@ -187,6 +198,7 @@ set_seriation_method("dist",
 )
 
 set_seriation_method(
+  complexity = "O(n^3)",
   "dist",
   "OLO_single",
   seriate_dist_olo_single,
@@ -196,6 +208,7 @@ set_seriation_method(
 )
 
 set_seriation_method(
+  complexity = "O(n^3)",
   "dist",
   "OLO_average",
   seriate_dist_olo_average,
@@ -205,6 +218,7 @@ set_seriation_method(
 )
 
 set_seriation_method(
+  complexity = "O(n^3)",
   "dist",
   "OLO_complete",
   seriate_dist_olo_complete,
@@ -214,6 +228,7 @@ set_seriation_method(
 )
 
 set_seriation_method(
+  complexity = "O(n^3)",
   "dist",
   "OLO_ward",
   seriate_dist_olo_ward,

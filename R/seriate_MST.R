@@ -96,6 +96,7 @@ set_seriation_method(
   "Order in which the objects are added to a minimum spanning tree (MST) by Prim's algorithm as done by VAT (visual assessment of clustering tendency; Bezdek and Hathaway, 2002): start with an object of the largest distance and break ties by preferring objects closest to the most recently added object.",
   .mst_vat_control,
   randomized = TRUE,
+  complexity = "O(n^2)",
   details = r"-(Computes the order in which the objects are added to a minimum spanning tree (MST) by Prim's algorithm: It starts with an object and repeatedly adds the object that is closest to any object already in the tree. When the tree enters a tight group of objects, the closest remaining objects are the other members of that group. All objects of a compact cluster are therefore added one after the other before the tree needs to make a long jump to the next cluster.
   
 `"MST_VAT"` is the order used by the visual assessment of (clustering) tendency (VAT) of Bezdek and Hathaway (2002). To prevent zigzagging, it
@@ -110,6 +111,7 @@ set_seriation_method(
   seriate_dist_MST_OPTICS,
   "Order in which the objects are added to a minimum spanning tree (MST) by Prim's algorithm as done by OPTICS with minPts = 2 and unrestricted eps (Ankerst et al, 1999): start with the first object and break ties by the smallest index.",
   .mst_optics_control,
+  complexity = "O(n^2)",
   details = r"-(Computes the order in which the objects are added to a minimum spanning tree (MST) by Prim's algorithm: It starts with an object and repeatedly adds the object that is closest to any object already in the tree. When the tree enters a tight group of objects, the closest remaining objects are the other members of that group. All objects of a compact cluster are therefore added one after the other before the tree needs to make a long jump to the next cluster.
   
 `"MST_OPTICS"` is the order of OPTICS (Ankerst et al, 1999) for `minPts = 2` and an unrestricted neighborhood (`eps = Inf`). This version always starts with the 

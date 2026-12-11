@@ -109,6 +109,13 @@
   c("Control parameters:", "", items)
 }
 
+# complexity (e.g., "O(n^2 * iter)") as an equation for the manual page
+.doc_complexity <- function(x) {
+  x <- gsub("_", "\\\\_", x)
+  x <- gsub(" * ", " \\cdot ", x, fixed = TRUE)
+  paste0("\\eqn{", x, "}")
+}
+
 # one method as a list item (all continuation lines are indented)
 .doc_seriation_method <- function(x, printed) {
   body <- x$description
@@ -124,6 +131,11 @@
     opt <- paste0(opt, " (", attr(x$optimizes, "description"), ")")
   props <- c(paste0("  - optimizes: ", opt),
              paste0("  - randomized: ", x$randomized))
+  props <- c(props, paste0("  - time complexity: ",
+    if (!is.null(x$complexity) && !is.na(x$complexity))
+      .doc_complexity(x$complexity)
+    else
+      "N/A"))
   if (!is.na(x$registered_by))
     props <- c(props, paste0("  - registered by: `", x$registered_by, "`"))
   body <- c(body, "", "Properties:", "", props)
@@ -166,7 +178,8 @@
         "[here](https://michael.hahsler.net/seriation/articles/seriation_methods.html).",
         "[Hahsler (2017)](https://michael.hahsler.net/research/paper/EJOR_seriation_2016.pdf)",
         "gives a more detailed description and an experimental comparison of the",
-        "most popular methods."
+        "most popular methods. The time complexity of a method is given for the",
+        "default settings, where \\eqn{n} is the number of objects."
       ), ""
     )
   } else {
@@ -178,7 +191,9 @@
         "that the matrix is positive. Data frames and contingency tables",
         "([base::table]) are converted into a matrix. However, the default",
         "methods are different. Some methods find the row and column order",
-        "simultaneously, while others calculate them independently."
+        "simultaneously, while others calculate them independently. The time",
+        "complexity of a method is given for the default settings, where",
+        "\\eqn{n} is the larger of the number of rows and the number of columns."
       ), ""
     )
   }

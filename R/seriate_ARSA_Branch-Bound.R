@@ -183,6 +183,7 @@ seriate_dist_bbwrcg <- function(x, control = NULL) {
 }
 
 set_seriation_method(
+  complexity = "O(try_multiplier * n^2 * nloop)",
   "dist",
   "ARSA",
   seriate_dist_arsa,
@@ -190,7 +191,7 @@ set_seriation_method(
   control = .arsa_control,
   randomized = TRUE,
   optimizes = .opt("LS", "Linear seriation criterion"),
-  details = r"-(Anti-Robinson seriation by simulated annealing (Brusco et al., 2008). The algorithm automatically finds a suitable start temperature and calculates the needed number of iterations. The algorithm gets slow for a large number of objects. The speed can be improved by lowering the cooling parameter `"cool"` or increasing the minimum temperature `"tmin"`. However, this will decrease the seriation quality.)-"
+  details = r"-(Anti-Robinson seriation by simulated annealing (Brusco et al., 2008). The algorithm automatically finds a suitable start temperature and calculates the needed number of iterations. The algorithm gets slow for a large number of objects. The speed can be improved by lowering the cooling parameter `"cool"` or increasing the minimum temperature `"tmin"`. However, this will decrease the seriation quality. The run time is proportional to the number of cooling steps `nloop`, which is determined by the automatically found start temperature, `"tmin"` and `"cool"`.)-"
 )
 
 .bb_details <-
@@ -199,6 +200,7 @@ set_seriation_method(
 For BBURCG, the control parameter `"eps"` can be used to relax the problem by defining that a distance needs to be eps larger to count as a violation. This relaxation will improve the speed, but miss some Robinson events. The default value is 0.)-"
 
 set_seriation_method(
+  complexity = "O(n!)",
   "dist",
   "BBURCG",
   seriate_dist_bburcg,
@@ -209,6 +211,7 @@ set_seriation_method(
 )
 
 set_seriation_method(
+  complexity = "O(n!)",
   "dist",
   "BBWRCG",
   seriate_dist_bbwrcg,

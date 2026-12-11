@@ -58,6 +58,7 @@ register_vegan <- function() {
   }
   
   set_seriation_method(
+  complexity = "O(n^2 * maxit)",
     "dist",
     "monoMDS",
     seriate_dist_monoMDS,
@@ -89,6 +90,7 @@ register_vegan <- function() {
   }
   
   set_seriation_method(
+  complexity = "O(n^3)",
     "dist",
     "isomap",
     seriate_dist_isomap,
@@ -130,6 +132,7 @@ register_vegan <- function() {
   }
   
   set_seriation_method(
+  complexity = "O(trymax * n^2 * maxit)",
     "dist",
     "metaMDS",
     seriate_dist_metaMDS,

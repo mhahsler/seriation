@@ -50,6 +50,7 @@ seriate_dist_tsp <- function(x, control = NULL) {
 }
 
 set_seriation_method(
+  complexity = "O(rep * n^2)",
   "dist",
   "TSP",
   seriate_dist_tsp,
@@ -57,7 +58,7 @@ set_seriation_method(
   .tsp_control,
   randomized = TRUE,
   optimizes = "Path_length",
-  details = r"-(Uses a traveling salesperson problem solver to minimize the Hamiltonian path length. The solvers in `TSP` are used (see `TSP::solve_TSP()`). The solver method can be passed on via the `control` argument, e.g., `control = list(method = "two_opt")`. The default is the best of 10 runs of the arbitrary insertion heuristic with 2-opt improvement.
+  details = r"-(Uses a traveling salesperson problem solver to minimize the Hamiltonian path length. The solvers in `TSP` are used (see `TSP::solve_TSP()`). The time complexity is given for the default solver (arbitrary insertion followed by 2-opt improvement, see the `TSP` documentation). Other solvers have different complexities (exact solvers like Concorde need exponential time in the worst case). The solver method can be passed on via the `control` argument, e.g., `control = list(method = "two_opt")`. The default is the best of 10 runs of the arbitrary insertion heuristic with 2-opt improvement.
 
 Since a tour returned by a TSP solver is a connected circle and we are looking for a path representing a linear order, we need to find the best cutting point. Climer and Zhang (2006) suggest adding a dummy city with equal distance to each other city before generating the tour. The place of this dummy city in an optimal tour with minimal length is the best cutting point (it lies between the most distant cities).)-"
 )

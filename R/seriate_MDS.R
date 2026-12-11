@@ -120,6 +120,7 @@ seriate_dist_angle <- function(x, control = NULL) {
 
 
 set_seriation_method(
+  complexity = "O(n^3)",
   "dist",
   "MDS",
   seriate_dist_mds,
@@ -132,6 +133,7 @@ Note that dimensionality reduction to a single dimension is a very difficult dis
 )
 
 set_seriation_method(
+  complexity = "O(n^3)",
   "dist",
   "MDS_angle",
   seriate_dist_angle,
@@ -144,6 +146,7 @@ set_seriation_method(
   r"-(Orders along the 1D Kruskal's non-metric multidimensional scaling (Kruskal, 1964). Package `vegan` provides optional methods. Call `register_vegan()` to register `"monoMDS"` and `"metaMDS"`. `"monoMDS"` is an alternative implementation, and `"metaMDS"` is a version that uses random restarts for stability. `control` parameters are passed on to `MASS::isoMDS()`, `vegan::monoMDS()` or `vegan::metaMDS()`.)-"
 
 set_seriation_method(
+  complexity = "O(n^3 + n^2 * maxit)",
   "dist",
   "isoMDS",
   seriate_dist_mds_isoMDS,
@@ -154,6 +157,7 @@ set_seriation_method(
 )
 
 set_seriation_method(
+  complexity = "O(n^3 + n^2 * niter)",
   "dist",
   "Sammon_mapping",
   seriate_dist_mds_sammon,

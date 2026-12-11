@@ -24,6 +24,7 @@ set_seriation_method(
   randomized = FALSE,
   optimizes = NA_character_,
   details = NA_character_,
+  complexity = NA_character_,
   verbose = FALSE,
   ...
 )
@@ -57,6 +58,17 @@ the algorithm several times will lead to different results (see: \code{\link[=se
 how it works, important control parameters and references). It is used
 in the vignette listing all methods. Methods in a family can share the
 same text.}
+
+\item{complexity}{a character string with the worst-case time complexity of the
+method in big O notation, e.g., \code{"O(n^2)"}. Use \code{n} for the number of objects
+(the size of a \code{dist} object) or, for a matrix, the larger of the number
+of rows and the number of columns. Use the names of control parameters
+(e.g., \code{iter}) for
+algorithms with a run time that depends on them, written like
+\code{"O(n^2 * iter)"}. Use \code{"O(n!)"} or \code{"O(2^n)"} for exponential methods. If a
+method calls an external implementation, then the complexity of the
+implementation is given for the default settings. Symbols that are not
+control parameters are explained in the details of the method.}
 
 \item{verbose}{logical; print a message when a new method is registered.}
 

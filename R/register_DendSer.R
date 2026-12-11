@@ -162,6 +162,7 @@ register_DendSer <- function() {
     r"-(Uses heuristic dendrogram seriation to optimize for various criteria (Earle and Hurley, 2015). The DendSer code has to be first registered with `register_DendSer()`. A detailed description can be found on the manual page for `register_DendSer()`.)-"
 
   set_seriation_method(
+  complexity = "O(n^3)",
     "dist",
     "DendSer",
     DendSer_BAR,
@@ -173,6 +174,7 @@ register_DendSer <- function() {
   )
 
   set_seriation_method(
+  complexity = "O(n^3)",
     "dist",
     "DendSer_BAR",
     DendSer_BAR,
@@ -184,6 +186,7 @@ register_DendSer <- function() {
   )
 
   set_seriation_method(
+  complexity = "O(n^3)",
     "dist",
     "DendSer_PL",
     DendSer_PL,
@@ -195,6 +198,7 @@ register_DendSer <- function() {
   )
 
   set_seriation_method(
+  complexity = "O(n^3)",
     "dist",
     "DendSer_LPL",
     DendSer_LPL,
@@ -206,6 +210,7 @@ register_DendSer <- function() {
   )
 
   set_seriation_method(
+  complexity = "O(n^3)",
     "dist",
     "DendSer_ARc",
     DendSer_ARc,

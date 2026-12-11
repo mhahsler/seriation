@@ -60,6 +60,7 @@ seriate_corr_matrix_AOE <- function(x, control = NULL, margin) {
 }
 
 set_seriation_method(
+  complexity = "O(n^3)",
   "matrix",
   "AOE",
   seriate_corr_matrix_AOE,

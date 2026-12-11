@@ -206,6 +206,7 @@ seriate_sa <- function(x, control = NULL) {
 }
 
 set_seriation_method(
+  complexity = "O(nloop * n^4)",
   "dist",
   "GSA",
   seriate_sa,
@@ -217,7 +218,7 @@ set_seriation_method(
 
 Use `warmstart = "random"` for no warm start.
 
-The initial temperature `t0` and minimum temperature `tmin` can be set. If `t0` is not set, then it is estimated by sampling uphill moves and setting `t0` such that the median uphill move has a probability of `tinitialaccept`. Using the cooling rate `cool`, the number of iterations to go from `t0` to `tmin` is calculated.
+The initial temperature `t0` and minimum temperature `tmin` can be set. If `t0` is not set, then it is estimated by sampling uphill moves and setting `t0` such that the median uphill move has a probability of `tinitialaccept`. Using the cooling rate `cool`, the number of iterations (cooling steps) `nloop` to go from `t0` to `tmin` is calculated. The time complexity is given for the default criterion (the raw gradient measure).
 
 Several popular local neighborhood functions are provided, and new ones can be defined (see `?LS`). Local moves are tried in each iteration `nlocal` times the number of objects.
 

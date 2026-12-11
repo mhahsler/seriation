@@ -237,6 +237,7 @@ seriate_dist_SPIN_STS <- function(x, control = NULL) {
 }
 
 set_seriation_method(
+  complexity = "O(length(sigma) * step * n^3)",
   "dist",
   "SPIN_NH",
   seriate_dist_SPIN,
@@ -248,6 +249,7 @@ set_seriation_method(
 We use the heuristic suggested in the paper for the linear assignment problem. We do not terminate as indicated in the algorithm but run all the iterations since the heuristic does not guarantee that the energy is strictly decreasing. We also implement the heuristic "annealing" scheme where $\sigma$ is successively reduced. The parameters in `control` are `sigma`, which can be a single value or a decreasing sequence (default: 20 to 1 in 10 steps), and `step`, which defines how many update steps are performed for each value of `alpha`. Via `W_function` a custom function to create $W$ with the function signature `function(n, sigma, verbose)` can be specified.)-"
 )
 set_seriation_method(
+  complexity = "O(nstart * step * n^2)",
   "dist",
   "SPIN_STS",
   seriate_dist_SPIN_STS,

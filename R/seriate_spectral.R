@@ -72,6 +72,7 @@ seriate_dist_spectral_norm <- function(x, control = NULL) {
 Spectral seriation gives a good trade-off between seriation quality and scalability (see Hahsler, 2017).)-"
 
 set_seriation_method(
+  complexity = "O(n^3)",
   "dist",
   "Spectral",
   seriate_dist_spectral,
@@ -81,6 +82,7 @@ set_seriation_method(
 )
 
 set_seriation_method(
+  complexity = "O(n^3)",
   "dist",
   "Spectral_norm",
   seriate_dist_spectral_norm,

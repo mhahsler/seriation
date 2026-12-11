@@ -40,18 +40,21 @@ set_seriation_method("dist",
                      seriate_dist_random,
                      "Random permutation",
                      randomized = TRUE,
-                     optimized = "None")
+                     optimized = "None",
+                     complexity = "O(n)")
 
 set_seriation_method("matrix",
                      "Random",
                      seriate_matrix_random,
                      "Random permutation",
                      randomized = TRUE,
-                     optimized = "None")
+                     optimized = "None",
+                     complexity = "O(n)")
 
 set_seriation_method("array",
                      "Random",
                      seriate_matrix_random,
                      "Random permutation",
                      randomized = TRUE,
-                     optimized = "None")
+                     optimized = "None",
+                     complexity = "O(n)")

@@ -118,6 +118,7 @@ register_smacof <- function() {
 
 
   set_seriation_method(
+  complexity = "O(n^3 + n^2 * itmax)",
     "dist",
     "MDS_smacof",
     seriate_dist_smacof,

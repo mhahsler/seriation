@@ -112,6 +112,7 @@ seriate_hc_mean <- function(d, x, control = NULL) {
 }
 
 set_seriation_method(
+  complexity = "O(n^3)",
   "matrix",
   "Heatmap",
   seriate_matrix_heatmap,

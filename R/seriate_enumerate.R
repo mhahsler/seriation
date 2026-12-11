@@ -88,6 +88,7 @@ seriate_dist_enumerate <- function(x, control = NULL) {
 
 
 set_seriation_method(
+  complexity = "O(n! * n^3)",
   "dist",
   "Enumerate",
   seriate_dist_enumerate,

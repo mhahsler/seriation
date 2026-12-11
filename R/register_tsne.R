@@ -212,6 +212,7 @@ tsne_order_matrix_2 <-
   }
 
 set_seriation_method(
+  complexity = "O(n^3 + n log n * max_iter)",
   "dist",
   "tsne",
   tsne_order,
@@ -222,6 +223,7 @@ set_seriation_method(
 )
 
 set_seriation_method(
+  complexity = "O(n^3 + n log n * max_iter)",
   "matrix",
   "tsne",
   tsne_order_matrix_2,
