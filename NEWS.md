@@ -1,8 +1,6 @@
 # seriation 1.6.1 (unreleased)
 
 ## Changes
-* New exported function `find_order()` that converts the
-  `order` argument consistently.
 * New `pimage_base()` alternative to `pimage()`.
 * New seriation methods `"MST_VAT"` and `"MST_OPTICS"`.
 * `VAT()`, `iVAT()`, `ggVAT()` and `ggiVAT()` use `"MST_VAT"`. `iVAT()` orders the objects

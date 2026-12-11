@@ -11,6 +11,7 @@ order_plot(
   sample = 1000,
   dist_measure = "euclidean",
   line_args = NULL,
+  show_direction = TRUE,
   main = "Order plot",
   sub = NULL,
   ...
@@ -22,6 +23,7 @@ ggorder_plot(
   sample = 1000,
   dist_measure = "euclidean",
   line_args = NULL,
+  show_direction = TRUE,
   ...
 )
 }
@@ -48,6 +50,11 @@ returns a \link{dist} object for the rows of a data matrix.}
 (e.g., \code{col}, \code{lwd}, \code{lty}) used to draw the order. The default is a
 red line. For \code{ggorder_plot()}, the list is passed on to
 \code{\link[ggplot2:geom_path]{ggplot2::geom_path()}} (e.g., \code{color}, \code{linewidth}).}
+
+\item{show_direction}{logical; show the direction of the order by marking the
+first object with a circle and adding an arrow head to the last
+step of the path pointing to the last object. Both use the color of the
+path (red by default, see \code{line_args}).}
 
 \item{main}{title of the plot created by \code{order_plot()}. The ggplot2 version
 has no \code{main} argument: add a title with \code{\link[ggplot2:labs]{ggplot2::labs()}}.}

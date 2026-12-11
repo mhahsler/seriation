@@ -135,3 +135,49 @@ test_that("order_plot() returns the distance measure and shows a subtitle", {
   expect_identical(texts(x, sub = "My subtitle"), "My subtitle")
   expect_null(texts(x, sub = ""))
 })
+
+test_that("show_direction marks the start and the end of the order", {
+  set.seed(1)
+  x <- matrix(rnorm(40), ncol = 2)
+  pdf(NULL); on.exit(dev.off())
+
+  expect_true("show_direction" %in% names(formals(order_plot)))
+  expect_false("show_start" %in% names(formals(order_plot)))
+  expect_no_error(order_plot(x, order = "Identity", show_direction = FALSE))
+
+  # circle: points() at the first object; arrow head: arrows() to the last object
+  options(os_pts = NULL, os_arr = NULL)
+  on.exit(options(os_pts = NULL, os_arr = NULL), add = TRUE)
+  suppressMessages(trace(graphics::points, print = FALSE, where = asNamespace("seriation"),
+    tracer = quote(options(os_pts = c(getOption("os_pts"), list(list(x, ..1, list(...)$col)))))))
+  suppressMessages(trace(graphics::arrows, print = FALSE, where = asNamespace("seriation"),
+    tracer = quote(options(os_arr = list(c(x0, y0, x1, y1))))))
+  on.exit({
+    suppressMessages(untrace(graphics::points, where = asNamespace("seriation")))
+    suppressMessages(untrace(graphics::arrows, where = asNamespace("seriation")))
+  }, add = TRUE)
+
+  r <- order_plot(x, order = c(5:20, 1:4))
+  p <- getOption("os_pts")
+  expect_length(p, 1)
+  expect_equal(c(p[[1]][[1]], p[[1]][[2]]), unname(r$coordinates[5, ]))
+  expect_equal(p[[1]][[3]], "red")
+  expect_equal(getOption("os_arr")[[1]],
+    c(r$coordinates[3, ], r$coordinates[4, ]))
+
+  # the circle uses the color of the path
+  options(os_pts = NULL)
+  order_plot(x, order = "Identity", line_args = list(col = "blue"))
+  expect_equal(getOption("os_pts")[[1]][[3]], "blue")
+
+  options(os_pts = NULL, os_arr = NULL)
+  order_plot(x, order = "Identity", show_direction = FALSE)
+  expect_null(getOption("os_pts"))
+  expect_null(getOption("os_arr"))
+
+  skip_if_not_installed("ggplot2")
+  p1 <- ggorder_plot(x, order = "Identity")
+  p0 <- ggorder_plot(x, order = "Identity", show_direction = FALSE)
+  expect_length(p1$layers, length(p0$layers) + 2L)
+  expect_no_error(ggplot2::ggplot_build(p1))
+})

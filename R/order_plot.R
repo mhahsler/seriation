@@ -63,6 +63,10 @@
 #' (e.g., `col`, `lwd`, `lty`) used to draw the order. The default is a
 #' red line. For `ggorder_plot()`, the list is passed on to
 #' [ggplot2::geom_path()] (e.g., `color`, `linewidth`).
+#' @param show_direction logical; show the direction of the order by marking the
+#' first object with a circle and adding an arrow head to the last
+#' step of the path pointing to the last object. Both use the color of the
+#' path (red by default, see `line_args`).
 #' @param main title of the plot created by `order_plot()`. The ggplot2 version
 #' has no `main` argument: add a title with [ggplot2::labs()].
 #' @param sub subtitle of the plot created by `order_plot()` shown below the
@@ -120,6 +124,7 @@ order_plot <- function(x,
   sample = 1000,
   dist_measure = "euclidean",
   line_args = NULL,
+  show_direction = TRUE,
   main = "Order plot",
   sub = NULL,
   ...) {
@@ -137,6 +142,18 @@ order_plot <- function(x,
 
   largs <- c(line_args, list(col = "red")[setdiff("col", names(line_args))])
   do.call(graphics::lines, c(list(x = coords[o, 1L], y = coords[o, 2L]), largs))
+  if (show_direction) {
+    graphics::points(coords[o[1L], 1L], coords[o[1L], 2L],
+      pch = 1, cex = 2.5, lwd = 2, col = largs$col)
+    n <- length(o)
+    if (n > 1L) {
+      # arrow head on the last step of the path
+      last <- coords[o[(n - 1L):n], , drop = FALSE]
+      if (any(last[1L, ] != last[2L, ]))
+        graphics::arrows(last[1L, 1L], last[1L, 2L], last[2L, 1L], last[2L, 2L],
+          length = 0.15, col = largs$col, lwd = if (is.null(largs$lwd)) 1 else largs$lwd)
+    }
+  }
 
   if (is.null(sub))
     sub <- .profile_sub(r$dist_measure, r$method)
@@ -154,6 +171,7 @@ ggorder_plot <- function(x,
   sample = 1000,
   dist_measure = "euclidean",
   line_args = NULL,
+  show_direction = TRUE,
   ...) {
   check_installed("ggplot2")
 
@@ -170,6 +188,15 @@ ggorder_plot <- function(x,
   ggplot2::ggplot(pts, ggplot2::aes(x = x, y = y)) +
     do.call(ggplot2::geom_path, c(list(data = path), largs)) +
     do.call(ggplot2::geom_point, pargs) +
+    (if (show_direction)
+      ggplot2::geom_point(data = path[1L, , drop = FALSE], shape = 1,
+        size = 5, stroke = 1, color = largs$color)) +
+    (if (show_direction && nrow(path) > 1L)
+      do.call(ggplot2::geom_segment,
+        c(list(data = data.frame(x = path$x[nrow(path) - 1L], y = path$y[nrow(path) - 1L],
+          xend = path$x[nrow(path)], yend = path$y[nrow(path)]),
+          mapping = ggplot2::aes(x = x, y = y, xend = xend, yend = yend),
+          arrow = grid::arrow(length = grid::unit(0.15, "inches"))), largs))) +
     ggplot2::labs(x = r$xlab, y = r$ylab,
       subtitle = .explained_subtitle(r$explained)) +
     ggplot2::theme_minimal()
