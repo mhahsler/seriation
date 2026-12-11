@@ -131,7 +131,9 @@ distances.</p></dd>
 <dd><p><code>NULL</code> or an integer vector of the same length as
 rows/columns in <code>x</code> indicating the cluster membership for each object
 in <code>x</code> as consecutive integers starting with one. The labels are used
-to reorder the matrix.</p></dd>
+to reorder the matrix. The result of a clustering function can also be
+used: a list with an element <code>cluster</code> (e.g., from <code><a href="https://rdrr.io/r/stats/kmeans.html" class="external-link">stats::kmeans()</a></code> or
+<code><a href="https://michael.hahsler.net/dbscan/reference/dbscan.html" class="external-link">dbscan::dbscan()</a></code>) or <code>clustering</code> (e.g., from <code><a href="https://rdrr.io/pkg/cluster/man/pam.html" class="external-link">cluster::pam()</a></code>) is unpacked.</p></dd>
 
 
 <dt id="arg-method">method<a class="anchor" aria-label="anchor" href="#arg-method"></a></dt>
@@ -209,6 +211,10 @@ purpose.</p></li>
 <li><p><code>zlim</code> range of values to display (defaults to range <code>x</code>).</p></li>
 <li><p><code>axes</code> <code>"auto"</code> (default; enabled for less than 25 objects), <code>"y"</code> or <code>"none"</code>.</p></li>
 <li><p><code>main</code> title for the plot.</p></li>
+<li><p><code>sub</code> subtitle shown right below the title in a smaller, non-bold font. The default <code>NULL</code>
+shows the distance measure and the seriation methods
+(e.g., "Euclidean distance · QAP_LS cluster order · GW_single within clusters").
+Use <code>""</code> to show no subtitle.</p></li>
 <li><p><code>newpage</code> a logical indicating whether to start plot on a new page
 (see <code><a href="https://rdrr.io/r/grid/grid.newpage.html" class="external-link">grid.newpage()</a></code>.</p></li>
 <li><p><code>pop</code> a logical indicating whether to pop the created viewports?
@@ -238,6 +244,9 @@ clusters as plotted.</p></dd>
 <dt>method</dt>
 <dd><p>vector of character strings indicating
 the seriation methods used for plotting <code>x</code>.</p></dd>
+
+<dt>dist_measure</dt>
+<dd><p>name of the distance measure used (e.g., <code>"euclidean"</code>).</p></dd>
 
 <dt>k</dt>
 <dd><p><code>NULL</code> or integer scalar giving the number of clusters generated.</p></dd>
@@ -508,7 +517,7 @@ Computing,</em> <b>15</b>(2), 208–230.
 <span class="r-out co"><span class="r-pr">#&gt;</span>  [5] "k"                       "cluster_dissimilarities"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  [7] "sil"                     "order"                  </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  [9] "cluster_order"           "diss_measure"           </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [11] "description"            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [11] "description"             "dist_measure"           </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## --------------------------------------------------------------------</span></span></span>
 <span class="r-in"><span><span class="co">## ggplot-based dissplot</span></span></span>

@@ -71,6 +71,7 @@
 <span>  randomized <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  optimizes <span class="op">=</span> <span class="cn">NA_character_</span>,</span>
 <span>  details <span class="op">=</span> <span class="cn">NA_character_</span>,</span>
+<span>  complexity <span class="op">=</span> <span class="cn">NA_character_</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
@@ -126,6 +127,19 @@ the algorithm several times will lead to different results (see: <code><a href="
 how it works, important control parameters and references). It is used
 in the vignette listing all methods. Methods in a family can share the
 same text.</p></dd>
+
+
+<dt id="arg-complexity">complexity<a class="anchor" aria-label="anchor" href="#arg-complexity"></a></dt>
+<dd><p>a character string with the worst-case time complexity of the
+method in big O notation, e.g., <code>"O(n^2)"</code>. Use <code>n</code> for the number of objects
+(the size of a <code>dist</code> object) or, for a matrix, the larger of the number
+of rows and the number of columns. Use the names of control parameters
+(e.g., <code>iter</code>) for
+algorithms with a run time that depends on them, written like
+<code>"O(n^2 * iter)"</code>. Use <code>"O(n!)"</code> or <code>"O(2^n)"</code> for exponential methods. If a
+method calls an external implementation, then the complexity of the
+implementation is given for the default settings. Symbols that are not
+control parameters are explained in the details of the method.</p></dd>
 
 
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
@@ -237,6 +251,7 @@ corresponding order to the dimensions of <code>x</code>.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> kind:        matrix</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> optimizes:   ME (Measure of effectiveness)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> randomized:  TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> complexity:  O(n^3)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> description: Bond Energy Algorithm (BEA; McCormick 1972) to maximize</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>              the Measure of Effectiveness of a non-negative matrix.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> control:</span>
@@ -265,6 +280,7 @@ corresponding order to the dimensions of <code>x</code>.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> kind:        matrix</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> optimizes:   Other</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> randomized:  FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> complexity:  N/A</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> description: Reverse identity order</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> control:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> no parameters</span>

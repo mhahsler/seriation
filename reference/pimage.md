@@ -105,6 +105,29 @@ ggpimage(
   reverse_columns = FALSE,
   ...
 )
+
+pimage_base(
+  x,
+  order = FALSE,
+  col = NULL,
+  main = "",
+  sub = NULL,
+  xlab = "",
+  ylab = "",
+  zlim = NULL,
+  key = TRUE,
+  keylab = "",
+  symkey = TRUE,
+  upper_tri = TRUE,
+  lower_tri = TRUE,
+  diag = TRUE,
+  row_labels = NULL,
+  col_labels = NULL,
+  prop = NULL,
+  flip_axes = FALSE,
+  reverse_columns = FALSE,
+  ...
+)
 ```
 
 ## Arguments
@@ -117,8 +140,10 @@ ggpimage(
 
   a logical where `FALSE` means no reordering and `TRUE` applies a
   permutation using the default seriation method for the type of `x`.
-  Alternatively, the name of a seriation method or any object that can
-  be coerced to class `ser_permutation` can be supplied.
+  Alternatively, the name of a seriation method, a function that creates
+  the order, or any object that can be coerced to class
+  `ser_permutation` can be supplied. See
+  [`find_order()`](https://michael.hahsler.net/seriation/reference/find_order.md).
 
 - ...:
 
@@ -217,6 +242,20 @@ the plots (see Examples section).
 limits and other visual aspects can be added using standard ggplot2
 functions (`labs`, `scale_fill_continuous`, `labs`, etc.).
 
+**Base graphics plot:** `pimage_base()` has the same interface as
+`pimage()` but draws with
+[`graphics::image()`](https://rdrr.io/r/graphics/image.html) using
+`useRaster = TRUE`, which is fast for large matrices. It is intended for
+single plots: it sets up its own
+[`graphics::layout()`](https://rdrr.io/r/graphics/layout.html) (for the
+color key) and restores the graphics parameters on exit, so it cannot be
+combined with `par(mfrow)` or
+[`layout()`](https://rdrr.io/r/graphics/layout.html) to put several
+plots on a page. Use `pimage()` with grid viewports and
+`newpage = FALSE` for multi-plot pages. The grid-specific arguments
+`newpage`, `pop` and `gp` are not available. With `prop = TRUE` no box
+is drawn around the image.
+
 ## See also
 
 Other plots:
@@ -304,7 +343,7 @@ pimage(x, order = TRUE, pop = FALSE)
 
 # available viewports are: "main", "colorkey", "plot", "image"
 current.vpTree()
-#> viewport[ROOT]->(viewport[GRID.VP.322]->(viewport[main], viewport[GRID.VP.323]->(viewport[GRID.VP.324]->(viewport[colorkey]->(viewport[colorkey]), viewport[plot]->(viewport[image]))))) 
+#> viewport[ROOT]->(viewport[GRID.VP.334]->(viewport[main], viewport[GRID.VP.335]->(viewport[GRID.VP.336]->(viewport[colorkey]->(viewport[colorkey]), viewport[plot]->(viewport[image]))))) 
 
 # Highlight cell 2/2 with a red arrow
 # Note: columns are x and rows are y.
@@ -343,6 +382,12 @@ pimage(d, o, main = "Distances",
   newpage = FALSE)
 
 popViewport(0)
+
+
+##-------------------------------------------------------------
+## base R version using R's image()
+pimage_base(d, order = TRUE, upper_tri = FALSE, diag = FALSE)
+
 
 
 ##-------------------------------------------------------------

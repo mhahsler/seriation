@@ -175,7 +175,7 @@ method registry (see <a href="registry_for_seriation_methods.html">registry_for_
 
 
 
-<p>One-mode two-way data must be provided as a dist object (not a symmetric matrix). Similarities have to be transformed into dissimilarities. Seriation algorithms fall into different groups based on the approach. A list with all methods and the available parameters is available <a href="https://michael.hahsler.net/seriation/articles/seriation_methods.html">here</a>. <a href="https://michael.hahsler.net/research/paper/EJOR_seriation_2016.pdf" class="external-link">Hahsler (2017)</a> gives a more detailed description and an experimental comparison of the most popular methods.</p><div class="section">
+<p>One-mode two-way data must be provided as a dist object (not a symmetric matrix). Similarities have to be transformed into dissimilarities. Seriation algorithms fall into different groups based on the approach. A list with all methods and the available parameters is available <a href="https://michael.hahsler.net/seriation/articles/seriation_methods.html">here</a>. <a href="https://michael.hahsler.net/research/paper/EJOR_seriation_2016.pdf" class="external-link">Hahsler (2017)</a> gives a more detailed description and an experimental comparison of the most popular methods. The time complexity of a method is given for the default settings, where \(n\) is the number of objects.</p><div class="section">
 <h3 id="dendrogram-leaf-order">Dendrogram leaf order<a class="anchor" aria-label="anchor" href="#dendrogram-leaf-order"></a></h3>
 
 
@@ -183,24 +183,29 @@ method registry (see <a href="registry_for_seriation_methods.html">registry_for_
 <p>Uses the order of the leaf nodes in a dendrogram obtained by hierarchical clustering as a simple seriation technique. This method applies hierarchical clustering (<code><a href="https://rdrr.io/r/stats/hclust.html" class="external-link">stats::hclust()</a></code>) to <code>x</code>. The clustering method can be given using a <code>"linkage"</code> element in the <code>control</code> list. If omitted, the default <code>"complete"</code> is used. For convenience, the other methods (<code>"HC_single"</code>, <code>"HC_complete"</code>, <code>"HC_average"</code>, <code>"HC_ward"</code>) are provided as shortcuts.</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>hclust</code> (default: <code>NULL</code>): a precomputed hclust object (optional)</p></li>
 <li><p><code>linkage</code> (default: <code>"complete"</code>): hclust method</p></li>
 </ul></li>
 <li><p><strong><code>"HC_average"</code></strong>: Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering (avg. link).</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 </ul><p>Control parameters: none</p></li>
 <li><p><strong><code>"HC_complete"</code></strong>: Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering (complete link).</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 </ul><p>Control parameters: none</p></li>
 <li><p><strong><code>"HC_single"</code></strong>: Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering (single link)</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 </ul><p>Control parameters: none</p></li>
 <li><p><strong><code>"HC_ward"</code></strong>: Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering (Ward's method).</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 </ul><p>Control parameters: none</p></li>
 <li><p><strong><code>"GW"</code></strong>: Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering and reordered by the Gruvaeus and Wainer (1972) heuristic</p>
 <p>Method <code>"GW"</code> and its shortcuts <code>"GW_single"</code>, <code>"GW_average"</code>, <code>"GW_complete"</code> and <code>"GW_ward"</code> use an algorithm developed by Gruvaeus and Wainer (1972) as implemented in <code><a href="https://rdrr.io/pkg/gclus/man/hclust.html" class="external-link">gclus::reorder.hclust()</a></code> (Hurley, 2004). The clusters are ordered at each level so that the objects at the edge of each cluster are adjacent to the nearest object outside the cluster. The method produces a unique order.</p>
@@ -208,52 +213,63 @@ method registry (see <a href="registry_for_seriation_methods.html">registry_for_
 <p>A dendrogram (binary tree) has \(2^{n-1}\) internal nodes (subtrees) and the same number of leaf orderings. That is, at each internal node, the left and right subtree (or leaves) can be swapped or, in terms of a dendrogram, be flipped. The leaf-node reordering heuristic tries to minimize the Hamiltonian path length restricted by the dendrogram.</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>Path_length</code> (restricted by dendrogram)</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>hclust</code> (default: <code>NULL</code>): a precomputed hclust object (optional)</p></li>
 <li><p><code>linkage</code> (default: <code>"complete"</code>): hclust method</p></li>
 </ul></li>
 <li><p><strong><code>"GW_average"</code></strong>: Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering and reordered by the Gruvaeus and Wainer (1972) heuristic (avg.link)</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>Path_length</code> (restricted by dendrogram)</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 </ul><p>Control parameters: none</p></li>
 <li><p><strong><code>"GW_complete"</code></strong>: Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering and reordered by the Gruvaeus and Wainer (1972) heuristic (complete link)</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>Path_length</code> (restricted by dendrogram)</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 </ul><p>Control parameters: none</p></li>
 <li><p><strong><code>"GW_single"</code></strong>: Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering and reordered by the Gruvaeus and Wainer (1972) heuristic (single link)</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>Path_length</code> (restricted by dendrogram)</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 </ul><p>Control parameters: none</p></li>
 <li><p><strong><code>"GW_ward"</code></strong>: Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering and reordered by the Gruvaeus and Wainer (1972) heuristic (Ward's method)</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>Path_length</code> (restricted by dendrogram)</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 </ul><p>Control parameters: none</p></li>
 <li><p><strong><code>"OLO"</code></strong>: Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering and reordered with optimal leaf ordering (Bar-Joseph et al., 2001)</p>
 <p>The methods <code>"OLO"</code>, <code>"OLO_single"</code>, <code>"OLO_average"</code>, <code>"OLO_complete"</code> and <code>"OLO_ward"</code> start with a dendrogram and produce an optimal leaf ordering that minimizes the sum of the distances along the (Hamiltonian) path connecting the leaves in the given order (Bar-Joseph et al., 2001). The algorithm's time complexity is \(O(n^3)\). Note that non-finite distance values are not allowed.</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>Path_length</code> (restricted by dendrogram)</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>hclust</code> (default: <code>NULL</code>): a precomputed hclust object (optional)</p></li>
 <li><p><code>linkage</code> (default: <code>"complete"</code>): hclust method</p></li>
 </ul></li>
 <li><p><strong><code>"OLO_average"</code></strong>: Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering and reordered with optimal leaf ordering (Bar-Joseph et al., 2001) (avg. link)</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>Path_length</code> (restricted by dendrogram)</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 </ul><p>Control parameters: none</p></li>
 <li><p><strong><code>"OLO_complete"</code></strong>: Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering and reordered with optimal leaf ordering (Bar-Joseph et al., 2001) (complete link)</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>Path_length</code> (restricted by dendrogram)</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 </ul><p>Control parameters: none</p></li>
 <li><p><strong><code>"OLO_single"</code></strong>: Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering and reordered with optimal leaf ordering (Bar-Joseph et al., 2001) (single link)</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>Path_length</code> (restricted by dendrogram)</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 </ul><p>Control parameters: none</p></li>
 <li><p><strong><code>"OLO_ward"</code></strong>: Using the order of the leaf nodes in a dendrogram obtained by hierarchical clustering and reordered with optimal leaf ordering (Bar-Joseph et al., 2001) (Ward's method)</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>Path_length</code> (restricted by dendrogram)</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 </ul><p>Control parameters: none</p></li>
 <li><p><strong><code>"DendSer"</code></strong>: Dendrogram seriation (Earle and Hurley, 2015).</p>
 <p>Uses heuristic dendrogram seriation to optimize for various criteria (Earle and Hurley, 2015). The DendSer code has to be first registered with <code><a href="register_DendSer.html">register_DendSer()</a></code>. A detailed description can be found on the manual page for <code><a href="register_DendSer.html">register_DendSer()</a></code>.</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 <li><p>registered by: <code><a href="register_DendSer.html">register_DendSer()</a></code></p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>h</code> (default: <code>NULL</code>): an hclust object (optional)</p></li>
 <li><p><code>method</code> (default: <code>"complete"</code>): hclust linkage method</p></li>
@@ -264,6 +280,7 @@ method registry (see <a href="registry_for_seriation_methods.html">registry_for_
 <li><p><strong><code>"DendSer_ARc"</code></strong>: Dendrogram seriation for Anti-Robinson form cost (Earle and Hurley, 2015).</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>ARc</code> (Anti-Robinson form cost restricted by dendrogram)</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 <li><p>registered by: <code><a href="register_DendSer.html">register_DendSer()</a></code></p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>h</code> (default: <code>NULL</code>): an hclust object (optional)</p></li>
 <li><p><code>method</code> (default: <code>"complete"</code>): hclust linkage method</p></li>
@@ -274,6 +291,7 @@ method registry (see <a href="registry_for_seriation_methods.html">registry_for_
 <li><p><strong><code>"DendSer_BAR"</code></strong>: Dendrogram seriation with BAR (Earle and Hurley, 2015).</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>BAR</code> (banded anti-Robinson form restricted by dendrogram)</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 <li><p>registered by: <code><a href="register_DendSer.html">register_DendSer()</a></code></p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>h</code> (default: <code>NULL</code>): an hclust object (optional)</p></li>
 <li><p><code>method</code> (default: <code>"complete"</code>): hclust linkage method</p></li>
@@ -284,6 +302,7 @@ method registry (see <a href="registry_for_seriation_methods.html">registry_for_
 <li><p><strong><code>"DendSer_LPL"</code></strong>: Dendrogram seriation for Lazy path length (Earle and Hurley, 2015).</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>Lazy_path_length</code> (restricted by dendrogram)</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 <li><p>registered by: <code><a href="register_DendSer.html">register_DendSer()</a></code></p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>h</code> (default: <code>NULL</code>): an hclust object (optional)</p></li>
 <li><p><code>method</code> (default: <code>"complete"</code>): hclust linkage method</p></li>
@@ -294,6 +313,7 @@ method registry (see <a href="registry_for_seriation_methods.html">registry_for_
 <li><p><strong><code>"DendSer_PL"</code></strong>: Dendrogram seriation for Path length (Earle and Hurley, 2015).</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>Path_length</code> (restricted by dendrogram)</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 <li><p>registered by: <code><a href="register_DendSer.html">register_DendSer()</a></code></p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>h</code> (default: <code>NULL</code>): an hclust object (optional)</p></li>
 <li><p><code>method</code> (default: <code>"complete"</code>): hclust linkage method</p></li>
@@ -312,18 +332,21 @@ method registry (see <a href="registry_for_seriation_methods.html">registry_for_
 <p>Note that dimensionality reduction to a single dimension is a very difficult discrete optimization problem. For example, MDS algorithms used for a single dimension tend to end up in local optima (see Maier and De Leeuw, 2015). However, ordering along a single component of MDS generally provides results that are good enough for applications like visualization.</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>MDS_stress</code> (Euclidean distances)</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>add</code> (default: <code>FALSE</code>): make the distances Euclidean using an additive constant (see ? cmdscale)</p></li>
 </ul></li>
 <li><p><strong><code>"MDS_angle"</code></strong>: Order by the angular order in the 2D MDS projection space split by the largest gap</p>
 <p>Finds a 2D configuration using MDS (<code><a href="https://rdrr.io/r/stats/cmdscale.html" class="external-link">stats::cmdscale()</a></code>) to approximate the eigenvectors of the covariance matrix in the original data matrix. Orders by the angle in this space and splits the order by the largest gap between adjacent angles. A similar method was used by Friendly (2002) to order variables in correlation matrices by angles of the first two eigenvectors.</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>add</code> (default: <code>FALSE</code>): make the distances Euclidean using an additive constant (see ? cmdscale)</p></li>
 </ul></li>
 <li><p><strong><code>"isoMDS"</code></strong>: Order along the 1D Kruskal's non-metric multidimensional scaling</p>
 <p>Orders along the 1D Kruskal's non-metric multidimensional scaling (Kruskal, 1964). Package <code>vegan</code> provides optional methods. Call <code><a href="register_vegan.html">register_vegan()</a></code> to register <code>"monoMDS"</code> and <code>"metaMDS"</code>. <code>"monoMDS"</code> is an alternative implementation, and <code>"metaMDS"</code> is a version that uses random restarts for stability. <code>control</code> parameters are passed on to <code><a href="https://rdrr.io/pkg/MASS/man/isoMDS.html" class="external-link">MASS::isoMDS()</a></code>, <code><a href="https://vegandevs.github.io/vegan/reference/monoMDS.html" class="external-link">vegan::monoMDS()</a></code> or <code><a href="https://vegandevs.github.io/vegan/reference/metaMDS.html" class="external-link">vegan::metaMDS()</a></code>.</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>MDS_stress</code> (with monotonic transformation)</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3 + n^2 \cdot maxit)\)</p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>add</code> (default: <code>1e-09</code>): small constant to avoid 0 distances</p></li>
 <li><p><code>maxit</code> (default: <code>50</code>): maximum number of iterations</p></li>
 <li><p><code>trace</code> (default: <code>FALSE</code>): trace optimization</p></li>
@@ -334,6 +357,7 @@ method registry (see <a href="registry_for_seriation_methods.html">registry_for_
 <p>Orders along the 1D isometric feature mapping (Tenenbaum, 2000). This method is available after calling <code><a href="register_vegan.html">register_vegan()</a></code>. <code>control</code> parameters are passed on to <code><a href="https://vegandevs.github.io/vegan/reference/isomap.html" class="external-link">vegan::isomap()</a></code>.</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 <li><p>registered by: <code><a href="register_vegan.html">register_vegan()</a></code></p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>k</code> (default: <code>30</code>): number of shortest dissimilarities retained for a point</p></li>
 <li><p><code>path</code> (default: <code>"shortest"</code>): method used to estimate the shortest path ("shortest"/"extended")</p></li>
@@ -341,6 +365,7 @@ method registry (see <a href="registry_for_seriation_methods.html">registry_for_
 <li><p><strong><code>"monoMDS"</code></strong>: Kruskal's (1964a,b) non-metric multidimensional scaling (NMDS) using monotone regression.</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>MDS_stress</code> (Kruskal's monotone regression stress)</p></li>
 <li><p>randomized: TRUE</p></li>
+<li><p>time complexity: \(O(n^2 \cdot maxit)\)</p></li>
 <li><p>registered by: <code><a href="register_vegan.html">register_vegan()</a></code></p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>y</code> (default: “): See ? monoMDS for help</p></li>
 <li><p><code>model</code> (default: <code>"global"</code>)</p></li>
@@ -357,6 +382,7 @@ method registry (see <a href="registry_for_seriation_methods.html">registry_for_
 <li><p><strong><code>"metaMDS"</code></strong>: Nonmetric Multidimensional Scaling with Stable Solution from Random Starts.</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>MDS_stress</code> (Kruskal's monotone regression stress)</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(trymax \cdot n^2 \cdot maxit)\)</p></li>
 <li><p>registered by: <code><a href="register_vegan.html">register_vegan()</a></code></p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>distance</code> (default: <code>"bray"</code>): see ? metaMDS for help</p></li>
 <li><p><code>try</code> (default: <code>20</code>)</p></li>
@@ -375,6 +401,7 @@ method registry (see <a href="registry_for_seriation_methods.html">registry_for_
 <p>Orders along the 1D Sammon's non-linear mapping (Sammon, 1969). <code>control</code> parameters are passed on to <code><a href="https://rdrr.io/pkg/MASS/man/sammon.html" class="external-link">MASS::sammon()</a></code>.</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>MDS_stress</code> (scale free, weighted stress called Sammon's error)</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3 + n^2 \cdot niter)\)</p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>add</code> (default: <code>1e-09</code>): small constant to avoid 0 distances</p></li>
 <li><p><code>niter</code> (default: <code>100</code>): maximum number of iterations</p></li>
 <li><p><code>trace</code> (default: <code>FALSE</code>): trace optimization</p></li>
@@ -385,6 +412,7 @@ method registry (see <a href="registry_for_seriation_methods.html">registry_for_
 <p>Performs seriation using stress majorization with several transformation functions (de Leeuw and Mair, 2009). This method has to be registered first using <code><a href="register_smacof.html">register_smacof()</a></code>.</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>smacof_stress0</code> (MDS stress)</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3 + n^2 \cdot itmax)\)</p></li>
 <li><p>registered by: <code><a href="register_smacof.html">register_smacof()</a></code></p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>type</code> (default: <code>"ratio"</code>): MDS type: "interval", "ratio", "ordinal" (nonmetric MDS)</p></li>
 <li><p><code>init</code> (default: <code>"torgerson"</code>): start configuration method ("torgerson"/"random")</p></li>
@@ -397,6 +425,7 @@ method registry (see <a href="registry_for_seriation_methods.html">registry_for_
 <li><p><strong><code>"tsne"</code></strong>: Use 1D t-distributed stochastic neighbor embedding (t-SNE) of a distance matrix to create an order (van der Maaten and Hinton, 2008).</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: TRUE</p></li>
+<li><p>time complexity: \(O(n^3 + n log n \cdot max\_iter)\)</p></li>
 <li><p>registered by: <code><a href="register_tsne.html">register_tsne()</a></code></p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>max_iter</code> (default: <code>1000</code>): number of iterations</p></li>
 <li><p><code>theta</code> (default: <code>0.5</code>): speed/accuracy trade-off (increase for less accuracy)</p></li>
@@ -408,6 +437,7 @@ method registry (see <a href="registry_for_seriation_methods.html">registry_for_
 <li><p><strong><code>"umap"</code></strong>: Use 1D Uniform manifold approximation and projection (UMAP) embedding of the distances to create an order (McInnes and Healy, 2018)</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: TRUE</p></li>
+<li><p>time complexity: \(O(n^2 log n + n \cdot n\_neighbors \cdot n\_epochs)\)</p></li>
 <li><p>registered by: <code><a href="register_umap.html">register_umap()</a></code></p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>n_neighbors</code> (default: <code>NA</code>): see ? umap::umap for help</p></li>
 <li><p><code>n_components</code> (default: <code>1</code>)</p></li>
@@ -439,9 +469,10 @@ method registry (see <a href="registry_for_seriation_methods.html">registry_for_
 
 
 <p>These methods try to optimize a seriation criterion directly, typically using a heuristic approach.</p><ul><li><p><strong><code>"ARSA"</code></strong>: Minimize the linear seriation criterion using simulated annealing (Brusco et al, 2008).</p>
-<p>Anti-Robinson seriation by simulated annealing (Brusco et al., 2008). The algorithm automatically finds a suitable start temperature and calculates the needed number of iterations. The algorithm gets slow for a large number of objects. The speed can be improved by lowering the cooling parameter <code>"cool"</code> or increasing the minimum temperature <code>"tmin"</code>. However, this will decrease the seriation quality.</p>
+<p>Anti-Robinson seriation by simulated annealing (Brusco et al., 2008). The algorithm automatically finds a suitable start temperature and calculates the needed number of iterations. The algorithm gets slow for a large number of objects. The speed can be improved by lowering the cooling parameter <code>"cool"</code> or increasing the minimum temperature <code>"tmin"</code>. However, this will decrease the seriation quality. The run time is proportional to the number of cooling steps <code>nloop</code>, which is determined by the automatically found start temperature, <code>"tmin"</code> and <code>"cool"</code>.</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>LS</code> (Linear seriation criterion)</p></li>
 <li><p>randomized: TRUE</p></li>
+<li><p>time complexity: \(O(try\_multiplier \cdot n^2 \cdot nloop)\)</p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>cool</code> (default: <code>0.5</code>): cooling factor (smaller means faster cooling)</p></li>
 <li><p><code>tmin</code> (default: <code>1e-04</code>): stopping temperature</p></li>
 <li><p><code>swap_to_inversion</code> (default: <code>0.5</code>): probability for swap vs inversion local move</p></li>
@@ -453,6 +484,7 @@ method registry (see <a href="registry_for_seriation_methods.html">registry_for_
 <p>Note: The number of permutations for \(n\) objects is \(n!\). Complete enumeration is only possible for tiny problems (&lt; 10 objects) and is limited on most systems to a problem size of up to 12 objects.</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n! \cdot n^3)\)</p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>criterion</code> (default: <code>"Gradient_weighted"</code>): Criterion measure to optimize</p></li>
 <li><p><code>verbose</code> (default: <code>FALSE</code>)</p></li>
 </ul></li>
@@ -461,12 +493,14 @@ method registry (see <a href="registry_for_seriation_methods.html">registry_for_
 <p>For BBURCG, the control parameter <code>"eps"</code> can be used to relax the problem by defining that a distance needs to be eps larger to count as a violation. This relaxation will improve the speed, but miss some Robinson events. The default value is 0.</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>Gradient_raw</code> (Unweighted gradient condition)</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n!)\)</p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>eps</code> (default: <code>0</code>): Distances need to be at least eps to count as violations</p></li>
 <li><p><code>verbose</code> (default: <code>FALSE</code>)</p></li>
 </ul></li>
 <li><p><strong><code>"BBWRCG"</code></strong>: Minimize the weighted row/column gradient by branch-and-bound (Brusco and Stahl 2005). This is only feasible for a relatively small number of objects.</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>Gradient_weighted</code> (Weighted gradient condition)</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n!)\)</p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>eps</code> (default: <code>0</code>): Distances need to be at least eps to count as violations</p></li>
 <li><p><code>verbose</code> (default: <code>FALSE</code>)</p></li>
 </ul></li>
@@ -474,6 +508,7 @@ method registry (see <a href="registry_for_seriation_methods.html">registry_for_
 <p>The GA code has to be first registered with <code><a href="register_GA.html">register_GA()</a></code>. A detailed description can be found on the manual page for <code><a href="register_GA.html">register_GA()</a></code>.</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: TRUE</p></li>
+<li><p>time complexity: \(O(maxiter \cdot popSize \cdot n^2)\)</p></li>
 <li><p>registered by: <code><a href="register_GA.html">register_GA()</a></code></p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>criterion</code> (default: <code>"BAR"</code>): criterion to be optimized</p></li>
 <li><p><code>suggestions</code> (default: <code>c("TSP", "QAP_LS", "Spectral")</code>): seed the population with these seriation methods</p></li>
@@ -491,11 +526,12 @@ method registry (see <a href="registry_for_seriation_methods.html">registry_for_
 <li><p><strong><code>"GSA"</code></strong>: Minimize a specified seriation measure (criterion) using simulated annealing. (Hahsler, Hornik, and Buchta, 2023)</p>
 <p>General simulated annealing (Hahsler, Hornik, and Buchta, 2023) implements simulated annealing similar to the ARSA method (Brusco et al., 2008), which can optimize for any criterion measure defined in <code>seriation</code>. By default, the algorithm optimizes for the raw gradient measure, and is warm started with the result of spectral seriation (2-Sum problem) since Hahsler (2017) shows that 2-Sum solutions are similar to solutions for the gradient measure. This method was first introduced in version 1.5.0 of the R package <code>seriation</code>.</p>
 <p>Use <code>warmstart = "random"</code> for no warm start.</p>
-<p>The initial temperature <code>t0</code> and minimum temperature <code>tmin</code> can be set. If <code>t0</code> is not set, then it is estimated by sampling uphill moves and setting <code>t0</code> such that the median uphill move has a probability of <code>tinitialaccept</code>. Using the cooling rate <code>cool</code>, the number of iterations to go from <code>t0</code> to <code>tmin</code> is calculated.</p>
+<p>The initial temperature <code>t0</code> and minimum temperature <code>tmin</code> can be set. If <code>t0</code> is not set, then it is estimated by sampling uphill moves and setting <code>t0</code> such that the median uphill move has a probability of <code>tinitialaccept</code>. Using the cooling rate <code>cool</code>, the number of iterations (cooling steps) <code>nloop</code> to go from <code>t0</code> to <code>tmin</code> is calculated. The time complexity is given for the default criterion (the raw gradient measure).</p>
 <p>Several popular local neighborhood functions are provided, and new ones can be defined (see <code><a href="LS.html">?LS</a></code>). Local moves are tried in each iteration <code>nlocal</code> times the number of objects.</p>
 <p>Note that this is an R implementation repeatedly calling the criterion function, which is very slow.</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: TRUE</p></li>
+<li><p>time complexity: \(O(nloop \cdot n^4)\)</p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>criterion</code> (default: <code>"Gradient_raw"</code>): Criterion measure to optimize</p></li>
 <li><p><code>cool</code> (default: <code>0.5</code>): cooling factor (smaller means faster cooling)</p></li>
 <li><p><code>t_min</code> (default: <code>1e-07</code>): stopping temperature</p></li>
@@ -513,6 +549,7 @@ method registry (see <a href="registry_for_seriation_methods.html">registry_for_
 <li><p><code>"max_iter"</code>: number of trials</p></li>
 </ul><p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: TRUE</p></li>
+<li><p>time complexity: \(O(max\_iter \cdot n^3)\)</p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>criterion</code> (default: <code>"Gradient_raw"</code>): Criterion measure to optimize</p></li>
 <li><p><code>init</code> (default: <code>"Spectral"</code>): Start permutation or name of a seriation method</p></li>
 <li><p><code>max_iter</code> (default: <code>NULL</code>): number of iterations</p></li>
@@ -521,38 +558,45 @@ method registry (see <a href="registry_for_seriation_methods.html">registry_for_
 </ul></li>
 <li><p><strong><code>"QAP_LS"</code></strong>: Quadratic assignment problem formulation for seriation solved using a simulated annealing solver to minimize the Linear Seriation Problem (LS) criterion (Hubert and Schultz 1976).</p>
 <p>Quadratic assignment problem seriation (Hahsler, 2017). The methods <code>"QAP_LS"</code>, <code>"QAP_2SUM"</code>, <code>"QAP_BAR"</code> and <code>"QAP_Inertia"</code> formulate the seriation problem as a quadratic assignment problem and apply a simulated annealing solver to find a good solution. These methods minimize the Linear Seriation Problem (LS) formulation (Hubert and Schultz, 1976), the 2-Sum Problem formulation (Barnard, Pothen, and Simon, 1993), the banded anti-Robinson form (BAR), or the inertia criterion.</p>
-<p><code>control</code> parameters are passed on to <code><a href="https://michael.hahsler.net/qap/reference/qap.html" class="external-link">qap::qap()</a></code>. An important parameter is <code>rep</code> to return the best result from the given number of repetitions with random restarts. The default is 1, but bigger numbers result in better and more stable results.</p>
+<p><code>control</code> parameters are passed on to <code><a href="https://michael.hahsler.net/qap/reference/qap.html" class="external-link">qap::qap()</a></code>. The time complexity is given for the default solver of <code><a href="https://michael.hahsler.net/qap/reference/qap.html" class="external-link">qap::qap()</a></code> (simulated annealing). An important parameter is <code>rep</code> to return the best result from the given number of repetitions with random restarts. The default is 1, but bigger numbers result in better and more stable results.</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>LS</code> (Linear seriation criterion)</p></li>
 <li><p>randomized: TRUE</p></li>
+<li><p>time complexity: \(O(rep \cdot n^2)\)</p></li>
 </ul><p>Control parameters: none</p></li>
 <li><p><strong><code>"QAP_2SUM"</code></strong>: Quadratic assignment problem formulation for seriation solved using a simulated annealing solver to minimize the 2-Sum Problem criterion (Barnard, Pothen, and Simon 1993).</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>2SUM</code> (2-sum criterion)</p></li>
 <li><p>randomized: TRUE</p></li>
+<li><p>time complexity: \(O(rep \cdot n^2)\)</p></li>
 </ul><p>Control parameters: none</p></li>
 <li><p><strong><code>"QAP_BAR"</code></strong>: Quadratic assignment problem formulation for seriation solved using a simulated annealing solver to minimize the banded anti-Robinson form (Hahsler, 2017).</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>BAR</code> (Banded anti-robinson form)</p></li>
 <li><p>randomized: TRUE</p></li>
+<li><p>time complexity: \(O(rep \cdot n^2)\)</p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>b</code> (default: a function): bandwidth (default is 20%)</p></li>
 </ul></li>
 <li><p><strong><code>"QAP_Inertia"</code></strong>: Quadratic assignment problem formulation for seriation solved using a simulated annealing solver to minimize the Inertia criterion (Hahsler, 2017).</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>Inertia</code></p></li>
 <li><p>randomized: TRUE</p></li>
+<li><p>time complexity: \(O(rep \cdot n^2)\)</p></li>
 </ul><p>Control parameters: none</p></li>
 <li><p><strong><code>"Spectral"</code></strong>: Spectral seriation (Ding and He 2004) uses a relaxation to minimize the 2-Sum Problem (Barnard, Pothen, and Simon 1993). It uses the order of the Fiedler vector of the similarity matrix's Laplacian.</p>
 <p>Spectral seriation (<code>"Spectral"</code> and <code>"Spectral_norm"</code>, Ding and He, 2004) uses a relaxation to minimize the 2-Sum Problem (Barnard, Pothen, and Simon, 1993). It uses the order of the Fiedler vector of the similarity matrix's (normalized) Laplacian.</p>
 <p>Spectral seriation gives a good trade-off between seriation quality and scalability (see Hahsler, 2017).</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>2SUM</code> (2-sum criterion)</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 </ul><p>Control parameters: none</p></li>
 <li><p><strong><code>"Spectral_norm"</code></strong>: Spectral seriation (Ding and He 2004) uses a relaxation to minimize the 2-Sum Problem (Barnard, Pothen, and Simon 1993). It uses the order of the Fiedler vector of the similarity matrix's normalized Laplacian.</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>2SUM</code> (2-sum criterion)</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 </ul><p>Control parameters: none</p></li>
 <li><p><strong><code>"TSP"</code></strong>: Minimize Hamiltonian path length with a TSP solver.</p>
-<p>Uses a traveling salesperson problem solver to minimize the Hamiltonian path length. The solvers in <code>TSP</code> are used (see <code><a href="https://michael.hahsler.net/TSP/reference/solve_TSP.html" class="external-link">TSP::solve_TSP()</a></code>). The solver method can be passed on via the <code>control</code> argument, e.g., <code>control = list(method = "two_opt")</code>. The default is the best of 10 runs of the arbitrary insertion heuristic with 2-opt improvement.</p>
+<p>Uses a traveling salesperson problem solver to minimize the Hamiltonian path length. The solvers in <code>TSP</code> are used (see <code><a href="https://michael.hahsler.net/TSP/reference/solve_TSP.html" class="external-link">TSP::solve_TSP()</a></code>). The time complexity is given for the default solver (arbitrary insertion followed by 2-opt improvement, see the <code>TSP</code> documentation). Other solvers have different complexities (exact solvers like Concorde need exponential time in the worst case). The solver method can be passed on via the <code>control</code> argument, e.g., <code>control = list(method = "two_opt")</code>. The default is the best of 10 runs of the arbitrary insertion heuristic with 2-opt improvement.</p>
 <p>Since a tour returned by a TSP solver is a connected circle and we are looking for a path representing a linear order, we need to find the best cutting point. Climer and Zhang (2006) suggest adding a dummy city with equal distance to each other city before generating the tour. The place of this dummy city in an optimal tour with minimal length is the best cutting point (it lies between the most distant cities).</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>Path_length</code></p></li>
 <li><p>randomized: TRUE</p></li>
+<li><p>time complexity: \(O(rep \cdot n^2)\)</p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>method</code> (default: <code>"arbitrary insertion"</code>): used TSP method (see ? solve_TSP)</p></li>
 <li><p><code>rep</code> (default: <code>10</code>): number of random restarts</p></li>
 <li><p><code>two_opt</code> (default: <code>TRUE</code>): use the 2-opt improvement heuristic?</p></li>
@@ -565,14 +609,17 @@ method registry (see <a href="registry_for_seriation_methods.html">registry_for_
 <ul><li><p><strong><code>"Identity"</code></strong>: Identity permutation</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n)\)</p></li>
 </ul><p>Control parameters: none</p></li>
 <li><p><strong><code>"MST_VAT"</code></strong>: Order in which the objects are added to a minimum spanning tree (MST) by Prim's algorithm as done by VAT (visual assessment of clustering tendency; Bezdek and Hathaway, 2002): start with an object of the largest distance and break ties by preferring objects closest to the most recently added object.</p>
 <p>Computes the order in which the objects are added to a minimum spanning tree (MST) by Prim's algorithm: It starts with an object and repeatedly adds the object that is closest to any object already in the tree. When the tree enters a tight group of objects, the closest remaining objects are the other members of that group. All objects of a compact cluster are therefore added one after the other before the tree needs to make a long jump to the next cluster.</p>
 <p><code>"MST_VAT"</code> is the order used by the visual assessment of (clustering) tendency (VAT) of Bezdek and Hathaway (2002). To prevent zigzagging, it
 starts with one of the two objects that have the largest pair-wise distance. Ties are broken by prefering the object clostest to the most resently added object.</p>
+<p>The VAT paper does not specify which of the two objects with the largest distance is used. The control parameter <code>start</code> therefore offers <code>"largest_distance_random_id"</code> (default; one of the two objects chosen at random), <code>"largest_distance_lower_id"</code> and <code>"largest_distance_higher_id"</code> (the object with the lower or higher id of the pair; if several pairs have the largest distance, the first one in the distance matrix is used). For replicable results use one of the last two or set the random number seed with <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed()</a></code>. <code>start</code> can also be the id of an object.</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
-<li><p>randomized: FALSE</p></li>
-</ul><p>Control parameters:</p><ul><li><p><code>start</code> (default: <code>"largest_distance"</code>): start object: "largest_distance" (an object of the longest edge, alias "VAT") or the id (index) of an object (e.g., 1 for the first object as in OPTICS)</p></li>
+<li><p>randomized: TRUE</p></li>
+<li><p>time complexity: \(O(n^2)\)</p></li>
+</ul><p>Control parameters:</p><ul><li><p><code>start</code> (default: <code>"largest_distance_random_id"</code>): start object: an object of the longest edge ("largest_distance_random_id", "largest_distance_lower_id" or "largest_distance_higher_id") or the id (index) of an object (e.g., 1 for the first object as in OPTICS)</p></li>
 <li><p><code>ties</code> (default: <code>"closest_to_last"</code>): tie-breaking: "lower_id" (smallest id/index, alias "optics") or "closest_to_last" (prefer objects closest to the most recently added object, alias "VAT")</p></li>
 </ul></li>
 <li><p><strong><code>"MST_OPTICS"</code></strong>: Order in which the objects are added to a minimum spanning tree (MST) by Prim's algorithm as done by OPTICS with minPts = 2 and unrestricted eps (Ankerst et al, 1999): start with the first object and break ties by the smallest index.</p>
@@ -581,13 +628,15 @@ starts with one of the two objects that have the largest pair-wise distance. Tie
 first object in the data and breaks ties by prefering objects with lower id, i.e., that are earlier in the original data set.</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: FALSE</p></li>
-</ul><p>Control parameters:</p><ul><li><p><code>start</code> (default: <code>1L</code>): start object: "largest_distance" (an object of the longest edge, alias "VAT") or the id (index) of an object (e.g., 1 for the first object as in OPTICS)</p></li>
+<li><p>time complexity: \(O(n^2)\)</p></li>
+</ul><p>Control parameters:</p><ul><li><p><code>start</code> (default: <code>1L</code>): start object: an object of the longest edge ("largest_distance_random_id", "largest_distance_lower_id" or "largest_distance_higher_id") or the id (index) of an object (e.g., 1 for the first object as in OPTICS)</p></li>
 <li><p><code>ties</code> (default: <code>"lower_id"</code>): tie-breaking: "lower_id" (smallest id/index, alias "optics") or "closest_to_last" (prefer objects closest to the most recently added object, alias "VAT")</p></li>
 </ul></li>
 <li><p><strong><code>"optics"</code></strong>: Use ordering points to identify the clustering structure (OPTICS) to create an order</p>
 <p>OPTICS uses the order in which the objects are added to a minimum spanning tree (MST) based on the mutual-reachability distance.</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^2)\)</p></li>
 <li><p>registered by: <code><a href="register_optics.html">register_optics()</a></code></p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>eps</code> (default: <code>Inf</code>): upper limit of the size of the epsilon neighborhood (see ? optics)</p></li>
 <li><p><code>minPts</code> (default: <code>5</code>): minimum density for dense neighborhoods</p></li>
@@ -596,22 +645,27 @@ first object in the data and breaks ties by prefering objects with lower id, i.e
 <p>Rank-two ellipse seriation (Chen, 2002) starts with generating a sequence of correlation matrices \(R^1, R^2, \ldots\). \(R^1\) is the correlation matrix of the original distance matrix \(D\) (supplied to the function as <code>x</code>), and $$R^{n+1} = \phi R^n,$$ where \(\phi\) calculates the correlation matrix.</p>
 <p>The rank of the matrix \(R^n\) falls with increasing \(n\). The first \(R^n\) in the sequence, which has a rank of 2, is found. Projecting all points in this matrix on the first two eigenvectors, all points fall on an ellipse. The order of the points on this ellipse is the resulting order.</p>
 <p>The ellipse can be cut at the two interception points (top or bottom) of the vertical axis with the ellipse. In this implementation, the topmost cutting point is used.</p>
+<p>The time complexity is given in terms of \(k\), the number of correlation matrices that need to be calculated until the rank is 2.</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(k \cdot n^3)\)</p></li>
 </ul><p>Control parameters: none</p></li>
 <li><p><strong><code>"Random"</code></strong>: Random permutation</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: TRUE</p></li>
+<li><p>time complexity: \(O(n)\)</p></li>
 </ul><p>Control parameters: none</p></li>
 <li><p><strong><code>"Reverse"</code></strong>: Reversed identity permutation</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n)\)</p></li>
 </ul><p>Control parameters: none</p></li>
 <li><p><strong><code>"SPIN_NH"</code></strong>: Sorting Points Into Neighborhoods (SPIN) (Tsafrir 2005). Neighborhood algorithm to concentrate low distance values around the diagonal.</p>
 <p>Sorting points into neighborhoods (SPIN; Tsafrir et al., 2005). <code>"SPIN_NH"</code> implements the neighborhood algorithm (concentrate low distance values around the diagonal) with a Gaussian weight matrix \(W_{ij} = exp(-(i-j)^2/n\sigma)\), where \(n\) is the size of the dissimilarity matrix and \(\sigma\) is the variance around the diagonal that controls the influence of global (large \(\sigma\)) or local (small \(\sigma\)) structure.</p>
 <p>We use the heuristic suggested in the paper for the linear assignment problem. We do not terminate as indicated in the algorithm but run all the iterations since the heuristic does not guarantee that the energy is strictly decreasing. We also implement the heuristic "annealing" scheme where \(\sigma\) is successively reduced. The parameters in <code>control</code> are <code>sigma</code>, which can be a single value or a decreasing sequence (default: 20 to 1 in 10 steps), and <code>step</code>, which defines how many update steps are performed for each value of <code>alpha</code>. Via <code>W_function</code> a custom function to create \(W\) with the function signature <code>function(n, sigma, verbose)</code> can be specified.</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(length(sigma) \cdot step \cdot n^3)\)</p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>sigma</code> (default: <code>c(20, 17, 15, 13, 11, 9, 7, 5, 3, 1)</code>): emphasize local (small alpha) or global (large alpha) structure.</p></li>
 <li><p><code>step</code> (default: <code>5</code>): iterations to run for each sigma value.</p></li>
 <li><p><code>W_function</code> (default: <code>NULL</code>): custom function to create the weight matrix W</p></li>
@@ -622,6 +676,7 @@ first object in the data and breaks ties by prefering objects with lower id, i.e
 <p><code>"SPIN_STS"</code> implements the Side-to-Side algorithm, which tries to push out large distance values. The default weight matrix suggested in the paper with \(W=XX^T\) and \(X_i=i-(n+1)/2\) is used. We run the algorithm for <code>step</code> (25) iterations and restart the algorithm <code>nstart</code> (10) times with random initial permutations (default values in parentheses).</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(nstart \cdot step \cdot n^2)\)</p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>step</code> (default: <code>25L</code>): iterations to run</p></li>
 <li><p><code>nstart</code> (default: <code>10L</code>): number of random restarts</p></li>
 <li><p><code>X</code> (default: a function): matrix to calculate the W matrix</p></li>
@@ -635,7 +690,7 @@ first object in the data and breaks ties by prefering objects with lower id, i.e
 
 
 
-<p>Two-mode two-way data are general matrices. Some methods also require that the matrix is positive. Data frames and contingency tables (<a href="https://rdrr.io/r/base/table.html" class="external-link">base::table</a>) are converted into a matrix. However, the default methods are different. Some methods find the row and column order simultaneously, while others calculate them independently.</p><div class="section">
+<p>Two-mode two-way data are general matrices. Some methods also require that the matrix is positive. Data frames and contingency tables (<a href="https://rdrr.io/r/base/table.html" class="external-link">base::table</a>) are converted into a matrix. However, the default methods are different. Some methods find the row and column order simultaneously, while others calculate them independently. The time complexity of a method is given for the default settings, where \(n\) is the larger of the number of rows and the number of columns.</p><div class="section">
 <h3 id="seriating-rows-and-columns-simultaneously">Seriating rows and columns simultaneously<a class="anchor" aria-label="anchor" href="#seriating-rows-and-columns-simultaneously"></a></h3>
 
 
@@ -648,6 +703,7 @@ first object in the data and breaks ties by prefering objects with lower id, i.e
 <p>Arabie and Hubert (1990) question its use with non-binary data if the objective is to find a seriation or one-dimensional orderings of rows and columns.</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>ME</code> (Measure of effectiveness)</p></li>
 <li><p>randomized: TRUE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 </ul><p>Control parameters: none</p></li>
 <li><p><strong><code>"BEA_TSP"</code></strong>: Use a TSP to optimize the Measure of Effectiveness (Lenstra 1974).</p>
 <p>Since BEA is equivalent to a simple TSP heuristic, we can use better TSP solvers to get better results (Lenstra, 1974). Distances between rows are calculated for a \(M \times N\) data matrix as $$d_{jk} = - \sum_{i=1}^{i=M} x_{ij}x_{ik}\ (j,k=0,1,...,N).$$</p>
@@ -656,15 +712,17 @@ first object in the data and breaks ties by prefering objects with lower id, i.e
 <p><code>control</code> parameter: <code>"method"</code> is a TSP solver method (see <code><a href="https://michael.hahsler.net/TSP/reference/solve_TSP.html" class="external-link">TSP::solve_TSP()</a></code>).</p>
 <p>Properties:</p><ul><li><p>optimizes: <code>ME</code> (Measure of effectiveness)</p></li>
 <li><p>randomized: TRUE</p></li>
+<li><p>time complexity: \(O(n^3 + rep \cdot n^2)\)</p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>method</code> (default: <code>"arbitrary insertion"</code>): used TSP method (see ? solve_TSP)</p></li>
 <li><p><code>rep</code> (default: <code>10</code>): number of random restarts</p></li>
 <li><p><code>two_opt</code> (default: <code>TRUE</code>): use the 2-opt improvement heuristic?</p></li>
 </ul></li>
 <li><p><strong><code>"BK_unconstrained"</code></strong>: Implements the method for binary matrices described in Brower and Kile (1988). Reorders using the mean row and column position of presences (1s).</p>
-<p>Unconstrained Brower and Kile seriation (Brower and Kile, 1988) reorders 0-1 matrices to create a block structure along the diagonal. It iteratively reorders by the mean row indices of 1s and mean column indices of 1s until the orders become stable.</p>
+<p>Unconstrained Brower and Kile seriation (Brower and Kile, 1988) reorders 0-1 matrices to create a block structure along the diagonal. It iteratively reorders by the mean row indices of 1s and mean column indices of 1s until the orders become stable. The time complexity is given in terms of \(T\), the number of reordering passes needed until the orders are stable.</p>
 <p><code>control</code> parameter: None</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(T \cdot n^2)\)</p></li>
 </ul><p>Control parameters: none</p></li>
 <li><p><strong><code>"CA"</code></strong>: This method calculates a correspondence analysis of the matrix and computes an order according to the scores on a correspondence analysis dimension (Friendly 2023).</p>
 <p>Correspondence analysis (Friendly, 2023) is designed to help simplify a mosaic plot or other displays of a matrix of frequencies. It calculates a correspondence analysis of the matrix and an order for rows and columns according to the scores on a correspondence analysis dimension.</p>
@@ -673,6 +731,7 @@ first object in the data and breaks ties by prefering objects with lower id, i.e
 <li><p><code>"ca_param"</code>: List with parameters for the call to <code><a href="https://rdrr.io/pkg/ca/man/ca.html" class="external-link">ca::ca()</a></code>.</p></li>
 </ul><p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>dim</code> (default: <code>1L</code>): CA dimension used for reordering</p></li>
 <li><p><code>ca_param</code> (default: <code>NULL</code>): List with parameters for the call to ca::ca()</p></li>
 </ul></li>
@@ -689,6 +748,7 @@ first object in the data and breaks ties by prefering objects with lower id, i.e
 <li><p><code>"scale"</code>: <code>"none"</code>, <code>"row"</code>, or <code>"col"</code>.</p></li>
 </ul><p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>dist_fun</code> (default: <code>list(row = function (x, method = "euclidean", diag = FALSE, upper = FALSE,     p = 2) {    if (!is.n</code>): A named list with functions to calculate row and column distances</p></li>
 <li><p><code>seriation_method</code> (default: <code>list(row = "OLO_complete", col = "OLO_complete")</code>): A named list with row and column seriation methods</p></li>
 <li><p><code>seriation_control</code> (default: <code>list(row = NULL, col = NULL)</code>): named list with control parameters for the seriation methods</p></li>
@@ -705,6 +765,7 @@ first object in the data and breaks ties by prefering objects with lower id, i.e
 <p>Performs 1D the non-linear dimensionality reduction method locally linear embedding (see <code><a href="lle.html">?lle</a></code>).</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>k</code> (default: <code>30</code>): used number of neighbors</p></li>
 <li><p><code>reg</code> (default: <code>2</code>): regularization method (see ? lle)</p></li>
 </ul></li>
@@ -713,6 +774,7 @@ first object in the data and breaks ties by prefering objects with lower id, i.e
 <p>Note that for a distance matrix calculated from <code>x</code> with Euclidean distance, this method minimizes the least square criterion.</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>center</code> (default: <code>TRUE</code>): center the data (mean = 0)?</p></li>
 <li><p><code>scale</code> (default: <code>FALSE</code>): scale to unit variance?</p></li>
 <li><p><code>verbose</code> (default: <code>FALSE</code>): FALSE</p></li>
@@ -722,6 +784,7 @@ first object in the data and breaks ties by prefering objects with lower id, i.e
 <p>Performs the same process on the transposed matrix for the column order.</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>center</code> (default: <code>TRUE</code>): center the data (mean = 0)?</p></li>
 <li><p><code>scale</code> (default: <code>FALSE</code>): scale to unit variance?</p></li>
 <li><p><code>verbose</code> (default: <code>FALSE</code>): FALSE</p></li>
@@ -730,16 +793,19 @@ first object in the data and breaks ties by prefering objects with lower id, i.e
 <p>Angular order of the first two eigenvectors (Friendly, 2002). This method reorders correlation matrices by the angle in the space spanned by the two largest eigenvectors of the matrix. The order is split by the largest angle gap. This is the original method proposed by Friendly (2002).</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^3)\)</p></li>
 </ul><p>Control parameters: none</p></li>
 <li><p><strong><code>"Mean"</code></strong>: Reorders rows and columns by row and column means.</p>
 <p>Orders by the row/column mean. A transformation can be applied before calculating the means. The function is specified as control parameter <code>"transformation"</code>. Any function that takes as an input a matrix and returns the transformed matrix can be used. Examples are <code>scale</code> or <code>\(x) x^.5</code>.</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n^2)\)</p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>transformation</code> (default: <code>NULL</code>): transformation function applied before calculating means (e.g., scale)</p></li>
 </ul></li>
 <li><p><strong><code>"tsne"</code></strong>: Use 1D t-distributed stochastic neighbor embedding (t-SNE) of the rows of a matrix to create an order (van der Maaten and Hinton, 2008).</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: TRUE</p></li>
+<li><p>time complexity: \(O(n^3 + n log n \cdot max\_iter)\)</p></li>
 <li><p>registered by: <code><a href="register_tsne.html">register_tsne()</a></code></p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>max_iter</code> (default: <code>1000</code>): number of iterations</p></li>
 <li><p><code>theta</code> (default: <code>0.5</code>): speed/accuracy trade-off (increase for less accuracy)</p></li>
@@ -750,6 +816,7 @@ first object in the data and breaks ties by prefering objects with lower id, i.e
 <li><p><strong><code>"umap"</code></strong>: Use 1D Uniform manifold approximation and projection (UMAP) embedding of the data to create an order (McInnes and Healy, 2018)</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: TRUE</p></li>
+<li><p>time complexity: \(O(n^3 + n \cdot n\_neighbors \cdot n\_epochs)\)</p></li>
 <li><p>registered by: <code><a href="register_umap.html">register_umap()</a></code></p></li>
 </ul><p>Control parameters:</p><ul><li><p><code>n_neighbors</code> (default: <code>NA</code>): see ? umap::umap for help</p></li>
 <li><p><code>n_components</code> (default: <code>1</code>)</p></li>
@@ -777,14 +844,17 @@ first object in the data and breaks ties by prefering objects with lower id, i.e
 <li><p><strong><code>"Identity"</code></strong>: Identity permutation</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n)\)</p></li>
 </ul><p>Control parameters: none</p></li>
 <li><p><strong><code>"Reverse"</code></strong>: Reversed identity permutation</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: FALSE</p></li>
+<li><p>time complexity: \(O(n)\)</p></li>
 </ul><p>Control parameters: none</p></li>
 <li><p><strong><code>"Random"</code></strong>: Random permutation</p>
 <p>Properties:</p><ul><li><p>optimizes: N/A</p></li>
 <li><p>randomized: TRUE</p></li>
+<li><p>time complexity: \(O(n)\)</p></li>
 </ul><p>Control parameters: none</p></li>
 </ul></div>
 
@@ -933,15 +1003,19 @@ visualization by ordering distance matrices, <em>Bioinformatics,</em>
 <span class="r-out co"><span class="r-pr">#&gt;</span> kind:        dist</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> optimizes:   LS (Linear seriation criterion)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> randomized:  TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> complexity:  O(try_multiplier * n^2 * nloop)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> description: Minimize the linear seriation criterion using simulated</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>              annealing (Brusco et al, 2008).</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> control:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                   default values                                          help</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> cool                         0.5 cooling factor (smaller means faster cooling)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> tmin                       1e-04                          stopping temperature</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> swap_to_inversion            0.5  probability for swap vs inversion local move</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> try_multiplier               100         number of local move tries per object</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> verbose                    FALSE                                           N/A</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   cool = 0.5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       cooling factor (smaller means faster cooling)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   tmin = 1e-04</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       stopping temperature</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   swap_to_inversion = 0.5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       probability for swap vs inversion local move</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   try_multiplier = 100</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       number of local move tries per object</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   verbose = FALSE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">### Seriate as distance matrix (for 50 flowers from the iris dataset)</span></span></span>

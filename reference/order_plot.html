@@ -74,6 +74,7 @@ along a curve follows the curve.</p>
 <span>  sample <span class="op">=</span> <span class="fl">1000</span>,</span>
 <span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>,</span>
 <span>  line_args <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  show_direction <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  main <span class="op">=</span> <span class="st">"Order plot"</span>,</span>
 <span>  sub <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span></span>
@@ -85,6 +86,7 @@ along a curve follows the curve.</p>
 <span>  sample <span class="op">=</span> <span class="fl">1000</span>,</span>
 <span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>,</span>
 <span>  line_args <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  show_direction <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -100,16 +102,17 @@ interpreted as distances.</p></dd>
 
 
 <dt id="arg-order">order<a class="anchor" aria-label="anchor" href="#arg-order"></a></dt>
-<dd><p>the order shown. Either the name of a seriation method for
-distance matrices (see <code><a href="registry_for_seriation_methods.html">list_seriation_methods()</a></code>), or an existing order as a
-<a href="ser_permutation_vector.html">ser_permutation_vector</a>, <a href="ser_permutation.html">ser_permutation</a> or an integer vector with the
-order of the objects.</p></dd>
+<dd><p>the order shown: the name of a seriation method for
+distance matrices (see <code><a href="registry_for_seriation_methods.html">list_seriation_methods()</a></code>), <code>TRUE</code> (default method),
+<code>FALSE</code> (identity), a function that creates the order from a <code>dist</code> object,
+or an existing order (e.g., a <a href="ser_permutation_vector.html">ser_permutation_vector</a> or an integer vector).
+See <code><a href="find_order.html">find_order()</a></code>.</p></dd>
 
 
 <dt id="arg-sample">sample<a class="anchor" aria-label="anchor" href="#arg-sample"></a></dt>
 <dd><p>integer; number of objects to sample for larger data sets
-(<code>NULL</code> means no sampling). Sampling is only used if <code>order</code> is the name of
-a seriation method.</p></dd>
+(<code>NULL</code> means no sampling). Sampling is only used if <code>order</code> is created
+by seriation (not for an existing order).</p></dd>
 
 
 <dt id="arg-dist-measure">dist_measure<a class="anchor" aria-label="anchor" href="#arg-dist-measure"></a></dt>
@@ -123,6 +126,13 @@ returns a <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist
 (e.g., <code>col</code>, <code>lwd</code>, <code>lty</code>) used to draw the order. The default is a
 red line. For <code>ggorder_plot()</code>, the list is passed on to
 <code><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">ggplot2::geom_path()</a></code> (e.g., <code>color</code>, <code>linewidth</code>).</p></dd>
+
+
+<dt id="arg-show-direction">show_direction<a class="anchor" aria-label="anchor" href="#arg-show-direction"></a></dt>
+<dd><p>logical; show the direction of the order by marking the
+first object with a circle and adding an arrow head to the last
+step of the path pointing to the last object. Both use the color of the
+path (red by default, see <code>line_args</code>).</p></dd>
 
 
 <dt id="arg-main">main<a class="anchor" aria-label="anchor" href="#arg-main"></a></dt>

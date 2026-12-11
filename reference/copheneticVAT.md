@@ -32,8 +32,6 @@ ggcopheneticVAT(
   transform = "stretch",
   ...
 )
-
-cophenetic_dist(x, dist_measure = "euclidean", hclust_method = "single")
 ```
 
 ## Arguments
@@ -122,16 +120,15 @@ rows of `x`; all rows if no sample is used), `hclust` (the
 the cophenetic distances for the used objects in their original order).
 `ggcopheneticVAT()` returns a
 [`ggplot2::ggplot()`](https://ggplot2.tidyverse.org/reference/ggplot.html)
-object. `cophenetic_dist()` returns a
-[dist](https://rdrr.io/r/stats/dist.html) object with the cophenetic
-distances.
+object.
 
 ## Details
 
-The iper triangle shows the larger structure of the data by using the
+The upper triangle shows the larger structure of the data by using the
 cophenetic distance between objects. The cophenetic distance between two
 objects is the height at which they are merged in the dendrogram (see
-`cophenetic_dist()`). For `"single"` linkage by
+[`cophenetic_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)).
+For `"single"` linkage by
 [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md). The
 default clustering linkage is `"average"`, which gives a tradeoff
 between detecting elongated clusters and suppress noise vs detecting
@@ -203,14 +200,8 @@ is consistent with them. Any linkage method of
 [`stats::hclust()`](https://rdrr.io/r/stats/hclust.html) can be used.
 The cophenetic distances do not depend on the order.
 
-`cophenetic_dist()` calculates only the cophenetic distances between
-objects as a [dist](https://rdrr.io/r/stats/dist.html) object. It
-accepts a [dist](https://rdrr.io/r/stats/dist.html) object or a data
-set, and any linkage method of
-[`stats::hclust()`](https://rdrr.io/r/stats/hclust.html). With the
-default `hclust_method = "single"`, the result is equal to the minimax
-path distance calculated by
-[`path_dist()`](https://michael.hahsler.net/seriation/reference/VAT.md).
+The cophenetic distances alone can be calculated with
+[`cophenetic_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md).
 
 ## References
 
@@ -223,8 +214,8 @@ Ordering Objects Using Seriation.
 
 [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
 [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
-`cophenetic_dist()`,
-[`path_dist()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+[`cophenetic_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md),
+[`path_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md),
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
 
 Other plots:
@@ -250,21 +241,22 @@ x <- create_lines_data(250)
 plot(x)
 
 
-## single linkage: the upper triangle is the iVAT image.
+## The upper triangle shows the three clusters as blocks with sharp edges.
 ## The lower triangle shows the pattern of three elongated clusters (chains):
-## three diagonal bands that fade away from the diagonal. The upper triangle
-## shows the three clusters as blocks with sharp edges.
-copheneticVAT(x)
+## three diagonal bands that fade away from the diagonal. 
+o <- copheneticVAT(x)
 
-copheneticVAT(x, hclust_method = "complete")
-
+order_plot(x, o)
 
 
 ## do not stretch the scale for the cophenetic distances
 copheneticVAT(x, transform = "none")
 
 
-## The iris data set
+## The iris data set using distances shows two separated groups
 data(iris)
-copheneticVAT(scale(iris[, 1:4]), hclust_method = "average")
+d <- dist(scale(iris[, 1:4]))
+o <- copheneticVAT(d, hclust_method = "average")
+
+order_plot(d, o)
 ```

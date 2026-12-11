@@ -61,7 +61,9 @@ permute(x, order, dist = NULL, ...)
   `x` can be specified (see
   [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)).
   This will perform seriation and permute `x`. The value `TRUE` will
-  permute using the default seriation method.
+  permute using the default seriation method. See
+  [`find_order()`](https://michael.hahsler.net/seriation/reference/find_order.md)
+  for all options.
 
 - ...:
 
@@ -108,6 +110,7 @@ for reordering `hclust` objects.
 ## See also
 
 Other permutation:
+[`find_order()`](https://michael.hahsler.net/seriation/reference/find_order.md),
 [`get_order()`](https://michael.hahsler.net/seriation/reference/get_order.md),
 [`permutation_vector2matrix()`](https://michael.hahsler.net/seriation/reference/permutation_vector2matrix.md),
 [`reorder.hclust()`](https://michael.hahsler.net/seriation/reference/reorder.hclust.md),

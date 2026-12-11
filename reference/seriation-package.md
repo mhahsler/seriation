@@ -61,7 +61,7 @@ Useful links:
 
 - <https://github.com/mhahsler/seriation>
 
-- <http://michael.hahsler.net/seriation/>
+- <https://michael.hahsler.net/seriation/>
 
 - Report bugs at <https://github.com/mhahsler/seriation/issues>
 

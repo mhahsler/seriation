@@ -92,9 +92,7 @@ cells represent small distances.</p>
 <span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>,</span>
 <span>  transform <span class="op">=</span> <span class="st">"stretch"</span>,</span>
 <span>  <span class="va">...</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu">cophenetic_dist</span><span class="op">(</span><span class="va">x</span>, dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>, hclust_method <span class="op">=</span> <span class="st">"single"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -168,15 +166,14 @@ row numbers of the objects in <code>x</code> that were used, so <code>sample[ord
 order in terms of the rows of <code>x</code>; all rows if no sample is used),
 <code>hclust</code> (the <a href="https://rdrr.io/r/stats/hclust.html" class="external-link">stats::hclust</a> object) and <code>cophenetic</code> (the <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> object with
 the cophenetic distances for the used objects in their original order).
-<code>ggcopheneticVAT()</code> returns a <code><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot2::ggplot()</a></code> object.
-<code>cophenetic_dist()</code> returns a <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> object with the cophenetic distances.</p>
+<code>ggcopheneticVAT()</code> returns a <code><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot2::ggplot()</a></code> object.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>The iper triangle shows the larger structure of the data by using
+    <p>The upper triangle shows the larger structure of the data by using
 the cophenetic distance between objects.
 The cophenetic distance between two objects is the height at which they are
-merged in the dendrogram (see <code>cophenetic_dist()</code>). For <code>"single"</code> linkage
+merged in the dendrogram (see <code><a href="dist_transform.html">cophenetic_dist()</a></code>). For <code>"single"</code> linkage
 by <code><a href="VAT.html">iVAT()</a></code>. The default clustering linkage is <code>"average"</code>, which
 gives a tradeoff between detecting elongated clusters and suppress noise vs
 detecting spherical clusters that may overlap.</p>
@@ -226,10 +223,7 @@ seriation method <code>order</code> (e.g., <code>"OLO"</code>), see <code><a hre
 the same dendrogram for the cophenetic distances, so the order is
 consistent with them. Any linkage method of <code><a href="https://rdrr.io/r/stats/hclust.html" class="external-link">stats::hclust()</a></code> can be used.
 The cophenetic distances do not depend on the order.</p>
-<p><code>cophenetic_dist()</code> calculates only the cophenetic distances between objects
-as a <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> object. It accepts a <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> object or a data set, and any
-linkage method of <code><a href="https://rdrr.io/r/stats/hclust.html" class="external-link">stats::hclust()</a></code>. With the default <code>hclust_method = "single"</code>,
-the result is equal to the minimax path distance calculated by <code><a href="VAT.html">path_dist()</a></code>.</p>
+<p>The cophenetic distances alone can be calculated with <code><a href="dist_transform.html">cophenetic_dist()</a></code>.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
@@ -240,7 +234,7 @@ seriation: Infrastructure for Ordering Objects Using Seriation.
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="VAT.html">VAT()</a></code>, <code><a href="VAT.html">iVAT()</a></code>, <code>cophenetic_dist()</code>, <code><a href="VAT.html">path_dist()</a></code>,
+    <div class="dont-index"><p><code><a href="VAT.html">VAT()</a></code>, <code><a href="VAT.html">iVAT()</a></code>, <code><a href="dist_transform.html">cophenetic_dist()</a></code>, <code><a href="dist_transform.html">path_dist()</a></code>,
 <code><a href="dissplot.html">dissplot()</a></code></p>
 <p>Other plots:
 <code><a href="VAT.html">VAT()</a></code>,
@@ -265,24 +259,25 @@ seriation: Infrastructure for Ordering Objects Using Seriation.
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="copheneticVAT-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co">## single linkage: the upper triangle is the iVAT image.</span></span></span>
+<span class="r-in"><span><span class="co">## The upper triangle shows the three clusters as blocks with sharp edges.</span></span></span>
 <span class="r-in"><span><span class="co">## The lower triangle shows the pattern of three elongated clusters (chains):</span></span></span>
-<span class="r-in"><span><span class="co">## three diagonal bands that fade away from the diagonal. The upper triangle</span></span></span>
-<span class="r-in"><span><span class="co">## shows the three clusters as blocks with sharp edges.</span></span></span>
-<span class="r-in"><span><span class="fu">copheneticVAT</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co">## three diagonal bands that fade away from the diagonal. </span></span></span>
+<span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu">copheneticVAT</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="copheneticVAT-2.png" alt="" width="700" height="433"></span>
-<span class="r-in"><span><span class="fu">copheneticVAT</span><span class="op">(</span><span class="va">x</span>, hclust_method <span class="op">=</span> <span class="st">"complete"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="order_plot.html">order_plot</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">o</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="copheneticVAT-3.png" alt="" width="700" height="433"></span>
-<span class="r-in"><span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## do not stretch the scale for the cophenetic distances</span></span></span>
 <span class="r-in"><span><span class="fu">copheneticVAT</span><span class="op">(</span><span class="va">x</span>, transform <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="copheneticVAT-4.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co">## The iris data set</span></span></span>
+<span class="r-in"><span><span class="co">## The iris data set using distances shows two separated groups</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">iris</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">copheneticVAT</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/scale.html" class="external-link">scale</a></span><span class="op">(</span><span class="va">iris</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span><span class="op">)</span>, hclust_method <span class="op">=</span> <span class="st">"average"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/scale.html" class="external-link">scale</a></span><span class="op">(</span><span class="va">iris</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu">copheneticVAT</span><span class="op">(</span><span class="va">d</span>, hclust_method <span class="op">=</span> <span class="st">"average"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="copheneticVAT-5.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span><span class="fu"><a href="order_plot.html">order_plot</a></span><span class="op">(</span><span class="va">d</span>, <span class="va">o</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="copheneticVAT-6.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -105,7 +105,8 @@ for rank-based methods.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
 
-<ul><li><p><code>ser_dist()</code> returns an object of class <a href="https://rdrr.io/r/stats/dist.html" class="external-link">stats::dist</a>.</p></li>
+<ul><li><p><code>ser_dist()</code> returns an object of class <a href="https://rdrr.io/r/stats/dist.html" class="external-link">stats::dist</a> with the attribute
+<code>method</code> set to the used distance <code>method</code>.</p></li>
 <li><p><code>ser_align()</code> returns a new list with elements of class
 <a href="ser_permutation.html">ser_permutation</a>.</p></li>
 </ul></div>
@@ -169,6 +170,7 @@ Pattern Analysis and Machine Intelligence</em> <strong>38</strong>(5):833-48.
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other permutation:
+<code><a href="find_order.html">find_order()</a></code>,
 <code><a href="get_order.html">get_order()</a></code>,
 <code><a href="permutation_vector2matrix.html">permutation_vector2matrix()</a></code>,
 <code><a href="permute.html">permute()</a></code>,
@@ -202,13 +204,13 @@ Pattern Analysis and Machine Intelligence</em> <strong>38</strong>(5):833-48.
 <span class="r-in"><span>  <span class="va">o</span></span></span>
 <span class="r-in"><span><span class="op">}</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Doing HC_complete ... took 0.002 s.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Doing OLO ... took 0.002 s.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Doing OLO ... took 0.001 s.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Doing GW ... took 0.001 s.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Doing MST_VAT ... took 0.001 s.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Doing TSP ... took 0.003 s.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Doing Spectral ... took 0.002 s.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Doing MDS ... took 0.002 s.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Doing Identity ... took 0.002 s.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Doing MDS ... took 0.001 s.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Doing Identity ... took 0.001 s.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Doing Random ... took 0.001 s.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Compare the methods using distances. Default is based on</span></span></span>

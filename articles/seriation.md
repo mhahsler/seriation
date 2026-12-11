@@ -272,6 +272,7 @@ get_seriation_method("dist", "Spectral")
 #> kind:        dist
 #> optimizes:   2SUM (2-sum criterion)
 #> randomized:  FALSE
+#> complexity:  O(n^3)
 #> description: Spectral seriation (Ding and He 2004) uses a relaxation to
 #>              minimize the 2-Sum Problem (Barnard, Pothen, and Simon
 #>              1993). It uses the order of the Fiedler vector of the

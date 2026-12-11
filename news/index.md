@@ -4,8 +4,16 @@
 
 ### Changes
 
-- New seriation methods `"MST_VAT"` and `"MST_OPTICS"`: the order in
-  which Prim’s algorithm adds objects.
+- Seriation methods have a new field `complexity` with the worst-case
+  time complexity.
+- [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+  shows a subtitle with the distance measure and the seriation methods
+  (option `sub`). The returned object contains `dist_measure`.
+- New
+  [`pimage_base()`](https://michael.hahsler.net/seriation/reference/pimage.md)
+  alternative to
+  [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md).
+- New seriation methods `"MST_VAT"` and `"MST_OPTICS"`.
 - [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
   [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
   [`ggVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
@@ -14,17 +22,31 @@
   use `"MST_VAT"`.
   [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
   orders the objects using the path distances.
-- New functions
-  [`gaussian_kernel_dist()`](https://michael.hahsler.net/seriation/reference/VAT.md)
+- The `dist` objects returned by
+  [`path_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md),
+  [`cophenetic_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md),
+  [`gaussian_kernel_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md),
+  [`isolation_kernel_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
   and
-  [`isolation_kernel_dist()`](https://michael.hahsler.net/seriation/reference/VAT.md)
+  [`ser_dist()`](https://michael.hahsler.net/seriation/reference/ser_dist.md)
+  have the attribute `method` set.
+- New functions
+  [`gaussian_kernel_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
+  and
+  [`isolation_kernel_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
   for use in
   [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)/[`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md).
+  They are documented with
+  [`path_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
+  and
+  [`cophenetic_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
+  on the new help page
+  [`?dist_transform`](https://michael.hahsler.net/seriation/reference/dist_transform.md).
 - New functions
   [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
   [`ggcopheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md)
   and
-  [`cophenetic_dist()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md).
+  [`cophenetic_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md).
 - New functions
   [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md),
   [`ggprofile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
@@ -69,7 +91,7 @@
   gained the arguments `sample` (default 1000) to sample larger inputs,
   and `dist_measure` to accept data matrices and data.frames instead of
   distances.
-- [`path_dist()`](https://michael.hahsler.net/seriation/reference/VAT.md)
+- [`path_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
   also gained `dist_measure` to accept data matrices and data.frames
   instead of distances.
 - [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
@@ -95,7 +117,7 @@
   labels (`axes = "y"`), so long labels are no longer cut off.
 - [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
   now leaves enough space right of the color key for the key label.
-- [`path_dist()`](https://michael.hahsler.net/seriation/reference/VAT.md)
+- [`path_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
   keeps the object labels.
 - [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)
   with method `"GSA"` no longer warns for very small problems.

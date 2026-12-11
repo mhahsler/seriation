@@ -99,6 +99,7 @@ vector is valid (i.e. if all integers occur exactly once).
 ## See also
 
 Other permutation:
+[`find_order()`](https://michael.hahsler.net/seriation/reference/find_order.md),
 [`get_order()`](https://michael.hahsler.net/seriation/reference/get_order.md),
 [`permutation_vector2matrix()`](https://michael.hahsler.net/seriation/reference/permutation_vector2matrix.md),
 [`permute()`](https://michael.hahsler.net/seriation/reference/permute.md),

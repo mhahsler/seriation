@@ -53,11 +53,16 @@
 <h2 class="pkg-version" data-toc-text="1.6.1" id="seriation-161-unreleased">seriation 1.6.1 (unreleased)<a class="anchor" aria-label="anchor" href="#seriation-161-unreleased"></a></h2>
 <div class="section level3">
 <h3 id="changes-1-6-1">Changes<a class="anchor" aria-label="anchor" href="#changes-1-6-1"></a></h3>
-<ul><li>New seriation methods <code>"MST_VAT"</code> and <code>"MST_OPTICS"</code>: the order in which Prim’s algorithm adds objects.</li>
+<ul><li>Seriation methods have a new field <code>complexity</code> with the worst-case time complexity.</li>
+<li>
+<code><a href="../reference/dissplot.html">dissplot()</a></code> shows a subtitle with the distance measure and the seriation methods (option <code>sub</code>). The returned object contains <code>dist_measure</code>.</li>
+<li>New <code><a href="../reference/pimage.html">pimage_base()</a></code> alternative to <code><a href="../reference/pimage.html">pimage()</a></code>.</li>
+<li>New seriation methods <code>"MST_VAT"</code> and <code>"MST_OPTICS"</code>.</li>
 <li>
 <code><a href="../reference/VAT.html">VAT()</a></code>, <code><a href="../reference/VAT.html">iVAT()</a></code>, <code><a href="../reference/VAT.html">ggVAT()</a></code> and <code><a href="../reference/VAT.html">ggiVAT()</a></code> use <code>"MST_VAT"</code>. <code><a href="../reference/VAT.html">iVAT()</a></code> orders the objects using the path distances.</li>
-<li>New functions <code><a href="../reference/VAT.html">gaussian_kernel_dist()</a></code> and <code><a href="../reference/VAT.html">isolation_kernel_dist()</a></code> for use in <code><a href="../reference/VAT.html">VAT()</a></code>/<code><a href="../reference/VAT.html">iVAT()</a></code>.</li>
-<li>New functions <code><a href="../reference/copheneticVAT.html">copheneticVAT()</a></code>, <code><a href="../reference/copheneticVAT.html">ggcopheneticVAT()</a></code> and <code><a href="../reference/copheneticVAT.html">cophenetic_dist()</a></code>.</li>
+<li>The <code>dist</code> objects returned by <code><a href="../reference/dist_transform.html">path_dist()</a></code>, <code><a href="../reference/dist_transform.html">cophenetic_dist()</a></code>, <code><a href="../reference/dist_transform.html">gaussian_kernel_dist()</a></code>, <code><a href="../reference/dist_transform.html">isolation_kernel_dist()</a></code> and <code><a href="../reference/ser_dist.html">ser_dist()</a></code> have the attribute <code>method</code> set.</li>
+<li>New functions <code><a href="../reference/dist_transform.html">gaussian_kernel_dist()</a></code> and <code><a href="../reference/dist_transform.html">isolation_kernel_dist()</a></code> for use in <code><a href="../reference/VAT.html">VAT()</a></code>/<code><a href="../reference/VAT.html">iVAT()</a></code>. They are documented with <code><a href="../reference/dist_transform.html">path_dist()</a></code> and <code><a href="../reference/dist_transform.html">cophenetic_dist()</a></code> on the new help page <code><a href="../reference/dist_transform.html">?dist_transform</a></code>.</li>
+<li>New functions <code><a href="../reference/copheneticVAT.html">copheneticVAT()</a></code>, <code><a href="../reference/copheneticVAT.html">ggcopheneticVAT()</a></code> and <code><a href="../reference/dist_transform.html">cophenetic_dist()</a></code>.</li>
 <li>New functions <code><a href="../reference/profile_plot.html">profile_plot()</a></code>, <code><a href="../reference/profile_plot.html">ggprofile_plot()</a></code> and <code><a href="../reference/order_plot.html">order_plot()</a></code>, <code><a href="../reference/order_plot.html">ggorder_plot()</a></code> show a 1D profile of a seriation order and the order on projected data.</li>
 <li>
 <code><a href="../reference/VAT.html">VAT()</a></code>, <code><a href="../reference/VAT.html">iVAT()</a></code>, <code><a href="../reference/copheneticVAT.html">copheneticVAT()</a></code>, <code><a href="../reference/profile_plot.html">profile_plot()</a></code>, <code><a href="../reference/order_plot.html">order_plot()</a></code> and <code><a href="../reference/dissplot.html">dissplot()</a></code> return the order as a <code>ser_permutation_vector</code> with labels and method. <code><a href="../reference/profile_plot.html">profile_plot()</a></code> and <code><a href="../reference/order_plot.html">order_plot()</a></code> also return <code>dist_measure</code>.</li>
@@ -70,7 +75,7 @@
 <li>
 <code><a href="../reference/dissplot.html">dissplot()</a></code>, <code><a href="../reference/dissplot.html">ggdissplot()</a></code>, <code><a href="../reference/VAT.html">VAT()</a></code>, <code><a href="../reference/VAT.html">iVAT()</a></code>, <code><a href="../reference/VAT.html">ggVAT()</a></code> and <code><a href="../reference/VAT.html">ggiVAT()</a></code> gained the arguments <code>sample</code> (default 1000) to sample larger inputs, and <code>dist_measure</code> to accept data matrices and data.frames instead of distances.</li>
 <li>
-<code><a href="../reference/VAT.html">path_dist()</a></code> also gained <code>dist_measure</code> to accept data matrices and data.frames instead of distances.</li>
+<code><a href="../reference/dist_transform.html">path_dist()</a></code> also gained <code>dist_measure</code> to accept data matrices and data.frames instead of distances.</li>
 <li>
 <code><a href="../reference/dissplot.html">dissplot()</a></code> and <code><a href="../reference/dissplot.html">ggdissplot()</a></code>: Default now to the faster <code>"GW_single"</code> method.</li>
 <li>New vignette “Visual Patterns in Dissimilarity Plots”</li>
@@ -87,7 +92,7 @@
 <li>
 <code><a href="../reference/pimage.html">pimage()</a></code> now leaves enough space right of the color key for the key label.</li>
 <li>
-<code><a href="../reference/VAT.html">path_dist()</a></code> keeps the object labels.</li>
+<code><a href="../reference/dist_transform.html">path_dist()</a></code> keeps the object labels.</li>
 <li>
 <code><a href="../reference/seriate.html">seriate()</a></code> with method <code>"GSA"</code> no longer warns for very small problems.</li>
 <li>stress.c: Use <code>R_xlen_t</code> to prevent integer overflows in large distance matrices.</li>

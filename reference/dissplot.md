@@ -73,7 +73,13 @@ ggdissplot(
   `NULL` or an integer vector of the same length as rows/columns in `x`
   indicating the cluster membership for each object in `x` as
   consecutive integers starting with one. The labels are used to reorder
-  the matrix.
+  the matrix. The result of a clustering function can also be used: a
+  list with an element `cluster` (e.g., from
+  [`stats::kmeans()`](https://rdrr.io/r/stats/kmeans.html) or
+  [`dbscan::dbscan()`](https://michael.hahsler.net/dbscan/reference/dbscan.html))
+  or `clustering` (e.g., from
+  [`cluster::pam()`](https://rdrr.io/pkg/cluster/man/pam.html)) is
+  unpacked.
 
 - method:
 
@@ -169,6 +175,11 @@ ggdissplot(
 
   - `main` title for the plot.
 
+  - `sub` subtitle shown right below the title in a smaller, non-bold
+    font. The default `NULL` shows the distance measure and the
+    seriation methods (e.g., "Euclidean distance · QAP_LS cluster order
+    · GW_single within clusters"). Use `""` to show no subtitle.
+
   - `newpage` a logical indicating whether to start plot on a new page
     (see [`grid.newpage()`](https://rdrr.io/r/grid/grid.newpage.html).
 
@@ -206,6 +217,10 @@ ggdissplot(
 
   vector of character strings indicating the seriation methods used for
   plotting `x`.
+
+- dist_measure:
+
+  name of the distance measure used (e.g., `"euclidean"`).
 
 - k:
 
@@ -495,7 +510,7 @@ names(res)
 #>  [5] "k"                       "cluster_dissimilarities"
 #>  [7] "sil"                     "order"                  
 #>  [9] "cluster_order"           "diss_measure"           
-#> [11] "description"            
+#> [11] "description"             "dist_measure"           
 
 ## --------------------------------------------------------------------
 ## ggplot-based dissplot

@@ -62,6 +62,7 @@ Statistics,* **13**(4), 788–806.
 [`gclus::reorder.hclust()`](https://rdrr.io/pkg/gclus/man/hclust.html)
 
 Other permutation:
+[`find_order()`](https://michael.hahsler.net/seriation/reference/find_order.md),
 [`get_order()`](https://michael.hahsler.net/seriation/reference/get_order.md),
 [`permutation_vector2matrix()`](https://michael.hahsler.net/seriation/reference/permutation_vector2matrix.md),
 [`permute()`](https://michael.hahsler.net/seriation/reference/permute.md),

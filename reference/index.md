@@ -55,6 +55,8 @@ Work with permutations returned by seriation methods.
   : Extracting Order Information from a Permutation Object
 - [`permute()`](https://michael.hahsler.net/seriation/reference/permute.md)
   : Permute the Order in Various Objects
+- [`find_order()`](https://michael.hahsler.net/seriation/reference/find_order.md)
+  : Find or Create a Seriation Order
 - [`permutation_vector2matrix()`](https://michael.hahsler.net/seriation/reference/permutation_vector2matrix.md)
   [`permutation_matrix2vector()`](https://michael.hahsler.net/seriation/reference/permutation_vector2matrix.md)
   : Conversion Between Permutation Vector and Permutation Matrix
@@ -87,6 +89,7 @@ Visualize seriated data to discover patterns.
 
 - [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
   [`ggpimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
+  [`pimage_base()`](https://michael.hahsler.net/seriation/reference/pimage.md)
   : Permutation Image Plot
 - [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
   [`plot(`*`<reordered_cluster_dissimilarity_matrix>`*`)`](https://michael.hahsler.net/seriation/reference/dissplot.md)
@@ -98,9 +101,6 @@ Visualize seriated data to discover patterns.
   : Plot Heat Map Reordered Using Seriation
 - [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
   [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
-  [`path_dist()`](https://michael.hahsler.net/seriation/reference/VAT.md)
-  [`gaussian_kernel_dist()`](https://michael.hahsler.net/seriation/reference/VAT.md)
-  [`isolation_kernel_dist()`](https://michael.hahsler.net/seriation/reference/VAT.md)
   [`ggVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
   [`ggiVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md) :
   Visual Analysis for Cluster Tendency Assessment (VAT/iVAT)
@@ -117,7 +117,6 @@ Visualize seriated data to discover patterns.
   : Plot a Bertin Matrix
 - [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md)
   [`ggcopheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md)
-  [`cophenetic_dist()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md)
   : Cophenetic Visual Analysis for Cluster Tendency Assessment
   (copheneticVAT)
 - [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
@@ -136,6 +135,16 @@ Visualize seriated data to discover patterns.
   [`profile_values()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
   : Profile Plot: A 1D View of the Cluster Structure in a Seriation
   Order
+
+## Distance Transformations
+
+Dissimilarities that make cluster structure easier to see.
+
+- [`path_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
+  [`gaussian_kernel_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
+  [`isolation_kernel_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
+  [`cophenetic_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
+  : Distance Transformations for Cluster Tendency Assessment
 
 ## Data Sets
 

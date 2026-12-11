@@ -53,13 +53,14 @@ profile_values(
 
 - order:
 
-  the order used for the profile. Either the name of a seriation method
-  for distance matrices (see
+  the order used for the profile: the name of a seriation method for
+  distance matrices (see
   [`list_seriation_methods()`](https://michael.hahsler.net/seriation/reference/registry_for_seriation_methods.md)),
-  or an existing order as a
-  [ser_permutation_vector](https://michael.hahsler.net/seriation/reference/ser_permutation_vector.md),
-  [ser_permutation](https://michael.hahsler.net/seriation/reference/ser_permutation.md)
-  or an integer vector with the order of the objects.
+  `TRUE` (default method), `FALSE` (identity), a function that creates
+  the order from a `dist` object, or an existing order (e.g., a
+  [ser_permutation_vector](https://michael.hahsler.net/seriation/reference/ser_permutation_vector.md)
+  or an integer vector). See
+  [`find_order()`](https://michael.hahsler.net/seriation/reference/find_order.md).
 
 - type:
 
@@ -71,8 +72,8 @@ profile_values(
 - sample:
 
   integer; number of objects to sample for larger data sets (`NULL`
-  means no sampling). Sampling is only used if `order` is the name of a
-  seriation method.
+  means no sampling). Sampling is only used if `order` is created by
+  seriation (not for an existing order).
 
 - dist_measure:
 
@@ -217,14 +218,6 @@ plot(x, col=rep(1:4, times = 100), asp = 1)
 # valleys. The plot returns the used order which can be used in other plots. 
 o <- profile_plot(x)
 
-str(o)
-#> List of 4
-#>  $ order       : 'ser_permutation_vector' int [1:400] 269 325 75 307 233 400 24 296 312 40 ...
-#>   ..- attr(*, "method")= chr "GW_single"
-#>  $ profile     : num [1:400] NA 0.4209 0.4284 0.0179 0.2899 ...
-#>  $ sample      : int [1:400] 1 2 3 4 5 6 7 8 9 10 ...
-#>  $ dist_measure: chr "euclidean"
-
 order_plot(x, order = o)
 
 
@@ -237,6 +230,11 @@ profile_plot(x, dist_measure = cophenetic_dist)
 
 profile_plot(x, dist_measure = 
                 function(x) cophenetic_dist(x, hclust_method = "complete"))
+
+
+o <- profile_plot(x, order = "TSP")
+
+order_plot(x, order = o)
 
 
 # Use the MST order of OPTICS
@@ -253,7 +251,7 @@ reachability_dist <- function(x, minPts = 4) {
   pmax(d, cd)
 }
 
-# seriation's MST only works with symmertic distances, so we use onlt the 
+# seriation's MST only works with symmetric distances, so we use only the 
 # upper triangles.
 profile_plot(x, order = "MST_OPTICS", dist_measure = function(x)
         as.dist(reachability_dist(x, minPts = 5), upper = TRUE))

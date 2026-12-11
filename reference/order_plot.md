@@ -15,6 +15,7 @@ order_plot(
   sample = 1000,
   dist_measure = "euclidean",
   line_args = NULL,
+  show_direction = TRUE,
   main = "Order plot",
   sub = NULL,
   ...
@@ -26,6 +27,7 @@ ggorder_plot(
   sample = 1000,
   dist_measure = "euclidean",
   line_args = NULL,
+  show_direction = TRUE,
   ...
 )
 ```
@@ -41,19 +43,20 @@ ggorder_plot(
 
 - order:
 
-  the order shown. Either the name of a seriation method for distance
-  matrices (see
+  the order shown: the name of a seriation method for distance matrices
+  (see
   [`list_seriation_methods()`](https://michael.hahsler.net/seriation/reference/registry_for_seriation_methods.md)),
-  or an existing order as a
-  [ser_permutation_vector](https://michael.hahsler.net/seriation/reference/ser_permutation_vector.md),
-  [ser_permutation](https://michael.hahsler.net/seriation/reference/ser_permutation.md)
-  or an integer vector with the order of the objects.
+  `TRUE` (default method), `FALSE` (identity), a function that creates
+  the order from a `dist` object, or an existing order (e.g., a
+  [ser_permutation_vector](https://michael.hahsler.net/seriation/reference/ser_permutation_vector.md)
+  or an integer vector). See
+  [`find_order()`](https://michael.hahsler.net/seriation/reference/find_order.md).
 
 - sample:
 
   integer; number of objects to sample for larger data sets (`NULL`
-  means no sampling). Sampling is only used if `order` is the name of a
-  seriation method.
+  means no sampling). Sampling is only used if `order` is created by
+  seriation (not for an existing order).
 
 - dist_measure:
 
@@ -71,6 +74,13 @@ ggorder_plot(
   line. For `ggorder_plot()`, the list is passed on to
   [`ggplot2::geom_path()`](https://ggplot2.tidyverse.org/reference/geom_path.html)
   (e.g., `color`, `linewidth`).
+
+- show_direction:
+
+  logical; show the direction of the order by marking the first object
+  with a circle and adding an arrow head to the last step of the path
+  pointing to the last object. Both use the color of the path (red by
+  default, see `line_args`).
 
 - main:
 

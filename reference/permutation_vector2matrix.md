@@ -28,6 +28,7 @@ permutation_matrix2vector(x)
 ## See also
 
 Other permutation:
+[`find_order()`](https://michael.hahsler.net/seriation/reference/find_order.md),
 [`get_order()`](https://michael.hahsler.net/seriation/reference/get_order.md),
 [`permute()`](https://michael.hahsler.net/seriation/reference/permute.md),
 [`reorder.hclust()`](https://michael.hahsler.net/seriation/reference/reorder.hclust.md),

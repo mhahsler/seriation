@@ -21,6 +21,7 @@ set_seriation_method(
   randomized = FALSE,
   optimizes = NA_character_,
   details = NA_character_,
+  complexity = NA_character_,
   verbose = FALSE,
   ...
 )
@@ -75,6 +76,19 @@ print(x, ...)
   works, important control parameters and references). It is used in the
   vignette listing all methods. Methods in a family can share the same
   text.
+
+- complexity:
+
+  a character string with the worst-case time complexity of the method
+  in big O notation, e.g., `"O(n^2)"`. Use `n` for the number of objects
+  (the size of a `dist` object) or, for a matrix, the larger of the
+  number of rows and the number of columns. Use the names of control
+  parameters (e.g., `iter`) for algorithms with a run time that depends
+  on them, written like `"O(n^2 * iter)"`. Use `"O(n!)"` or `"O(2^n)"`
+  for exponential methods. If a method calls an external implementation,
+  then the complexity of the implementation is given for the default
+  settings. Symbols that are not control parameters are explained in the
+  details of the method.
 
 - verbose:
 
@@ -188,6 +202,7 @@ get_seriation_method(name = "BEA")
 #> kind:        matrix
 #> optimizes:   ME (Measure of effectiveness)
 #> randomized:  TRUE
+#> complexity:  O(n^3)
 #> description: Bond Energy Algorithm (BEA; McCormick 1972) to maximize
 #>              the Measure of Effectiveness of a non-negative matrix.
 #> control:
@@ -216,6 +231,7 @@ get_seriation_method("matrix", "reverse_rows")
 #> kind:        matrix
 #> optimizes:   Other
 #> randomized:  FALSE
+#> complexity:  N/A
 #> description: Reverse identity order
 #> control:
 #> no parameters

@@ -132,7 +132,8 @@ list with all methods and the available parameters is available
 [Hahsler
 (2017)](https://michael.hahsler.net/research/paper/EJOR_seriation_2016.pdf)
 gives a more detailed description and an experimental comparison of the
-most popular methods.
+most popular methods. The time complexity of a method is given for the
+default settings, where \\n\\ is the number of objects.
 
 ### Dendrogram leaf order
 
@@ -158,6 +159,8 @@ reordering may be applied.
 
   - randomized: FALSE
 
+  - time complexity: \\O(n^3)\\
+
   Control parameters:
 
   - `hclust` (default: `NULL`): a precomputed hclust object (optional)
@@ -173,6 +176,8 @@ reordering may be applied.
 
   - randomized: FALSE
 
+  - time complexity: \\O(n^3)\\
+
   Control parameters: none
 
 - **`"HC_complete"`**: Using the order of the leaf nodes in a dendrogram
@@ -183,6 +188,8 @@ reordering may be applied.
   - optimizes: N/A
 
   - randomized: FALSE
+
+  - time complexity: \\O(n^3)\\
 
   Control parameters: none
 
@@ -195,6 +202,8 @@ reordering may be applied.
 
   - randomized: FALSE
 
+  - time complexity: \\O(n^3)\\
+
   Control parameters: none
 
 - **`"HC_ward"`**: Using the order of the leaf nodes in a dendrogram
@@ -205,6 +214,8 @@ reordering may be applied.
   - optimizes: N/A
 
   - randomized: FALSE
+
+  - time complexity: \\O(n^3)\\
 
   Control parameters: none
 
@@ -238,6 +249,8 @@ reordering may be applied.
 
   - randomized: FALSE
 
+  - time complexity: \\O(n^3)\\
+
   Control parameters:
 
   - `hclust` (default: `NULL`): a precomputed hclust object (optional)
@@ -254,6 +267,8 @@ reordering may be applied.
 
   - randomized: FALSE
 
+  - time complexity: \\O(n^3)\\
+
   Control parameters: none
 
 - **`"GW_complete"`**: Using the order of the leaf nodes in a dendrogram
@@ -265,6 +280,8 @@ reordering may be applied.
   - optimizes: `Path_length` (restricted by dendrogram)
 
   - randomized: FALSE
+
+  - time complexity: \\O(n^3)\\
 
   Control parameters: none
 
@@ -278,6 +295,8 @@ reordering may be applied.
 
   - randomized: FALSE
 
+  - time complexity: \\O(n^3)\\
+
   Control parameters: none
 
 - **`"GW_ward"`**: Using the order of the leaf nodes in a dendrogram
@@ -289,6 +308,8 @@ reordering may be applied.
   - optimizes: `Path_length` (restricted by dendrogram)
 
   - randomized: FALSE
+
+  - time complexity: \\O(n^3)\\
 
   Control parameters: none
 
@@ -309,6 +330,8 @@ reordering may be applied.
 
   - randomized: FALSE
 
+  - time complexity: \\O(n^3)\\
+
   Control parameters:
 
   - `hclust` (default: `NULL`): a precomputed hclust object (optional)
@@ -325,6 +348,8 @@ reordering may be applied.
 
   - randomized: FALSE
 
+  - time complexity: \\O(n^3)\\
+
   Control parameters: none
 
 - **`"OLO_complete"`**: Using the order of the leaf nodes in a
@@ -336,6 +361,8 @@ reordering may be applied.
   - optimizes: `Path_length` (restricted by dendrogram)
 
   - randomized: FALSE
+
+  - time complexity: \\O(n^3)\\
 
   Control parameters: none
 
@@ -349,6 +376,8 @@ reordering may be applied.
 
   - randomized: FALSE
 
+  - time complexity: \\O(n^3)\\
+
   Control parameters: none
 
 - **`"OLO_ward"`**: Using the order of the leaf nodes in a dendrogram
@@ -360,6 +389,8 @@ reordering may be applied.
   - optimizes: `Path_length` (restricted by dendrogram)
 
   - randomized: FALSE
+
+  - time complexity: \\O(n^3)\\
 
   Control parameters: none
 
@@ -377,6 +408,8 @@ reordering may be applied.
   - optimizes: N/A
 
   - randomized: FALSE
+
+  - time complexity: \\O(n^3)\\
 
   - registered by:
     [`register_DendSer()`](https://michael.hahsler.net/seriation/reference/register_DendSer.md)
@@ -403,6 +436,8 @@ reordering may be applied.
   - optimizes: `ARc` (Anti-Robinson form cost restricted by dendrogram)
 
   - randomized: FALSE
+
+  - time complexity: \\O(n^3)\\
 
   - registered by:
     [`register_DendSer()`](https://michael.hahsler.net/seriation/reference/register_DendSer.md)
@@ -431,6 +466,8 @@ reordering may be applied.
 
   - randomized: FALSE
 
+  - time complexity: \\O(n^3)\\
+
   - registered by:
     [`register_DendSer()`](https://michael.hahsler.net/seriation/reference/register_DendSer.md)
 
@@ -457,6 +494,8 @@ reordering may be applied.
 
   - randomized: FALSE
 
+  - time complexity: \\O(n^3)\\
+
   - registered by:
     [`register_DendSer()`](https://michael.hahsler.net/seriation/reference/register_DendSer.md)
 
@@ -482,6 +521,8 @@ reordering may be applied.
   - optimizes: `Path_length` (restricted by dendrogram)
 
   - randomized: FALSE
+
+  - time complexity: \\O(n^3)\\
 
   - registered by:
     [`register_DendSer()`](https://michael.hahsler.net/seriation/reference/register_DendSer.md)
@@ -531,6 +572,8 @@ for applications like visualization.
 
   - randomized: FALSE
 
+  - time complexity: \\O(n^3)\\
+
   Control parameters:
 
   - `add` (default: `FALSE`): make the distances Euclidean using an
@@ -552,6 +595,8 @@ for applications like visualization.
   - optimizes: N/A
 
   - randomized: FALSE
+
+  - time complexity: \\O(n^3)\\
 
   Control parameters:
 
@@ -577,6 +622,8 @@ for applications like visualization.
   - optimizes: `MDS_stress` (with monotonic transformation)
 
   - randomized: FALSE
+
+  - time complexity: \\O(n^3 + n^2 \cdot maxit)\\
 
   Control parameters:
 
@@ -605,6 +652,8 @@ for applications like visualization.
 
   - randomized: FALSE
 
+  - time complexity: \\O(n^3)\\
+
   - registered by:
     [`register_vegan()`](https://michael.hahsler.net/seriation/reference/register_vegan.md)
 
@@ -624,6 +673,8 @@ for applications like visualization.
   - optimizes: `MDS_stress` (Kruskal's monotone regression stress)
 
   - randomized: TRUE
+
+  - time complexity: \\O(n^2 \cdot maxit)\\
 
   - registered by:
     [`register_vegan()`](https://michael.hahsler.net/seriation/reference/register_vegan.md)
@@ -660,6 +711,8 @@ for applications like visualization.
   - optimizes: `MDS_stress` (Kruskal's monotone regression stress)
 
   - randomized: FALSE
+
+  - time complexity: \\O(trymax \cdot n^2 \cdot maxit)\\
 
   - registered by:
     [`register_vegan()`](https://michael.hahsler.net/seriation/reference/register_vegan.md)
@@ -703,6 +756,8 @@ for applications like visualization.
 
   - randomized: FALSE
 
+  - time complexity: \\O(n^3 + n^2 \cdot niter)\\
+
   Control parameters:
 
   - `add` (default: `1e-09`): small constant to avoid 0 distances
@@ -729,6 +784,8 @@ for applications like visualization.
   - optimizes: `smacof_stress0` (MDS stress)
 
   - randomized: FALSE
+
+  - time complexity: \\O(n^3 + n^2 \cdot itmax)\\
 
   - registered by:
     [`register_smacof()`](https://michael.hahsler.net/seriation/reference/register_smacof.md)
@@ -762,6 +819,8 @@ for applications like visualization.
 
   - randomized: TRUE
 
+  - time complexity: \\O(n^3 + n log n \cdot max\\iter)\\
+
   - registered by:
     [`register_tsne()`](https://michael.hahsler.net/seriation/reference/register_tsne.md)
 
@@ -790,6 +849,9 @@ for applications like visualization.
   - optimizes: N/A
 
   - randomized: TRUE
+
+  - time complexity: \\O(n^2 log n + n \cdot n\\neighbors \cdot
+    n\\epochs)\\
 
   - registered by:
     [`register_umap()`](https://michael.hahsler.net/seriation/reference/register_umap.md)
@@ -853,13 +915,18 @@ using a heuristic approach.
   calculates the needed number of iterations. The algorithm gets slow
   for a large number of objects. The speed can be improved by lowering
   the cooling parameter `"cool"` or increasing the minimum temperature
-  `"tmin"`. However, this will decrease the seriation quality.
+  `"tmin"`. However, this will decrease the seriation quality. The run
+  time is proportional to the number of cooling steps `nloop`, which is
+  determined by the automatically found start temperature, `"tmin"` and
+  `"cool"`.
 
   Properties:
 
   - optimizes: `LS` (Linear seriation criterion)
 
   - randomized: TRUE
+
+  - time complexity: \\O(try\\multiplier \cdot n^2 \cdot nloop)\\
 
   Control parameters:
 
@@ -891,6 +958,8 @@ using a heuristic approach.
 
   - randomized: FALSE
 
+  - time complexity: \\O(n! \cdot n^3)\\
+
   Control parameters:
 
   - `criterion` (default: `"Gradient_weighted"`): Criterion measure to
@@ -919,6 +988,8 @@ using a heuristic approach.
 
   - randomized: FALSE
 
+  - time complexity: \\O(n!)\\
+
   Control parameters:
 
   - `eps` (default: `0`): Distances need to be at least eps to count as
@@ -935,6 +1006,8 @@ using a heuristic approach.
   - optimizes: `Gradient_weighted` (Weighted gradient condition)
 
   - randomized: FALSE
+
+  - time complexity: \\O(n!)\\
 
   Control parameters:
 
@@ -955,6 +1028,8 @@ using a heuristic approach.
   - optimizes: N/A
 
   - randomized: TRUE
+
+  - time complexity: \\O(maxiter \cdot popSize \cdot n^2)\\
 
   - registered by:
     [`register_GA()`](https://michael.hahsler.net/seriation/reference/register_GA.md)
@@ -1005,7 +1080,9 @@ using a heuristic approach.
   set. If `t0` is not set, then it is estimated by sampling uphill moves
   and setting `t0` such that the median uphill move has a probability of
   `tinitialaccept`. Using the cooling rate `cool`, the number of
-  iterations to go from `t0` to `tmin` is calculated.
+  iterations (cooling steps) `nloop` to go from `t0` to `tmin` is
+  calculated. The time complexity is given for the default criterion
+  (the raw gradient measure).
 
   Several popular local neighborhood functions are provided, and new
   ones can be defined (see
@@ -1021,6 +1098,8 @@ using a heuristic approach.
   - optimizes: N/A
 
   - randomized: TRUE
+
+  - time complexity: \\O(nloop \cdot n^4)\\
 
   Control parameters:
 
@@ -1073,6 +1152,8 @@ using a heuristic approach.
 
   - randomized: TRUE
 
+  - time complexity: \\O(max\\iter \cdot n^3)\\
+
   Control parameters:
 
   - `criterion` (default: `"Gradient_raw"`): Criterion measure to
@@ -1102,16 +1183,21 @@ using a heuristic approach.
   criterion.
 
   `control` parameters are passed on to
-  [`qap::qap()`](https://michael.hahsler.net/qap/reference/qap.html). An
-  important parameter is `rep` to return the best result from the given
-  number of repetitions with random restarts. The default is 1, but
-  bigger numbers result in better and more stable results.
+  [`qap::qap()`](https://michael.hahsler.net/qap/reference/qap.html).
+  The time complexity is given for the default solver of
+  [`qap::qap()`](https://michael.hahsler.net/qap/reference/qap.html)
+  (simulated annealing). An important parameter is `rep` to return the
+  best result from the given number of repetitions with random restarts.
+  The default is 1, but bigger numbers result in better and more stable
+  results.
 
   Properties:
 
   - optimizes: `LS` (Linear seriation criterion)
 
   - randomized: TRUE
+
+  - time complexity: \\O(rep \cdot n^2)\\
 
   Control parameters: none
 
@@ -1125,6 +1211,8 @@ using a heuristic approach.
 
   - randomized: TRUE
 
+  - time complexity: \\O(rep \cdot n^2)\\
+
   Control parameters: none
 
 - **`"QAP_BAR"`**: Quadratic assignment problem formulation for
@@ -1136,6 +1224,8 @@ using a heuristic approach.
   - optimizes: `BAR` (Banded anti-robinson form)
 
   - randomized: TRUE
+
+  - time complexity: \\O(rep \cdot n^2)\\
 
   Control parameters:
 
@@ -1150,6 +1240,8 @@ using a heuristic approach.
   - optimizes: `Inertia`
 
   - randomized: TRUE
+
+  - time complexity: \\O(rep \cdot n^2)\\
 
   Control parameters: none
 
@@ -1172,6 +1264,8 @@ using a heuristic approach.
 
   - randomized: FALSE
 
+  - time complexity: \\O(n^3)\\
+
   Control parameters: none
 
 - **`"Spectral_norm"`**: Spectral seriation (Ding and He 2004) uses a
@@ -1185,6 +1279,8 @@ using a heuristic approach.
 
   - randomized: FALSE
 
+  - time complexity: \\O(n^3)\\
+
   Control parameters: none
 
 - **`"TSP"`**: Minimize Hamiltonian path length with a TSP solver.
@@ -1192,7 +1288,11 @@ using a heuristic approach.
   Uses a traveling salesperson problem solver to minimize the
   Hamiltonian path length. The solvers in `TSP` are used (see
   [`TSP::solve_TSP()`](https://michael.hahsler.net/TSP/reference/solve_TSP.html)).
-  The solver method can be passed on via the `control` argument, e.g.,
+  The time complexity is given for the default solver (arbitrary
+  insertion followed by 2-opt improvement, see the `TSP` documentation).
+  Other solvers have different complexities (exact solvers like Concorde
+  need exponential time in the worst case). The solver method can be
+  passed on via the `control` argument, e.g.,
   `control = list(method = "two_opt")`. The default is the best of 10
   runs of the arbitrary insertion heuristic with 2-opt improvement.
 
@@ -1209,6 +1309,8 @@ using a heuristic approach.
   - optimizes: `Path_length`
 
   - randomized: TRUE
+
+  - time complexity: \\O(rep \cdot n^2)\\
 
   Control parameters:
 
@@ -1228,6 +1330,8 @@ using a heuristic approach.
   - optimizes: N/A
 
   - randomized: FALSE
+
+  - time complexity: \\O(n)\\
 
   Control parameters: none
 
@@ -1251,18 +1355,31 @@ using a heuristic approach.
   distance. Ties are broken by prefering the object clostest to the most
   resently added object.
 
+  The VAT paper does not specify which of the two objects with the
+  largest distance is used. The control parameter `start` therefore
+  offers `"largest_distance_random_id"` (default; one of the two objects
+  chosen at random), `"largest_distance_lower_id"` and
+  `"largest_distance_higher_id"` (the object with the lower or higher id
+  of the pair; if several pairs have the largest distance, the first one
+  in the distance matrix is used). For replicable results use one of the
+  last two or set the random number seed with
+  [`set.seed()`](https://rdrr.io/r/base/Random.html). `start` can also
+  be the id of an object.
+
   Properties:
 
   - optimizes: N/A
 
-  - randomized: FALSE
+  - randomized: TRUE
+
+  - time complexity: \\O(n^2)\\
 
   Control parameters:
 
-  - `start` (default: `"largest_distance"`): start object:
-    "largest_distance" (an object of the longest edge, alias "VAT") or
-    the id (index) of an object (e.g., 1 for the first object as in
-    OPTICS)
+  - `start` (default: `"largest_distance_random_id"`): start object: an
+    object of the longest edge ("largest_distance_random_id",
+    "largest_distance_lower_id" or "largest_distance_higher_id") or the
+    id (index) of an object (e.g., 1 for the first object as in OPTICS)
 
   - `ties` (default: `"closest_to_last"`): tie-breaking: "lower_id"
     (smallest id/index, alias "optics") or "closest_to_last" (prefer
@@ -1293,11 +1410,14 @@ using a heuristic approach.
 
   - randomized: FALSE
 
+  - time complexity: \\O(n^2)\\
+
   Control parameters:
 
-  - `start` (default: `1L`): start object: "largest_distance" (an object
-    of the longest edge, alias "VAT") or the id (index) of an object
-    (e.g., 1 for the first object as in OPTICS)
+  - `start` (default: `1L`): start object: an object of the longest edge
+    ("largest_distance_random_id", "largest_distance_lower_id" or
+    "largest_distance_higher_id") or the id (index) of an object (e.g.,
+    1 for the first object as in OPTICS)
 
   - `ties` (default: `"lower_id"`): tie-breaking: "lower_id" (smallest
     id/index, alias "optics") or "closest_to_last" (prefer objects
@@ -1314,6 +1434,8 @@ using a heuristic approach.
   - optimizes: N/A
 
   - randomized: FALSE
+
+  - time complexity: \\O(n^2)\\
 
   - registered by:
     [`register_optics()`](https://michael.hahsler.net/seriation/reference/register_optics.md)
@@ -1343,11 +1465,16 @@ using a heuristic approach.
   of the vertical axis with the ellipse. In this implementation, the
   topmost cutting point is used.
 
+  The time complexity is given in terms of \\k\\, the number of
+  correlation matrices that need to be calculated until the rank is 2.
+
   Properties:
 
   - optimizes: N/A
 
   - randomized: FALSE
+
+  - time complexity: \\O(k \cdot n^3)\\
 
   Control parameters: none
 
@@ -1359,6 +1486,8 @@ using a heuristic approach.
 
   - randomized: TRUE
 
+  - time complexity: \\O(n)\\
+
   Control parameters: none
 
 - **`"Reverse"`**: Reversed identity permutation
@@ -1368,6 +1497,8 @@ using a heuristic approach.
   - optimizes: N/A
 
   - randomized: FALSE
+
+  - time complexity: \\O(n)\\
 
   Control parameters: none
 
@@ -1399,6 +1530,8 @@ using a heuristic approach.
   - optimizes: N/A
 
   - randomized: FALSE
+
+  - time complexity: \\O(length(sigma) \cdot step \cdot n^3)\\
 
   Control parameters:
 
@@ -1434,6 +1567,8 @@ using a heuristic approach.
 
   - randomized: FALSE
 
+  - time complexity: \\O(nstart \cdot step \cdot n^2)\\
+
   Control parameters:
 
   - `step` (default: `25L`): iterations to run
@@ -1451,7 +1586,9 @@ that the matrix is positive. Data frames and contingency tables
 ([base::table](https://rdrr.io/r/base/table.html)) are converted into a
 matrix. However, the default methods are different. Some methods find
 the row and column order simultaneously, while others calculate them
-independently.
+independently. The time complexity of a method is given for the default
+settings, where \\n\\ is the larger of the number of rows and the number
+of columns.
 
 ### Seriating rows and columns simultaneously
 
@@ -1493,6 +1630,8 @@ Row and column order influence each other.
 
   - randomized: TRUE
 
+  - time complexity: \\O(n^3)\\
+
   Control parameters: none
 
 - **`"BEA_TSP"`**: Use a TSP to optimize the Measure of Effectiveness
@@ -1519,6 +1658,8 @@ Row and column order influence each other.
 
   - randomized: TRUE
 
+  - time complexity: \\O(n^3 + rep \cdot n^2)\\
+
   Control parameters:
 
   - `method` (default: `"arbitrary insertion"`): used TSP method (see ?
@@ -1535,7 +1676,9 @@ Row and column order influence each other.
   Unconstrained Brower and Kile seriation (Brower and Kile, 1988)
   reorders 0-1 matrices to create a block structure along the diagonal.
   It iteratively reorders by the mean row indices of 1s and mean column
-  indices of 1s until the orders become stable.
+  indices of 1s until the orders become stable. The time complexity is
+  given in terms of \\T\\, the number of reordering passes needed until
+  the orders are stable.
 
   `control` parameter: None
 
@@ -1544,6 +1687,8 @@ Row and column order influence each other.
   - optimizes: N/A
 
   - randomized: FALSE
+
+  - time complexity: \\O(T \cdot n^2)\\
 
   Control parameters: none
 
@@ -1571,6 +1716,8 @@ Row and column order influence each other.
   - optimizes: N/A
 
   - randomized: FALSE
+
+  - time complexity: \\O(n^3)\\
 
   Control parameters:
 
@@ -1608,6 +1755,8 @@ Row and column order influence each other.
 
   - randomized: FALSE
 
+  - time complexity: \\O(n^3)\\
+
   Control parameters:
 
   - `dist_fun` (default:
@@ -1643,6 +1792,8 @@ same technique to the transposed data matrix.
 
   - randomized: FALSE
 
+  - time complexity: \\O(n^3)\\
+
   Control parameters:
 
   - `k` (default: `30`): used number of neighbors
@@ -1665,6 +1816,8 @@ same technique to the transposed data matrix.
   - optimizes: N/A
 
   - randomized: FALSE
+
+  - time complexity: \\O(n^3)\\
 
   Control parameters:
 
@@ -1693,6 +1846,8 @@ same technique to the transposed data matrix.
 
   - randomized: FALSE
 
+  - time complexity: \\O(n^3)\\
+
   Control parameters:
 
   - `center` (default: `TRUE`): center the data (mean = 0)?
@@ -1716,6 +1871,8 @@ same technique to the transposed data matrix.
 
   - randomized: FALSE
 
+  - time complexity: \\O(n^3)\\
+
   Control parameters: none
 
 - **`"Mean"`**: Reorders rows and columns by row and column means.
@@ -1732,6 +1889,8 @@ same technique to the transposed data matrix.
 
   - randomized: FALSE
 
+  - time complexity: \\O(n^2)\\
+
   Control parameters:
 
   - `transformation` (default: `NULL`): transformation function applied
@@ -1746,6 +1905,8 @@ same technique to the transposed data matrix.
   - optimizes: N/A
 
   - randomized: TRUE
+
+  - time complexity: \\O(n^3 + n log n \cdot max\\iter)\\
 
   - registered by:
     [`register_tsne()`](https://michael.hahsler.net/seriation/reference/register_tsne.md)
@@ -1773,6 +1934,8 @@ same technique to the transposed data matrix.
   - optimizes: N/A
 
   - randomized: TRUE
+
+  - time complexity: \\O(n^3 + n \cdot n\\neighbors \cdot n\\epochs)\\
 
   - registered by:
     [`register_umap()`](https://michael.hahsler.net/seriation/reference/register_umap.md)
@@ -1831,6 +1994,8 @@ same technique to the transposed data matrix.
 
   - randomized: FALSE
 
+  - time complexity: \\O(n)\\
+
   Control parameters: none
 
 - **`"Reverse"`**: Reversed identity permutation
@@ -1841,6 +2006,8 @@ same technique to the transposed data matrix.
 
   - randomized: FALSE
 
+  - time complexity: \\O(n)\\
+
   Control parameters: none
 
 - **`"Random"`**: Random permutation
@@ -1850,6 +2017,8 @@ same technique to the transposed data matrix.
   - optimizes: N/A
 
   - randomized: TRUE
+
+  - time complexity: \\O(n)\\
 
   Control parameters: none
 
@@ -2022,15 +2191,19 @@ get_seriation_method("dist", name = "ARSA")
 #> kind:        dist
 #> optimizes:   LS (Linear seriation criterion)
 #> randomized:  TRUE
+#> complexity:  O(try_multiplier * n^2 * nloop)
 #> description: Minimize the linear seriation criterion using simulated
 #>              annealing (Brusco et al, 2008).
 #> control:
-#>                   default values                                          help
-#> cool                         0.5 cooling factor (smaller means faster cooling)
-#> tmin                       1e-04                          stopping temperature
-#> swap_to_inversion            0.5  probability for swap vs inversion local move
-#> try_multiplier               100         number of local move tries per object
-#> verbose                    FALSE                                           N/A
+#>   cool = 0.5
+#>       cooling factor (smaller means faster cooling)
+#>   tmin = 1e-04
+#>       stopping temperature
+#>   swap_to_inversion = 0.5
+#>       probability for swap vs inversion local move
+#>   try_multiplier = 100
+#>       number of local move tries per object
+#>   verbose = FALSE
 #> 
 
 ### Seriate as distance matrix (for 50 flowers from the iris dataset)

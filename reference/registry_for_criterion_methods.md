@@ -157,9 +157,9 @@ list_criterion_methods("matrix", names_only = FALSE)
 #> name:          Cor_R
 #> kind:          matrix
 #> merit:         TRUE
-#> description: Weighted correlation coefficient R: A measure of
-#>               effectiveness normalized between -1 and 1 (Deutsch and
-#>               Martin, 1971).
+#> description:   Weighted correlation coefficient R: A measure of
+#>                effectiveness normalized between -1 and 1 (Deutsch and
+#>                Martin, 1971).
 #> additional parameters:
 #> no parameters
 #> 
@@ -168,7 +168,7 @@ list_criterion_methods("matrix", names_only = FALSE)
 #> name:          ME
 #> kind:          matrix
 #> merit:         TRUE
-#> description: Measure of effectiveness (McCormick, 1972).
+#> description:   Measure of effectiveness (McCormick, 1972).
 #> additional parameters:
 #> no parameters
 #> 
@@ -177,8 +177,8 @@ list_criterion_methods("matrix", names_only = FALSE)
 #> name:          Moore_stress
 #> kind:          matrix
 #> merit:         FALSE
-#> description: Stress criterion (Moore neighborhood) applied to the
-#>               reordered matrix (Niermann, 2005).
+#> description:   Stress criterion (Moore neighborhood) applied to the
+#>                reordered matrix (Niermann, 2005).
 #> additional parameters:
 #> no parameters
 #> 
@@ -187,8 +187,8 @@ list_criterion_methods("matrix", names_only = FALSE)
 #> name:          Neumann_stress
 #> kind:          matrix
 #> merit:         FALSE
-#> description: Stress criterion (Neumann neighborhood) applied to the
-#>               reordered matrix (Niermann, 2005).
+#> description:   Stress criterion (Neumann neighborhood) applied to the
+#>                reordered matrix (Niermann, 2005).
 #> additional parameters:
 #> no parameters
 #> 
@@ -199,9 +199,9 @@ get_criterion_method(kind = "dist", name = "AR_d")
 #> name:          AR_deviations
 #> kind:          dist
 #> merit:         FALSE
-#> description: Anti-Robinson deviations: The number of violations of the
-#>               anti-Robinson form weighted by the deviation (Chen,
-#>               2002).
+#> description:   Anti-Robinson deviations: The number of violations of
+#>                the anti-Robinson form weighted by the deviation (Chen,
+#>                2002).
 #> additional parameters:
 #> no parameters
 #> 
@@ -225,7 +225,7 @@ get_criterion_method("matrix", "DiagSum")
 #> name:          DiagSum
 #> kind:          matrix
 #> merit:         FALSE
-#> description: Calculated the sum of all diagonal entries
+#> description:   Calculated the sum of all diagonal entries
 #> additional parameters:
 #> no parameters
 #> 

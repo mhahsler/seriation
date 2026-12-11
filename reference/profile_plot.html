@@ -111,10 +111,11 @@ Note that only objects of class <a href="https://rdrr.io/r/stats/dist.html" clas
 
 
 <dt id="arg-order">order<a class="anchor" aria-label="anchor" href="#arg-order"></a></dt>
-<dd><p>the order used for the profile. Either the name of a
+<dd><p>the order used for the profile: the name of a
 seriation method for distance matrices (see <code><a href="registry_for_seriation_methods.html">list_seriation_methods()</a></code>),
-or an existing order as a <a href="ser_permutation_vector.html">ser_permutation_vector</a>,
-<a href="ser_permutation.html">ser_permutation</a> or an integer vector with the order of the objects.</p></dd>
+<code>TRUE</code> (default method), <code>FALSE</code> (identity), a function that
+creates the order from a <code>dist</code> object, or an existing order (e.g., a
+<a href="ser_permutation_vector.html">ser_permutation_vector</a> or an integer vector). See <code><a href="find_order.html">find_order()</a></code>.</p></dd>
 
 
 <dt id="arg-type">type<a class="anchor" aria-label="anchor" href="#arg-type"></a></dt>
@@ -125,8 +126,8 @@ line. See the argument <code>type</code> in <code><a href="https://rdrr.io/r/gra
 
 <dt id="arg-sample">sample<a class="anchor" aria-label="anchor" href="#arg-sample"></a></dt>
 <dd><p>integer; number of objects to sample for larger data sets
-(<code>NULL</code> means no sampling). Sampling is only used if <code>order</code> is the name of
-a seriation method.</p></dd>
+(<code>NULL</code> means no sampling). Sampling is only used if <code>order</code> is created
+by seriation (not for an existing order).</p></dd>
 
 
 <dt id="arg-dist-measure">dist_measure<a class="anchor" aria-label="anchor" href="#arg-dist-measure"></a></dt>
@@ -249,14 +250,6 @@ OPTICS: Ordering Points To Identify the Clustering Structure.
 <span class="r-in"><span><span class="co"># valleys. The plot returns the used order which can be used in other plots. </span></span></span>
 <span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu">profile_plot</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="profile_plot-2.png" alt="" width="700" height="433"></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">o</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> List of 4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ order       : 'ser_permutation_vector' int [1:400] 269 325 75 307 233 400 24 296 312 40 ...</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ..- attr(*, "method")= chr "GW_single"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ profile     : num [1:400] NA 0.4209 0.4284 0.0179 0.2899 ...</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ sample      : int [1:400] 1 2 3 4 5 6 7 8 9 10 ...</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ dist_measure: chr "euclidean"</span>
-<span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="order_plot.html">order_plot</a></span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="va">o</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="profile_plot-3.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
@@ -268,12 +261,17 @@ OPTICS: Ordering Points To Identify the Clustering Structure.
 <span class="r-in"><span><span class="fu">profile_plot</span><span class="op">(</span><span class="va">x</span>, dist_measure <span class="op">=</span> <span class="va">cophenetic_dist</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="profile_plot-5.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="fu">profile_plot</span><span class="op">(</span><span class="va">x</span>, dist_measure <span class="op">=</span> </span></span>
-<span class="r-in"><span>                <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="copheneticVAT.html">cophenetic_dist</a></span><span class="op">(</span><span class="va">x</span>, hclust_method <span class="op">=</span> <span class="st">"complete"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span>                <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="dist_transform.html">cophenetic_dist</a></span><span class="op">(</span><span class="va">x</span>, hclust_method <span class="op">=</span> <span class="st">"complete"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="profile_plot-6.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu">profile_plot</span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="st">"TSP"</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="profile_plot-7.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span><span class="fu"><a href="order_plot.html">order_plot</a></span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="va">o</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="profile_plot-8.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Use the MST order of OPTICS</span></span></span>
 <span class="r-in"><span><span class="fu">profile_plot</span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="st">"MST_OPTICS"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="profile_plot-7.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="profile_plot-9.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="co"># Equivalent to: plot(dbscan::optics(x, minPts = 2))</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">require</a></span><span class="op">(</span><span class="st"><a href="https://github.com/mhahsler/dbscan" class="external-link">"dbscan"</a></span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
@@ -285,7 +283,7 @@ OPTICS: Ordering Points To Identify the Clustering Structure.
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">pmax</a></span><span class="op">(</span><span class="va">d</span>, <span class="va">cd</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># seriation's MST only works with symmertic distances, so we use onlt the </span></span></span>
+<span class="r-in"><span><span class="co"># seriation's MST only works with symmetric distances, so we use only the </span></span></span>
 <span class="r-in"><span><span class="co"># upper triangles.</span></span></span>
 <span class="r-in"><span><span class="fu">profile_plot</span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="st">"MST_OPTICS"</span>, dist_measure <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
 <span class="r-in"><span>        <span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">as.dist</a></span><span class="op">(</span><span class="fu">reachability_dist</span><span class="op">(</span><span class="va">x</span>, minPts <span class="op">=</span> <span class="fl">5</span><span class="op">)</span>, upper <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span></span>
@@ -300,8 +298,8 @@ OPTICS: Ordering Points To Identify the Clustering Structure.
 <span class="r-msg co"><span class="r-pr">#&gt;</span> The following object is masked from ‘package:stats’:</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span>     as.dendrogram</span>
-<span class="r-plt img"><img src="profile_plot-8.png" alt="" width="700" height="433"></span>
-<span class="r-plt img"><img src="profile_plot-9.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="profile_plot-10.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="profile_plot-11.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

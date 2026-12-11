@@ -56,7 +56,7 @@ grid graphics engine and based n ggplot2 are provided."><meta property="og:image
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.svg" class="logo" alt=""><h1>Permutation Image Plot</h1>
-      <small class="dont-index">Source: <a href="https://github.com/mhahsler/seriation/blob/master/R/pimage.R" class="external-link"><code>R/pimage.R</code></a>, <a href="https://github.com/mhahsler/seriation/blob/master/R/ggpimage.R" class="external-link"><code>R/ggpimage.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mhahsler/seriation/blob/master/R/pimage.R" class="external-link"><code>R/pimage.R</code></a>, <a href="https://github.com/mhahsler/seriation/blob/master/R/ggpimage.R" class="external-link"><code>R/ggpimage.R</code></a>, <a href="https://github.com/mhahsler/seriation/blob/master/R/pimage_base.R" class="external-link"><code>R/pimage_base.R</code></a></small>
       <div class="d-none name"><code>pimage.Rd</code></div>
     </div>
 
@@ -165,6 +165,29 @@ Implementations based on the
 <span>  flip_axes <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  reverse_columns <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  <span class="va">...</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">pimage_base</span><span class="op">(</span></span>
+<span>  <span class="va">x</span>,</span>
+<span>  order <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  col <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  main <span class="op">=</span> <span class="st">""</span>,</span>
+<span>  sub <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  xlab <span class="op">=</span> <span class="st">""</span>,</span>
+<span>  ylab <span class="op">=</span> <span class="st">""</span>,</span>
+<span>  zlim <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  key <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  keylab <span class="op">=</span> <span class="st">""</span>,</span>
+<span>  symkey <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  upper_tri <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  lower_tri <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  diag <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  row_labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  col_labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  prop <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  flip_axes <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  reverse_columns <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -179,9 +202,9 @@ Implementations based on the
 <dt id="arg-order">order<a class="anchor" aria-label="anchor" href="#arg-order"></a></dt>
 <dd><p>a logical where <code>FALSE</code> means no reordering and <code>TRUE</code> applies
 a permutation using the default seriation method for the type of <code>x</code>. Alternatively,
-the name of a seriation method or
+the name of a seriation method, a function that creates the order, or
 any object that can be coerced to class <code>ser_permutation</code>
-can be supplied.</p></dd>
+can be supplied. See <code><a href="find_order.html">find_order()</a></code>.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -278,6 +301,15 @@ to manipulate the plots (see Examples section).</p>
 <p><strong>ggplot2-based plot:</strong> A ggplot2 object is returned. Colors, axis limits
 and other visual aspects can be added using standard ggplot2 functions
 (<code>labs</code>, <code>scale_fill_continuous</code>, <code>labs</code>, etc.).</p>
+<p><strong>Base graphics plot:</strong> <code>pimage_base()</code> has the same interface as <code>pimage()</code>
+but draws with <code><a href="https://rdrr.io/r/graphics/image.html" class="external-link">graphics::image()</a></code> using <code>useRaster = TRUE</code>, which is
+fast for large matrices. It is intended for single plots: it sets up its own
+<code><a href="https://rdrr.io/r/graphics/layout.html" class="external-link">graphics::layout()</a></code> (for the color key) and restores the graphics
+parameters on exit, so it cannot be combined with <code>par(mfrow)</code> or <code><a href="https://rdrr.io/r/graphics/layout.html" class="external-link">layout()</a></code>
+to put several plots on a page. Use <code>pimage()</code> with grid viewports and
+<code>newpage = FALSE</code> for multi-plot pages. The grid-specific arguments <code>newpage</code>,
+<code>pop</code> and <code>gp</code> are not available. With <code>prop = TRUE</code> no box is drawn around
+the image.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -366,7 +398,7 @@ and other visual aspects can be added using standard ggplot2 functions
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># available viewports are: "main", "colorkey", "plot", "image"</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/current.viewport.html" class="external-link">current.vpTree</a></span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> viewport[ROOT]-&gt;(viewport[GRID.VP.322]-&gt;(viewport[main], viewport[GRID.VP.323]-&gt;(viewport[GRID.VP.324]-&gt;(viewport[colorkey]-&gt;(viewport[colorkey]), viewport[plot]-&gt;(viewport[image]))))) </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> viewport[ROOT]-&gt;(viewport[GRID.VP.334]-&gt;(viewport[main], viewport[GRID.VP.335]-&gt;(viewport[GRID.VP.336]-&gt;(viewport[colorkey]-&gt;(viewport[colorkey]), viewport[plot]-&gt;(viewport[image]))))) </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Highlight cell 2/2 with a red arrow</span></span></span>
 <span class="r-in"><span><span class="co"># Note: columns are x and rows are y.</span></span></span>
@@ -406,6 +438,12 @@ and other visual aspects can be added using standard ggplot2 functions
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/viewports.html" class="external-link">popViewport</a></span><span class="op">(</span><span class="fl">0</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="pimage-12.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">##-------------------------------------------------------------</span></span></span>
+<span class="r-in"><span><span class="co">## base R version using R's image()</span></span></span>
+<span class="r-in"><span><span class="fu">pimage_base</span><span class="op">(</span><span class="va">d</span>, order <span class="op">=</span> <span class="cn">TRUE</span>, upper_tri <span class="op">=</span> <span class="cn">FALSE</span>, diag <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="pimage-13.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">##-------------------------------------------------------------</span></span></span>
 <span class="r-in"><span><span class="co">## ggplot2 Examples</span></span></span>
@@ -466,7 +504,7 @@ and other visual aspects can be added using standard ggplot2 functions
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Adding another scale for <span style="color: #00BB00;">fill</span>, which will replace the existing scale.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Scale for <span style="color: #00BB00;">fill</span> is already present.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Adding another scale for <span style="color: #00BB00;">fill</span>, which will replace the existing scale.</span>
-<span class="r-plt img"><img src="pimage-13.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="pimage-14.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
