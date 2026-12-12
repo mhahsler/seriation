@@ -512,6 +512,11 @@ Visualize seriated data to discover patterns.
   [`profile_values()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
   : Profile Plot: A 1D View of the Cluster Structure in a Seriation
   Order
+- [`sample_random()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+  [`sample_mmrs()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+  [`sample_kmeans()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+  [`sample_d2()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+  : Sampling Methods to Reduce the Number of Objects
 
 ## Distance Transformations
 
@@ -548,6 +553,7 @@ Dissimilarities that make cluster structure easier to see.
   Data Set
 - [`create_lines_data()`](https://michael.hahsler.net/seriation/reference/create_lines_data.md)
   [`create_ordered_data()`](https://michael.hahsler.net/seriation/reference/create_lines_data.md)
+  [`create_mixture_data()`](https://michael.hahsler.net/seriation/reference/create_lines_data.md)
   : Create Simulated Data for Seriation Evaluation
 - [`is.robinson()`](https://michael.hahsler.net/seriation/reference/is.robinson.md)
   [`random.robinson()`](https://michael.hahsler.net/seriation/reference/is.robinson.md)

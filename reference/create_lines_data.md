@@ -17,13 +17,25 @@ create_ordered_data(
   sd1 = 1,
   sd2 = 0
 )
+
+create_mixture_data(
+  n = 1000,
+  k = 3,
+  size = NULL,
+  sd = 1,
+  spacing = 10,
+  dim = 2,
+  outliers = 0,
+  outlier_margin = 2
+)
 ```
 
 ## Arguments
 
 - n:
 
-  number of data points to create.
+  number of data points to create (for `create_mixture_data()` including
+  the outliers).
 
 - k:
 
@@ -54,9 +66,30 @@ create_ordered_data(
   variation perpendicular to the direction along the components. A value
   greater than 0 will introduce anti-Robinson violation events.
 
+- sd:
+
+  standard deviation of the Gaussian components. A single value or a
+  value for each of the `k` components.
+
+- dim:
+
+  number of dimensions of the data created by `create_mixture_data()`.
+  The components are arranged in the first two dimensions.
+
+- outliers:
+
+  number of outliers (included in `n`).
+
+- outlier_margin:
+
+  how far outside the component centers outliers can occur in units of
+  `spacing`.
+
 ## Value
 
-a data.frame with the created data.
+a data.frame with the created data. The data has the attribute `"id"`
+with the component each point belongs to (outliers in
+`create_mixture_data()` have the id 0).
 
 ## Details
 
@@ -77,6 +110,17 @@ pre-anti-Robinson matrix and contain anti-Robinson violation events
 after seriation). Note that a circular path always creates anti-Robinson
 violation since the circle has to be broken at some point to create a
 linear order.
+
+`create_mixture_data()` creates data from a mixture of `k` spherical
+Gaussian components with different sizes. The components are arranged on
+a circle (`spacing` is its radius) in the first two dimensions.
+Optionally, `outliers` can be added: they are drawn uniformly from the
+bounding box of the component centers, expanded by
+`outlier_margin * spacing`, rejecting locations closer than 4 standard
+deviations to a component center. The data is useful to demonstrate the
+effect of sampling (e.g.,
+[`sample_mmrs()`](https://michael.hahsler.net/seriation/reference/sample_methods.md))
+on small clusters and outliers.
 
 ## References
 
@@ -153,4 +197,14 @@ plot(x, col = attr(x, "id"))
 ## circular path (with more violations violations)
 x <- create_ordered_data(100, k = 5, path = "circular", sd1 = 2, sd2 = 1)
 plot(x, col = attr(x, "id"))
+
+
+## Gaussian mixture with 3 clusters of different size
+x <- create_mixture_data(1000, k = 3, size = c(10, 5, 1))
+plot(x, asp = 1, col = attr(x, "id") + 1)
+
+
+## add outliers (id = 0 is shown in black)
+x <- create_mixture_data(1000, k = 3, size = c(10, 5, 1), outliers = 5)
+plot(x, asp = 1, col = attr(x, "id") + 1)
 ```

@@ -73,6 +73,7 @@ along a curve follows the curve.</p>
 <span>  order <span class="op">=</span> <span class="st">"GW_single"</span>,</span>
 <span>  sample <span class="op">=</span> <span class="fl">1000</span>,</span>
 <span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>,</span>
+<span>  sample_method <span class="op">=</span> <span class="st">"random"</span>,</span>
 <span>  line_args <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  show_direction <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  main <span class="op">=</span> <span class="st">"Order plot"</span>,</span>
@@ -85,6 +86,7 @@ along a curve follows the curve.</p>
 <span>  order <span class="op">=</span> <span class="st">"GW_single"</span>,</span>
 <span>  sample <span class="op">=</span> <span class="fl">1000</span>,</span>
 <span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>,</span>
+<span>  sample_method <span class="op">=</span> <span class="st">"random"</span>,</span>
 <span>  line_args <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  show_direction <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  <span class="va">...</span></span>
@@ -119,6 +121,18 @@ by seriation (not for an existing order).</p></dd>
 <dd><p>distance measure used to seriate if <code>x</code> is a data set.
 Either the name of a measure supported by <code><a href="https://rdrr.io/r/stats/dist.html" class="external-link">stats::dist()</a></code> or a function that
 returns a <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> object for the rows of a data matrix.</p></dd>
+
+
+<dt id="arg-sample-method">sample_method<a class="anchor" aria-label="anchor" href="#arg-sample-method"></a></dt>
+<dd><p><code>"random"</code> (default) draws a simple random sample.
+<code>"mmrs"</code> uses maximin random sampling (see <code><a href="sample_methods.html">sample_mmrs()</a></code>), which keeps outliers
+and objects of small clusters in the sample, but over-represents sparse regions.
+For data matrices, MMRS supports the distance measures <code>"euclidean"</code>, <code>"manhattan"</code>,
+<code>"maximum"</code> and <code>"minkowski"</code>. <code>"kmeans"</code> uses the objects closest to the centers
+of a k-means clustering (see <code><a href="sample_methods.html">sample_kmeans()</a></code>). It only works for data
+matrices with <code>dist_measure = "euclidean"</code>. <code>"d2"</code> uses D2 sampling
+(see <code><a href="sample_methods.html">sample_d2()</a></code>), a randomized version of maximin sampling; it supports the
+same distance measures as MMRS.</p></dd>
 
 
 <dt id="arg-line-args">line_args<a class="anchor" aria-label="anchor" href="#arg-line-args"></a></dt>
@@ -196,7 +210,8 @@ You can replace the subtitle with the argument <code>sub</code> (<code>ggorder_p
 <code><a href="hmap.html">hmap()</a></code>,
 <code><a href="palette.html">palette</a></code>,
 <code><a href="pimage.html">pimage()</a></code>,
-<code><a href="profile_plot.html">profile_plot()</a></code></p></div>
+<code><a href="profile_plot.html">profile_plot()</a></code>,
+<code><a href="sample_methods.html">sample_methods</a></code></p></div>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>

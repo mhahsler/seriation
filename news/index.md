@@ -4,6 +4,14 @@
 
 ### Changes
 
+- New data creation function
+  [`create_mixture_data()`](https://michael.hahsler.net/seriation/reference/create_lines_data.md).
+- New sampling functions
+  [`sample_random()`](https://michael.hahsler.net/seriation/reference/sample_methods.md),
+  [`sample_mmrs()`](https://michael.hahsler.net/seriation/reference/sample_methods.md),
+  [`sample_kmeans()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+  and
+  [`sample_d2()`](https://michael.hahsler.net/seriation/reference/sample_methods.md).
 - Seriation methods have a new field `complexity` with the worst-case
   time complexity.
 - [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)

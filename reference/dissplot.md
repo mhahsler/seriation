@@ -17,6 +17,7 @@ dissplot(
   control = NULL,
   sample = 1000,
   dist_measure = "euclidean",
+  sample_method = "random",
   lower_tri = TRUE,
   upper_tri = "average",
   diag = TRUE,
@@ -47,6 +48,7 @@ ggdissplot(
   control = NULL,
   sample = 1000,
   dist_measure = "euclidean",
+  sample_method = "random",
   lower_tri = TRUE,
   upper_tri = "average",
   diag = TRUE,
@@ -125,6 +127,23 @@ ggdissplot(
   a distance measure supported by
   [`stats::dist()`](https://rdrr.io/r/stats/dist.html). Default is
   `"euclidean"`.
+
+- sample_method:
+
+  `"random"` (default) draws a simple random sample. `"mmrs"` uses
+  maximin random sampling (see
+  [`sample_mmrs()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)),
+  which keeps outliers and objects of small clusters in the sample, but
+  over-represents sparse regions. For data matrices, MMRS supports the
+  distance measures `"euclidean"`, `"manhattan"`, `"maximum"` and
+  `"minkowski"`. `"kmeans"` uses the objects closest to the centers of a
+  k-means clustering (see
+  [`sample_kmeans()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)).
+  It only works for data matrices with `dist_measure = "euclidean"`.
+  `"d2"` uses D2 sampling (see
+  [`sample_d2()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)),
+  a randomized version of maximin sampling; it supports the same
+  distance measures as MMRS.
 
 - upper_tri, lower_tri, diag:
 
@@ -391,7 +410,8 @@ Other plots:
 [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
 [`palette`](https://michael.hahsler.net/seriation/reference/palette.md),
 [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
-[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md),
+[`sample_methods`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
 
 ## Author
 

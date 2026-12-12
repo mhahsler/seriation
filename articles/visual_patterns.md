@@ -256,6 +256,7 @@ uniform random data.
 
 ``` r
 
+set.seed(1000)
 x <- noise(300, c(0, 0), c(10, 10))
 
 plot(x, pch = 19, col = rgb(0, 0, 0, .5), asp = 1)
