@@ -14,6 +14,7 @@ dissplot(
   control = NULL,
   sample = 1000,
   dist_measure = "euclidean",
+  sample_method = "random",
   lower_tri = TRUE,
   upper_tri = "average",
   diag = TRUE,
@@ -42,6 +43,7 @@ ggdissplot(
   control = NULL,
   sample = 1000,
   dist_measure = "euclidean",
+  sample_method = "random",
   lower_tri = TRUE,
   upper_tri = "average",
   diag = TRUE,
@@ -95,6 +97,16 @@ are renumbered consecutively if needed and a warning is issued. Use \code{NULL} 
 
 \item{dist_measure}{used only if \code{x} is a data matrix or a data.frame. Either
 the name of a distance measure supported by \code{\link[stats:dist]{stats::dist()}}. Default is \code{"euclidean"}.}
+
+\item{sample_method}{\code{"random"} (default) draws a simple random sample.
+\code{"mmrs"} uses maximin random sampling (see \code{\link[=sample_mmrs]{sample_mmrs()}}), which keeps outliers
+and objects of small clusters in the sample, but over-represents sparse regions.
+For data matrices, MMRS supports the distance measures \code{"euclidean"}, \code{"manhattan"},
+\code{"maximum"} and \code{"minkowski"}. \code{"kmeans"} uses the objects closest to the centers
+of a k-means clustering (see \code{\link[=sample_kmeans]{sample_kmeans()}}). It only works for data
+matrices with \code{dist_measure = "euclidean"}. \code{"d2"} uses D2 sampling
+(see \code{\link[=sample_d2]{sample_d2()}}), a randomized version of maximin sampling; it supports the
+same distance measures as MMRS.}
 
 \item{upper_tri, lower_tri, diag}{a logical indicating whether to show the upper triangle, the
 lower triangle or the diagonal of the distance matrix. The string "average" can also be used
@@ -450,7 +462,8 @@ Other plots:
 \code{\link[=order_plot]{order_plot()}},
 \code{\link{palette}},
 \code{\link[=pimage]{pimage()}},
-\code{\link[=profile_plot]{profile_plot()}}
+\code{\link[=profile_plot]{profile_plot()}},
+\code{\link{sample_methods}}
 }
 \author{
 Michael Hahsler

@@ -104,6 +104,15 @@
 #' case sensitive.
 #' @param sample integer; number of objects to sample for larger data sets
 #' (`NULL` means no sampling). A message is shown when a sample is used.
+#' @param sample_method `"random"` (default) draws a simple random sample.
+#' `"mmrs"` uses maximin random sampling (see [sample_mmrs()]), which keeps outliers
+#' and objects of small clusters in the sample, but over-represents sparse regions.
+#' For data matrices, MMRS supports the distance measures `"euclidean"`, `"manhattan"`,
+#' `"maximum"` and `"minkowski"`. `"kmeans"` uses the objects closest to the centers
+#' of a k-means clustering (see [sample_kmeans()]). It only works for data
+#' matrices with `dist_measure = "euclidean"`. `"d2"` uses D2 sampling
+#' (see [sample_d2()]), a randomized version of maximin sampling; it supports the
+#' same distance measures as MMRS.
 #' @param dist_measure used only if `x` is a data matrix or a data.frame. Either
 #' the name of a distance measure supported by [stats::dist()] or a function
 #' that takes the data (matrix or data.frame, objects are rows) and returns a
@@ -162,13 +171,14 @@ copheneticVAT <- function(x,
   order = "OLO",
   sample = 1000,
   dist_measure = "euclidean",
+  sample_method = "random",
   transform = "stretch",
   col = rev(blues(100)),
   main = "copheneticVAT plot",
   sub = NULL,
   ...) {
   r <- .copheneticVAT_data(x, hclust_method, order, sample, dist_measure,
-    transform)
+    transform = transform, sample_method = sample_method)
 
   if (is.null(sub))
     sub <- .copheneticVAT_sub(r$dist_measure, hclust_method, order)
@@ -188,12 +198,13 @@ ggcopheneticVAT <- function(x,
   order = "OLO",
   sample = 1000,
   dist_measure = "euclidean",
+  sample_method = "random",
   transform = "stretch",
   ...) {
   check_installed("ggplot2")
   
   m <- .copheneticVAT_matrix(x, hclust_method, order, sample, dist_measure,
-    transform)
+    transform = transform, sample_method = sample_method)
   g <- ggpimage(m, prop = TRUE, ...)
 
   # small distances are dark
@@ -217,12 +228,14 @@ ggcopheneticVAT <- function(x,
   order = "OLO",
   sample = 1000,
   dist_measure = "euclidean",
+  sample_method = "random",
   transform = "none") {
   transform <- match.arg(transform, c("stretch", "none", "rank", "sqrt"))
   hclust_method <- match.arg(hclust_method, .hclust_methods)
   order <- .copheneticVAT_order(order)
 
-  s <- .dissplot_input(x, sample = sample, dist_measure = dist_measure)
+  s <- .dissplot_input(x, sample = sample, dist_measure = dist_measure,
+    sample_method = sample_method)
   d <- s$x
 
   # use the same dendrogram for the order and the cophenetic distances

@@ -13,6 +13,7 @@ VAT(
   lower_tri = TRUE,
   sample = 1000,
   dist_measure = "euclidean",
+  sample_method = "random",
   main = "VAT plot",
   ...
 )
@@ -23,6 +24,7 @@ iVAT(
   lower_tri = TRUE,
   sample = 1000,
   dist_measure = "euclidean",
+  sample_method = "random",
   main = "iVAT plot",
   ...
 )
@@ -33,6 +35,7 @@ ggVAT(
   lower_tri = TRUE,
   sample = 1000,
   dist_measure = "euclidean",
+  sample_method = "random",
   ...
 )
 
@@ -42,6 +45,7 @@ ggiVAT(
   lower_tri = TRUE,
   sample = 1000,
   dist_measure = "euclidean",
+  sample_method = "random",
   ...
 )
 }
@@ -69,6 +73,16 @@ the name of a distance measure supported by \code{\link[stats:dist]{stats::dist(
 data needs to be numeric) or a function that takes the data
 (matrix or data.frame, objects are rows) and returns a \link{dist} object.
 Default is \code{"euclidean"}. See \code{\link[=dissplot]{dissplot()}} for examples.}
+
+\item{sample_method}{\code{"random"} (default) draws a simple random sample.
+\code{"mmrs"} uses maximin random sampling (see \code{\link[=sample_mmrs]{sample_mmrs()}}), which keeps outliers
+and objects of small clusters in the sample, but over-represents sparse regions.
+For data matrices, MMRS supports the distance measures \code{"euclidean"}, \code{"manhattan"},
+\code{"maximum"} and \code{"minkowski"}. \code{"kmeans"} uses the objects closest to the centers
+of a k-means clustering (see \code{\link[=sample_kmeans]{sample_kmeans()}}). It only works for data
+matrices with \code{dist_measure = "euclidean"}. \code{"d2"} uses D2 sampling
+(see \code{\link[=sample_d2]{sample_d2()}}), a randomized version of maximin sampling; it supports the
+same distance measures as MMRS.}
 
 \item{main}{title of the plot created by \code{VAT()} and \code{iVAT()}. The ggplot2
 versions have no \code{main} argument: add a title with \code{\link[ggplot2:labs]{ggplot2::labs()}}.}
@@ -214,7 +228,8 @@ Other plots:
 \code{\link[=order_plot]{order_plot()}},
 \code{\link{palette}},
 \code{\link[=pimage]{pimage()}},
-\code{\link[=profile_plot]{profile_plot()}}
+\code{\link[=profile_plot]{profile_plot()}},
+\code{\link{sample_methods}}
 }
 \author{
 Michael Hahsler

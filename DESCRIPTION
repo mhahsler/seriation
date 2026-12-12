@@ -124,6 +124,7 @@ Collate:
     'register_vegan.R'
     'reorder.hclust.R'
     'robinson.R'
+    'sample_methods.R'
     'ser_dist.R'
     'ser_permutation.R'
     'ser_permutation_vector.R'

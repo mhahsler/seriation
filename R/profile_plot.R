@@ -79,6 +79,15 @@
 #' @param sample integer; number of objects to sample for larger data sets
 #' (`NULL` means no sampling). Sampling is only used if `order` is created
 #' by seriation (not for an existing order).
+#' @param sample_method `"random"` (default) draws a simple random sample.
+#' `"mmrs"` uses maximin random sampling (see [sample_mmrs()]), which keeps outliers
+#' and objects of small clusters in the sample, but over-represents sparse regions.
+#' For data matrices, MMRS supports the distance measures `"euclidean"`, `"manhattan"`,
+#' `"maximum"` and `"minkowski"`. `"kmeans"` uses the objects closest to the centers
+#' of a k-means clustering (see [sample_kmeans()]). It only works for data
+#' matrices with `dist_measure = "euclidean"`. `"d2"` uses D2 sampling
+#' (see [sample_d2()]), a randomized version of maximin sampling; it supports the
+#' same distance measures as MMRS.
 #' @param dist_measure distance measure used if `x` is a data set. Either the
 #' name of a measure supported by [stats::dist()] or a function that returns a
 #' [dist] object for the rows of a data matrix.
@@ -176,13 +185,15 @@ profile_plot <- function(x,
   type = c("h", "l"),
   sample = 1000,
   dist_measure = "euclidean",
+  sample_method = "random",
   main = "Seriation profile plot",
   sub = NULL,
   ...) {
   type <- match.arg(type)
 
   r <- .profile_data(x, order = order, sample = sample,
-    dist_measure = dist_measure)
+    dist_measure = dist_measure,
+    sample_method = sample_method)
   p <- r$profile
 
   args <- list(...)
@@ -209,12 +220,13 @@ ggprofile_plot <- function(x,
   type = c("h", "l"),
   sample = 1000,
   dist_measure = "euclidean",
+  sample_method = "random",
   ...) {
   check_installed("ggplot2")
   type <- match.arg(type)
 
   p <- profile_values(x, order = order, sample = sample,
-    dist_measure = dist_measure)
+    dist_measure = dist_measure, sample_method = sample_method)
   df <- data.frame(position = seq_along(p), profile = p)
   df <- df[!is.na(df$profile), , drop = FALSE]
 
@@ -238,16 +250,20 @@ ggprofile_plot <- function(x,
 profile_values <- function(x,
   order = "GW_single",
   sample = 1000,
-  dist_measure = "euclidean") {
+  dist_measure = "euclidean",
+  sample_method = "random") {
   .profile_data(x, order = order, sample = sample,
-    dist_measure = dist_measure)$profile
+    dist_measure = dist_measure,
+    sample_method = sample_method)$profile
 }
 
 ## order, sampled objects and profile for profile_plot() and profile_values()
-.profile_data <- function(x, order, sample, dist_measure) {
+.profile_data <- function(x, order, sample, dist_measure,
+  sample_method = "random") {
   # sampling is only used if the order is created by seriation
   s <- .dissplot_input(x, sample = if (.order_needs_seriation(order)) sample else NULL,
-    dist_measure = dist_measure)
+    dist_measure = dist_measure,
+    sample_method = sample_method)
   d <- s$x
   o <- .find_order_vector(order, d)
   method <- attr(o, "method")

@@ -24,6 +24,7 @@ ggdissplot <- function(x,
                        control = NULL,
                        sample = 1000,
                        dist_measure = "euclidean",
+                       sample_method = "random",
                        lower_tri = TRUE,
                        upper_tri = "average",
                        diag = TRUE,
@@ -34,7 +35,7 @@ ggdissplot <- function(x,
   check_installed("ggplot2")
 
   # make x a (sampled) dist object
-  s <- .dissplot_input(x, labels, sample, dist_measure)
+  s <- .dissplot_input(x, labels, sample, dist_measure, sample_method)
   x <- s$x
   labels <- s$labels
 

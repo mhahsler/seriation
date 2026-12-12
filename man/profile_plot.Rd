@@ -12,6 +12,7 @@ profile_plot(
   type = c("h", "l"),
   sample = 1000,
   dist_measure = "euclidean",
+  sample_method = "random",
   main = "Seriation profile plot",
   sub = NULL,
   ...
@@ -23,6 +24,7 @@ ggprofile_plot(
   type = c("h", "l"),
   sample = 1000,
   dist_measure = "euclidean",
+  sample_method = "random",
   ...
 )
 
@@ -30,7 +32,8 @@ profile_values(
   x,
   order = "GW_single",
   sample = 1000,
-  dist_measure = "euclidean"
+  dist_measure = "euclidean",
+  sample_method = "random"
 )
 }
 \arguments{
@@ -56,6 +59,16 @@ by seriation (not for an existing order).}
 \item{dist_measure}{distance measure used if \code{x} is a data set. Either the
 name of a measure supported by \code{\link[stats:dist]{stats::dist()}} or a function that returns a
 \link{dist} object for the rows of a data matrix.}
+
+\item{sample_method}{\code{"random"} (default) draws a simple random sample.
+\code{"mmrs"} uses maximin random sampling (see \code{\link[=sample_mmrs]{sample_mmrs()}}), which keeps outliers
+and objects of small clusters in the sample, but over-represents sparse regions.
+For data matrices, MMRS supports the distance measures \code{"euclidean"}, \code{"manhattan"},
+\code{"maximum"} and \code{"minkowski"}. \code{"kmeans"} uses the objects closest to the centers
+of a k-means clustering (see \code{\link[=sample_kmeans]{sample_kmeans()}}). It only works for data
+matrices with \code{dist_measure = "euclidean"}. \code{"d2"} uses D2 sampling
+(see \code{\link[=sample_d2]{sample_d2()}}), a randomized version of maximin sampling; it supports the
+same distance measures as MMRS.}
 
 \item{main}{title of the plot created by \code{profile_plot()}. The ggplot2
 version has no \code{main} argument: add a title with \code{\link[ggplot2:labs]{ggplot2::labs()}}.}
@@ -204,7 +217,8 @@ Other plots:
 \code{\link[=hmap]{hmap()}},
 \code{\link[=order_plot]{order_plot()}},
 \code{\link{palette}},
-\code{\link[=pimage]{pimage()}}
+\code{\link[=pimage]{pimage()}},
+\code{\link{sample_methods}}
 }
 \author{
 Michael Hahsler

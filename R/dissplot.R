@@ -147,6 +147,15 @@
 #' of the plot manageable for large data sets. Use [set.seed()] for reproducible
 #' samples. If sampling removes all objects of a cluster, the remaining clusters
 #' are renumbered consecutively if needed and a warning is issued. Use `NULL` to always use all objects.
+#' @param sample_method `"random"` (default) draws a simple random sample.
+#' `"mmrs"` uses maximin random sampling (see [sample_mmrs()]), which keeps outliers
+#' and objects of small clusters in the sample, but over-represents sparse regions.
+#' For data matrices, MMRS supports the distance measures `"euclidean"`, `"manhattan"`,
+#' `"maximum"` and `"minkowski"`. `"kmeans"` uses the objects closest to the centers
+#' of a k-means clustering (see [sample_kmeans()]). It only works for data
+#' matrices with `dist_measure = "euclidean"`. `"d2"` uses D2 sampling
+#' (see [sample_d2()]), a randomized version of maximin sampling; it supports the
+#' same distance measures as MMRS.
 #' @param dist_measure used only if `x` is a data matrix or a data.frame. Either
 #' the name of a distance measure supported by [stats::dist()]. Default is `"euclidean"`.
 #' @param method a list with three named elements
@@ -394,6 +403,7 @@ dissplot <- function(x,
   control = NULL,
   sample = 1000,
   dist_measure = "euclidean",
+  sample_method = "random",
   lower_tri = TRUE,
   upper_tri = "average",
   diag = TRUE,
@@ -410,7 +420,7 @@ dissplot <- function(x,
 
   ## make x a (sampled) dist object
   x_in <- x
-  s <- .dissplot_input(x, labels, sample, dist_measure)
+  s <- .dissplot_input(x, labels, sample, dist_measure, sample_method)
   x <- s$x
   labels <- s$labels
 
@@ -447,15 +457,16 @@ dissplot <- function(x,
 .dissplot_input <- function(x,
   labels = NULL,
   sample = NULL,
-  dist_measure = "euclidean") {
+  dist_measure = "euclidean",
+  sample_method = "random") {
   labels <- .unpack_labels(labels)
 
   if (inherits(x, "dist"))
-    return(.sample_dist(x, labels, sample))
+    return(.sample_dist(x, labels, sample, sample_method))
 
   if (is.data.frame(x) || is.matrix(x)) {
     # x contains data
-    s <- .sample_data(x, labels, sample)
+    s <- .sample_data(x, labels, sample, sample_method, dist_measure)
     return(list(x = .dist_data(s$x, dist_measure), labels = s$labels,
       take = s$take))
   }
@@ -516,9 +527,19 @@ dissplot <- function(x,
   dist(x, method = dist_measure)
 }
 
+## Check the sample method ("random" or "mmrs", ignoring case).
+.sample_method <- function(sample_method) {
+  if (!is.character(sample_method) || length(sample_method) != 1L)
+    stop("'sample_method' needs to be \"random\", \"mmrs\", \"kmeans\" or \"d2\".")
+  match.arg(tolower(sample_method), c("random", "mmrs", "kmeans", "d2"))
+}
+
 ## Check the sample size. Returns NULL if no sampling is needed or the
 ## (sorted) indices of a random sample of the n objects.
-.sample_take <- function(n, sample) {
+.sample_take <- function(n, sample, sample_method = "random", x = NULL,
+  dist_measure = "euclidean") {
+  sample_method <- .sample_method(sample_method)
+
   if (is.null(sample) || anyNA(sample))
     return(NULL)
 
@@ -529,10 +550,26 @@ dissplot <- function(x,
   if (n <= sample)
     return(NULL)
 
-  message("Using a random sample of ", sample, " of ", n,
+  if (sample_method == "kmeans") {
+    if (inherits(x, "dist"))
+      stop("k-means sampling needs a data matrix and does not work for dist objects.",
+        call. = FALSE)
+    if (!identical(dist_measure, "euclidean"))
+      stop("k-means sampling is only available for Euclidean distance.",
+        call. = FALSE)
+  }
+
+  message("Using a ",
+    switch(sample_method, mmrs = "maximin random (MMRS)",
+      kmeans = "k-means representative", d2 = "D2", "random"),
+    " sample of ", sample, " of ", n,
     " objects. Use 'sample = NULL' to plot all objects.")
 
-  sort(sample.int(n, sample))
+  switch(sample_method,
+    mmrs = sample_mmrs(x, sample, dist_measure = dist_measure),
+    d2 = sample_d2(x, sample, dist_measure = dist_measure),
+    kmeans = sample_kmeans(x, sample),
+    sort(sample.int(n, sample)))
 }
 
 ## Subset the cluster labels. Clusters that are not in the sample are removed
@@ -571,13 +608,14 @@ dissplot <- function(x,
 ## Draw a random sample of objects from a dist object and the cluster labels.
 ## Returns a list with the (sampled) dist object x, the labels and the
 ## sampled objects (take, NULL if no sampling was used).
-.sample_dist <- function(x, labels = NULL, sample = NULL) {
+.sample_dist <- function(x, labels = NULL, sample = NULL,
+  sample_method = "random") {
   n <- attr(x, "Size")
 
   if (!is.null(labels) && length(labels) != n)
     stop("Number of labels in 'labels' does not match dimensions of 'x'.")
 
-  take <- .sample_take(n, sample)
+  take <- .sample_take(n, sample, sample_method, x)
   if (is.null(take))
     return(list(x = x, labels = labels, take = NULL))
 
@@ -586,13 +624,14 @@ dissplot <- function(x,
 }
 
 ## Draw a random sample of objects (rows) from a data matrix or data.frame.
-.sample_data <- function(x, labels = NULL, sample = NULL) {
+.sample_data <- function(x, labels = NULL, sample = NULL,
+  sample_method = "random", dist_measure = "euclidean") {
   n <- nrow(x)
 
   if (!is.null(labels) && length(labels) != n)
     stop("Number of labels in 'labels' does not match the number of rows of 'x'.")
 
-  take <- .sample_take(n, sample)
+  take <- .sample_take(n, sample, sample_method, x, dist_measure)
   if (is.null(take))
     return(list(x = x, labels = labels, take = NULL))
 

@@ -3,6 +3,7 @@
 \name{create_lines_data}
 \alias{create_lines_data}
 \alias{create_ordered_data}
+\alias{create_mixture_data}
 \title{Create Simulated Data for Seriation Evaluation}
 \usage{
 create_lines_data(n = 250)
@@ -16,9 +17,21 @@ create_ordered_data(
   sd1 = 1,
   sd2 = 0
 )
+
+create_mixture_data(
+  n = 1000,
+  k = 3,
+  size = NULL,
+  sd = 1,
+  spacing = 10,
+  dim = 2,
+  outliers = 0,
+  outlier_margin = 2
+)
 }
 \arguments{
-\item{n}{number of data points to create.}
+\item{n}{number of data points to create (for \code{create_mixture_data()}
+including the outliers).}
 
 \item{k}{number of Gaussian components.}
 
@@ -37,9 +50,23 @@ than one means the components are mixing.}
 
 \item{sd2}{variation perpendicular to the direction along the components.  A
 value greater than 0 will introduce anti-Robinson violation events.}
+
+\item{sd}{standard deviation of the Gaussian components. A single value or
+a value for each of the \code{k} components.}
+
+\item{dim}{number of dimensions of the data created by
+\code{create_mixture_data()}. The components are arranged in the first two
+dimensions.}
+
+\item{outliers}{number of outliers (included in \code{n}).}
+
+\item{outlier_margin}{how far outside the component centers outliers can
+occur in units of \code{spacing}.}
 }
 \value{
-a data.frame with the created data.
+a data.frame with the created data. The data has the attribute
+\code{"id"} with the component each point belongs to (outliers in
+\code{create_mixture_data()} have the id 0).
 }
 \description{
 Several functions to create simulated data to evaluate different aspects of
@@ -62,6 +89,15 @@ distance matrix will not be a perfect pre-anti-Robinson matrix and contain
 anti-Robinson violation events after seriation). Note that a circular path
 always creates anti-Robinson violation since the circle has to be broken at
 some point to create a linear order.
+
+\code{create_mixture_data()} creates data from a mixture of \code{k} spherical Gaussian
+components with different sizes. The components are arranged on a circle
+(\code{spacing} is its radius) in the first two dimensions. Optionally,
+\code{outliers} can be added: they are drawn uniformly from the bounding
+box of the component centers, expanded by \code{outlier_margin * spacing},
+rejecting locations closer than 4 standard deviations to a component center.
+The data is useful to demonstrate the effect of sampling (e.g.,
+\code{\link[=sample_mmrs]{sample_mmrs()}}) on small clusters and outliers.
 }
 \examples{
 ## lines data set from Havens and Bezdek (2011)
@@ -97,6 +133,14 @@ plot(x, col = attr(x, "id"))
 ## circular path (with more violations violations)
 x <- create_ordered_data(100, k = 5, path = "circular", sd1 = 2, sd2 = 1)
 plot(x, col = attr(x, "id"))
+
+## Gaussian mixture with 3 clusters of different size
+x <- create_mixture_data(1000, k = 3, size = c(10, 5, 1))
+plot(x, asp = 1, col = attr(x, "id") + 1)
+
+## add outliers (id = 0 is shown in black)
+x <- create_mixture_data(1000, k = 3, size = c(10, 5, 1), outliers = 5)
+plot(x, asp = 1, col = attr(x, "id") + 1)
 }
 \references{
 Havens, T.C. and Bezdek, J.C. (2012): An Efficient Formulation

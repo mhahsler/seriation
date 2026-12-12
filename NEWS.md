@@ -1,6 +1,8 @@
 # seriation 1.6.1 (unreleased)
 
 ## Changes
+* New data creation function `create_mixture_data()`.
+* New sampling functions `sample_random()`, `sample_mmrs()`, `sample_kmeans()` and `sample_d2()`.
 * Seriation methods have a new field `complexity` with the worst-case time complexity.
 * `dissplot()` shows a subtitle with the distance measure and the seriation methods (option `sub`).
   The returned object contains `dist_measure`.

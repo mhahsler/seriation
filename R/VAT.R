@@ -97,6 +97,15 @@
 #' time that grows with the cube of the number of objects. A message is shown
 #' when a sample is used. Use [set.seed()] for reproducible samples or `NULL` to
 #' always use all objects.
+#' @param sample_method `"random"` (default) draws a simple random sample.
+#' `"mmrs"` uses maximin random sampling (see [sample_mmrs()]), which keeps outliers
+#' and objects of small clusters in the sample, but over-represents sparse regions.
+#' For data matrices, MMRS supports the distance measures `"euclidean"`, `"manhattan"`,
+#' `"maximum"` and `"minkowski"`. `"kmeans"` uses the objects closest to the centers
+#' of a k-means clustering (see [sample_kmeans()]). It only works for data
+#' matrices with `dist_measure = "euclidean"`. `"d2"` uses D2 sampling
+#' (see [sample_d2()]), a randomized version of maximin sampling; it supports the
+#' same distance measures as MMRS.
 #' @param dist_measure used only if `x` is a data matrix or a data.frame. Either
 #' the name of a distance measure supported by [stats::dist()] (`"euclidean"`,
 #' `"maximum"`, `"manhattan"`, `"canberra"`, `"binary"` or `"minkowski"`; the
@@ -171,10 +180,12 @@ VAT <- function(x,
   lower_tri = TRUE,
   sample = 1000,
   dist_measure = "euclidean",
+  sample_method = "random",
   main = "VAT plot",
   ...) {
   # make x a (sampled) dist object
-  s <- .dissplot_input(x, sample = sample, dist_measure = dist_measure)
+  s <- .dissplot_input(x, sample = sample, dist_measure = dist_measure,
+    sample_method = sample_method)
   d <- s$x
   o <- seriate(d, "MST_VAT")
 
@@ -198,10 +209,12 @@ iVAT <- function(x,
   lower_tri = TRUE,
   sample = 1000,
   dist_measure = "euclidean",
+  sample_method = "random",
   main = "iVAT plot",
   ...) {
   # make x a (sampled) dist object
-  s <- .dissplot_input(x, sample = sample, dist_measure = dist_measure)
+  s <- .dissplot_input(x, sample = sample, dist_measure = dist_measure,
+    sample_method = sample_method)
   pd <- path_dist(s$x)
   o <- seriate(pd, "MST_VAT")
 

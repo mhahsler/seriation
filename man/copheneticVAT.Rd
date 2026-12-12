@@ -11,6 +11,7 @@ copheneticVAT(
   order = "OLO",
   sample = 1000,
   dist_measure = "euclidean",
+  sample_method = "random",
   transform = "stretch",
   col = rev(blues(100)),
   main = "copheneticVAT plot",
@@ -24,6 +25,7 @@ ggcopheneticVAT(
   order = "OLO",
   sample = 1000,
   dist_measure = "euclidean",
+  sample_method = "random",
   transform = "stretch",
   ...
 )
@@ -50,6 +52,16 @@ case sensitive.}
 the name of a distance measure supported by \code{\link[stats:dist]{stats::dist()}} or a function
 that takes the data (matrix or data.frame, objects are rows) and returns a
 \link{dist} object. Default is \code{"euclidean"}.}
+
+\item{sample_method}{\code{"random"} (default) draws a simple random sample.
+\code{"mmrs"} uses maximin random sampling (see \code{\link[=sample_mmrs]{sample_mmrs()}}), which keeps outliers
+and objects of small clusters in the sample, but over-represents sparse regions.
+For data matrices, MMRS supports the distance measures \code{"euclidean"}, \code{"manhattan"},
+\code{"maximum"} and \code{"minkowski"}. \code{"kmeans"} uses the objects closest to the centers
+of a k-means clustering (see \code{\link[=sample_kmeans]{sample_kmeans()}}). It only works for data
+matrices with \code{dist_measure = "euclidean"}. \code{"d2"} uses D2 sampling
+(see \code{\link[=sample_d2]{sample_d2()}}), a randomized version of maximin sampling; it supports the
+same distance measures as MMRS.}
 
 \item{transform}{how the distances (original and cophenetic) are transformed
 before plotting: \code{"none"}, \code{"rank"} (rank rescaled to 0 to 1), \code{"sqrt"}
@@ -188,7 +200,8 @@ Other plots:
 \code{\link[=order_plot]{order_plot()}},
 \code{\link{palette}},
 \code{\link[=pimage]{pimage()}},
-\code{\link[=profile_plot]{profile_plot()}}
+\code{\link[=profile_plot]{profile_plot()}},
+\code{\link{sample_methods}}
 }
 \author{
 Michael Hahsler

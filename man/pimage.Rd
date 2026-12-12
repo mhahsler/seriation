@@ -379,7 +379,8 @@ Other plots:
 \code{\link[=hmap]{hmap()}},
 \code{\link[=order_plot]{order_plot()}},
 \code{\link{palette}},
-\code{\link[=profile_plot]{profile_plot()}}
+\code{\link[=profile_plot]{profile_plot()}},
+\code{\link{sample_methods}}
 }
 \author{
 Christian Buchta and Michael Hahsler
