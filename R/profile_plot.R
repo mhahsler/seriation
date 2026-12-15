@@ -64,10 +64,7 @@
 #'
 #' @family plots
 #'
-#' @param x a \code{dist} object or a data set (a data matrix or a data.frame
-#' with objects as rows). For a data set, the distances between objects are
-#' calculated internally using `dist_measure` (after sampling, see `sample`).
-#' Note that only objects of class [dist] are interpreted as distances.
+#' @inheritParams plot_params
 #' @param order the order used for the profile: the name of a
 #' seriation method for distance matrices (see [list_seriation_methods()]),
 #' `TRUE` (default method), `FALSE` (identity), a function that
@@ -76,31 +73,19 @@
 #' @param type what type of plot should be drawn: `"h"` draws vertical lines
 #' (histogram-like, makes the spikes easy to see) and `"l"` draws a
 #' line. See the argument `type` in [graphics::plot()].
-#' @param sample integer; number of objects to sample for larger data sets
-#' (`NULL` means no sampling). Sampling is only used if `order` is created
-#' by seriation (not for an existing order).
-#' @param sample_method `"random"` (default) draws a simple random sample.
-#' `"mmrs"` uses maximin random sampling (see [sample_mmrs()]), which keeps outliers
-#' and objects of small clusters in the sample, but over-represents sparse regions.
-#' For data matrices, MMRS supports the distance measures `"euclidean"`, `"manhattan"`,
-#' `"maximum"` and `"minkowski"`. `"kmeans"` uses the objects closest to the centers
-#' of a k-means clustering (see [sample_kmeans()]). It only works for data
-#' matrices with `dist_measure = "euclidean"`. `"d2"` uses D2 sampling
-#' (see [sample_d2()]), a randomized version of maximin sampling; it supports the
-#' same distance measures as MMRS.
-#' @param dist_measure distance measure used if `x` is a data set. Either the
-#' name of a measure supported by [stats::dist()] or a function that returns a
-#' [dist] object for the rows of a data matrix.
-#' @param main title of the plot created by `profile_plot()`. The ggplot2
-#' version has no `main` argument: add a title with [ggplot2::labs()].
-#' @param sub subtitle of the plot created by `profile_plot()` shown below the
-#' title. The default `NULL` shows the distance measure and the seriation method
-#' (e.g., "Euclidean distance · GW_single order"). Use `""` to show no subtitle.
 #' @param ... further arguments are passed on to [graphics::plot()]. For
 #' example, `log = "y"` shows the profile on a logarithmic scale. For
 #' `ggprofile_plot()`, they are passed on to [ggplot2::geom_linerange()]
 #' (`type = "h"`) or [ggplot2::geom_line()] (`type = "l"`), e.g., `color` or
 #' `linewidth`. Use [ggplot2::scale_y_log10()] for a logarithmic scale.
+#'
+#' @details Sampling (argument `sample`) is only used if `order` is created by
+#' seriation (not for an existing order).
+#'
+#' If the sample has weights (e.g., from [sample_kmeans()]) and the
+#' weights are not all equal, `profile_plot()` draws the width of each bar (or
+#' the spacing of the line points) proportional to the weight of the object, so
+#' the x-axis shows the number of represented objects.
 #'
 #' @returns `profile_plot()` returns invisibly a list with the elements
 #' `order` (the order used as indices of the used objects; a
@@ -114,6 +99,9 @@
 #' and `sample` (the row numbers of the objects in `x` that were used, so
 #' `sample[order]` is the order in terms of the rows of `x`; all rows if no
 #' sample is used).
+#' If the sample has weights that are not all equal (see [sample_methods]),
+#' `weight` (the weights of the used objects in their original order) is also
+#' returned.
 #' `ggprofile_plot()` returns a [ggplot2::ggplot()] object. `profile_values()`
 #' returns only the profile as a numeric vector.
 #'
@@ -130,28 +118,25 @@
 #'
 #' @examples
 #' set.seed(2)
-#' 
-#' n <- 400
 #'
-#' x <- cbind(
-#'  x = runif(4, 0, 1) + rnorm(n, sd = 0.1),
-#'  y = runif(4, 0, 1) + rnorm(n, sd = 0.1)
-#' )
-#'
-#' plot(x, col=rep(1:4, times = 100), asp = 1)
+#' # four clusters in random order
+#' x <- create_mixture_data(400, k = 4, sd = .5)
+#' plot(x, col = attr(x, "id"), asp = 1)
 #'
 #' # Spikes in the profile mark the borders between the 4 clusters shown as 
 #' # valleys. The plot returns the used order which can be used in other plots. 
 #' o <- profile_plot(x)
+#' o
+#' 
 #' order_plot(x, order = o)
 #' 
 #' # Use a line
 #' profile_plot(x, type = "l")
 #' 
 #' # Use cophenetic distances
-#' profile_plot(x, dist_measure = cophenetic_dist)
+#' profile_plot(x, dist_measure = dist_cophenetic)
 #' profile_plot(x, dist_measure = 
-#'                 function(x) cophenetic_dist(x, hclust_method = "complete"))
+#'                 function(x) dist_cophenetic(x, hclust_method = "complete"))
 #'
 #' o <- profile_plot(x, order = "TSP")
 #' order_plot(x, order = o)
@@ -178,6 +163,9 @@
 #' # the whole matrix
 #' plot(dbscan::optics(x, minPts = 5))
 #' }
+#'
+#' # With sampling. Bars are resized depending on the sampled points represent
+#' profile_plot(x, sample = \(x) sample_mmrs(x, size = 20))
 #' 
 #' @export
 profile_plot <- function(x,
@@ -185,15 +173,14 @@ profile_plot <- function(x,
   type = c("h", "l"),
   sample = 1000,
   dist_measure = "euclidean",
-  sample_method = "random",
+  use_weights = TRUE,
   main = "Seriation profile plot",
   sub = NULL,
   ...) {
   type <- match.arg(type)
 
   r <- .profile_data(x, order = order, sample = sample,
-    dist_measure = dist_measure,
-    sample_method = sample_method)
+    dist_measure = dist_measure)
   p <- r$profile
 
   args <- list(...)
@@ -203,14 +190,34 @@ profile_plot <- function(x,
     main = main
   )
   args <- c(args, defaults[setdiff(names(defaults), names(args))])
-  do.call(graphics::plot, c(list(x = seq_along(p), y = p, type = type), args))
+  # weights are in the original order of the objects
+  w <- if (use_weights && !is.null(r$weight)) r$weight[as.integer(r$order)] else NULL
+  if (is.null(w)) {
+    do.call(graphics::plot, c(list(x = seq_along(p), y = p, type = type), args))
+  } else {
+    # bar width is proportional to the weight of the object
+    if (is.null(args$xlab) || identical(args$xlab, defaults$xlab))
+      args$xlab <- "Position in the order (width = number of represented objects)"
+    right <- cumsum(w)
+    mid <- right - w / 2
+    do.call(graphics::plot, c(list(x = mid, y = p, type = "n",
+      xlim = c(0, sum(w))), args[setdiff(names(args), "xlim")]))
+    if (type == "h") {
+      ok <- !is.na(p)
+      graphics::rect(right[ok] - w[ok], 0, right[ok], p[ok],
+        col = if (is.null(args$col)) "black" else args$col, border = NA)
+    } else
+      graphics::lines(mid, p, col = if (is.null(args$col)) "black" else args$col)
+  }
 
   if (is.null(sub))
     sub <- .profile_sub(r$dist_measure, get_method(r$order))
   if (!is.null(sub) && any(nzchar(sub)))
     graphics::mtext(sub, side = 3, line = 0.4, cex = 0.85)
 
-  invisible(r[c("order", "profile", "sample", "dist_measure")])
+  invisible(.plot_order(r[c("order", "profile", "sample", "dist_measure",
+    "weight")[c(TRUE, TRUE, TRUE, TRUE, !is.null(w))]],
+    "profile_plot", r, r$dist_measure))
 }
 
 #' @rdname profile_plot
@@ -220,18 +227,15 @@ ggprofile_plot <- function(x,
   type = c("h", "l"),
   sample = 1000,
   dist_measure = "euclidean",
-  sample_method = "random",
   ...) {
   check_installed("ggplot2")
   type <- match.arg(type)
 
   p <- profile_values(x, order = order, sample = sample,
-    dist_measure = dist_measure, sample_method = sample_method)
+    dist_measure = dist_measure)
   df <- data.frame(position = seq_along(p), profile = p)
   df <- df[!is.na(df$profile), , drop = FALSE]
 
-  # for CRAN tests
-  position <- profile <- NULL
   g <- ggplot2::ggplot(df, ggplot2::aes(x = position, y = profile))
   g <- if (type == "h") {
     g + do.call(ggplot2::geom_linerange,
@@ -250,21 +254,26 @@ ggprofile_plot <- function(x,
 profile_values <- function(x,
   order = "GW_single",
   sample = 1000,
-  dist_measure = "euclidean",
-  sample_method = "random") {
+  dist_measure = "euclidean") {
   .profile_data(x, order = order, sample = sample,
-    dist_measure = dist_measure,
-    sample_method = sample_method)$profile
+    dist_measure = dist_measure)$profile
 }
 
 ## order, sampled objects and profile for profile_plot() and profile_values()
-.profile_data <- function(x, order, sample, dist_measure,
-  sample_method = "random") {
+.profile_data <- function(x, order, sample, dist_measure) {
   # sampling is only used if the order is created by seriation
-  s <- .dissplot_input(x, sample = if (.order_needs_seriation(order)) sample else NULL,
-    dist_measure = dist_measure,
-    sample_method = sample_method)
+  # an order that is the result of a plot of a sample (e.g., sVAT()) also gives
+  # the sample (and the weights)
+  n <- if (inherits(x, "dist")) attr(x, "Size") else nrow(x)
+  order_sample <- if (.order_needs_seriation(order)) NULL else
+    .order_sample(order, n)
+  s <- .dissplot_input(x, sample = if (.order_needs_seriation(order)) sample else
+    order_sample, dist_measure = dist_measure)
   d <- s$x
+  weight <- s$weight
+  # weights of an existing order that is the result of a plot (e.g., VAT())
+  if (!.order_needs_seriation(order) && is.null(order_sample))
+    weight <- .order_weight(order, attr(d, "Size"))
   o <- .find_order_vector(order, d)
   method <- attr(o, "method")
   o <- as.integer(o)
@@ -272,7 +281,8 @@ profile_values <- function(x,
   list(profile = .profile(d, o),
     order = .order_vector(o, attr(d, "Labels"), method = method),
     sample = .sample_index(s$take, attr(d, "Size")),
-    dist_measure = .dist_label(x, dist_measure, d))
+    dist_measure = .dist_label(x, dist_measure, d),
+    weight = weight, n = s$n, sample_method = s$sample_method)
 }
 
 ## Subtitle with the distance measure and the seriation method (separated by a

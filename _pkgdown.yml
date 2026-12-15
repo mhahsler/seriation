@@ -24,6 +24,7 @@ articles:
   - heatmaps
   - correlation_matrix
   - clustering
+  - sampling
 
 reference:
 - title: Seriation Methods
@@ -50,6 +51,10 @@ reference:
   - hmap
   - VAT
   - has_concept("plots")
+- title: Sampling
+  desc: Reduce the number of objects for large data sets.
+  contents:
+  - has_concept("sampling")
 - title: Distance Transformations
   desc: Dissimilarities that make cluster structure easier to see.
   contents:

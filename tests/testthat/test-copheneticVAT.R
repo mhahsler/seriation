@@ -12,7 +12,7 @@ test_that("copheneticVAT() works", {
   o <- get_order(seriate(d, "OLO_single"))
   expect_equal(m[lower.tri(m, diag = TRUE)],
     as.matrix(d)[o, o][lower.tri(m, diag = TRUE)])
-  expect_equal(m[upper.tri(m)], as.matrix(path_dist(d))[o, o][upper.tri(m)])
+  expect_equal(m[upper.tri(m)], as.matrix(dist_path(d))[o, o][upper.tri(m)])
 
   # data give the same matrix
   expect_equal(seriation:::.copheneticVAT_matrix(x, "single", "OLO", NULL, "euclidean"), m)
@@ -94,7 +94,7 @@ test_that("copheneticVAT() returns the order, sample, and dendrogram", {
   on.exit(dev.off())
 
   r <- copheneticVAT(x, hclust_method = "average", order = "GW")
-  expect_named(r, c("order", "sample", "hclust", "cophenetic"))
+  expect_named(r, c("order", "sample", "weight", "hclust", "cophenetic"))
   expect_equal(r$sample, 1:40)
   expect_setequal(r$order, 1:40)
   expect_s3_class(r$hclust, "hclust")
@@ -124,16 +124,10 @@ test_that("copheneticVAT() shows the used methods as the default subtitle", {
 
   pdf(NULL)
   on.exit(dev.off())
-  get_labels <- function() {
-    g <- grid::grid.get(grid::gPath(".*"), grep = TRUE, global = TRUE)
-    unlist(lapply(g, function(g) if (inherits(g, "text")) g$label))
-  }
-  copheneticVAT(x, pop = FALSE)
-  expect_true("Euclidean distance \u00b7 single link \u00b7 OLO order" %in% get_labels())
-  copheneticVAT(x, sub = "My subtitle", pop = FALSE)
-  expect_true("My subtitle" %in% get_labels())
-  copheneticVAT(x, sub = "", pop = FALSE)
-  expect_false(any(grepl("link", get_labels())))
+  expect_true("Euclidean distance \u00b7 single link \u00b7 OLO order" %in%
+      mtext_texts(copheneticVAT(x)))
+  expect_true("My subtitle" %in% mtext_texts(copheneticVAT(x, sub = "My subtitle")))
+  expect_false(any(grepl("link", mtext_texts(copheneticVAT(x, sub = "")))))
 })
 
 test_that("copheneticVAT() accepts the order method ignoring case", {
@@ -155,4 +149,27 @@ test_that("copheneticVAT() accepts the order method ignoring case", {
   expect_error(copheneticVAT(x, order = NA), "order")
   skip_if_not_installed("ggplot2")
   expect_s3_class(ggcopheneticVAT(x, order = "gw"), "ggplot")
+})
+
+test_that("copheneticVAT() uses sample weights", {
+  set.seed(1234)
+  x <- create_lines_data(200)
+  take <- suppressMessages(sample_kmeans(x, 40))
+  w <- attr(take, "weight")
+  expect_true(diff(range(w)) > 0)
+
+  r <- copheneticVAT(x, sample = take)
+  expect_equal(r$weight, w)
+  # weights are used for drawing only
+  r0 <- copheneticVAT(x, sample = take, use_weights = FALSE)
+  expect_null(r0$weight)
+  expect_equal(r$order, r0$order)
+
+  # the weights are in the order of the plotted matrix
+  d <- seriation:::.copheneticVAT_data(x, sample = take)
+  expect_equal(d$weight_plot, w[as.integer(d$order)])
+  expect_equal(sum(d$weight_plot), sum(w))
+
+  # equal weights and no sampling
+  expect_null(copheneticVAT(dist(x[1:20, ]))$weight)
 })

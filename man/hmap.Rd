@@ -85,22 +85,38 @@ For dendrogram based heat maps, the arguments are passed on to
 \code{\link[stats:heatmap]{stats::heatmap()}} in \pkg{stats}. The following arguments for \code{heatmap()}
 cannot be used: \code{margins}, \code{Rowv}, \code{Colv}, \code{hclustfun}, \code{reorderfun}.
 
-For seriation-based heat maps further arguments include:
+For dendrogram based heat maps, \code{\link[stats:heatmap]{stats::heatmap()}} creates its own layout
+(using \code{\link[graphics:layout]{graphics::layout()}}), so these plots cannot be combined with
+\code{par(mfrow)} or \code{layout()}.
+
+Heat maps that show the seriated distance matrices in the margins
+(\code{plot_margins = "distances"}) and heat maps without margins
+(\code{plot_margins = "none"}) are drawn with \code{\link[=pimage]{pimage()}} using base graphics in
+a single plot, so they can be combined with \code{par(mfrow)}, \code{layout()} and
+\code{split.screen()}. For distance margins, the distances between the rows are
+shown left of the image and the distances between the columns above the image.
+Both are drawn as squares (of the size of the image's height and width), each with
+its own color range and color key: the key for the row distances is above the
+row distances and the key for the column distances is right of the column
+distances. The row labels and the color key of the image are shown right of
+the image (as in \code{\link[=pimage]{pimage()}}). The title is centered over the image and the
+row distances.
+Further arguments include:
 \itemize{
-\item \code{gp} an object of class \code{gpar} containing graphical
-parameters (see \code{\link[=gpar]{gpar()}} in package \pkg{grid}).
-\item \code{newpage} a logical indicating whether to start plot on a new
-page
 \item \code{prop} a logical indicating whether the height and width of \code{x} should
 be plotted proportional to its dimensions.
 \item \code{showdist} Display seriated dissimilarity matrices? Values are
 \code{"none"}, \code{"both"}, \code{"rows"} or \code{"columns"}.
-\item \code{key} logical; show a colorkey?
+\item \code{key} which color keys are shown: \code{"none"} (or \code{FALSE}), \code{"matrix"} (the key
+for the image) or \code{"both"} (the default, also \code{TRUE}; the key for the image and
+the keys for the distance matrices shown in the margins).
 \item \code{key.lab} Label plotted next to the color key.
-\item \code{margins} bottom and right-hand-side margins are calculated
-automatically or can be specifies as a vector of two numbers (in lines).
+\item \code{margins} the margins for the labels below and right of the image
+are calculated automatically or can be specified as a vector of two
+numbers (in lines).
 \item \code{zlim} range of values displayed.
 \item \code{col}, \code{col_dist} color palettes used.
+\item \code{main} plot title and \code{keylab} label of the color key.
 }
 }
 \examples{
@@ -163,8 +179,8 @@ Other plots:
 \code{\link[=order_plot]{order_plot()}},
 \code{\link{palette}},
 \code{\link[=pimage]{pimage()}},
-\code{\link[=profile_plot]{profile_plot()}},
-\code{\link{sample_methods}}
+\code{\link{plot_order}},
+\code{\link[=profile_plot]{profile_plot()}}
 }
 \author{
 Michael Hahsler

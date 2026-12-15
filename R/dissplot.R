@@ -70,7 +70,7 @@
 #' 
 #' ## Assessing clustering quality
 #' 
-#' If clusters are provided as a cluster vector as `labels`, then 
+#' If clusters are provided as a cluster vector in `cluster`, then 
 #' Objects belonging to the same cluster are displayed in consecutive order.
 #' The placement of clusters and the within cluster order is obtained by a
 #' seriation algorithm which tries to place large similarities/small
@@ -88,10 +88,10 @@
 #' the linear seriation problem criterion and moves similar clusters closer 
 #' together.
 #' 
-#' A Silhouette plot (Rousseeuw 1987) can be added by using the option 
-#' `options = list(silhouette = TRUE)`. This visualization is similar to
-#' CLUSION (see Strehl and Ghosh 2002) but allows for using arbitrary
-#' seriation algorithms.
+#' The silhouette panel (Rousseeuw 1987) that could be added with the option
+#' `silhouettes` in earlier versions was removed since the plot now uses base
+#' graphics. The option is ignored with a warning. The silhouette width can
+#' still be used to order objects within clusters (see `method`).
 #'
 #' See [seriate()] for other available seriation methods for distance matrices.
 #' 
@@ -105,12 +105,15 @@
 #' sw we use sampling for larger data sets.
 #' If more than `sample` objects (default is 1000) are supplied,
 #' a simple random sample of `sample` objects is drawn
-#' (together with the corresponding cluster `labels`) and
+#' (together with the corresponding `cluster` labels) and
 #' seriated and plotted. For a data set, the sample is drawn before the
-#' distances are calculated, so the full distance matrix is never created. The sample is
-#' not stratified by cluster, so small clusters may be underrepresented or
-#' missing in the plot. Clusters that lose all their objects are removed and the
-#' remaining clusters are renumbered consecutively if needed and a warning is issued.
+#' distances are calculated, so the full distance matrix is never created. If `cluster`
+#' is given, the random sample is stratified by cluster (see [sample_random()]),
+#' so every cluster is represented. Other sampling methods (see `sample`) do not
+#' use `cluster` unless a function with a `cluster` argument is given, so
+#' small clusters may be missing in the plot. Clusters that lose all their
+#' objects are removed and the remaining clusters are renumbered consecutively
+#' if needed and a warning is issued.
 #' A message reports when a sample is used.
 #' 
 #' Use [set.seed()] to make the plot reproducible or set `sample = NULL`
@@ -119,9 +122,11 @@
 #' 
 #' ## More plotting options
 #' 
-#' The standard `dissplot()` calls [pimage()] which uses the \pkg{grid} drawing 
-#' system. It should not be mixed
-#' with base R primitive plotting functions.
+#' `dissplot()` draws now with base graphics (using the same code as [pimage()]),
+#' The grid options `gp`, `newpage` and `pop` of
+#' earlier versions are not used anymore (a warning is shown), while `gp_lines`
+#' and `gp_labels` are still accepted: the elements `col`, `lwd`, `lty`, `cex`
+#' and `fontsize` of the [grid::gpar()] objects are translated to base graphics.
 #'
 #' A `ggplot` version is available as `ggdissplot()`.
 #'
@@ -130,37 +135,27 @@
 #'
 #' @family plots
 #'
-#' @param x an object of class [dist] or a data set (a data matrix or a
-#' data.frame with objects as rows). For a data set, the distances between
-#' objects are calculated internally using `dist_measure` (after sampling, see
-#' `sample`). Note that only objects of class [dist] are interpreted as
-#' distances.
-#' @param labels `NULL` or an integer vector of the same length as
+#' @inheritParams plot_params
+#' @inheritParams pimage
+#' @param cluster `NULL` or an integer vector of the same length as
 #' rows/columns in `x` indicating the cluster membership for each object
-#' in `x` as consecutive integers starting with one. The labels are used
+#' in `x` as consecutive integers starting with one. The cluster labels are used
 #' to reorder the matrix. The result of a clustering function can also be
 #' used: a list with an element `cluster` (e.g., from [stats::kmeans()] or
 #' `dbscan::dbscan()`) or `clustering` (e.g., from `cluster::pam()`) is unpacked.
-#' @param sample `NULL` or a single integer. If `x` contains more than `sample`
-#' objects (rows for data), then a random sample of `sample` objects (and their `labels`) is
-#' drawn and plotted instead of all objects. This keeps the runtime and the size
-#' of the plot manageable for large data sets. Use [set.seed()] for reproducible
-#' samples. If sampling removes all objects of a cluster, the remaining clusters
-#' are renumbered consecutively if needed and a warning is issued. Use `NULL` to always use all objects.
-#' @param sample_method `"random"` (default) draws a simple random sample.
-#' `"mmrs"` uses maximin random sampling (see [sample_mmrs()]), which keeps outliers
-#' and objects of small clusters in the sample, but over-represents sparse regions.
-#' For data matrices, MMRS supports the distance measures `"euclidean"`, `"manhattan"`,
-#' `"maximum"` and `"minkowski"`. `"kmeans"` uses the objects closest to the centers
-#' of a k-means clustering (see [sample_kmeans()]). It only works for data
-#' matrices with `dist_measure = "euclidean"`. `"d2"` uses D2 sampling
-#' (see [sample_d2()]), a randomized version of maximin sampling; it supports the
-#' same distance measures as MMRS.
-#' @param dist_measure used only if `x` is a data matrix or a data.frame. Either
-#' the name of a distance measure supported by [stats::dist()]. Default is `"euclidean"`.
+#' The former name of this argument, `labels`, is deprecated and still accepted via `...`.
+#' @param outliers how to handle outliers (objects with cluster 0, e.g.,
+#' from `dbscan::dbscan()`). `"sample"` (default) samples them like any other
+#' cluster, `"keep"` always includes all outliers in a random sample
+#' (see [sample_random()]) and `"remove"` removes them before sampling and
+#' plotting. Needs `cluster`.
+#' @param remove_small_clusters `NULL` or a number; remove all objects in
+#' clusters with fewer than this number of members before sampling and plotting
+#' (counted after outliers are removed). Needs `cluster`. The remaining clusters
+#' are renumbered consecutively.
 #' @param method a list with three named elements
 #'   * `inter_cluster`: seriation method for objects within clusters (default: `"GW_single"`)
-#'   * `intra_cluster`: seriation method for reordering clusters when `labels` 
+#'   * `intra_cluster`: seriation method for reordering clusters when `cluster` 
 #'      are specified (default: `"spectral"`).
 #'   * `aggregation`: controls how
 #'      inter cluster dissimilarities are computed from from the given dissimilarity
@@ -176,9 +171,6 @@
 #' can contain a list of two named elements (`inter_cluster` and
 #' `intra_cluster`) containing each a list with the control options for
 #' the respective algorithm.
-#' @param upper_tri,lower_tri,diag a logical indicating whether to show the upper triangle, the
-#' lower triangle or the diagonal of the distance matrix. The string "average" can also be used
-#' to display within and between cluster averages in the two triangles.
 #' @param cluster_labels a logical indicating whether to display cluster labels
 #' in the plot.
 #' @param cluster_lines a logical indicating whether to draw lines to separate
@@ -192,26 +184,29 @@
 #'   be produced.  if `FALSE`, the returned object can be plotted later
 #'   using the function `plot` which takes as the second argument a list of
 #'   plotting options (see `options` below).
-#' - `silhouettes` a logical indicating whether to include a silhouette plot
-#'   (see Rousseeuw, 1987).
+#' - `silhouettes` removed (a warning is shown if `TRUE`).
+#' - `use_weights` a logical (default `TRUE`) indicating whether to draw the
+#'   objects with a size proportional to the weights of the sampled objects
+#'   (see `sample`). Use `FALSE` for equal sizes (faster for large samples).
+#'   For `dissplot()` this is also available as the argument `use_weights`.
 #' - `threshold` a numeric. If used, only plot distances
 #'   below the threshold are displayed. Consider also using `zlim` for this
 #'   purpose.
 #' - `col` colors used for the image plot.
-#' - `key` a logical indicating whether to place a color key below the plot.
+#' - `key` a logical indicating whether to place a color key right of the plot.
 #' - `zlim` range of values to display (defaults to range `x`).
-#' - `axes` `"auto"` (default; enabled for less than 25 objects), `"y"` or `"none"`.
+#' - `axes` `"auto"` (default; row labels for less than 25 objects), `"y"` (row
+#'   labels), `"x"` (column labels), `"both"` or `"none"`. The row labels are
+#'   shown left of the plot.
 #' - `main` title for the plot.
 #' - `sub` subtitle shown right below the title in a smaller, non-bold font. The default `NULL`
 #'   shows the distance measure and the seriation methods
 #'   (e.g., "Euclidean distance · QAP_LS cluster order · GW_single within clusters").
 #'   Use `""` to show no subtitle.
-#' - `newpage` a logical indicating whether to start plot on a new page
-#'   (see [grid.newpage()].
-#' - `pop` a logical indicating whether to pop the created viewports?
-#'   (see package \pkg{grid})
-#' - `gp`, `gp_lines`, `gp_labels` objects of class `gpar` containing graphical parameters for the plot
-#'   lines and labels (see [gpar()].
+#' - `gp_lines`, `gp_labels` objects of class `gpar` (see [grid::gpar()])
+#'   containing graphical parameters for the cluster lines and cluster labels
+#'   (only `col`, `lwd`, `lty`, `cex` and `fontsize` are used).
+#' - `newpage`, `pop`, `gp` are not used anymore.
 #' @param ... `dissplot()`: further arguments are added to `options`.
 #'   `ggdissplot()` further arguments are passed on to [ggpimage()].
 #' @return `dissplot()` returns an invisible object of class
@@ -271,7 +266,7 @@
 #' # Plot reordered matrix to assess clustering tendency
 #' dissplot(x_iris)
 #' 
-#' # Plot froma distance matrix
+#' # Plot from a distance matrix
 #' dissplot(d)
 #'
 #' # Use a function to calculate other dissimilarities
@@ -281,60 +276,45 @@
 #'   main = "Data (correlation distance)")
 #'   
 #' # Cophenetic distance: the height at which two objects are first merged 
-#' # in the dendrogram. This is equivalent to VAT's path_dist() and makes
+#' # in the dendrogram. This is equivalent to VAT's dist_path() and makes
 #' # clusters more visible.
 #' dissplot(x_iris, 
-#'   dist_measure = cophenetic_dist,
+#'   dist_measure = dist_cophenetic,
 #'   main = "Data (cophenetic distance)")
 #'
 #' # Assess the a k-means clustering and 3 clusters (which does not work well!)
 #' l <- kmeans(x_iris, centers = 3)$cluster
-#' dissplot(x_iris, labels = l, main = "k-means")
+#' dissplot(x_iris, cluster = l, main = "k-means")
 #' 
-#' # Add silhouette width
-#' dissplot(x_iris, labels = l, 
-#'   method = list(inter_cluster = "QAP_LS", intra_cluster = "silhouette"), 
-#'   options = list(silhouette = TRUE))
-#' 
-#' # Use a grid layout to place several plots on a page
-#' library("grid")
-#' grid.newpage()
-#' pushViewport(viewport(layout=grid.layout(nrow = 2, ncol = 2),
-#'     gp = gpar(fontsize = 8)))
-#' pushViewport(viewport(layout.pos.row = 1, layout.pos.col = 1))
+#' # Order the objects in the clusters by their silhouette width
+#' dissplot(x_iris, cluster = l,
+#'   method = list(inter_cluster = "QAP_LS", intra_cluster = "silhouette"))
+#'
+#' # Use par(mfrow) to place several plots on a page
+#' op <- par(mfrow = c(2, 2))
 #'
 #' # Visualize the clustering (using Spectral between clusters and MDS within)
-#' res <- dissplot(d, l, method = list(inter_cluster = "Spectral", 
+#' res <- dissplot(d, l, method = list(inter_cluster = "Spectral",
 #'                                     intra_cluster = "MDS"),
-#'     main = "K-Means + Seriation", newpage = FALSE)
-#'
-#' popViewport()
-#' pushViewport(viewport(layout.pos.row = 1, layout.pos.col = 2))
+#'     main = "K-Means + Seriation")
 #'
 #' # More visualization options. Note that we reuse the reordered object res!
 #' # color: use 10 shades red-blue, biased towards small distances
 #' plot(res, main = "K-Means + Seriation (red-blue + biased)",
-#'     col= bluered(10, bias = .5), newpage = FALSE)
-#'
-#' popViewport()
-#' pushViewport(viewport(layout.pos.row = 2, layout.pos.col = 1))
+#'     col= bluered(10, bias = .5))
 #'
 #' # Threshold (using zlim) and cubic scale to highlight differences
 #' plot(res, main = "K-Means + Seriation (cubic + threshold)",
-#'     zlim = c(0, 2), col = grays(100, power = 3), newpage = FALSE)
-#'
-#' popViewport()
-#' pushViewport(viewport(layout.pos.row = 2, layout.pos.col = 2))
+#'     zlim = c(0, 2), col = grays(100, power = 3))
 #'
 #' # Use gray scale with logistic transformation
 #' plot(res, main = "K-Means + Seriation (logistic scale)",
 #'   col = gray(
 #'     plogis(seq(max(res$x_reordered), min(res$x_reordered), length.out = 100),
 #'       location = 2, scale = 1/2, log.p = FALSE)
-#'     ),
-#'   newpage = FALSE)
+#'     ))
 #'
-#' popViewport(2)
+#' par(op)
 #'
 #' # The reordered_cluster_dissimilarity_matrix object
 #' res
@@ -352,11 +332,11 @@
 #'
 #' # Assess cluster quality of k-means clustering and 3 clusters
 #' l <- kmeans(x_iris, centers = 3)$cluster
-#' ggdissplot(x_iris, labels = l) +
+#' ggdissplot(x_iris, cluster = l) +
 #'   labs(title = "Clustering Quality (K-means)", fill = "Distances\n(Euclidean)")
 #'
 #' # show only lower triangle
-#' ggdissplot(x_iris, labels = l, lower_tri = TRUE, upper_tri = FALSE) +
+#' ggdissplot(x_iris, cluster = l, lower_tri = TRUE, upper_tri = FALSE) +
 #'   labs(title = "Clustering Quality (K-means)")
 #'
 #' # Diverging color palette with manual set midpoint and different seriation methods
@@ -398,29 +378,37 @@
 #' }
 #' @export
 dissplot <- function(x,
-  labels = NULL,
+  cluster = NULL,
   method = list(inter_cluster = "QAP_LS", intra_cluster = "GW_single"),
   control = NULL,
   sample = 1000,
   dist_measure = "euclidean",
-  sample_method = "random",
+  outliers = c("sample", "keep", "remove"),
+  remove_small_clusters = NULL,
   lower_tri = TRUE,
   upper_tri = "average",
   diag = TRUE,
   cluster_labels = TRUE,
   cluster_lines = TRUE,
   reverse_columns = FALSE,
+  use_weights = TRUE,
   options = NULL,
   ...) {
+  outliers <- match.arg(outliers)
+  dots <- list(...)
+  d <- .deprecated_labels(cluster, dots, "dissplot")
+  cluster <- d$cluster
   ## add ... to options
-  options <- c(options, list(...))
+  options <- c(options, d$dots)
   options$cluster_labels <- cluster_labels
   options$cluster_lines <- cluster_lines
   options$reverse_columns <- reverse_columns
+  options$use_weights <- use_weights
 
   ## make x a (sampled) dist object
   x_in <- x
-  s <- .dissplot_input(x, labels, sample, dist_measure, sample_method)
+  s <- .dissplot_input(x, cluster, sample, dist_measure,
+    outliers, remove_small_clusters)
   x <- s$x
   labels <- s$labels
 
@@ -429,6 +417,9 @@ dissplot <- function(x,
     method = method,
     control = control)
   a$dist_measure <- .dist_label(x_in, dist_measure, x)
+  # weights of the sampled objects in the order of the plot
+  a$weight <- if (is.null(s$weight)) NULL else
+    if (is.null(a$order)) s$weight else s$weight[as.integer(a$order)]
 
   if (is.null(options$plot) || options$plot)
     plot(a, lower_tri, upper_tri, diag, options)
@@ -436,6 +427,19 @@ dissplot <- function(x,
   invisible(a)
 }
 
+
+## 'labels' was renamed to 'cluster'. It is still accepted via ... with a
+## deprecation warning. Returns the cluster vector and the remaining ... list.
+.deprecated_labels <- function(cluster, dots, fun) {
+  if (!is.null(dots[["labels"]]) || "labels" %in% names(dots)) {
+    warning("The argument 'labels' of ", fun, "() is deprecated. Use 'cluster' instead.",
+      call. = FALSE)
+    if (is.null(cluster))
+      cluster <- dots[["labels"]]
+    dots[["labels"]] <- NULL
+  }
+  list(cluster = cluster, dots = dots)
+}
 
 ## Cluster labels can be the result of a clustering function: a list with an
 ## element cluster (e.g., kmeans) or clustering (e.g., pam).
@@ -455,20 +459,53 @@ dissplot <- function(x,
 ## and, for data, the distances are calculated from the sampled objects only.
 ## Returns a list with the dist object x and the (sampled) labels.
 .dissplot_input <- function(x,
-  labels = NULL,
+  cluster = NULL,
   sample = NULL,
   dist_measure = "euclidean",
-  sample_method = "random") {
-  labels <- .unpack_labels(labels)
+  outliers = "sample",
+  remove_small_clusters = NULL) {
+  labels <- .unpack_labels(cluster)
+  given <- .check_given_dist(x, dist_measure)
+
+  if (outliers != "sample" || !is.null(remove_small_clusters)) {
+    if (is.null(labels))
+      stop("'outliers' and 'remove_small_clusters' need a clustering in 'cluster'.",
+        call. = FALSE)
+    is_dist <- inherits(x, "dist")
+    n <- if (is_dist) attr(x, "Size") else nrow(x)
+    keep <- .cluster_keep(labels, n, outliers == "remove", remove_small_clusters)
+    if (length(keep) < 2L)
+      stop("Fewer than 2 objects are left after removing outliers and small clusters.",
+        call. = FALSE)
+    if (length(keep) < n) {
+      message("Removed ", n - length(keep), " of ", n,
+        " objects (outliers or members of small clusters).")
+      x <- if (is_dist) .rearrange_dist(x, keep) else x[keep, , drop = FALSE]
+      if (given) dist_measure <- .rearrange_dist(dist_measure, keep)
+      labels <- labels[keep]
+      # a take vector refers to the objects in x before removal
+      if (is.numeric(sample) && length(sample) > 1L) {
+        sample <- match(sample, keep)
+        sample <- sample[!is.na(sample)]
+      }
+      # clusters need to be numbered consecutively
+      u <- sort(unique(labels))
+      if (!identical(as.integer(u), seq_along(u)))
+        labels <- match(labels, u)
+    }
+  }
 
   if (inherits(x, "dist"))
-    return(.sample_dist(x, labels, sample, sample_method))
+    return(.sample_dist(x, labels, sample, outliers))
 
   if (is.data.frame(x) || is.matrix(x)) {
     # x contains data
-    s <- .sample_data(x, labels, sample, sample_method, dist_measure)
-    return(list(x = .dist_data(s$x, dist_measure), labels = s$labels,
-      take = s$take))
+    s <- .sample_data(x, labels, sample, outliers)
+    # a given dist object is subsetted to the sample (sampling happens first)
+    d <- if (!given) .dist_data(s$x, dist_measure) else
+      if (is.null(s$take)) dist_measure else .rearrange_dist(dist_measure, s$take)
+    return(list(x = d, labels = s$labels, take = s$take, weight = s$weight,
+      n = s$n, sample_method = s$sample_method))
   }
 
   stop("Argument 'x' needs to be a dist object, a data.frame or a matrix.")
@@ -501,6 +538,18 @@ dissplot <- function(x,
     "distance")
 }
 
+## TRUE if dist_measure is a dist object calculated for all rows of the data x
+## (the sample is then taken from the data and the dist object is subsetted)
+.check_given_dist <- function(x, dist_measure) {
+  if (!inherits(dist_measure, "dist") || inherits(x, "dist"))
+    return(FALSE)
+  n <- if (is.data.frame(x) || is.matrix(x)) nrow(x) else NA
+  if (!identical(as.integer(attr(dist_measure, "Size")), as.integer(n)))
+    stop("A dist object in 'dist_measure' needs to contain all rows of the data 'x'.",
+      call. = FALSE)
+  TRUE
+}
+
 ## calculate a dist object from a data matrix or data.frame
 .dist_data <- function(x, dist_measure = "euclidean") {
   if (is.function(dist_measure)) {
@@ -527,18 +576,31 @@ dissplot <- function(x,
   dist(x, method = dist_measure)
 }
 
-## Check the sample method ("random" or "mmrs", ignoring case).
-.sample_method <- function(sample_method) {
-  if (!is.character(sample_method) || length(sample_method) != 1L)
-    stop("'sample_method' needs to be \"random\", \"mmrs\", \"kmeans\" or \"d2\".")
-  match.arg(tolower(sample_method), c("random", "mmrs", "kmeans", "d2"))
-}
-
 ## Check the sample size. Returns NULL if no sampling is needed or the
-## (sorted) indices of a random sample of the n objects.
-.sample_take <- function(n, sample, sample_method = "random", x = NULL,
-  dist_measure = "euclidean") {
-  sample_method <- .sample_method(sample_method)
+## (sorted) indices of the sample (with the attributes sample_method and
+## weight). sample can be NULL (no sampling), the size of a random sample,
+## a take vector (indices of the objects to use) or a function that is called
+## with x (and cluster and outliers if the function has these arguments).
+.sample_take <- function(n, sample, x = NULL, cluster = NULL,
+  outliers = "sample") {
+  if (is.function(sample) || (is.numeric(sample) && length(sample) > 1L)) {
+    take <- if (!is.function(sample)) sample else {
+      fa <- names(formals(sample))
+      a <- list(x)
+      if ("cluster" %in% fa) a$cluster <- cluster
+      if ("outliers" %in% fa) a$outliers <- outliers
+      do.call(sample, a)
+    }
+    method <- attr(take, "sample_method")
+    weight <- attr(take, "weight")
+    take <- .check_take(take, n, weight, method)
+    if (is.null(take))
+      return(NULL)
+    message("Using a ", .sample_method_label(method), " sample of ",
+      length(take), " of ", n,
+      " objects. Use 'sample = NULL' to plot all objects.")
+    return(take)
+  }
 
   if (is.null(sample) || anyNA(sample))
     return(NULL)
@@ -550,26 +612,38 @@ dissplot <- function(x,
   if (n <= sample)
     return(NULL)
 
-  if (sample_method == "kmeans") {
-    if (inherits(x, "dist"))
-      stop("k-means sampling needs a data matrix and does not work for dist objects.",
-        call. = FALSE)
-    if (!identical(dist_measure, "euclidean"))
-      stop("k-means sampling is only available for Euclidean distance.",
-        call. = FALSE)
-  }
-
-  message("Using a ",
-    switch(sample_method, mmrs = "maximin random (MMRS)",
-      kmeans = "k-means representative", d2 = "D2", "random"),
-    " sample of ", sample, " of ", n,
+  message("Using a random sample of ", sample, " of ", n,
     " objects. Use 'sample = NULL' to plot all objects.")
 
-  switch(sample_method,
-    mmrs = sample_mmrs(x, sample, dist_measure = dist_measure),
-    d2 = sample_d2(x, sample, dist_measure = dist_measure),
-    kmeans = sample_kmeans(x, sample),
-    sort(sample.int(n, sample)))
+  sample_random(x, sample, cluster = cluster, outliers = outliers)
+}
+
+## weights of the sampled objects for plotting: NULL if all objects have the
+## same weight
+.plot_weight <- function(take) {
+  w <- attr(take, "weight")
+  if (is.null(w) || length(w) != length(take) ||
+      diff(range(w)) <= 1e-8 * max(w))
+    return(NULL)
+  w
+}
+
+## Check a take vector (indices of the sampled objects). Returns the sorted
+## indices or NULL if all objects are used.
+.check_take <- function(take, n, weight = NULL, method = NULL) {
+  if (!is.numeric(take) || length(take) < 2L || anyNA(take) ||
+      any(take != round(take)) || any(take < 1L) || any(take > n) ||
+      anyDuplicated(take) > 0L)
+    stop("'sample' needs to give at least 2 different object indices between 1 and ",
+      n, ".", call. = FALSE)
+  o <- order(take)
+  take <- as.integer(take[o])
+  if (length(take) == n)
+    return(NULL)
+  if (!is.null(weight) && length(weight) == length(take))
+    attr(take, "weight") <- as.numeric(weight[o])
+  attr(take, "sample_method") <- method
+  take
 }
 
 ## Subset the cluster labels. Clusters that are not in the sample are removed
@@ -609,34 +683,40 @@ dissplot <- function(x,
 ## Returns a list with the (sampled) dist object x, the labels and the
 ## sampled objects (take, NULL if no sampling was used).
 .sample_dist <- function(x, labels = NULL, sample = NULL,
-  sample_method = "random") {
+  outliers = "sample") {
   n <- attr(x, "Size")
 
   if (!is.null(labels) && length(labels) != n)
-    stop("Number of labels in 'labels' does not match dimensions of 'x'.")
+    stop("Number of labels in 'cluster' does not match dimensions of 'x'.")
 
-  take <- .sample_take(n, sample, sample_method, x)
+  take <- .sample_take(n, sample, x, cluster = labels, outliers = outliers)
   if (is.null(take))
-    return(list(x = x, labels = labels, take = NULL))
+    return(list(x = x, labels = labels, take = NULL, n = n))
 
+  weight <- .plot_weight(take)
+  method <- attr(take, "sample_method")
+  attributes(take) <- NULL
   list(x = .rearrange_dist(x, take), labels = .sample_labels(labels, take),
-    take = take)
+    take = take, weight = weight, n = n, sample_method = method)
 }
 
 ## Draw a random sample of objects (rows) from a data matrix or data.frame.
 .sample_data <- function(x, labels = NULL, sample = NULL,
-  sample_method = "random", dist_measure = "euclidean") {
+  outliers = "sample") {
   n <- nrow(x)
 
   if (!is.null(labels) && length(labels) != n)
-    stop("Number of labels in 'labels' does not match the number of rows of 'x'.")
+    stop("Number of labels in 'cluster' does not match the number of rows of 'x'.")
 
-  take <- .sample_take(n, sample, sample_method, x, dist_measure)
+  take <- .sample_take(n, sample, x, cluster = labels, outliers = outliers)
   if (is.null(take))
-    return(list(x = x, labels = labels, take = NULL))
+    return(list(x = x, labels = labels, take = NULL, n = n))
 
+  weight <- .plot_weight(take)
+  method <- attr(take, "sample_method")
+  attributes(take) <- NULL
   list(x = x[take, , drop = FALSE], labels = .sample_labels(labels, take),
-    take = take)
+    take = take, weight = weight, n = n, sample_method = method)
 }
 
 
@@ -652,7 +732,7 @@ dissplot <- function(x,
 
     ## check labels
     if (!is.null(labels) && length(labels) != dim)
-      stop("Number of labels in 'labels' does not match dimensions of 'x'.")
+      stop("Number of labels in 'cluster' does not match dimensions of 'x'.")
 
     m <- method
 
@@ -997,7 +1077,6 @@ plot.reordered_cluster_dissimilarity_matrix <-
     k       <- x$k
     dim     <- attr(x$x_reordered, "Size")
     labels  <- x$labels
-    #labels_unique <- unique(labels)
     labels_unique <- x$cluster_order
 
     m  <- .average_tri(x,
@@ -1013,6 +1092,7 @@ plot.reordered_cluster_dissimilarity_matrix <-
         cluster_lines  = TRUE,
         reverse_columns	= FALSE,
         silhouettes    = FALSE,
+        use_weights    = TRUE,
         col            = NULL,
         threshold      = NULL,
         zlim           = NULL,
@@ -1020,13 +1100,22 @@ plot.reordered_cluster_dissimilarity_matrix <-
         main           = "Dissimilarity Plot",
         sub            = NULL,
         axes           = "auto",
-        gp             = gpar(),
-        gp_lines       = gpar(),
-        gp_labels      = gpar(),
-        newpage        = TRUE,
-        pop            = TRUE
+        gp_lines       = NULL,
+        gp_labels      = NULL,
+        ## grid options that are not used anymore
+        gp             = NULL,
+        newpage        = NULL,
+        pop            = NULL
       )
     )
+
+    if (isTRUE(options$silhouettes))
+      warning("The silhouette panel was removed from dissplot(). ",
+        "The option 'silhouettes' is ignored.", call. = FALSE)
+    if (!is.null(options$gp) || !is.null(options$newpage) || !is.null(options$pop))
+      warning("The options 'gp', 'newpage' and 'pop' are not used anymore. ",
+        "dissplot() uses base graphics now (see par(mfrow) and layout()).",
+        call. = FALSE)
 
     if (is.null(options$col))
       options$col <- rev(.sequential_pal())
@@ -1042,259 +1131,119 @@ plot.reordered_cluster_dissimilarity_matrix <-
     if (is.null(options$sub))
       options$sub <- .dissplot_sub(x)
     has_sub <- any(nzchar(options$sub))
-    ## extra space for the subtitle (in lines)
-    extra <- if (has_sub) 1 else 0
-
-    ## clear page
-    if (options$newpage)
-      grid.newpage()
-
-    ## do we have silhouettes?
-    if (is.null(x$sil))
-      options$silhouettes <- FALSE
 
     if (options$reverse_columns)
       m <- m[, ncol(m):1]
 
-    ## decide on axes now since the labels need space on the right
+    ## weights of the objects (cell size is proportional to the weight)
+    wt <- if (isTRUE(options$use_weights)) x$weight else NULL
+    if (!is.null(wt) && length(wt) != nrow(m))
+      wt <- NULL
+    wt_x <- if (options$reverse_columns) rev(wt) else wt
+
+    ## labels need space: only for few objects by default
     if (options$axes == "auto" && nrow(m) > 25)
       options$axes <- "none"
 
-    ## space on the right: at least 2 lines or enough for the row labels
-    right_space <- unit(2, "lines")
-    if (options$axes != "none" && !is.null(rownames(m)))
-      right_space <- max(
-        right_space,
-        unit(1.5, "lines") + grobWidth(textGrob(rownames(m), gp = options$gp_labels))
-      )
-
-    if (!options$silhouettes) {
-      pushViewport(viewport(
-        layout = grid.layout(
-          6,
-          3,
-          widths = unit.c(
-            unit(2, "lines"),
-            # space
-            unit(1, "snpc") - unit(5 + extra, "lines") - right_space,
-            # image
-            right_space                             # space (labels)
-          ),
-          heights = unit.c(
-            unit(2 + extra, "lines"),
-            # title
-            unit(1, "lines"),
-            # space
-            unit(1, "snpc") - unit(7 + extra, "lines"),
-            # image
-            unit(1, "lines"),
-            # space
-            unit(1, "lines"),
-            # colorkey
-            unit(2, "lines")                        # space
-          )
-        ),
-        gp = options$gp
-      ))
-
-      main_vp     <- viewport(
-        layout.pos.col = 2,
-        layout.pos.row = 1,
-        name = "main"
-      )
-      image_vp    <-
-        viewport(layout.pos.col = 2, layout.pos.row = 3)
-      colorkey_vp <- viewport(
-        layout.pos.col = 2,
-        layout.pos.row = 5,
-        name = "colorkey"
-      )
-
-    } else{
-      ## with silhouettes
-      pushViewport(viewport(
-        layout = grid.layout(
-          6,
-          5,
-          widths = unit.c(
-            unit(2, "lines"),
-            # space
-            unit(0.7, "snpc") - unit(2.5, "lines"),
-            # image
-            unit(1, "lines"),
-            # space
-            unit(0.3, "snpc") - unit(2.5, "lines"),
-            # sil
-            unit(2, "lines")                        # space
-          ),
-          heights = unit.c(
-            unit(2 + extra, "lines"),
-            # title
-            unit(2, "lines"),
-            # space
-            unit(0.7, "snpc") - unit(2.5 + extra, "lines"),
-            # image
-            unit(1, "lines"),
-            # space
-            unit(1, "lines"),
-            # colorkey
-            unit(2, "lines")                        # space
-          )
-        ),
-        gp = options$gp
-      ))
-
-      main_vp     <-
-        viewport(
-          layout.pos.col = 2:4,
-          layout.pos.row = 1,
-          name = "main"
-        )
-      image_vp    <-
-        viewport(layout.pos.col = 2,   layout.pos.row = 3)
-      sil_vp  <- viewport(
-        layout.pos.col = 4,
-        layout.pos.row = 3,
-        name = "sil"
-      )
-      colorkey_vp <-
-        viewport(
-          layout.pos.col = 2,
-          layout.pos.row = 5,
-          name = "colorkey"
-        )
-
-    }
-
-    ## main
-    pushViewport(main_vp)
-    .grid_title(options$main, options$sub)
-    upViewport(1)
-
-    ## silhouette
-    if (options$silhouettes) {
-      ## get and reorder silhouettes
-      s <- x$sil[, "sil_width"]
-
-      pushViewport(sil_vp)
-      .grid_barplot_horiz(s,
-        xlab = "Silhouette width",
-        gp_bars = gpar(fill = "lightgrey", col = 0))
-      upViewport(1)
-
-    }
-
-    ## image
     if (is.null(options$zlim))
       options$zlim <- range(m, na.rm = TRUE)
     if (!is.null(options$threshold))
       m[m > options$threshold] <- NA
 
-    pushViewport(image_vp)
-    .grid_image(m, col = options$col, zlim = options$zlim)
+    ## number of objects (or total weight) of a cluster
+    csize <- function(l)
+      if (is.null(wt)) tabulate(labels)[l] else
+        vapply(l, function(i) sum(wt[labels == i]), numeric(1))
 
-    ## add labels?
-    if (options$axes != "none") {
-      downViewport("image")
-      #grid.text(colnames(m), y = unit(-1, "lines"),
-      #  x=unit(1:ncol(m), "native"), rot=90, just="right")
+    ## add cluster labels and borders to the active plot
+    add <- function(g) {
+      if (is.null(labels))
+        return(invisible(NULL))
 
-      grid.text(
-        rownames(m),
-        x = unit(1, "npc") + unit(1, "lines"),
-        y = unit(1:nrow(m), "native"),
-        just = "left",
-        gp = options$gp_labels
-      )
-      upViewport(1)
-    }
-
-    upViewport(1)
-
-    ## color key?
-    if (options$key) {
-      pushViewport(colorkey_vp)
-      .grid_colorkey(options$zlim,
-        col = options$col,
-        threshold = options$threshold)
-      upViewport(1)
-    }
-
-    ## plot cluster borders if we have labels and order
-    if (!is.null(labels)) {
       labels_unique_y		<- labels_unique
-      cluster_width_y		<- (tabulate(labels)[labels_unique])
+      cluster_width_y		<- csize(labels_unique)
       cluster_cuts_y		<- cumsum(cluster_width_y)
       cluster_center_y	<- cluster_cuts_y - cluster_width_y / 2
 
       if (options$reverse_columns) {
         labels_unique_x	<- rev(labels_unique)
-        cluster_width_x <- (tabulate(labels)[labels_unique_x])
+        cluster_width_x <- csize(labels_unique_x)
         cluster_cuts_x  <- cumsum(cluster_width_x)
         cluster_center_x <- cluster_cuts_x - cluster_width_x / 2
       } else{
         labels_unique_x <- labels_unique_y
-        cluster_width_x <- cluster_width_y
         cluster_cuts_x <- cluster_cuts_y
         cluster_center_x <- cluster_center_y
       }
 
-      if (options$cluster_labels) {
-        seekViewport("image")
+      ## positions along the axes (the weighted image starts at 0). Rows are
+      ## plotted from the top, so the y coordinate is flipped.
+      off <- if (g$weighted) 0 else .5
+      ypos <- function(p) g$yl[1] + g$yl[2] - p
 
+      if (options$cluster_labels) {
+        lab_args <- .gpar_args(options$gp_labels)
         ## above the plot
-        grid.text(
-          labels_unique_x,
-          x = cluster_center_x,
-          y = unit(1, "npc") + unit(1, "lines"),
-          default.units = "native",
-          gp = options$gp_labels
-        )
-        ## left of the plot
-        grid.text(
-          labels_unique_y,
-          x = unit(-1, "lines"),
-          y = cluster_center_y,
-          default.units = "native",
-          gp = options$gp_labels
-        )
-        upViewport(2)
+        do.call(graphics::text, c(list(
+          x = cluster_center_x + off,
+          y = g$yl[2] + .7 * g$lh * g$uy,
+          labels = labels_unique_x), lab_args))
+        ## left of the plot (outside of the row labels)
+        do.call(graphics::text, c(list(
+          x = g$xl[1] - (g$mar_labels[["left"]] - .7) * g$lh * g$ux,
+          y = ypos(cluster_center_y + off),
+          labels = labels_unique_y), lab_args))
       }
 
-      if (options$cluster_lines) {
-        ## draw lines separating the clusters
-        #cluster_cuts <- cluster_cuts[-length(cluster_cuts)]
-        ## remove last line
-
-        seekViewport("image")
+      if (options$cluster_lines && k > 1) {
+        line_args <- .gpar_args(options$gp_lines)
         for (i in 1:(k - 1)) {
-          grid.lines(
-            #x = c(0, dim),
-            x = c(0.5, dim + 0.5),
-            y = cluster_cuts_y[i] + .5,
-            default.units = "native",
-            gp = options$gp_lines
-          )
-
-          grid.lines(
-            x = cluster_cuts_x[i] + .5,
-            #y = c(0, dim),
-            y = c(0.5, dim + 0.5),
-            default.units = "native",
-            gp = options$gp_lines
-          )
-
+          do.call(graphics::segments, c(list(
+            x0 = g$xl[1], x1 = g$xl[2],
+            y0 = ypos(cluster_cuts_y[i] + off),
+            y1 = ypos(cluster_cuts_y[i] + off)), line_args))
+          do.call(graphics::segments, c(list(
+            x0 = cluster_cuts_x[i] + off, x1 = cluster_cuts_x[i] + off,
+            y0 = g$yl[1], y1 = g$yl[2]), line_args))
         }
-        upViewport(2)
-
       }
     }
 
-    if (options$pop)
-      popViewport(1)
-    else
-      upViewport(1)
+    ## extra margins for the cluster labels
+    extra <- if (!is.null(labels) && options$cluster_labels) c(0, .8, .8, 0) else
+      c(0, 0, 0, 0)
+
+    .pimage_impl(
+      m,
+      order = NULL,
+      col = options$col,
+      main = options$main,
+      sub = if (has_sub) options$sub else NULL,
+      zlim = options$zlim,
+      key = options$key,
+      row_labels = options$axes != "none",
+      col_labels = options$axes %in% c("x", "both"),
+      prop = TRUE,
+      weight = if (is.null(wt)) NULL else list(wt, wt_x),
+      .add = add,
+      .mar_extra = extra
+    )
+
+    invisible(x)
   }
+
+## translate (some) grid graphical parameters (gpar) to base graphics arguments
+.gpar_args <- function(gp) {
+  if (is.null(gp))
+    return(list())
+  out <- list()
+  for (n in c("col", "lwd", "lty", "cex"))
+    if (!is.null(gp[[n]]))
+      out[[n]] <- gp[[n]]
+  if (!is.null(gp[["fontsize"]]))
+    out$cex <- gp[["fontsize"]] / 12 * (if (is.null(out$cex)) 1 else out$cex)
+  out
+}
 
 
 ## print for reordered_cluster_dissimilarity_matrix

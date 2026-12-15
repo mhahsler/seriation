@@ -25,8 +25,8 @@
 #' [VAT()], [iVAT()], [profile_plot()], [order_plot()], [dissplot()] and others.
 #'
 #' ## Minimax path distance
-#' `path_dist()` calculates the minimax (bottleneck) path distance used by
-#' [iVAT()] (Fischer et al, 2001; Havens and Bezdek, 2012). It is the minimum,
+#' `dist_path()` calculates the minimax path distance used by
+#' [iVAT()] (Fischer and Buhmann, 2003; Havens and Bezdek, 2012). It is the minimum,
 #' over all possible paths between two objects, of the maximum edge weight
 #' along the path:
 #' \deqn{d'_{ij} = \min_{p \in P_{ij}} \max_{1 \le h < |p|} d_{p[h]p[h+1]},}{d'_ij = min_{p in P_ij} max_{1 <= h < |p|} d_{p[h] p[h+1]},}
@@ -39,19 +39,20 @@
 #' points can be adversely affected by chaining. The calculation needs time
 #' that grows with the cube of the number of objects.
 #'
-#' The minimax path distance is also known as the bottleneck distance
-#' (Hu, 1961) and is used in machine learning as the minimax distance
+#' The minimax path distance is the min-max counterpart of the maximum
+#' capacity route problem (Hu, 1961), whose solutions also lie on a spanning
+#' tree. It is used in machine learning as the minimax distance
 #' (Kim and Choi, 2007).
 #'
 #' ## Cophenetic distance
-#' `cophenetic_dist()` calculates the cophenetic distance of a hierarchical
+#' `dist_cophenetic()` calculates the cophenetic distance of a hierarchical
 #' clustering: the height at which two objects are first merged in the
 #' dendrogram created by [stats::hclust()] with the linkage method
 #' `hclust_method`. It is used by [copheneticVAT()].
 #'
 #' __Relationship between path and cophenetic distance:__ With the default
 #' `hclust_method = "single"`, the cophenetic distance is the minimax path
-#' distance, so `path_dist(d)` is equal to
+#' distance, so `dist_path(d)` is equal to
 #' `cophenetic(hclust(d, method = "single"))`. This follows from the fact that
 #' the single-linkage dendrogram can be obtained from the minimum spanning tree
 #' (Gower and Ross, 1969). The iVAT image is therefore the VAT-ordered
@@ -61,7 +62,7 @@
 #' clusters that may overlap.
 #'
 #' ## Kernel dissimilarities
-#' `gaussian_kernel_dist()` calculates the dissimilarity \eqn{1 - K(x, y)} for the
+#' `dist_gaussian_kernel()` calculates the dissimilarity \eqn{1 - K(x, y)} for the
 #' Gaussian kernel (Zhang et al, 2024)
 #' \deqn{K(x, y) = \exp\left(-\frac{d(x, y)^2}{2\sigma^2}\right),}{K(x, y) = exp(-d(x, y)^2 / (2 sigma^2)),}
 #' where \eqn{d(x, y)} is the distance between the objects \eqn{x} and \eqn{y}
@@ -74,7 +75,7 @@
 #' reach 1 (see the discussion of ties in [iVAT()]). The overall visible
 #' structure stays the same and mostly the contrast of the image changes.
 #'
-#' `isolation_kernel_dist()` calculates the dissimilarity \eqn{1 - K_\psi(x, y)}
+#' `dist_isolation_kernel()` calculates the dissimilarity \eqn{1 - K_\psi(x, y)}
 #' for the Isolation kernel (Ting et al, 2018; Zhang et al, 2024)
 #' \deqn{K_\psi(x, y) = \frac{1}{t} \sum_{k=1}^{t} \mathbb{1}\left(x, y \text{ are in the same cell of partition } H_k\right),}{K(x, y) = (1/t) sum_k 1(x and y are in the same cell of partition H_k),}
 #' where each of the \eqn{t} partitions \eqn{H_k} is a Voronoi diagram
@@ -89,10 +90,31 @@
 #' \eqn{O(n^2 t)} and works with any [dist] object, since only the
 #' distances to the sampled objects are used.
 #'
+#' `dist_snn()` calculates a shared nearest neighbor (SNN) dissimilarity
+#' (Jarvis and Patrick, 1973; Ertoez et al, 2003). The SNN similarity of two
+#' objects is the number \eqn{s} of objects that are among the `k` nearest
+#' neighbors of both objects (an object is not its own neighbor). The
+#' dissimilarity is \eqn{1 - s/k}, so it is 0 if both objects have the same
+#' neighbors and 1 if they share none. It depends on neighborhoods and not on
+#' the size of the distances. Therefore, clusters with different densities
+#' look alike, and it helps in high-dimensional data. The dissimilarity can
+#' take only `k + 1` different values and all pairs of objects that do not
+#' share neighbors, including objects in different clusters, get
+#' the maximum dissimilarity 1. This leads to many ties (see [iVAT()]), and
+#' `k` needs to be large enough to connect the objects within each cluster
+#' (about the size of the smallest cluster to be found). Nearest neighbors are
+#' found using the given distances. Ties are broken by object id. The
+#' calculation needs time in \eqn{O(n^2 \log n)} and works with any
+#' [dist] object.
+#'
 #' @param x a \code{dist} object or a data set (a data matrix or a data.frame
 #' with objects as rows). For a data set, the distances between objects are
 #' calculated internally using `dist_measure`.
 #' Note that only objects of class [dist] are interpreted as distances.
+#' If `x` is missing, the function returns a function of the data with the
+#' other arguments fixed, e.g., `dist_snn(k = 5)`. Use it as `dist_measure`
+#' in [VAT()] and other plots so the dissimilarities are only calculated for
+#' the sampled objects, e.g., `VAT(x, dist_measure = dist_snn(k = 5))`.
 #' @param dist_measure used only if `x` is a data matrix or a data.frame. Either
 #' the name of a distance measure supported by [stats::dist()] (`"euclidean"`,
 #' `"maximum"`, `"manhattan"`, `"canberra"`, `"binary"` or `"minkowski"`; the
@@ -106,19 +128,22 @@
 #' median of the non-zero pairwise distances.
 #' @param psi number of randomly sampled objects (cells) for each partition.
 #' @param t number of random partitions.
+#' @param k number of nearest neighbors used to find shared neighbors by
+#' `dist_snn()`. Needs to be smaller than the number of objects.
 #'
 #' @returns A [dist] object with the transformed dissimilarities (the minimax
 #' path distances, the cophenetic distances, or the kernel dissimilarities).
 #' The attribute `method` is set to the type of distance (`"path"`,
-#' `"cophenetic"`, `"Gaussian kernel"` or `"Isolation kernel"`).
+#' `"cophenetic"`, `"Gaussian kernel"`, `"Isolation kernel"` or
+#' `"shared nearest neighbor"`).
 #'
 #' @seealso [VAT()], [iVAT()], [copheneticVAT()], [dissplot()]
 #' @author Michael Hahsler
 #' @references
-#' Fischer, B., T. Zöller, and J.M. Buhmann (2001): Path Based Pairwise Data
-#' Clustering with Application to Texture Segmentation. In: \emph{Energy
-#' Minimization Methods in Computer Vision and Pattern Recognition (EMMCVPR
-#' 2001), LNCS 2134,} 235--250.
+#' Fischer, B. and J.M. Buhmann (2003): Path-Based Clustering for Grouping of
+#' Smooth Curves and Texture Segmentation, \emph{IEEE Transactions on Pattern
+#' Analysis and Machine Intelligence,} \bold{25}(4), 513--518.
+#' \doi{10.1109/TPAMI.2003.1190577}
 #'
 #' Gower, J.C. and G.J.S. Ross (1969): Minimum Spanning Trees and Single
 #' Linkage Cluster Analysis, \emph{Journal of the Royal Statistical Society,
@@ -136,6 +161,15 @@
 #' Minimax Message Passing Algorithm, \emph{Proceedings of the 24th
 #' International Conference on Machine Learning (ICML 2007),} 401--408.
 #' \doi{10.1145/1273496.1273547}
+#'
+#' Ertoez, L., M. Steinbach, and V. Kumar (2003): Finding Clusters of Different
+#' Sizes, Shapes, and Densities in Noisy, High Dimensional Data,
+#' \emph{Proceedings of the 2003 SIAM International Conference on Data Mining
+#' (SDM),} 47--58.
+#'
+#' Jarvis, R.A. and E.A. Patrick (1973): Clustering Using a Similarity Measure
+#' Based on Shared Near Neighbors, \emph{IEEE Transactions on Computers,}
+#' \bold{C-22}(11), 1025--1034.
 #'
 #' Ting, K.M., Y. Zhu and Z.-H. Zhou (2018): Isolation Kernel and Its Effect
 #' on SVM, \emph{Proceedings of the 24th ACM SIGKDD International Conference on
@@ -155,32 +189,40 @@
 #' d <- dist(x)
 #'
 #' ## minimax path distance: the distances within each line become small
-#' pd <- path_dist(d)
+#' pd <- dist_path(d)
 #' pimage(pd, order = "MST_VAT", main = "Minimax path distance")
 #'
 #' ## data can be used directly. This is the same as iVAT().
 #' iVAT(x, main = "iVAT for Lines")
-#' VAT(x, dist_measure = path_dist)
+#' VAT(x, dist_measure = dist_path)
 #'
 #' ## the cophenetic distance for single linkage is the path distance
-#' all.equal(c(cophenetic_dist(d)), c(pd))
-#' pimage(cophenetic_dist(x, hclust_method = "average"), order = "OLO_single",
+#' all.equal(c(dist_cophenetic(d)), c(pd))
+#' pimage(dist_cophenetic(x, hclust_method = "average"), order = "OLO_single",
 #'   main = "Cophenetic distance (average linkage)")
 #'
 #' # this is the upper triangle of the copheneticVAT plot
 #' copheneticVAT(x)
 #'
 #' ## Gaussian kernel dissimilarity (same order, different contrast)
-#' iVAT(x, dist_measure = function(x) gaussian_kernel_dist(x, sigma = .3),
+#' iVAT(x, dist_measure = function(x) dist_gaussian_kernel(x, sigma = .3),
 #'   main = "iVAT with Gaussian kernel")
 #'
 #' ## Isolation kernel dissimilarity (data-dependent, changes the order)
-#' iVAT(x, dist_measure = function(x) isolation_kernel_dist(x, psi = 32),
+#' iVAT(x, dist_measure = function(x) dist_isolation_kernel(x, psi = 32),
 #'   main = "iVAT with Isolation kernel")
+#'
+#' ## Shared nearest neighbor dissimilarity (k is about the cluster size)
+#' iVAT(x, dist_measure = function(x) dist_snn(x, k = 30),
+#'   main = "iVAT with shared nearest neighbors")
 #' @name dist_transform
-#' @aliases dist_transform path_dist
+#' @aliases dist_transform dist_path
 #' @export
-path_dist <- function(x, dist_measure = "euclidean") {
+dist_path <- function(x, dist_measure = "euclidean") {
+  if (missing(x)) {
+    force(dist_measure)
+    return(function(x) dist_path(x, dist_measure = dist_measure))
+  }
   if (!inherits(x, "dist"))
       x <- dist(x, method = dist_measure)
   
@@ -217,7 +259,11 @@ path_dist <- function(x, dist_measure = "euclidean") {
 #' @param sigma bandwidth of the Gaussian kernel. The default `NULL` uses the
 #' median of the non-zero pairwise distances.
 #' @export
-gaussian_kernel_dist <- function(x, sigma = NULL, dist_measure = "euclidean") {
+dist_gaussian_kernel <- function(x, sigma = NULL, dist_measure = "euclidean") {
+  if (missing(x)) {
+    force(sigma); force(dist_measure)
+    return(function(x) dist_gaussian_kernel(x, sigma, dist_measure))
+  }
   if (!inherits(x, "dist"))
     x <- .dist_data(x, dist_measure)
 
@@ -244,7 +290,11 @@ gaussian_kernel_dist <- function(x, sigma = NULL, dist_measure = "euclidean") {
 #' @param psi number of randomly sampled objects (cells) for each partition.
 #' @param t number of random partitions.
 #' @export
-isolation_kernel_dist <- function(x, psi = 16, t = 200, dist_measure = "euclidean") {
+dist_isolation_kernel <- function(x, psi = 16, t = 200, dist_measure = "euclidean") {
+  if (missing(x)) {
+    force(psi); force(t); force(dist_measure)
+    return(function(x) dist_isolation_kernel(x, psi, t, dist_measure))
+  }
   if (!inherits(x, "dist"))
     x <- .dist_data(x, dist_measure)
 
@@ -272,14 +322,61 @@ isolation_kernel_dist <- function(x, psi = 16, t = 200, dist_measure = "euclidea
   d
 }
 
+## Shared nearest neighbor dissimilarity: 1 - (number of common members of the
+## k-nearest neighbor lists) / k
+
+#' @rdname dist_transform
+#' @export
+dist_snn <- function(x, k, dist_measure = "euclidean") {
+  if (missing(x)) {
+    force(k); force(dist_measure)
+    return(function(x) dist_snn(x, k, dist_measure))
+  }
+  if (!inherits(x, "dist"))
+    x <- .dist_data(x, dist_measure)
+
+  if (anyNA(x))
+    stop("NAs not allowed in x.")
+
+  n <- attr(x, "Size")
+  if (missing(k) || !is.numeric(k) || length(k) != 1L || is.na(k) ||
+      k < 1 || k != round(k) || k >= n)
+    stop("'k' needs to be a single integer between 1 and the number of objects - 1.")
+
+  m <- as.matrix(x)
+  diag(m) <- Inf
+
+  ## nn[, i] are the k nearest neighbors of object i
+  nn <- vapply(seq_len(n), function(i) order(m[i, ], method = "radix")[seq_len(k)],
+    integer(k))
+  dim(nn) <- c(k, n)
+
+  ## shared[i, j] = number of objects that are neighbors of both i and j.
+  ## Object o adds 1 to all pairs of objects that have o as a neighbor.
+  shared <- matrix(0, n, n)
+  for (who in split(rep(seq_len(n), each = k), c(nn)))
+    if (length(who) > 1L)
+      shared[who, who] <- shared[who, who] + 1
+
+  d <- stats::as.dist(1 - shared / k)
+  attributes(d) <- attributes(x)[c("Size", "Labels", "Diag", "Upper")]
+  class(d) <- "dist"
+  attr(d, "method") <- "shared nearest neighbor"
+  d
+}
+
 ## Cophenetic distance of a hierarchical clustering (equal to the path
 ## distance for single linkage)
 
 #' @rdname dist_transform
 #' @export
-cophenetic_dist <- function(x,
+dist_cophenetic <- function(x,
   dist_measure = "euclidean",
   hclust_method = "single") {
+  if (missing(x)) {
+    force(dist_measure); force(hclust_method)
+    return(function(x) dist_cophenetic(x, dist_measure, hclust_method))
+  }
   if (!inherits(x, "dist"))
     x <- dist(x, method = dist_measure)
 

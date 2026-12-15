@@ -604,13 +604,13 @@ test_that("dissplot samples large distance matrices", {
   l <- kmeans(x, centers = 3)$cluster
 
   # no sampling if not more than sample objects
-  a <- dissplot(d, labels = l, sample = 100, options = list(plot = FALSE))
+  a <- dissplot(d, cluster = l, sample = 100, options = list(plot = FALSE))
   expect_equal(attr(a$x_reordered, "Size"), 100L)
 
   # sampling
   # no warning if all clusters are in the sample
   expect_no_warning(expect_message(
-    a <- dissplot(d, labels = l, sample = 30, options = list(plot = FALSE)),
+    a <- dissplot(d, cluster = l, sample = 30, options = list(plot = FALSE)),
     "random sample of 30 of 100"
   ))
   expect_equal(attr(a$x_reordered, "Size"), 30L)
@@ -621,32 +621,52 @@ test_that("dissplot samples large distance matrices", {
   a <- dissplot(d, sample = NULL, options = list(plot = FALSE))
   expect_equal(attr(a$x_reordered, "Size"), 100L)
 
-  # a cluster that disappears in the sample: labels are renumbered
-  l2 <- c(rep(1L, 49), rep(2L, 49), 3L, 3L)
+  # random sampling is stratified by cluster: all clusters are in the sample
+  l2 <- c(rep(1:4, each = 24), 5L, 5L, 6L, 6L)
   set.seed(1)
-  # the last cluster is missing: warning, but no renumbering needed
-  expect_warning(
-    suppressMessages(
-      a <- dissplot(d, labels = l2, sample = 10, options = list(plot = FALSE))
-    ),
-    "missing: 3\\)\\.$"
-  )
-  expect_equal(a$k, 2L)
-  expect_true(all(a$labels %in% 1:2))
+  expect_no_warning(suppressMessages(
+    a <- dissplot(d, cluster = l2, sample = 10, options = list(plot = FALSE))))
+  expect_equal(a$k, 6L)
 
-  # the first cluster is missing: warning and renumbering
-  l3 <- c(2L, 2L, 1L, 1L, rep(2L, 47), rep(3L, 49))
+  # sample smaller than the number of clusters: some clusters are missing
+  l3 <- c(1L, 1L, rep(2L, 60), rep(3:8, each = 6L), 9L, 9L)
   set.seed(1)
   expect_warning(
     suppressMessages(
-      a <- dissplot(d, labels = l3, sample = 10, options = list(plot = FALSE))
+      a <- dissplot(d, cluster = l3, sample = 6, options = list(plot = FALSE))
     ),
-    "missing: 1\\).*renumbered"
+    "missing: 1.*renumbered"
   )
-  expect_equal(a$k, 2L)
-  expect_true(all(a$labels %in% 1:2))
+  # remaining clusters are numbered consecutively
+  expect_setequal(a$labels, seq_len(a$k))
+  expect_lt(a$k, 9L)
 
-  expect_error(dissplot(d, labels = l[-1], sample = 30), "Number of labels")
+  expect_error(dissplot(d, cluster = l[-1], sample = 30), "Number of labels")
+
+  # remove outliers and small clusters
+  set.seed(1)
+  lo <- c(rep(0L, 5), rep(1L, 55), rep(2L, 38), 3L, 3L)
+  expect_message(
+    a <- dissplot(d, cluster = lo, outliers = "remove", sample = NULL,
+      options = list(plot = FALSE)), "Removed 5 of 100")
+  expect_equal(attr(a$x_reordered, "Size"), 95L)
+  expect_equal(a$k, 3L)
+  expect_message(
+    a <- dissplot(x, cluster = lo, outliers = "remove", remove_small_clusters = 3,
+      sample = NULL, options = list(plot = FALSE)), "Removed 7 of 100")
+  expect_equal(attr(a$x_reordered, "Size"), 93L)
+  expect_equal(a$k, 2L)
+  expect_setequal(a$labels, 1:2)
+  expect_error(dissplot(d, remove_small_clusters = 3), "need a clustering")
+  skip_if_not_installed("ggplot2")
+  expect_message(g <- ggdissplot(d, cluster = lo, remove_small_clusters = 3, sample = NULL),
+    "Removed 2 of 100")
+
+  # deprecated argument 'labels'
+  expect_warning(a <- dissplot(d, labels = l, options = list(plot = FALSE)),
+    "deprecated")
+  expect_equal(a$k, 3L)
+  expect_equal(length(a$labels), 100L)
   expect_error(dissplot(d, sample = 1), "'sample'")
 })
 
@@ -658,16 +678,16 @@ test_that("ggdissplot samples large distance matrices", {
   d <- dist(x)
   l <- kmeans(x, centers = 3)$cluster
 
-  expect_message(g <- ggdissplot(d, labels = l, sample = 30),
+  expect_message(g <- ggdissplot(d, cluster = l, sample = 30),
     "random sample of 30 of 100")
   expect_s3_class(g, "ggplot")
   expect_equal(nlevels(g$data$row), 30L)
 
   # no message if nothing is sampled
-  expect_no_message(g <- ggdissplot(d, labels = l, sample = NULL))
+  expect_no_message(g <- ggdissplot(d, cluster = l, sample = NULL))
   expect_equal(nlevels(g$data$row), 100L)
 
-  expect_no_message(g <- ggdissplot(d, labels = l, sample = 500))
+  expect_no_message(g <- ggdissplot(d, cluster = l, sample = 500))
   expect_equal(nlevels(g$data$row), 100L)
 })
 
@@ -679,9 +699,9 @@ test_that("dissplot and ggdissplot accept data sets", {
   l <- kmeans(x, centers = 3)$cluster
 
   # data matrix and data.frame give the same result as the dist object
-  a_d <- dissplot(d, labels = l, options = list(plot = FALSE))
-  a_m <- dissplot(x, labels = l, options = list(plot = FALSE))
-  a_df <- dissplot(as.data.frame(x), labels = l, options = list(plot = FALSE))
+  a_d <- dissplot(d, cluster = l, options = list(plot = FALSE))
+  a_m <- dissplot(x, cluster = l, options = list(plot = FALSE))
+  a_df <- dissplot(as.data.frame(x), cluster = l, options = list(plot = FALSE))
   expect_identical(a_m$order, a_d$order)
   expect_identical(a_df$order, a_d$order)
   expect_equal(as.vector(a_m$x_reordered), as.vector(a_d$x_reordered))
@@ -713,18 +733,18 @@ test_that("dissplot and ggdissplot accept data sets", {
   # sampling happens before the distances are calculated
   set.seed(5)
   expect_message(
-    a_s <- dissplot(x, labels = l, sample = 30, options = list(plot = FALSE)),
+    a_s <- dissplot(x, cluster = l, sample = 30, options = list(plot = FALSE)),
     "random sample of 30 of 100"
   )
   expect_equal(attr(a_s$x_reordered, "Size"), 30L)
   expect_equal(length(a_s$labels), 30L)
   set.seed(5)
-  take <- sort(sample.int(100, 30))
+  take <- sample_random(x, 30, cluster = l)
   expect_true(all(attr(a_s$x_reordered, "Labels") %in% rownames(x)[take]))
 
   # ggdissplot
   skip_if_not_installed("ggplot2")
-  g <- ggdissplot(x, labels = l, dist_measure = "maximum")
+  g <- ggdissplot(x, cluster = l, dist_measure = "maximum")
   expect_s3_class(g, "ggplot")
   expect_equal(nlevels(g$data$row), 100L)
 
@@ -732,7 +752,7 @@ test_that("dissplot and ggdissplot accept data sets", {
   expect_error(dissplot(x, dist_measure = "foo"), "should be one of")
   expect_error(dissplot(x, dist_measure = 1), "'dist_measure'")
   expect_error(dissplot(x, dist_measure = function(x) 1:3), "needs to return a dist")
-  expect_error(dissplot(x, labels = l[-1]), "Number of labels")
+  expect_error(dissplot(x, cluster = l[-1]), "Number of labels")
   expect_error(dissplot(letters), "dist object, a data.frame or a matrix")
   expect_error(dissplot(data.frame(a = letters[1:5], b = 1:5)), "needs to be numeric")
 })

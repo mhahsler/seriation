@@ -17,3 +17,5 @@ revdep
 ^pkgdown$
 ^\.github$
 ^vignettes/figures/.*\.R$
+^\.claude$
+^Rplots\.pdf$

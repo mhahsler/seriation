@@ -9,18 +9,20 @@
 \usage{
 dissplot(
   x,
-  labels = NULL,
+  cluster = NULL,
   method = list(inter_cluster = "QAP_LS", intra_cluster = "GW_single"),
   control = NULL,
   sample = 1000,
   dist_measure = "euclidean",
-  sample_method = "random",
+  outliers = c("sample", "keep", "remove"),
+  remove_small_clusters = NULL,
   lower_tri = TRUE,
   upper_tri = "average",
   diag = TRUE,
   cluster_labels = TRUE,
   cluster_lines = TRUE,
   reverse_columns = FALSE,
+  use_weights = TRUE,
   options = NULL,
   ...
 )
@@ -38,12 +40,13 @@ dissplot(
 
 ggdissplot(
   x,
-  labels = NULL,
+  cluster = NULL,
   method = list(inter_cluster = "QAP_LS", intra_cluster = "GW_single"),
   control = NULL,
   sample = 1000,
   dist_measure = "euclidean",
-  sample_method = "random",
+  outliers = c("sample", "keep", "remove"),
+  remove_small_clusters = NULL,
   lower_tri = TRUE,
   upper_tri = "average",
   diag = TRUE,
@@ -54,23 +57,23 @@ ggdissplot(
 )
 }
 \arguments{
-\item{x}{an object of class \link{dist} or a data set (a data matrix or a
-data.frame with objects as rows). For a data set, the distances between
-objects are calculated internally using \code{dist_measure} (after sampling, see
-\code{sample}). Note that only objects of class \link{dist} are interpreted as
-distances.}
+\item{x}{a \code{dist} object or a data set (a data matrix or a data.frame
+with objects as rows). For a data set, the distances between objects are
+calculated internally using \code{dist_measure} (after sampling, see \code{sample}).
+Note that only objects of class \link{dist} are interpreted as distances.}
 
-\item{labels}{\code{NULL} or an integer vector of the same length as
+\item{cluster}{\code{NULL} or an integer vector of the same length as
 rows/columns in \code{x} indicating the cluster membership for each object
-in \code{x} as consecutive integers starting with one. The labels are used
+in \code{x} as consecutive integers starting with one. The cluster labels are used
 to reorder the matrix. The result of a clustering function can also be
 used: a list with an element \code{cluster} (e.g., from \code{\link[stats:kmeans]{stats::kmeans()}} or
-\code{dbscan::dbscan()}) or \code{clustering} (e.g., from \code{cluster::pam()}) is unpacked.}
+\code{dbscan::dbscan()}) or \code{clustering} (e.g., from \code{cluster::pam()}) is unpacked.
+The former name of this argument, \code{labels}, is deprecated and still accepted via \code{...}.}
 
 \item{method}{a list with three named elements
 \itemize{
 \item \code{inter_cluster}: seriation method for objects within clusters (default: \code{"GW_single"})
-\item \code{intra_cluster}: seriation method for reordering clusters when \code{labels}
+\item \code{intra_cluster}: seriation method for reordering clusters when \code{cluster}
 are specified (default: \code{"spectral"}).
 \item \code{aggregation}: controls how
 inter cluster dissimilarities are computed from from the given dissimilarity
@@ -88,29 +91,45 @@ can contain a list of two named elements (\code{inter_cluster} and
 \code{intra_cluster}) containing each a list with the control options for
 the respective algorithm.}
 
-\item{sample}{\code{NULL} or a single integer. If \code{x} contains more than \code{sample}
-objects (rows for data), then a random sample of \code{sample} objects (and their \code{labels}) is
-drawn and plotted instead of all objects. This keeps the runtime and the size
-of the plot manageable for large data sets. Use \code{\link[=set.seed]{set.seed()}} for reproducible
-samples. If sampling removes all objects of a cluster, the remaining clusters
-are renumbered consecutively if needed and a warning is issued. Use \code{NULL} to always use all objects.}
+\item{sample}{\code{NULL}, a single integer, a vector of object indices or a
+function. If \code{x} contains more than \code{sample} objects (rows for data), then a
+random sample of \code{sample} objects is drawn using \code{\link[=sample_random]{sample_random()}} and used
+instead of all objects. This keeps the runtime and the size of the plot
+manageable for large data sets. A message is shown when a sample is used.
+Use \code{\link[=set.seed]{set.seed()}} for reproducible samples or \code{NULL} to always use all
+objects. For other sampling methods, use a function that is called with \code{x}
+and returns a take vector, e.g., \verb{\\(x) sample_kmeans(x, size = 1000)}, or a
+vector of at least 2 object indices (a take vector, e.g., the result of
+\code{sample_mmrs(x, 500)}). See \link{sample_methods} for the available sampling
+methods. If the sample has different weights (attribute \code{weight} of the
+sample, e.g., the sizes of the k-means clusters or the MMRS partitions), then
+the sampled objects are drawn with a size proportional to their weight (see
+\code{use_weights}), so the sizes of the clusters in the plot reflect the data.}
 
 \item{dist_measure}{used only if \code{x} is a data matrix or a data.frame. Either
-the name of a distance measure supported by \code{\link[stats:dist]{stats::dist()}}. Default is \code{"euclidean"}.}
+the name of a distance measure supported by \code{\link[stats:dist]{stats::dist()}} (\code{"euclidean"},
+\code{"maximum"}, \code{"manhattan"}, \code{"canberra"}, \code{"binary"} or \code{"minkowski"}; the
+data needs to be numeric) or a function that takes the (sampled) data
+(matrix or data.frame, objects are rows) and returns a \link{dist} object, or
+a \link{dist} object for all rows of \code{x} (e.g., \code{dist_snn(x, k = 5)}). The sample is
+always taken from the data first (see \code{sample}) and a given \link{dist} object is
+subsetted to the sample. Use a function (e.g.,
+\code{function(x) dist_snn(x, k = 5)}) to calculate the dissimilarities only for the
+sample. Default is \code{"euclidean"}. See \code{\link[=dissplot]{dissplot()}} for examples.}
 
-\item{sample_method}{\code{"random"} (default) draws a simple random sample.
-\code{"mmrs"} uses maximin random sampling (see \code{\link[=sample_mmrs]{sample_mmrs()}}), which keeps outliers
-and objects of small clusters in the sample, but over-represents sparse regions.
-For data matrices, MMRS supports the distance measures \code{"euclidean"}, \code{"manhattan"},
-\code{"maximum"} and \code{"minkowski"}. \code{"kmeans"} uses the objects closest to the centers
-of a k-means clustering (see \code{\link[=sample_kmeans]{sample_kmeans()}}). It only works for data
-matrices with \code{dist_measure = "euclidean"}. \code{"d2"} uses D2 sampling
-(see \code{\link[=sample_d2]{sample_d2()}}), a randomized version of maximin sampling; it supports the
-same distance measures as MMRS.}
+\item{outliers}{how to handle outliers (objects with cluster 0, e.g.,
+from \code{dbscan::dbscan()}). \code{"sample"} (default) samples them like any other
+cluster, \code{"keep"} always includes all outliers in a random sample
+(see \code{\link[=sample_random]{sample_random()}}) and \code{"remove"} removes them before sampling and
+plotting. Needs \code{cluster}.}
 
-\item{upper_tri, lower_tri, diag}{a logical indicating whether to show the upper triangle, the
-lower triangle or the diagonal of the distance matrix. The string "average" can also be used
-to display within and between cluster averages in the two triangles.}
+\item{remove_small_clusters}{\code{NULL} or a number; remove all objects in
+clusters with fewer than this number of members before sampling and plotting
+(counted after outliers are removed). Needs \code{cluster}. The remaining clusters
+are renumbered consecutively.}
+
+\item{upper_tri, lower_tri, diag}{a logical indicating whether to show the
+upper triangle, the lower triangle or the diagonal of the (distance) matrix.}
 
 \item{cluster_labels}{a logical indicating whether to display cluster labels
 in the plot.}
@@ -122,6 +141,12 @@ clusters.}
 the diagonal from north-west to south-east (\code{FALSE}; default) or from
 north-east to south-west (\code{TRUE}).}
 
+\item{use_weights}{logical; if the sample has weights (see \link{sample_methods}),
+draw sampled objects with a size proportional to their weight (the size of the
+cells in \code{\link[=VAT]{VAT()}}, \code{\link[=dissplot]{dissplot()}} and \code{\link[=copheneticVAT]{copheneticVAT()}}, the symbol area in
+\code{\link[=order_plot]{order_plot()}} and the bar width in \code{\link[=profile_plot]{profile_plot()}})? Use \code{FALSE} for equal
+sizes. The ggplot2 versions do not use weights.}
+
 \item{options}{a list with options for plotting the matrix (\code{dissplot}
 only).
 \itemize{
@@ -129,26 +154,29 @@ only).
 be produced.  if \code{FALSE}, the returned object can be plotted later
 using the function \code{plot} which takes as the second argument a list of
 plotting options (see \code{options} below).
-\item \code{silhouettes} a logical indicating whether to include a silhouette plot
-(see Rousseeuw, 1987).
+\item \code{silhouettes} removed (a warning is shown if \code{TRUE}).
+\item \code{use_weights} a logical (default \code{TRUE}) indicating whether to draw the
+objects with a size proportional to the weights of the sampled objects
+(see \code{sample}). Use \code{FALSE} for equal sizes (faster for large samples).
+For \code{dissplot()} this is also available as the argument \code{use_weights}.
 \item \code{threshold} a numeric. If used, only plot distances
 below the threshold are displayed. Consider also using \code{zlim} for this
 purpose.
 \item \code{col} colors used for the image plot.
-\item \code{key} a logical indicating whether to place a color key below the plot.
+\item \code{key} a logical indicating whether to place a color key right of the plot.
 \item \code{zlim} range of values to display (defaults to range \code{x}).
-\item \code{axes} \code{"auto"} (default; enabled for less than 25 objects), \code{"y"} or \code{"none"}.
+\item \code{axes} \code{"auto"} (default; row labels for less than 25 objects), \code{"y"} (row
+labels), \code{"x"} (column labels), \code{"both"} or \code{"none"}. The row labels are
+shown left of the plot.
 \item \code{main} title for the plot.
 \item \code{sub} subtitle shown right below the title in a smaller, non-bold font. The default \code{NULL}
 shows the distance measure and the seriation methods
 (e.g., "Euclidean distance · QAP_LS cluster order · GW_single within clusters").
 Use \code{""} to show no subtitle.
-\item \code{newpage} a logical indicating whether to start plot on a new page
-(see \code{\link[=grid.newpage]{grid.newpage()}}.
-\item \code{pop} a logical indicating whether to pop the created viewports?
-(see package \pkg{grid})
-\item \code{gp}, \code{gp_lines}, \code{gp_labels} objects of class \code{gpar} containing graphical parameters for the plot
-lines and labels (see \code{\link[=gpar]{gpar()}}.
+\item \code{gp_lines}, \code{gp_labels} objects of class \code{gpar} (see \code{\link[grid:gpar]{grid::gpar()}})
+containing graphical parameters for the cluster lines and cluster labels
+(only \code{col}, \code{lwd}, \code{lty}, \code{cex} and \code{fontsize} are used).
+\item \code{newpage}, \code{pop}, \code{gp} are not used anymore.
 }}
 
 \item{...}{\code{dissplot()}: further arguments are added to \code{options}.
@@ -232,7 +260,7 @@ similar to visualizations like \code{\link[=VAT]{VAT()}} and \code{\link[=iVAT]{
 
 \subsection{Assessing clustering quality}{
 
-If clusters are provided as a cluster vector as \code{labels}, then
+If clusters are provided as a cluster vector in \code{cluster}, then
 Objects belonging to the same cluster are displayed in consecutive order.
 The placement of clusters and the within cluster order is obtained by a
 seriation algorithm which tries to place large similarities/small
@@ -250,10 +278,10 @@ Clusters are by default reordered using \code{"QAP_LS"}, a heuristic that optimi
 the linear seriation problem criterion and moves similar clusters closer
 together.
 
-A Silhouette plot (Rousseeuw 1987) can be added by using the option
-\code{options = list(silhouette = TRUE)}. This visualization is similar to
-CLUSION (see Strehl and Ghosh 2002) but allows for using arbitrary
-seriation algorithms.
+The silhouette panel (Rousseeuw 1987) that could be added with the option
+\code{silhouettes} in earlier versions was removed since the plot now uses base
+graphics. The option is ignored with a warning. The silhouette width can
+still be used to order objects within clusters (see \code{method}).
 
 See \code{\link[=seriate]{seriate()}} for other available seriation methods for distance matrices.
 }
@@ -268,12 +296,15 @@ Typical displays do not have the resolution to visualize 1000s of points,
 sw we use sampling for larger data sets.
 If more than \code{sample} objects (default is 1000) are supplied,
 a simple random sample of \code{sample} objects is drawn
-(together with the corresponding cluster \code{labels}) and
+(together with the corresponding \code{cluster} labels) and
 seriated and plotted. For a data set, the sample is drawn before the
-distances are calculated, so the full distance matrix is never created. The sample is
-not stratified by cluster, so small clusters may be underrepresented or
-missing in the plot. Clusters that lose all their objects are removed and the
-remaining clusters are renumbered consecutively if needed and a warning is issued.
+distances are calculated, so the full distance matrix is never created. If \code{cluster}
+is given, the random sample is stratified by cluster (see \code{\link[=sample_random]{sample_random()}}),
+so every cluster is represented. Other sampling methods (see \code{sample}) do not
+use \code{cluster} unless a function with a \code{cluster} argument is given, so
+small clusters may be missing in the plot. Clusters that lose all their
+objects are removed and the remaining clusters are renumbered consecutively
+if needed and a warning is issued.
 A message reports when a sample is used.
 
 Use \code{\link[=set.seed]{set.seed()}} to make the plot reproducible or set \code{sample = NULL}
@@ -283,9 +314,11 @@ for large data sets).
 
 \subsection{More plotting options}{
 
-The standard \code{dissplot()} calls \code{\link[=pimage]{pimage()}} which uses the \pkg{grid} drawing
-system. It should not be mixed
-with base R primitive plotting functions.
+\code{dissplot()} draws now with base graphics (using the same code as \code{\link[=pimage]{pimage()}}),
+The grid options \code{gp}, \code{newpage} and \code{pop} of
+earlier versions are not used anymore (a warning is shown), while \code{gp_lines}
+and \code{gp_labels} are still accepted: the elements \code{col}, \code{lwd}, \code{lty}, \code{cex}
+and \code{fontsize} of the \code{\link[grid:gpar]{grid::gpar()}} objects are translated to base graphics.
 
 A \code{ggplot} version is available as \code{ggdissplot()}.
 
@@ -307,7 +340,7 @@ dissplot(x_iris, method = "Identity", main = "Original Distance Matrix")
 # Plot reordered matrix to assess clustering tendency
 dissplot(x_iris)
 
-# Plot froma distance matrix
+# Plot from a distance matrix
 dissplot(d)
 
 # Use a function to calculate other dissimilarities
@@ -317,60 +350,45 @@ dissplot(x_iris,
   main = "Data (correlation distance)")
   
 # Cophenetic distance: the height at which two objects are first merged 
-# in the dendrogram. This is equivalent to VAT's path_dist() and makes
+# in the dendrogram. This is equivalent to VAT's dist_path() and makes
 # clusters more visible.
 dissplot(x_iris, 
-  dist_measure = cophenetic_dist,
+  dist_measure = dist_cophenetic,
   main = "Data (cophenetic distance)")
 
 # Assess the a k-means clustering and 3 clusters (which does not work well!)
 l <- kmeans(x_iris, centers = 3)$cluster
-dissplot(x_iris, labels = l, main = "k-means")
+dissplot(x_iris, cluster = l, main = "k-means")
 
-# Add silhouette width
-dissplot(x_iris, labels = l, 
-  method = list(inter_cluster = "QAP_LS", intra_cluster = "silhouette"), 
-  options = list(silhouette = TRUE))
+# Order the objects in the clusters by their silhouette width
+dissplot(x_iris, cluster = l,
+  method = list(inter_cluster = "QAP_LS", intra_cluster = "silhouette"))
 
-# Use a grid layout to place several plots on a page
-library("grid")
-grid.newpage()
-pushViewport(viewport(layout=grid.layout(nrow = 2, ncol = 2),
-    gp = gpar(fontsize = 8)))
-pushViewport(viewport(layout.pos.row = 1, layout.pos.col = 1))
+# Use par(mfrow) to place several plots on a page
+op <- par(mfrow = c(2, 2))
 
 # Visualize the clustering (using Spectral between clusters and MDS within)
-res <- dissplot(d, l, method = list(inter_cluster = "Spectral", 
+res <- dissplot(d, l, method = list(inter_cluster = "Spectral",
                                     intra_cluster = "MDS"),
-    main = "K-Means + Seriation", newpage = FALSE)
-
-popViewport()
-pushViewport(viewport(layout.pos.row = 1, layout.pos.col = 2))
+    main = "K-Means + Seriation")
 
 # More visualization options. Note that we reuse the reordered object res!
 # color: use 10 shades red-blue, biased towards small distances
 plot(res, main = "K-Means + Seriation (red-blue + biased)",
-    col= bluered(10, bias = .5), newpage = FALSE)
-
-popViewport()
-pushViewport(viewport(layout.pos.row = 2, layout.pos.col = 1))
+    col= bluered(10, bias = .5))
 
 # Threshold (using zlim) and cubic scale to highlight differences
 plot(res, main = "K-Means + Seriation (cubic + threshold)",
-    zlim = c(0, 2), col = grays(100, power = 3), newpage = FALSE)
-
-popViewport()
-pushViewport(viewport(layout.pos.row = 2, layout.pos.col = 2))
+    zlim = c(0, 2), col = grays(100, power = 3))
 
 # Use gray scale with logistic transformation
 plot(res, main = "K-Means + Seriation (logistic scale)",
   col = gray(
     plogis(seq(max(res$x_reordered), min(res$x_reordered), length.out = 100),
       location = 2, scale = 1/2, log.p = FALSE)
-    ),
-  newpage = FALSE)
+    ))
 
-popViewport(2)
+par(op)
 
 # The reordered_cluster_dissimilarity_matrix object
 res
@@ -388,11 +406,11 @@ ggdissplot(x_iris) +
 
 # Assess cluster quality of k-means clustering and 3 clusters
 l <- kmeans(x_iris, centers = 3)$cluster
-ggdissplot(x_iris, labels = l) +
+ggdissplot(x_iris, cluster = l) +
   labs(title = "Clustering Quality (K-means)", fill = "Distances\n(Euclidean)")
 
 # show only lower triangle
-ggdissplot(x_iris, labels = l, lower_tri = TRUE, upper_tri = FALSE) +
+ggdissplot(x_iris, cluster = l, lower_tri = TRUE, upper_tri = FALSE) +
   labs(title = "Clustering Quality (K-means)")
 
 # Diverging color palette with manual set midpoint and different seriation methods
@@ -462,8 +480,8 @@ Other plots:
 \code{\link[=order_plot]{order_plot()}},
 \code{\link{palette}},
 \code{\link[=pimage]{pimage()}},
-\code{\link[=profile_plot]{profile_plot()}},
-\code{\link{sample_methods}}
+\code{\link{plot_order}},
+\code{\link[=profile_plot]{profile_plot()}}
 }
 \author{
 Michael Hahsler

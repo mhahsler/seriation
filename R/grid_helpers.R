@@ -238,8 +238,10 @@
   name = "barplot",
   xlab = "",
   gp = gpar(),
-  gp_bars = gpar(fill = "lightgrey")) {
+  gp_bars = gpar(fill = "lightgrey"),
+  weight = NULL) {
   n <-  length(height)
+  cy <- .weight_cells(weight, n)
 
   ## these plots always start at x = 0 or below!
   lim <- c(min(c(height, 0)), max(height))
@@ -247,22 +249,33 @@
   ## create a viewport
   vp <- viewport(
     xscale = lim ,
-    yscale = c(n, 0),
+    yscale = c(if (is.null(weight)) n else cy$total, 0),
     default.units = "native",
     name = name,
     gp = gp
   )
   pushViewport(vp)
 
-  grid.rect(
-    x = 0,
-    y = (1:n) - .5,
-    width = height,
-    height = 1,
-    just = c("left", "center"),
-    default.units = "native",
-    gp = gp_bars
-  )
+  if (is.null(weight))
+    grid.rect(
+      x = 0,
+      y = (1:n) - .5,
+      width = height,
+      height = 1,
+      just = c("left", "center"),
+      default.units = "native",
+      gp = gp_bars
+    )
+  else
+    # bars with a height proportional to the weights
+    grid.rect(
+      x = unit(0, "native"),
+      y = unit(1 - cy$right / cy$total, "npc"),
+      width = unit(height, "native"),
+      height = unit(cy$width / cy$total, "npc"),
+      just = c("left", "bottom"),
+      gp = gp_bars
+    )
 
   ## hopefully there is space outside for axes
   grid.xaxis()

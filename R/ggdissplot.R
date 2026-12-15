@@ -19,12 +19,13 @@
 #' @rdname dissplot
 #' @export
 ggdissplot <- function(x,
-                       labels = NULL,
+                       cluster = NULL,
                        method = list(inter_cluster = "QAP_LS", intra_cluster = "GW_single"),
                        control = NULL,
                        sample = 1000,
                        dist_measure = "euclidean",
-                       sample_method = "random",
+                       outliers = c("sample", "keep", "remove"),
+                       remove_small_clusters = NULL,
                        lower_tri = TRUE,
                        upper_tri = "average",
                        diag = TRUE,
@@ -34,8 +35,14 @@ ggdissplot <- function(x,
                        ...) {
   check_installed("ggplot2")
 
+  outliers <- match.arg(outliers)
+  d <- .deprecated_labels(cluster, list(...), "ggdissplot")
+  cluster <- d$cluster
+  dots <- d$dots
+
   # make x a (sampled) dist object
-  s <- .dissplot_input(x, labels, sample, dist_measure, sample_method)
+  s <- .dissplot_input(x, cluster, sample, dist_measure,
+                       outliers, remove_small_clusters)
   x <- s$x
   labels <- s$labels
 
@@ -59,7 +66,7 @@ ggdissplot <- function(x,
     colnames(m) <- seq(ncol(m))
 
   g <-
-    ggpimage(m, reverse_columns = reverse_columns, prop = TRUE, ...)
+    do.call(ggpimage, c(list(m, reverse_columns = reverse_columns, prop = TRUE), dots))
 
   # add cluster lines and labels
   if (!is.null(labels)) {
@@ -74,9 +81,6 @@ ggdissplot <- function(x,
         width = cluster_width,
         label = labels_unique
       )
-
-    ### NULLIFY for CRAN check
-    center <- label <- cut <- NULL
 
     if (cluster_labels) {
       # Place cluster labels along diagonal

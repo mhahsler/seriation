@@ -11,8 +11,8 @@ copheneticVAT(
   order = "OLO",
   sample = 1000,
   dist_measure = "euclidean",
-  sample_method = "random",
   transform = "stretch",
+  use_weights = TRUE,
   col = rev(blues(100)),
   main = "copheneticVAT plot",
   sub = NULL,
@@ -25,7 +25,6 @@ ggcopheneticVAT(
   order = "OLO",
   sample = 1000,
   dist_measure = "euclidean",
-  sample_method = "random",
   transform = "stretch",
   ...
 )
@@ -45,32 +44,47 @@ dendrogram: \code{"OLO"} (optimal leaf ordering), \code{"GW"} (Gruvaeus-Wainer
 heuristic) or \code{"HC"} (the order of \code{\link[stats:hclust]{stats::hclust()}}). The name is not
 case sensitive.}
 
-\item{sample}{integer; number of objects to sample for larger data sets
-(\code{NULL} means no sampling). A message is shown when a sample is used.}
+\item{sample}{\code{NULL}, a single integer, a vector of object indices or a
+function. If \code{x} contains more than \code{sample} objects (rows for data), then a
+random sample of \code{sample} objects is drawn using \code{\link[=sample_random]{sample_random()}} and used
+instead of all objects. This keeps the runtime and the size of the plot
+manageable for large data sets. A message is shown when a sample is used.
+Use \code{\link[=set.seed]{set.seed()}} for reproducible samples or \code{NULL} to always use all
+objects. For other sampling methods, use a function that is called with \code{x}
+and returns a take vector, e.g., \verb{\\(x) sample_kmeans(x, size = 1000)}, or a
+vector of at least 2 object indices (a take vector, e.g., the result of
+\code{sample_mmrs(x, 500)}). See \link{sample_methods} for the available sampling
+methods. If the sample has different weights (attribute \code{weight} of the
+sample, e.g., the sizes of the k-means clusters or the MMRS partitions), then
+the sampled objects are drawn with a size proportional to their weight (see
+\code{use_weights}), so the sizes of the clusters in the plot reflect the data.}
 
 \item{dist_measure}{used only if \code{x} is a data matrix or a data.frame. Either
-the name of a distance measure supported by \code{\link[stats:dist]{stats::dist()}} or a function
-that takes the data (matrix or data.frame, objects are rows) and returns a
-\link{dist} object. Default is \code{"euclidean"}.}
-
-\item{sample_method}{\code{"random"} (default) draws a simple random sample.
-\code{"mmrs"} uses maximin random sampling (see \code{\link[=sample_mmrs]{sample_mmrs()}}), which keeps outliers
-and objects of small clusters in the sample, but over-represents sparse regions.
-For data matrices, MMRS supports the distance measures \code{"euclidean"}, \code{"manhattan"},
-\code{"maximum"} and \code{"minkowski"}. \code{"kmeans"} uses the objects closest to the centers
-of a k-means clustering (see \code{\link[=sample_kmeans]{sample_kmeans()}}). It only works for data
-matrices with \code{dist_measure = "euclidean"}. \code{"d2"} uses D2 sampling
-(see \code{\link[=sample_d2]{sample_d2()}}), a randomized version of maximin sampling; it supports the
-same distance measures as MMRS.}
+the name of a distance measure supported by \code{\link[stats:dist]{stats::dist()}} (\code{"euclidean"},
+\code{"maximum"}, \code{"manhattan"}, \code{"canberra"}, \code{"binary"} or \code{"minkowski"}; the
+data needs to be numeric) or a function that takes the (sampled) data
+(matrix or data.frame, objects are rows) and returns a \link{dist} object, or
+a \link{dist} object for all rows of \code{x} (e.g., \code{dist_snn(x, k = 5)}). The sample is
+always taken from the data first (see \code{sample}) and a given \link{dist} object is
+subsetted to the sample. Use a function (e.g.,
+\code{function(x) dist_snn(x, k = 5)}) to calculate the dissimilarities only for the
+sample. Default is \code{"euclidean"}. See \code{\link[=dissplot]{dissplot()}} for examples.}
 
 \item{transform}{how the distances (original and cophenetic) are transformed
 before plotting: \code{"none"}, \code{"rank"} (rank rescaled to 0 to 1), \code{"sqrt"}
 (square root) or \code{"stretch"} (cophenetic distances rescaled to the range of the
 original distances). The default is \code{"stretch"}.}
 
+\item{use_weights}{logical; if the sample has weights (see \link{sample_methods}),
+draw sampled objects with a size proportional to their weight (the size of the
+cells in \code{\link[=VAT]{VAT()}}, \code{\link[=dissplot]{dissplot()}} and \code{\link[=copheneticVAT]{copheneticVAT()}}, the symbol area in
+\code{\link[=order_plot]{order_plot()}} and the bar width in \code{\link[=profile_plot]{profile_plot()}})? Use \code{FALSE} for equal
+sizes. The ggplot2 versions do not use weights.}
+
 \item{col}{colors used for the image. Small distances are dark by default.}
 
-\item{main}{title of the plot.}
+\item{main}{title of the plot. The ggplot2 versions have no \code{main} argument:
+add a title with \code{\link[ggplot2:labs]{ggplot2::labs()}}.}
 
 \item{sub}{subtitle of the plot shown below the title (see \code{\link[=pimage]{pimage()}}).
 The default \code{NULL} shows the used distance measure, the linkage method and the
@@ -85,6 +99,8 @@ to \code{\link[=ggpimage]{ggpimage()}} for \code{ggcopheneticVAT()}.}
 \code{order} (the order shown as indices of the used objects, a \link{ser_permutation_vector} (the object labels are its names and \code{get_method()} gives the seriation method)), \code{sample} (the
 row numbers of the objects in \code{x} that were used, so \code{sample[order]} is the
 order in terms of the rows of \code{x}; all rows if no sample is used),
+\code{weight} (the weights of the sampled objects in their original order, \code{NULL}
+if all objects have the same weight or \code{use_weights = FALSE}),
 \code{hclust} (the \link[stats:hclust]{stats::hclust} object) and \code{cophenetic} (the \link{dist} object with
 the cophenetic distances for the used objects in their original order).
 \code{ggcopheneticVAT()} returns a \code{\link[ggplot2:ggplot]{ggplot2::ggplot()}} object.
@@ -101,7 +117,7 @@ cells represent small distances.
 The upper triangle shows the larger structure of the data by using
 the cophenetic distance between objects.
 The cophenetic distance between two objects is the height at which they are
-merged in the dendrogram (see \code{\link[=cophenetic_dist]{cophenetic_dist()}}). For \code{"single"} linkage
+merged in the dendrogram (Sokal and Rohlf, 1962; see \code{\link[=dist_cophenetic]{dist_cophenetic()}}). For \code{"single"} linkage
 by \code{\link[=iVAT]{iVAT()}}. The default clustering linkage is \code{"average"}, which
 gives a tradeoff between detecting elongated clusters and suppress noise vs
 detecting spherical clusters that may overlap.
@@ -160,7 +176,7 @@ the same dendrogram for the cophenetic distances, so the order is
 consistent with them. Any linkage method of \code{\link[stats:hclust]{stats::hclust()}} can be used.
 The cophenetic distances do not depend on the order.
 
-The cophenetic distances alone can be calculated with \code{\link[=cophenetic_dist]{cophenetic_dist()}}.
+The cophenetic distances alone can be calculated with \code{\link[=dist_cophenetic]{dist_cophenetic()}}.
 }
 \examples{
 ## lines data set
@@ -184,12 +200,16 @@ o <- copheneticVAT(d, hclust_method = "average")
 order_plot(d, o)
 }
 \references{
+Sokal, R.R. and F.J. Rohlf (1962): The Comparison of Dendrograms
+by Objective Methods, \emph{Taxon,} \bold{11}(2), 33--40.
+\doi{10.2307/1217208}
+
 Hahsler M, Buchta C, Hornik K (2026).
 seriation: Infrastructure for Ordering Objects Using Seriation.
 \doi{10.32614/CRAN.package.seriation}. R package version 1.6.1, https://CRAN.R-project.org/package=seriation.
 }
 \seealso{
-\code{\link[=VAT]{VAT()}}, \code{\link[=iVAT]{iVAT()}}, \code{\link[=cophenetic_dist]{cophenetic_dist()}}, \code{\link[=path_dist]{path_dist()}},
+\code{\link[=VAT]{VAT()}}, \code{\link[=iVAT]{iVAT()}}, \code{\link[=dist_cophenetic]{dist_cophenetic()}}, \code{\link[=dist_path]{dist_path()}},
 \code{\link[=dissplot]{dissplot()}}
 
 Other plots:
@@ -200,8 +220,8 @@ Other plots:
 \code{\link[=order_plot]{order_plot()}},
 \code{\link{palette}},
 \code{\link[=pimage]{pimage()}},
-\code{\link[=profile_plot]{profile_plot()}},
-\code{\link{sample_methods}}
+\code{\link{plot_order}},
+\code{\link[=profile_plot]{profile_plot()}}
 }
 \author{
 Michael Hahsler

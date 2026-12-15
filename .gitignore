@@ -16,7 +16,11 @@ vignettes/*.pdf
 *.o
 *.so
 
+.claude
 Work
 
 revdep/*
 docs
+
+# plot output created by tests/examples without a graphics device
+Rplots.pdf

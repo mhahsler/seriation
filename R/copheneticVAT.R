@@ -28,8 +28,8 @@
 #' The upper triangle shows the larger structure of the data by using
 #' the cophenetic distance between objects.
 #' The cophenetic distance between two objects is the height at which they are
-#' merged in the dendrogram (see [cophenetic_dist()]). For `"single"` linkage
-#  it equals the minimax path distance calculated with [`path_dist()`] used 
+#' merged in the dendrogram (Sokal and Rohlf, 1962; see [dist_cophenetic()]). For `"single"` linkage
+#  it equals the minimax path distance calculated with [`dist_path()`] used 
 #' by [iVAT()]. The default clustering linkage is `"average"`, which 
 #' gives a tradeoff between detecting elongated clusters and suppress noise vs
 #' detecting spherical clusters that may overlap.  
@@ -87,14 +87,11 @@
 #' consistent with them. Any linkage method of [stats::hclust()] can be used. 
 #' The cophenetic distances do not depend on the order.
 #'
-#' The cophenetic distances alone can be calculated with [cophenetic_dist()].
+#' The cophenetic distances alone can be calculated with [dist_cophenetic()].
 #'
 #' @family plots
 #'
-#' @param x a \code{dist} object or a data set (a data matrix or a data.frame
-#' with objects as rows). For a data set, the distances between objects are
-#' calculated internally using `dist_measure` (after sampling, see `sample`).
-#' Note that only objects of class [dist] are interpreted as distances.
+#' @inheritParams plot_params
 #' @param hclust_method the linkage method for hierarchical clustering used to 
 #' calculate the cophenetic distances. Any
 #' method supported by [stats::hclust()] can be used. Default `"single"`.
@@ -102,27 +99,11 @@
 #' dendrogram: `"OLO"` (optimal leaf ordering), `"GW"` (Gruvaeus-Wainer
 #' heuristic) or `"HC"` (the order of [stats::hclust()]). The name is not
 #' case sensitive.
-#' @param sample integer; number of objects to sample for larger data sets
-#' (`NULL` means no sampling). A message is shown when a sample is used.
-#' @param sample_method `"random"` (default) draws a simple random sample.
-#' `"mmrs"` uses maximin random sampling (see [sample_mmrs()]), which keeps outliers
-#' and objects of small clusters in the sample, but over-represents sparse regions.
-#' For data matrices, MMRS supports the distance measures `"euclidean"`, `"manhattan"`,
-#' `"maximum"` and `"minkowski"`. `"kmeans"` uses the objects closest to the centers
-#' of a k-means clustering (see [sample_kmeans()]). It only works for data
-#' matrices with `dist_measure = "euclidean"`. `"d2"` uses D2 sampling
-#' (see [sample_d2()]), a randomized version of maximin sampling; it supports the
-#' same distance measures as MMRS.
-#' @param dist_measure used only if `x` is a data matrix or a data.frame. Either
-#' the name of a distance measure supported by [stats::dist()] or a function
-#' that takes the data (matrix or data.frame, objects are rows) and returns a
-#' [dist] object. Default is `"euclidean"`.
 #' @param transform how the distances (original and cophenetic) are transformed
 #' before plotting: `"none"`, `"rank"` (rank rescaled to 0 to 1), `"sqrt"`
 #' (square root) or `"stretch"` (cophenetic distances rescaled to the range of the
 #' original distances). The default is `"stretch"`.
 #' @param col colors used for the image. Small distances are dark by default.
-#' @param main title of the plot.
 #' @param sub subtitle of the plot shown below the title (see [pimage()]).
 #' The default `NULL` shows the used distance measure, the linkage method and the
 #' leaf reordering method (e.g., "Euclidean distance · single link · OLO order").
@@ -134,14 +115,20 @@
 #' `order` (the order shown as indices of the used objects, a [ser_permutation_vector] (the object labels are its names and `get_method()` gives the seriation method)), `sample` (the
 #' row numbers of the objects in `x` that were used, so `sample[order]` is the
 #' order in terms of the rows of `x`; all rows if no sample is used),
+#' `weight` (the weights of the sampled objects in their original order, `NULL`
+#' if all objects have the same weight or `use_weights = FALSE`),
 #' `hclust` (the [stats::hclust] object) and `cophenetic` (the [dist] object with
 #' the cophenetic distances for the used objects in their original order).
 #' `ggcopheneticVAT()` returns a [ggplot2::ggplot()] object.
 #'
-#' @seealso [VAT()], [iVAT()], [cophenetic_dist()], [path_dist()],
+#' @seealso [VAT()], [iVAT()], [dist_cophenetic()], [dist_path()],
 #' [dissplot()]
 #' @author Michael Hahsler
-#' @references Hahsler M, Buchta C, Hornik K (2026). 
+#' @references Sokal, R.R. and F.J. Rohlf (1962): The Comparison of Dendrograms
+#' by Objective Methods, \emph{Taxon,} \bold{11}(2), 33--40.
+#' \doi{10.2307/1217208}
+#'
+#' Hahsler M, Buchta C, Hornik K (2026). 
 #' seriation: Infrastructure for Ordering Objects Using Seriation. 
 #' \doi{10.32614/CRAN.package.seriation}. R package version 1.6.1, https://CRAN.R-project.org/package=seriation.
 #' @keywords cluster manip
@@ -171,24 +158,29 @@ copheneticVAT <- function(x,
   order = "OLO",
   sample = 1000,
   dist_measure = "euclidean",
-  sample_method = "random",
   transform = "stretch",
+  use_weights = TRUE,
   col = rev(blues(100)),
   main = "copheneticVAT plot",
   sub = NULL,
   ...) {
   r <- .copheneticVAT_data(x, hclust_method, order, sample, dist_measure,
-    transform = transform, sample_method = sample_method)
+    transform = transform)
 
   if (is.null(sub))
     sub <- .copheneticVAT_sub(r$dist_measure, hclust_method, order)
 
-  args <- list(...)
+  # the plotted matrix is a full matrix, so give weights for rows and columns
+  wp <- if (is.null(r$weight_plot)) NULL else list(r$weight_plot, r$weight_plot)
+  args <- .weight_dots(list(...), wp, use_weights)
   if (is.null(args$keylab))
     args$keylab <- .copheneticVAT_keylab(transform)
-  do.call(pimage, c(list(r$matrix, col = col, prop = 1, main = main, sub = sub), args))
+  do.call(pimage, c(list(r$matrix, col = col, prop = TRUE, main = main, sub = sub), args))
 
-  invisible(r[c("order", "sample", "hclust", "cophenetic")])
+  invisible(.plot_order(list(order = r$order, sample = r$sample,
+    weight = if (use_weights) r$weight else NULL,
+    hclust = r$hclust, cophenetic = r$cophenetic),
+    "copheneticVAT", r, r$dist_measure))
 }
 
 #' @rdname copheneticVAT
@@ -198,13 +190,12 @@ ggcopheneticVAT <- function(x,
   order = "OLO",
   sample = 1000,
   dist_measure = "euclidean",
-  sample_method = "random",
   transform = "stretch",
   ...) {
   check_installed("ggplot2")
   
   m <- .copheneticVAT_matrix(x, hclust_method, order, sample, dist_measure,
-    transform = transform, sample_method = sample_method)
+    transform = transform)
   g <- ggpimage(m, prop = TRUE, ...)
 
   # small distances are dark
@@ -228,14 +219,12 @@ ggcopheneticVAT <- function(x,
   order = "OLO",
   sample = 1000,
   dist_measure = "euclidean",
-  sample_method = "random",
   transform = "none") {
   transform <- match.arg(transform, c("stretch", "none", "rank", "sqrt"))
   hclust_method <- match.arg(hclust_method, .hclust_methods)
   order <- .copheneticVAT_order(order)
 
-  s <- .dissplot_input(x, sample = sample, dist_measure = dist_measure,
-    sample_method = sample_method)
+  s <- .dissplot_input(x, sample = sample, dist_measure = dist_measure)
   d <- s$x
 
   # use the same dendrogram for the order and the cophenetic distances
@@ -272,6 +261,10 @@ ggcopheneticVAT <- function(x,
   list(matrix = m,
     order = .order_vector(o, attr(s$x, "Labels"), method = order),
     sample = .sample_index(s$take, attr(s$x, "Size")),
+    weight = s$weight, n = s$n, sample_method = s$sample_method,
+    # weights in the order of the plotted matrix
+    weight_plot = if (is.null(s$weight)) NULL else
+      s$weight[as.integer(get_order(o))],
     hclust = hc,
     cophenetic = coph,
     dist_measure = .dist_label(x, dist_measure, s$x))

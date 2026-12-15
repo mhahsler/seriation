@@ -1798,7 +1798,7 @@ large matrices, the rearranged matrix and all
 information needed for plotting is returned as the result.
 
 <<eval=FALSE, label=dissplot3>>=
-res <- dissplot(d_iris, labels = l,
+res <- dissplot(d_iris, cluster = l,
     main = "Dissimilarity plot - standard")
 @
 <<echo=FALSE, fig=FALSE, include=FALSE>>=
@@ -1888,7 +1888,7 @@ a dissimilarity plot.
 data("ruspini", package = "cluster")
 d <- dist(ruspini)
 l <- kmeans(ruspini, 3)$cluster
-dissplot(d, labels = l)
+dissplot(d, cluster = l)
 @
 
 \begin{figure}
@@ -1953,6 +1953,7 @@ and suggestions.
 
 %
 %\bibliographystyle{abbrvnat}
+\nocite{seriation:Hahsler:2026}
 \bibliography{seriation}
 %
 \end{document}

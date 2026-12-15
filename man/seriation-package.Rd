@@ -15,6 +15,17 @@ Infrastructure for ordering objects with an implementation of several seriation/
 \itemize{
 \item Seriation: \code{\link[=seriate]{seriate()}}, \code{\link[=criterion]{criterion()}}, \code{\link[=get_order]{get_order()}}, \code{\link[=permute]{permute()}}
 \item Visualization: \code{\link[=pimage]{pimage()}}, \code{\link[=bertinplot]{bertinplot()}}, \code{\link[=hmap]{hmap()}}, \code{\link[=dissplot]{dissplot()}}, \code{\link[=VAT]{VAT()}}
+\item Visualizing an order: \code{\link[=order_plot]{order_plot()}} shows the objects in a 2D projection
+connected in the seriation order, and \code{\link[=profile_plot]{profile_plot()}} shows the distance
+of each object to the closest object earlier in the order.
+\item Large data sets: the plots use a sample of the objects (argument \code{sample}).
+The sampling methods are in \link{sample_methods} (\code{\link[=sample_random]{sample_random()}},
+\code{\link[=sample_mmrs]{sample_mmrs()}}, \code{\link[=sample_kmeans]{sample_kmeans()}}, \code{\link[=sample_d2]{sample_d2()}}, \code{\link[=sample_leader]{sample_leader()}}).
+\code{\link[=sVAT]{sVAT()}} and \code{\link[=siVAT]{siVAT()}} are VAT for samples.
+\item Distance transformations that make clusters easier to see:
+\code{\link[=dist_path]{dist_path()}}, \code{\link[=dist_cophenetic]{dist_cophenetic()}}, \code{\link[=dist_gaussian_kernel]{dist_gaussian_kernel()}},
+\code{\link[=dist_isolation_kernel]{dist_isolation_kernel()}} and \code{\link[=dist_snn]{dist_snn()}} (see \link{dist_transform}). They can
+be used as the argument \code{dist_measure} of the plots.
 }
 }
 
@@ -34,6 +45,7 @@ Infrastructure for ordering objects with an implementation of several seriation/
 \item \href{https://michael.hahsler.net/seriation/articles/correlation_matrix.html}{How to reorder correlation matrices}
 \item \href{https://michael.hahsler.net/seriation/articles/clustering.html}{How to evaluate clusters using dissimilarity plots}
 \item \href{https://michael.hahsler.net/seriation/articles/visual_patterns.html}{How to interpret visual patterns in dissimilarity plots}
+\item \href{https://michael.hahsler.net/seriation/articles/sampling.html}{How to visualize clusters in large data sets using sampling}
 }
 }
 

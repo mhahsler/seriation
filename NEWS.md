@@ -1,50 +1,78 @@
 # seriation 1.6.1 (unreleased)
 
-## Changes
+## New Features
+* __Seriation methods:__ New methods `"MST_VAT"` and `"MST_OPTICS"`. Methods have a new
+  field `complexity` with the worst-case time complexity.
+* __Scalable VAT:__ New `sVAT()`, `siVAT()`, `ggsVAT()` and `ggsiVAT()` for large data sets.
+  They use maximin random sampling (`sample_mmrs()`), which keeps small clusters and outliers.
+* __Sampling:__ New `sample_random()` (supports stratification by a clustering, `outliers`
+  and `remove_small_clusters`), `sample_mmrs()`, `sample_kmeans()`, `sample_d2()` and
+  `sample_leader()` (see `?sample_methods`). The result has the attribute `sample_method`.
+  A warning is given if `size` is larger than the number of objects.
+* __New plots:__ `copheneticVAT()` and `ggcopheneticVAT()`; `profile_plot()` and
+  `ggprofile_plot()` (1D profile of an order); `order_plot()` and `ggorder_plot()`
+  (order on projected data). `order_plot()` draws symbol areas and `profile_plot()` bar widths
+  proportional to the sample weights (if they differ, e.g., for `sample_kmeans()`).
+* __Dissimilarities:__ New `dist_gaussian_kernel()`, `dist_isolation_kernel()` and
+  `dist_snn()` (for use in `VAT()`/`iVAT()`), documented with `dist_path()` and
+  `dist_cophenetic()` on `?dist_transform`. All `dist_*()` functions return a function if `x`
+  is missing. The `dist` objects returned by them and by `ser_dist()` have the attribute
+  `method` set.
 * New data creation function `create_mixture_data()`.
-* New sampling functions `sample_random()`, `sample_mmrs()`, `sample_kmeans()` and `sample_d2()`.
-* Seriation methods have a new field `complexity` with the worst-case time complexity.
-* `dissplot()` shows a subtitle with the distance measure and the seriation methods (option `sub`).
-  The returned object contains `dist_measure`.
-* New `pimage_base()` alternative to `pimage()`.
-* New seriation methods `"MST_VAT"` and `"MST_OPTICS"`.
-* `VAT()`, `iVAT()`, `ggVAT()` and `ggiVAT()` use `"MST_VAT"`. `iVAT()` orders the objects
-  using the path distances.
-* The `dist` objects returned by `path_dist()`, `cophenetic_dist()`, `gaussian_kernel_dist()`,
-  `isolation_kernel_dist()` and `ser_dist()` have the attribute `method` set.
-* New functions `gaussian_kernel_dist()` and `isolation_kernel_dist()` for use 
-  in `VAT()`/`iVAT()`. They are documented with `path_dist()` and `cophenetic_dist()`
-  on the new help page `?dist_transform`.
-* New functions `copheneticVAT()`, `ggcopheneticVAT()` and `cophenetic_dist()`.
-* New functions `profile_plot()`, `ggprofile_plot()` and `order_plot()`, `ggorder_plot()` 
-  show a 1D profile of a seriation order and the order on projected data.
-* `VAT()`, `iVAT()`, `copheneticVAT()`, `profile_plot()`, `order_plot()` and `dissplot()` 
-  return the order as a `ser_permutation_vector` with labels and method.
-  `profile_plot()` and `order_plot()` also return `dist_measure`.
-* `pimage()` gained the argument `sub` for a subtitle. `copheneticVAT()`, `profile_plot()` 
-  and `order_plot()` show the used distance and method as the default subtitle.
-* `pimage()` now invisibly returns the order (a `ser_permutation`) used to arrange the image.
-* `seriate()` for matrices now accepts the name of a distance seriation method (e.g., "OLO")
-  and automatically uses the "Heatmap" method with it for rows and columns.
-* `dissplot()`, `ggdissplot()`, `VAT()`, `iVAT()`, `ggVAT()` and `ggiVAT()` 
-  gained the arguments `sample` (default 1000) to sample larger inputs, and
-  `dist_measure` to accept data matrices and data.frames instead of distances.
-* `path_dist()` also gained `dist_measure` to accept data matrices and 
-  data.frames instead of distances.
-* `dissplot()` and `ggdissplot()`: Default now to the faster `"GW_single"` method.
-* New vignette "Visual Patterns in Dissimilarity Plots"
-* `seriate()` is faster (no garbage collection for timing). SPIN_NH and SPIN_STS are faster.
-* `pimage()`, `hmap()` and `dissplot()` use now faster color mapping.
-* seriation and criterion man page and vignettes are now build from the registry.
+
+## Changes
+* __Renamed functions:__ Functions that calculate dissimilarities now start with `dist_`:
+  `dist_path()` (was `path_dist()`, old name removed), `dist_cophenetic()` (was
+  `cophenetic_dist()`), and the new `dist_*()` functions above. `ser_dist()` keeps its name.
+* __Sampling:__ `dissplot()`, `ggdissplot()`, `VAT()`, `iVAT()`, `ggVAT()`, `ggiVAT()`,
+  `copheneticVAT()`, `order_plot()` and `profile_plot()` gained the argument `sample`
+  (default 1000 for larger inputs). It can be a sample size, a vector of object indices
+  (e.g., from `sample_mmrs()`) or a function of the data, e.g.,
+  `sample = \(x) sample_kmeans(x, size = 1000)`.
+* __Sample weights:__ `VAT()`, `iVAT()`, `sVAT()`, `siVAT()`, `dissplot()`, `order_plot()`
+  and `profile_plot()` gained `use_weights` (default `TRUE`) to turn off scaling by the
+  sample weights (replaces the `dissplot()` plot option `weight`). An order returned by a plot
+  function that contains `weight` (and `sample`) can be passed on to `pimage()`,
+  `pimage_grid()`, `order_plot()` and `profile_plot()`, e.g.,
+  `order_plot(x, order = sVAT(x, sample = 50))`. The `weight` returned by `profile_plot()`
+  is now in the original object order.
+* __`dist_measure`:__ `VAT()`, `iVAT()`, `sVAT()`, `siVAT()`, `dissplot()`, `ggdissplot()`,
+  `copheneticVAT()`, `order_plot()`, `profile_plot()` and `dist_path()` accept data matrices and
+  data.frames instead of distances. It can also be a `dist` object for all objects (sampled
+  afterwards) or a function, e.g., `dist_measure = dist_snn(k = 5)`, which only computes
+  the dissimilarities for the sample.
+* __VAT:__ `VAT()`, `iVAT()`, `ggVAT()` and `ggiVAT()` use `"MST_VAT"`. `iVAT()` orders the
+  objects using the path distances.
+* __`dissplot()` and `ggdissplot()`:__ default to the faster `"GW_single"` method. The
+  argument `labels` was renamed to `cluster` (`labels` is deprecated). Random sampling is
+  stratified by `cluster`; new arguments `outliers` and `remove_small_clusters` control the
+  handling of outliers (cluster 0) and small clusters.
+* __Return values:__ `VAT()`, `iVAT()`, `sVAT()`, `siVAT()`, `copheneticVAT()`,
+  `order_plot()`, `profile_plot()` and `dissplot()` return the order as a
+  `ser_permutation_vector` with labels and method, and the `dist_measure`. Except for
+  `dissplot()`, the result has the class `plot_order` with a `print()` method.
+  `pimage()` invisibly returns the order (a `ser_permutation`) used to arrange the image.
+* __Plot appearance:__ `pimage()`, `dissplot()`, the VAT plots and `hmap()` now draw with
+  base R instead of grid (`pimage_grid()` is the grid version) and use faster color
+  mapping. `pimage()`, `dissplot()`, `copheneticVAT()`, `profile_plot()` and `order_plot()`
+  have a subtitle (argument `sub`) that shows the distance measure and seriation method.
+* __Speed:__ `seriate()` is faster (no garbage collection for timing), as are `"SPIN_NH"` and
+  `"SPIN_STS"`.
+* `seriate()` for matrices accepts the name of a distance seriation method (e.g., `"OLO"`)
+  and then uses the `"Heatmap"` method with it for rows and columns.
+
+## Documentation
+* The seriation and criterion man pages and vignettes are built from the registry.
+* New vignettes "Visual Patterns in Dissimilarity Plots" and "How to Visualize Clusters in
+  Large Data Sets Using Sampling".
 
 ## Bug Fixes
-* `dissplot()`: The space on the right of the plot now adapts to the width of the
-  row labels (`axes = "y"`), so long labels are no longer cut off.
-* `pimage()` now leaves enough space right of the color key for the key label.
-* `path_dist()` keeps the object labels.
+* `dissplot()`: The space on the right adapts to the width of the row labels
+  (`axes = "y"`), so long labels are no longer cut off.
+* `pimage()` leaves enough space right of the color key for the key label.
+* `dist_path()` keeps the object labels.
 * `seriate()` with method `"GSA"` no longer warns for very small problems.
 * stress.c: Use `R_xlen_t` to prevent integer overflows in large distance matrices.
-
 
 # seriation 1.6.0 (10/06/2026)
 

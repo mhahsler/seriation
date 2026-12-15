@@ -10,9 +10,9 @@ order_plot(
   order = "GW_single",
   sample = 1000,
   dist_measure = "euclidean",
-  sample_method = "random",
   line_args = NULL,
   show_direction = TRUE,
+  use_weights = TRUE,
   main = "Order plot",
   sub = NULL,
   ...
@@ -23,7 +23,6 @@ ggorder_plot(
   order = "GW_single",
   sample = 1000,
   dist_measure = "euclidean",
-  sample_method = "random",
   line_args = NULL,
   show_direction = TRUE,
   ...
@@ -31,8 +30,9 @@ ggorder_plot(
 }
 \arguments{
 \item{x}{a \code{dist} object or a data set (a data matrix or a data.frame
-with objects as rows). Note that only objects of class \link{dist} are
-interpreted as distances.}
+with objects as rows). For a data set, the distances between objects are
+calculated internally using \code{dist_measure} (after sampling, see \code{sample}).
+Note that only objects of class \link{dist} are interpreted as distances.}
 
 \item{order}{the order shown: the name of a seriation method for
 distance matrices (see \code{\link[=list_seriation_methods]{list_seriation_methods()}}), \code{TRUE} (default method),
@@ -40,23 +40,31 @@ distance matrices (see \code{\link[=list_seriation_methods]{list_seriation_metho
 or an existing order (e.g., a \link{ser_permutation_vector} or an integer vector).
 See \code{\link[=find_order]{find_order()}}.}
 
-\item{sample}{integer; number of objects to sample for larger data sets
-(\code{NULL} means no sampling). Sampling is only used if \code{order} is created
-by seriation (not for an existing order).}
+\item{sample}{\code{NULL}, a single integer, a vector of object indices or a
+function. If \code{x} contains more than \code{sample} objects (rows for data), then a
+random sample of \code{sample} objects is drawn using \code{\link[=sample_random]{sample_random()}} and used
+instead of all objects. This keeps the runtime and the size of the plot
+manageable for large data sets. A message is shown when a sample is used.
+Use \code{\link[=set.seed]{set.seed()}} for reproducible samples or \code{NULL} to always use all
+objects. For other sampling methods, use a function that is called with \code{x}
+and returns a take vector, e.g., \verb{\\(x) sample_kmeans(x, size = 1000)}, or a
+vector of at least 2 object indices (a take vector, e.g., the result of
+\code{sample_mmrs(x, 500)}). See \link{sample_methods} for the available sampling
+methods. If the sample has different weights (attribute \code{weight} of the
+sample, e.g., the sizes of the k-means clusters or the MMRS partitions), then
+the sampled objects are drawn with a size proportional to their weight (see
+\code{use_weights}), so the sizes of the clusters in the plot reflect the data.}
 
-\item{dist_measure}{distance measure used to seriate if \code{x} is a data set.
-Either the name of a measure supported by \code{\link[stats:dist]{stats::dist()}} or a function that
-returns a \link{dist} object for the rows of a data matrix.}
-
-\item{sample_method}{\code{"random"} (default) draws a simple random sample.
-\code{"mmrs"} uses maximin random sampling (see \code{\link[=sample_mmrs]{sample_mmrs()}}), which keeps outliers
-and objects of small clusters in the sample, but over-represents sparse regions.
-For data matrices, MMRS supports the distance measures \code{"euclidean"}, \code{"manhattan"},
-\code{"maximum"} and \code{"minkowski"}. \code{"kmeans"} uses the objects closest to the centers
-of a k-means clustering (see \code{\link[=sample_kmeans]{sample_kmeans()}}). It only works for data
-matrices with \code{dist_measure = "euclidean"}. \code{"d2"} uses D2 sampling
-(see \code{\link[=sample_d2]{sample_d2()}}), a randomized version of maximin sampling; it supports the
-same distance measures as MMRS.}
+\item{dist_measure}{used only if \code{x} is a data matrix or a data.frame. Either
+the name of a distance measure supported by \code{\link[stats:dist]{stats::dist()}} (\code{"euclidean"},
+\code{"maximum"}, \code{"manhattan"}, \code{"canberra"}, \code{"binary"} or \code{"minkowski"}; the
+data needs to be numeric) or a function that takes the (sampled) data
+(matrix or data.frame, objects are rows) and returns a \link{dist} object, or
+a \link{dist} object for all rows of \code{x} (e.g., \code{dist_snn(x, k = 5)}). The sample is
+always taken from the data first (see \code{sample}) and a given \link{dist} object is
+subsetted to the sample. Use a function (e.g.,
+\code{function(x) dist_snn(x, k = 5)}) to calculate the dissimilarities only for the
+sample. Default is \code{"euclidean"}. See \code{\link[=dissplot]{dissplot()}} for examples.}
 
 \item{line_args}{a list with additional arguments for \code{\link[graphics:lines]{graphics::lines()}}
 (e.g., \code{col}, \code{lwd}, \code{lty}) used to draw the order. The default is a
@@ -68,13 +76,18 @@ first object with a circle and adding an arrow head to the last
 step of the path pointing to the last object. Both use the color of the
 path (red by default, see \code{line_args}).}
 
-\item{main}{title of the plot created by \code{order_plot()}. The ggplot2 version
-has no \code{main} argument: add a title with \code{\link[ggplot2:labs]{ggplot2::labs()}}.}
+\item{use_weights}{logical; if the sample has weights (see \link{sample_methods}),
+draw sampled objects with a size proportional to their weight (the size of the
+cells in \code{\link[=VAT]{VAT()}}, \code{\link[=dissplot]{dissplot()}} and \code{\link[=copheneticVAT]{copheneticVAT()}}, the symbol area in
+\code{\link[=order_plot]{order_plot()}} and the bar width in \code{\link[=profile_plot]{profile_plot()}})? Use \code{FALSE} for equal
+sizes. The ggplot2 versions do not use weights.}
 
-\item{sub}{subtitle of the plot created by \code{order_plot()} shown below the
-title. The default \code{NULL} shows the distance measure and the seriation method
-(e.g., "Euclidean distance · GW_single order"). Use \code{""} to show no subtitle.
-The explained variance of a projection is shown at the bottom of the plot.}
+\item{main}{title of the plot. The ggplot2 versions have no \code{main} argument:
+add a title with \code{\link[ggplot2:labs]{ggplot2::labs()}}.}
+
+\item{sub}{subtitle of the plot shown below the title. The default \code{NULL}
+shows the distance measure and the seriation method (e.g., "Euclidean
+distance · GW_single order"). Use \code{""} to show no subtitle.}
 
 \item{...}{further arguments are passed on to \code{\link[graphics:plot]{graphics::plot()}} which draws
 the objects (e.g., \code{pch}, \code{col}, \code{main}). For \code{ggorder_plot()}, they are
@@ -89,6 +102,7 @@ method, see \code{get_method()}),
 \code{sample} (the row numbers of the objects in \code{x} that were used, so
 \code{sample[order]} is the order in terms of the rows of \code{x}; all rows if no
 sample is used), and
+\code{weight} (only if weights are used: the weights of the plotted objects),
 \code{explained} (the proportion of explained variance, \code{NA} if the data are not
 projected), and \code{dist_measure} (the name of the distance measure used: the
 name of the measure for data, the method of a \link{dist} object, \code{"custom"} for a
@@ -122,15 +136,20 @@ You can replace the subtitle with the argument \code{sub} (\code{ggorder_plot()}
 
 The path connecting the objects in the order is drawn with
 \code{\link[graphics:lines]{graphics::lines()}}.
+
+Sampling (argument \code{sample}) is only used if \code{order} is created by
+seriation (not for an existing order). The explained variance of a
+projection is shown at the bottom of the plot.
+
+If the sample has weights (e.g., from \code{\link[=sample_kmeans]{sample_kmeans()}}, see
+\link{sample_methods}) and the weights are not all equal, \code{order_plot()} draws
+each object with a symbol area proportional to its weight (\code{cex}; a \code{cex}
+given in \code{...} is multiplied by this factor).
 }
 \examples{
 set.seed(1234)
-x <- rbind(
-  cbind(rnorm(50, 0, .5), rnorm(50, 0, .5)),
-  cbind(rnorm(50, 5, .5), rnorm(50, 5, .5)),
-  cbind(rnorm(50, 10, .5), rnorm(50, 0, .5))
-)
-x <- x[sample(nrow(x)), ]
+# three clusters in random order
+x <- create_mixture_data(150, k = 3, sd = .5, outliers = 10)
 
 # Original randomized order
 order_plot(x, order = "Identity")
@@ -148,6 +167,9 @@ order_plot(d, order = "OLO")
 o <- seriate(d, "GW")
 order_plot(d, order = o, 
            line_args = list(col = "blue", lwd = 2, lty = 2))
+
+# With sampling. Points are resized depending on the sampled points represent
+order_plot(x, sample = \(x) sample_mmrs(x, size = 15))
 }
 \seealso{
 Other plots:
@@ -158,8 +180,8 @@ Other plots:
 \code{\link[=hmap]{hmap()}},
 \code{\link{palette}},
 \code{\link[=pimage]{pimage()}},
-\code{\link[=profile_plot]{profile_plot()}},
-\code{\link{sample_methods}}
+\code{\link{plot_order}},
+\code{\link[=profile_plot]{profile_plot()}}
 }
 \author{
 Michael Hahsler

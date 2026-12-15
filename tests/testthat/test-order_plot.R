@@ -181,3 +181,22 @@ test_that("show_direction marks the start and the end of the order", {
   expect_length(p1$layers, length(p0$layers) + 2L)
   expect_no_error(ggplot2::ggplot_build(p1))
 })
+
+test_that("order_plot uses sample weights for symbol size", {
+  set.seed(1)
+  x <- create_mixture_data(300, k = 3, sd = .5)
+  cex <- NULL
+  suppressMessages(trace(graphics::plot, print = FALSE, where = asNamespace("graphics"),
+    tracer = quote(options(.t_cex = list(...)$cex))))
+  on.exit(suppressMessages(untrace(graphics::plot, where = asNamespace("graphics"))))
+  pdf(NULL)
+  r <- order_plot(x, order = "TSP", sample = sample_kmeans(x, 30))
+  expect_length(r$weight, 30)
+  expect_length(getOption(".t_cex"), 30)
+  expect_true(diff(range(getOption(".t_cex"))) > 0)
+  options(.t_cex = NULL)
+  r <- order_plot(x, order = "TSP", sample = sample_random(x, 30))
+  expect_null(r$weight)
+  expect_null(getOption(".t_cex"))
+  dev.off()
+})

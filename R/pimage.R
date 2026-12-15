@@ -16,29 +16,33 @@
 # with this program; if not, write to the Free Software Foundation, Inc.,
 # 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
-## image method that makes a proper image plot of a matrix.
-## the rows and columns are swapped and the order of the
-## columns (original rows) is reversed.
-
-
-
 #' Permutation Image Plot
 #'
 #' Provides methods for matrix shading, i.e., displaying a color image for
 #' matrix (including correlation matrices and data frames) and `dist` objects given an
 #' optional permutation. The plot arranges colored rectangles to represent the
 #' values in the matrix. This visualization is also know as a heatmap.
-#' Implementations based on the
-#' \pkg{grid} graphics engine and based n \pkg{ggplot2} are provided.
+#' Three implementations are provided: `pimage()` uses base graphics,
+#' `pimage_grid()` uses the \pkg{grid} graphics engine and `ggpimage()` uses
+#' \pkg{ggplot2}.
 #'
 #' Plots a matrix in its original row and column orientation ([image] in \pkg{stats}
 #' reverses the rows). This means, in a
 #' plot the columns become the x-coordinates and the rows the y-coordinates (in
 #' reverse order).
 #'
-#' **Grid-based plot:** The viewports used for plotting are called:
-#' `"plot"`, `"image"` and `"colorkey"`.  Use \pkg{grid} functions
-#' to manipulate the plots (see Examples section).
+#' **Base graphics plot:** `pimage()` draws with [graphics::image()] using
+#' `useRaster = TRUE`, which is fast for large matrices. It uses only the plot
+#' region and the margins of the current figure (the color key is drawn in the
+#' right margin), so it can be combined with `par(mfrow)`, `par(mfcol)`,
+#' [graphics::layout()] or [graphics::split.screen()] to put several plots on a
+#' page. The graphics parameters `mar`, `pty` and `xpd` are restored on exit.
+#' With `prop = TRUE` the image is placed in the middle of the figure.
+#'
+#' **Grid-based plot:** `pimage_grid()` has the same interface as `pimage()`
+#' with the additional arguments `newpage`, `pop` and `gp`. The viewports used for
+#' plotting are called: `"plot"`, `"image"` and `"colorkey"`. Use \pkg{grid}
+#' functions to manipulate the plots (see Examples section).
 #'
 #' @family plots
 #'
@@ -76,9 +80,22 @@
 #' @param flip_axes logical; exchange rows and columns for plotting.
 #' @param reverse_columns logical; revers the order of how the columns are
 #' displayed.
+#' @param weight `NULL` (default) or a vector with a positive weight for each
+#' row of `x`. If a weight vector is given, then the width (and height) of a
+#' cell is proportional to the weight of its object, so objects that
+#' represent several objects (e.g., from sampling, see [sample_methods]) take
+#' up more space. For distance matrices the weights are used for rows and
+#' columns. For other matrices, the weights are used for rows and a list with
+#' the two elements (weights for rows, weights for columns; `NULL` means equal
+#' weights) can be used to also weight the columns. Weights are given in the
+#' original order of the objects and are reordered with `order`. If `weight` is
+#' `NULL` and `order` is the result of a plot function that returns weights
+#' (e.g., [VAT()] on a sample; see [find_order()]), then these weights are used.
+#' The default uses cells of equal size. Weighted images draw every cell as a rectangle
+#' and are slower for large matrices.
 #' @param \dots if `order` is the name of a seriation method then further arguments are passed
 #'   on to the seriation method, otherwise they are ignored.
-#' @param newpage,pop,gp Start plot on a new page, pop the viewports after
+#' @param newpage,pop,gp used only by `pimage_grid()`: start plot on a new page, pop the viewports after
 #' plotting, and use the supplied `gpar` object (see \pkg{grid}).
 #' @returns Invisibly returns the [ser_permutation] that was used to order the image
 #'   (the identity permutation if `order` is `NULL`).
@@ -132,10 +149,18 @@
 #' # Add a subtitle below the title
 #' pimage(d, order = TRUE, main = "Distances", sub = "seriated with the default method")
 #'
+#' ## the base graphics version can be used with par(mfrow) or layout()
+#' op <- par(mfrow = c(1, 2))
+#' pimage(x, main = "Data")
+#' pimage(d, order = TRUE, main = "Distances")
+#' par(op)
+#'
+#' ##-------------------------------------------------------------
+#' ## grid version: pimage_grid()
 #' # Add to the plot using functions in package grid
 #' # Note: pop = FALSE allows us to manipulate viewports
 #' library("grid")
-#' pimage(x, order = TRUE, pop = FALSE)
+#' pimage_grid(x, order = TRUE, pop = FALSE)
 #'
 #' # available viewports are: "main", "colorkey", "plot", "image"
 #' current.vpTree()
@@ -154,7 +179,16 @@
 #' ## remove the viewports
 #' popViewport(0)
 #'
-#' ## put several pimages on a page (use grid viewports and newpage = FALSE)
+#' ## weighted images: the size of a cell is proportional to the number of
+#' ## objects it represents (here, the size of the k-means clusters)
+#' x_large <- create_mixture_data(2000, k = 3, size = c(10, 10, 1), outliers = 10)
+#' take <- sample_kmeans(x_large, 60)
+#' d_sample <- dist(x_large[take, ])
+#' o <- seriate(d_sample, "MST_VAT")
+#' pimage(d_sample, o, main = "Equal cell sizes")
+#' pimage(d_sample, o, weight = attr(take, "weight"), main = "Weighted by cluster size")
+#'
+#' ## put several pimage_grid() plots on a page (use grid viewports and newpage = FALSE)
 #' # set up grid layout
 #' library(grid)
 #' grid.newpage()
@@ -167,19 +201,15 @@
 #'
 #' seekViewport("col1_vp")
 #' o <- seriate(d)
-#' pimage(x, c(o, NA), col_labels = FALSE, main = "Data",
+#' pimage_grid(x, c(o, NA), col_labels = FALSE, main = "Data",
 #'   newpage = FALSE)
 #'
 #' seekViewport("col2_vp")
 #' ## add the reordered dissimilarity matrix for rows
-#' pimage(d, o, main = "Distances",
+#' pimage_grid(d, o, main = "Distances",
 #'   newpage = FALSE)
 #'
 #' popViewport(0)
-#'
-#' ##-------------------------------------------------------------
-#' ## base R version using R's image()
-#' pimage_base(d, order = TRUE, upper_tri = FALSE, diag = FALSE)
 #'
 #'
 #' ##-------------------------------------------------------------
@@ -237,341 +267,363 @@
 #' ggpimage(d, order = seriate(d), upper_tri = FALSE) +
 #'   scale_fill_distiller(palette = "Spectral", direction = +1, na.value = "white")
 #' }
+#' @importFrom graphics axis box image mtext par plot.new plot.window rect strwidth text title
 #' @export
-pimage <-
-  function(x,
-    order = FALSE,
+pimage <- function(x,
+  order = FALSE,
+  col = NULL,
+  main = "",
+  sub = NULL,
+  xlab = "",
+  ylab = "",
+  zlim = NULL,
+  key = TRUE,
+  keylab = "",
+  symkey = TRUE,
+  upper_tri = TRUE,
+  lower_tri = TRUE,
+  diag = TRUE,
+  row_labels = NULL,
+  col_labels = NULL,
+  prop = NULL,
+  flip_axes = FALSE,
+  reverse_columns = FALSE,
+  weight = NULL,
+  ...) {
+  .pimage_impl(x, order = order, col = col, main = main, sub = sub,
+    xlab = xlab, ylab = ylab, zlim = zlim, key = key, keylab = keylab,
+    symkey = symkey, upper_tri = upper_tri, lower_tri = lower_tri, diag = diag,
+    row_labels = row_labels, col_labels = col_labels, prop = prop,
+    flip_axes = flip_axes, reverse_columns = reverse_columns, weight = weight,
     ...)
-UseMethod("pimage")
+}
 
-### Note for matrix large values are dark, for dist large values are light!
-#' @rdname pimage
-#' @export
-pimage.matrix <-
-  function(x,
-    order = FALSE,
-    col = NULL,
-    main = "",
-    sub = NULL,
-    xlab = "",
-    ylab = "",
-    zlim = NULL,
-    key = TRUE,
-    keylab = "",
-    symkey = TRUE,
-    upper_tri = TRUE,
-    lower_tri = TRUE,
-    diag = TRUE,
-    row_labels = NULL,
-    col_labels = NULL,
-    prop = isSymmetric(x),
-    flip_axes = FALSE,
-    reverse_columns = FALSE,
-    ...,
-    newpage = TRUE,
-    pop = TRUE,
-    gp = NULL) {
-    force(prop)
+## Implementation of pimage(). The additional arguments are used by
+## dissplot() and hmap(): .add is a function that is called with the geometry of
+## the plot (while the plot is still active so user coordinates can be used) and
+## .mar_extra adds lines to the margins (bottom, left, top, right). It can also
+## be a function(fin, lh, mar) that is called after the plot was started with
+## the size of the figure in inches (fin), the inches per line (lh) and the
+## margins used without the extra lines (mar, in lines: bottom, left, top, right)
+## and returns the extra lines (needed if the extra margins depend on the size
+## of the figure). .row_labels_side = 4 draws the row labels right of the image
+## (instead of left; the key is then right of the labels). .mar_labels overrides
+## the lines used for the labels (bottom, and left or right). .key_lines
+## reserves lines right of the labels for an additional key drawn by .add (its
+## position is returned in the geometry as key_x).
+.pimage_impl <- function(x,
+  order = FALSE,
+  col = NULL,
+  main = "",
+  sub = NULL,
+  xlab = "",
+  ylab = "",
+  zlim = NULL,
+  key = TRUE,
+  keylab = "",
+  symkey = TRUE,
+  upper_tri = TRUE,
+  lower_tri = TRUE,
+  diag = TRUE,
+  row_labels = NULL,
+  col_labels = NULL,
+  prop = NULL,
+  flip_axes = FALSE,
+  reverse_columns = FALSE,
+  weight = NULL,
+  .add = NULL,
+  .mar_extra = c(0, 0, 0, 0),
+  .row_labels_side = 2L,
+  .mar_labels = NULL,
+  .key_lines = NULL,
+  ...) {
+  is_dist <- inherits(x, "dist")
 
+  if (inherits(x, "table"))
+    x <- table2matrix(x)
+  else if (!is_dist)
     x <- as.matrix(x)
 
-    # check data
-    if (all(is.na(x)))
-      stop("all data missing in x.")
-    if (any(is.infinite(x)))
-      stop("x contains infinite entries.")
+  if (is.null(prop))
+    prop <- if (is_dist) TRUE else isSymmetric(x)
 
-    # set default values
-    # no key for logical data!
-    if (is.logical(x))
-      key <- FALSE
+  # weights (reordered with x); the weights of an order that is the result of a
+  # plot function (e.g., VAT()) are used if weight is NULL
+  if (is.null(weight))
+    weight <- .order_weight(order, if (is_dist) attr(x, "Size") else nrow(x))
+  wt <- if (is_dist)
+    .weight_vectors(weight, TRUE, attr(x, "Size"), attr(x, "Size"))
+  else
+    .weight_vectors(weight, FALSE, nrow(x), ncol(x))
 
-    if (is.null(col)) {
-      if (is.logical(x))
-        col <- c("white", "black")
-      else {
-        if (!is.null(zlim)) {
-          if (min(zlim) < 0)
-            col <- .diverge_pal(100)
-          else
-            col <- .sequential_pal(100)
-        } else {
-          if (any(x < 0, na.rm = TRUE))  {
-          col <- .diverge_pal(100)
-          zlim <- max(abs(range(x, na.rm = TRUE))) * c(-1, 1)
-        } else
-          col <- .sequential_pal(100)
-        }
-      }
-    }
-
-    if (is.null(prop))
-      prop <- FALSE
-
-    if (is.null(gp))
-      gp <- gpar()
-
-    if (is.null(zlim))
-      zlim <- range(x, na.rm = TRUE)
-
-
-    # reorder
-    if (is.null(order))
-      order <- seriate(x, method = "identity")
-    else {
-      order <- find_order(x, order, margin = seq(ndim(x)), ...)
-      x <- permute(x, order)
-    }
-
-    # mask triangles
-    if (any(!upper_tri ||
-        !lower_tri ||
-        !diag) &&
-        nrow(x) != ncol(x))
-      stop("Upper triange, lower triangle or diagonal can only be suppressed for square matrices!")
-    if (!upper_tri)
-      x[upper.tri(x)] <- NA
-    if (!lower_tri)
-      x[lower.tri(x)] <- NA
-    if (!diag)
-      diag(x) <- NA
-
-    # change x and y
-    if (flip_axes) {
-      x <- t(x)
-      tmp <- row_labels
-      row_labels <- col_labels
-      col_labels <- tmp
-    }
-
-    # reverse order of columns
-    if (reverse_columns)
-      x <- x[, seq(ncol(x), 1)]
-
-    # deal with row/col labels
-    if (!is.null(row_labels) && !is.logical(row_labels)) {
-      if (length(row_labels) != nrow(x))
-        stop("Length of row_labels does not match the number of rows of x.")
-      rownames(x) <- row_labels
-      row_labels <- TRUE
-    }
-
-    if (!is.null(col_labels) && !is.logical(col_labels)) {
-      if (length(col_labels) != ncol(x))
-        stop("Length of col_labels does not match the number of columns of x.")
-      colnames(x) <- col_labels
-      col_labels <- TRUE
-    }
-
-    if (is.null(row_labels))
-      if (!is.null(rownames(x)) &&
-          nrow(x) < 25) {
-        row_labels <- TRUE
-      } else{
-        row_labels <- FALSE
-      }
-    if (is.null(col_labels))
-      if (!is.null(colnames(x)) &&
-          ncol(x) < 25) {
-        col_labels <- TRUE
-      } else{
-        col_labels <- FALSE
-      }
-
-    if (is.null(rownames(x)))
-      rownames(x) <- seq(nrow(x))
-    if (is.null(colnames(x)))
-      colnames(x) <- seq(ncol(x))
-
-    # create layout for plot
-    bottom_mar <- if (col_labels)
-      max(stringWidth(colnames(x))) + unit(3, "lines")
+  # reorder
+  if (is.null(order))
+    order <- seriate(x, method = "identity")
+  else {
+    order <- if (is_dist)
+      find_order(x, order, ...)
     else
-      unit(1, "lines")
+      find_order(x, order, margin = seq(ndim(x)), ...)
+    x <- permute(x, order)
+    wt <- .weight_permute(wt, order)
+  }
 
-    left_mar <- if (row_labels)
-      max(stringWidth(rownames(x))) + unit(3, "lines")
-    else
-      unit(1, "lines")
+  if (is_dist) {
+    if (flip_axes)
+      warning("flip_axes has no effect for distance matrices.")
+    flip_axes <- FALSE
+    x <- as.matrix(x)
+  }
 
-    if (newpage)
-      grid.newpage()
+  # check data
+  if (all(is.na(x)))
+    stop("all data missing in x.")
+  if (any(is.infinite(x)))
+    stop("x contains infinite entries.")
 
-    if (key) {
-      # unused width right of the key. The layout is centered, so only half of
-      # it is available right of the key for the axis labels and the key label.
-      key_margin <- unit(6, "lines")
-      if (!is.null(keylab) && nzchar(keylab) && diff(zlim) > 0) {
-        needed <- .colorkey_label_x(zlim, key_width = unit(1, "lines")) -
-          unit(1, "lines") + unit(0.8, "lines")
-        key_margin <- max(key_margin, 2 * needed)
-      }
+  is_logical <- is.logical(x)
+  if (is_logical)
+    key <- FALSE
 
-      .grid_basic_layout_with_colorkey(
-        main = main,
-        sub = sub,
-        left = left_mar,
-        right = unit(0, "lines"),
-        bottom = bottom_mar,
-        key_margin = key_margin,
-        gp = gp
-      )
-       down <- downViewport("colorkey")
-      .grid_colorkey(zlim,
-        col = col,
-        horizontal = FALSE,
-        lab = keylab)
-      upViewport(down)
-
+  # colors (same defaults as pimage)
+  if (is.null(col)) {
+    if (is_logical)
+      col <- c("white", "black")
+    else if (!is.null(zlim)) {
+      col <- if (min(zlim) < 0) .diverge_pal(100) else .sequential_pal(100)
+    } else if (any(x < 0, na.rm = TRUE)) {
+      col <- .diverge_pal(100)
+      zlim <- max(abs(range(x, na.rm = TRUE))) * c(-1, 1)
     } else
-      .grid_basic_layout(
-        main = main,
-        sub = sub,
-        left = left_mar,
-        right = unit(0, "lines"),
-        bottom = bottom_mar,
-        gp = gp
-      )
-
-    down <- downViewport("plot")
-    .grid_image(
-      x,
-      col = col,
-      zlim = zlim,
-      prop = prop
-    ) #, gp=gp)
-    upViewport(down)
-
-    ## axes and labs
-    down <- downViewport("image")
-    if (col_labels)
-      grid.text(
-        colnames(x),
-        y = unit(-1, "lines"),
-        x = unit(1:ncol(x), "native"),
-        rot = 90,
-        just = "right"
-      ) #, gp=gp)
-    #grid.xaxis(at=1:ncol(x),
-    #	    label=colnames(x))
-    if (row_labels)
-      grid.text(
-        rownames(x),
-        x = unit(-1, "lines"),
-        y = unit(1:nrow(x), "native"),
-        just = "right"
-      ) #, gp=gp)
-    #grid.yaxis(at=1:nrow(x),
-    #    label=rownames(x))
-
-
-    if (xlab != "")
-      grid.text(xlab, y = -1 * bottom_mar + unit(1, "lines"))
-    #, gp=gp)
-    if (ylab != "")
-      grid.text(ylab,
-        x = ,-1 * left_mar + unit(1, "lines"),
-        rot = 90) #, gp=gp)
-
-    # it is always 2 up from main
-    seekViewport("main")
-    down <- 2
-
-    if (pop)
-      popViewport(down)
-    else
-      upViewport(down)
-
-    invisible(order)
-  }
-
-#' @export
-pimage.default <- pimage.matrix
-
-# as.matrix does not work for table!
-table2matrix <- function(M)
-  matrix(M, ncol = ncol(M), dimnames = dimnames(M))
-
-#' @rdname pimage
-#' @export
-pimage.table <- function(x, order = NULL, ...)
-  pimage.matrix(table2matrix(x), order = order, ...)
-
-#' @rdname pimage
-#' @export
-pimage.data.frame <- function(x, order = NULL, ...)
-  pimage.matrix(as.matrix(x), order = order, ...)
-
-
-## small values are dark
-#' @rdname pimage
-#' @export
-pimage.dist <-
-  function(x,
-    order = NULL,
-    col = NULL,
-    main = "",
-    sub = NULL,
-    xlab = "",
-    ylab = "",
-    zlim = NULL,
-    key = TRUE,
-    keylab = "",
-    symkey = TRUE,
-    upper_tri = TRUE,
-    lower_tri = TRUE,
-    diag = TRUE,
-    row_labels = NULL,
-    col_labels = NULL,
-    prop = TRUE,
-    flip_axes = FALSE,
-    reverse_columns = FALSE,
-    ...,
-    newpage = TRUE,
-    pop = TRUE,
-    gp = NULL) {
-    if (is.null(col))
-      col <- rev(.sequential_pal(100))
-    else
+      col <- .sequential_pal(100)
+    if (is_dist)
       col <- rev(col)
+  } else if (is_dist)
+    col <- rev(col)
 
-    if (is.null(prop))
-      prop <- TRUE
+  if (is.null(zlim))
+    zlim <- range(x, na.rm = TRUE)
+  if (diff(zlim) == 0)
+    zlim <- zlim + c(-.5, .5)
 
-    if (is.null(order))
-      order <- seriate(x, method = "identity")
-    else {
-      order <- find_order(x, order, ...)
-      x <- permute(x, order)
-    }
+  # mask triangles
+  if ((!upper_tri || !lower_tri || !diag) && nrow(x) != ncol(x))
+    stop("Upper triange, lower triangle or diagonal can only be suppressed for square matrices!")
+  if (!upper_tri)
+    x[upper.tri(x)] <- NA
+  if (!lower_tri)
+    x[lower.tri(x)] <- NA
+  if (!diag)
+    diag(x) <- NA
 
-    if (flip_axes) warning("flip_axes has no effect for distance matrices.")
-
-    pimage.matrix(
-      x,
-      order = NULL,  # already reordered
-      main = main,
-      sub = sub,
-      xlab = xlab,
-      ylab = ylab,
-      col = col,
-      zlim = zlim,
-      key = key,
-      keylab = keylab,
-      symkey = symkey,
-      upper_tri = upper_tri,
-      lower_tri = lower_tri,
-      diag = diag,
-      row_labels = row_labels,
-      col_labels = col_labels,
-      prop = prop,
-      flip_axes = FALSE,
-      reverse_columns = reverse_columns,
-      ...,
-      newpage = newpage,
-      pop = pop,
-      gp = gp
-    )
-
-    invisible(order)
+  if (flip_axes) {
+    x <- t(x)
+    tmp <- row_labels
+    row_labels <- col_labels
+    col_labels <- tmp
   }
+
+  if (reverse_columns)
+    x <- x[, seq(ncol(x), 1), drop = FALSE]
+  wt <- .weight_transform(wt, flip_axes, reverse_columns)
+
+  # labels
+  if (!is.null(row_labels) && !is.logical(row_labels)) {
+    if (length(row_labels) != nrow(x))
+      stop("Length of row_labels does not match the number of rows of x.")
+    rownames(x) <- row_labels
+    row_labels <- TRUE
+  }
+  if (!is.null(col_labels) && !is.logical(col_labels)) {
+    if (length(col_labels) != ncol(x))
+      stop("Length of col_labels does not match the number of columns of x.")
+    colnames(x) <- col_labels
+    col_labels <- TRUE
+  }
+  if (is.null(row_labels))
+    row_labels <- !is.null(rownames(x)) && nrow(x) < 25
+  if (is.null(col_labels))
+    col_labels <- !is.null(colnames(x)) && ncol(x) < 25
+
+  nr <- nrow(x)
+  nc <- ncol(x)
+  z <- matrix(as.numeric(x), nr, nc)
+
+  has_sub <- !is.null(sub) && nzchar(sub)
+  has_keylab <- !is.null(keylab) && nzchar(keylab)
+
+  # rows are plotted top to bottom
+  if (is.null(wt)) {
+    xs <- seq_len(nc)
+    ys <- seq_len(nr)
+    xl <- c(.5, nc + .5)
+    yl <- c(.5, nr + .5)
+    col_at <- seq_len(nc)
+    row_at <- nr:1
+    raster <- TRUE
+  } else {
+    # cells with variable width and height: cell boundaries are used and the
+    # image is drawn as rectangles (no raster)
+    cx <- .weight_cells(wt$col, nc)
+    cy <- .weight_cells(wt$row, nr)
+    xs <- c(0, cx$right)
+    ys <- c(0, cumsum(rev(cy$width)))
+    xl <- c(0, cx$total)
+    yl <- c(0, cy$total)
+    col_at <- cx$center
+    row_at <- cy$total - cy$center
+    raster <- FALSE
+  }
+  # only the margins, pty and xpd are changed and restored, so the plot can be
+  # used in a figure created by par(mfrow), layout() or split.screen().
+  op <- par(c("mar", "pty", "xpd"))
+  on.exit(try(par(op), silent = TRUE))
+
+  # margins in lines
+  mar_bottom <- if (col_labels)
+    max(strwidth(colnames(x), units = "inches", cex = par("cex")) /
+        par("csi")) + 2
+  else
+    1
+  row_lab_lines <- if (row_labels)
+    max(strwidth(rownames(x), units = "inches", cex = par("cex")) /
+        par("csi")) + 2
+  else
+    1
+  labels_right <- .row_labels_side == 4L
+  mar_left <- if (labels_right) 1 else row_lab_lines
+  mar_right_labels <- if (labels_right) row_lab_lines else 1
+  if (!is.null(.mar_labels)) {
+    mar_bottom <- .mar_labels[1]
+    if (labels_right) mar_right_labels <- .mar_labels[2]
+    else mar_left <- .mar_labels[2]
+  }
+  mar_top <- if (has_sub) 4 else if (nzchar(main)) 3 else 1
+  # lines used by the labels (the extra lines are outside)
+  mar_labels <- c(bottom = mar_bottom, left = mar_left)
+  # margins without the extra lines (bottom, left, top, right)
+  mar_base <- c(mar_bottom, mar_left, mar_top, NA)
+  extra0 <- if (is.function(.mar_extra)) c(0, 0, 0, 0) else .mar_extra
+  mar_bottom <- mar_bottom + extra0[1]
+  mar_left <- mar_left + extra0[2]
+  mar_top <- mar_top + extra0[3]
+
+  # keys are right of the row labels if they are on the right
+  key_shift <- if (labels_right && row_labels) max(mar_right_labels - 1.5, 0) else 0
+  # the color key is drawn in the right margin: gap, bar, tick labels, label
+  if (key) {
+    key_at <- pretty(zlim)
+    key_at <- key_at[key_at >= zlim[1] & key_at <= zlim[2]]
+    key_label_w <- max(strwidth(format(key_at), units = "inches", cex = par("cex")) /
+        par("csi"))
+    key_bar <- c(gap = .5 + key_shift, width = 1)
+    mar_right <- sum(key_bar) + .5 + key_label_w + .5 + (if (has_keylab) 1.5 else 0)
+  } else
+    mar_right <- mar_right_labels
+  if (!is.null(.key_lines))
+    mar_right <- max(mar_right, key_shift + .key_lines)
+  mar_base[4] <- mar_right
+  mar_right <- mar_right + extra0[4]
+
+  par(mar = c(mar_bottom, mar_left, mar_top, mar_right), pty = "m", xpd = FALSE)
+
+  # start the new plot (moves to the next figure for mfrow/layout)
+  plot.new()
+
+  if (is.function(.mar_extra)) {
+    # extra margins that depend on the size of the figure
+    .mar_extra <- .mar_extra(par("fin"), par("mai")[4] / par("mar")[4], mar_base)
+    mar_bottom <- mar_base[1] + .mar_extra[1]
+    mar_left <- mar_base[2] + .mar_extra[2]
+    mar_top <- mar_base[3] + .mar_extra[3]
+    mar_right <- mar_base[4] + .mar_extra[4]
+    par(mar = c(mar_bottom, mar_left, mar_top, mar_right))
+  }
+
+  if (prop) {
+    # cells are square: make the plot region fit the image and center the image
+    # and the key in the figure
+    mai <- par("mai")
+    fin <- par("fin")
+    avail_w <- fin[1] - mai[2] - mai[4]
+    avail_h <- fin[2] - mai[1] - mai[3]
+    ratio <- diff(xl) / diff(yl)
+    if (avail_w / avail_h > ratio) {
+      extra <- avail_w - avail_h * ratio
+      mai[c(2, 4)] <- mai[c(2, 4)] + extra / 2
+    } else {
+      extra <- avail_h - avail_w / ratio
+      mai[c(1, 3)] <- mai[c(1, 3)] + extra / 2
+    }
+    par(mai = mai)
+  }
+  plot.window(xl, yl, xaxs = "i", yaxs = "i", asp = if (prop) 1 else NA)
+
+  zt <- t(z)[, nr:1, drop = FALSE]
+  if (raster) {
+    image(xs, ys, zt, col = col, zlim = zlim, useRaster = TRUE, add = TRUE)
+  } else {
+    # cells with variable size are drawn as rectangles. The border has the
+    # color of the cell to avoid gaps between the cells.
+    zt[zt < zlim[1] | zt > zlim[2]] <- NA
+    cell_col <- as.vector(.map_color(zt, col, zlim))
+    rect(
+      rep(xs[-length(xs)], times = nr),
+      rep(ys[-length(ys)], each = nc),
+      rep(xs[-1L], times = nr),
+      rep(ys[-1L], each = nc),
+      col = cell_col,
+      border = cell_col,
+      lwd = 0.5
+    )
+  }
+  # the plot region fits the image (also for prop = TRUE)
+  box()
+
+  # mtext() draws all labels (axis() would drop overlapping ones)
+  if (col_labels)
+    mtext(colnames(x), side = 1, at = col_at, las = 2, line = .3)
+  if (row_labels)
+    mtext(rownames(x), side = if (labels_right) 4L else 2L, at = row_at,
+      las = 1, line = .3)
+
+  if (nzchar(xlab))
+    mtext(xlab, side = 1, line = mar_bottom - 1)
+  if (nzchar(ylab))
+    mtext(ylab, side = 2, line = mar_left - 1)
+
+  extra_top <- .mar_extra[3]
+  if (nzchar(main))
+    title(main = main, line = if (has_sub) 1.8 + extra_top else
+      if (extra_top > 0) 1.15 + extra_top else NA)
+  if (has_sub)
+    mtext(sub, side = 3, line = .6 + extra_top, cex = .85)
+
+  # geometry of the plot (user coordinates per line of margin)
+  par(xpd = NA)
+  lh <- par("mai")[4] / par("mar")[4]         # inches per line
+  ux <- diff(par("usr")[1:2]) / par("pin")[1] # user units per inch
+  uy <- diff(par("usr")[3:4]) / par("pin")[2]
+  if (!is.null(.add))
+    .add(list(xl = xl, yl = yl, col_at = col_at, row_at = row_at,
+      weighted = !is.null(wt), lh = lh, ux = ux, uy = uy,
+      mar_labels = mar_labels,
+      key_x = xl[2] + (.5 + key_shift) * lh * ux))
+
+  if (key) {
+    # the key is drawn in the right margin next to the image
+    x0 <- xl[2] + key_bar[["gap"]] * lh * ux
+    x1 <- x0 + key_bar[["width"]] * lh * ux
+    yb <- seq(yl[1], yl[2], length.out = length(col) + 1)
+    rect(x0, yb[-length(yb)], x1, yb[-1], col = col, border = NA)
+    rect(x0, yl[1], x1, yl[2])
+
+    ypos <- yl[1] + (key_at - zlim[1]) / diff(zlim) * diff(yl)
+    axis(4, at = ypos, labels = format(key_at), las = 1, pos = x1,
+      lwd = 0, lwd.ticks = 1, line = 0)
+    if (has_keylab)
+      text(x1 + (.5 + key_label_w + 1.2) * lh * ux, mean(yl), keylab, srt = 90)
+  }
+
+  invisible(order)
+}

@@ -244,11 +244,11 @@ pixels.
 dissplot(x_lines)
 copheneticVAT(x_lines)
 
-VAT(x_lines)
-iVAT(x_lines)
+sVAT(x_lines)
+siVAT(x_lines)
 
 order_plot(x_lines)
-profile_plot(x_lines, dist_measure = cophenetic_dist)
+profile_plot(x_lines, dist_measure = dist_cophenetic)
 ```
 
 Structure is visible in the dissimilarity plot. It suggests three "banded" 
@@ -384,3 +384,4 @@ Dissimilarity plots are implemented in the package seriation and are easy to use
 ## References {#references}
 
 - Hahsler, M. and Hornik, K. (2011): Dissimilarity plots: A visual exploration tool for partitional clustering. *Journal of Computational and Graphical Statistics,* **10**(2):335--354. [doi:10.1198/jcgs.2010.09139](http://dx.doi.org/10.1198/jcgs.2010.09139) (read the [preprint](https://michael.hahsler.net/research/paper/dissplot_JCGS2011_preprint.pdf))
+- Hahsler M, Buchta C, Hornik K (2026): *seriation: Infrastructure for Ordering Objects Using Seriation*. R package version `r packageVersion("seriation")`. <https://doi.org/10.32614/CRAN.package.seriation>

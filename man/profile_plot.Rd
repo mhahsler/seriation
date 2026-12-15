@@ -12,7 +12,7 @@ profile_plot(
   type = c("h", "l"),
   sample = 1000,
   dist_measure = "euclidean",
-  sample_method = "random",
+  use_weights = TRUE,
   main = "Seriation profile plot",
   sub = NULL,
   ...
@@ -24,7 +24,6 @@ ggprofile_plot(
   type = c("h", "l"),
   sample = 1000,
   dist_measure = "euclidean",
-  sample_method = "random",
   ...
 )
 
@@ -32,8 +31,7 @@ profile_values(
   x,
   order = "GW_single",
   sample = 1000,
-  dist_measure = "euclidean",
-  sample_method = "random"
+  dist_measure = "euclidean"
 )
 }
 \arguments{
@@ -52,30 +50,44 @@ creates the order from a \code{dist} object, or an existing order (e.g., a
 (histogram-like, makes the spikes easy to see) and \code{"l"} draws a
 line. See the argument \code{type} in \code{\link[graphics:plot]{graphics::plot()}}.}
 
-\item{sample}{integer; number of objects to sample for larger data sets
-(\code{NULL} means no sampling). Sampling is only used if \code{order} is created
-by seriation (not for an existing order).}
+\item{sample}{\code{NULL}, a single integer, a vector of object indices or a
+function. If \code{x} contains more than \code{sample} objects (rows for data), then a
+random sample of \code{sample} objects is drawn using \code{\link[=sample_random]{sample_random()}} and used
+instead of all objects. This keeps the runtime and the size of the plot
+manageable for large data sets. A message is shown when a sample is used.
+Use \code{\link[=set.seed]{set.seed()}} for reproducible samples or \code{NULL} to always use all
+objects. For other sampling methods, use a function that is called with \code{x}
+and returns a take vector, e.g., \verb{\\(x) sample_kmeans(x, size = 1000)}, or a
+vector of at least 2 object indices (a take vector, e.g., the result of
+\code{sample_mmrs(x, 500)}). See \link{sample_methods} for the available sampling
+methods. If the sample has different weights (attribute \code{weight} of the
+sample, e.g., the sizes of the k-means clusters or the MMRS partitions), then
+the sampled objects are drawn with a size proportional to their weight (see
+\code{use_weights}), so the sizes of the clusters in the plot reflect the data.}
 
-\item{dist_measure}{distance measure used if \code{x} is a data set. Either the
-name of a measure supported by \code{\link[stats:dist]{stats::dist()}} or a function that returns a
-\link{dist} object for the rows of a data matrix.}
+\item{dist_measure}{used only if \code{x} is a data matrix or a data.frame. Either
+the name of a distance measure supported by \code{\link[stats:dist]{stats::dist()}} (\code{"euclidean"},
+\code{"maximum"}, \code{"manhattan"}, \code{"canberra"}, \code{"binary"} or \code{"minkowski"}; the
+data needs to be numeric) or a function that takes the (sampled) data
+(matrix or data.frame, objects are rows) and returns a \link{dist} object, or
+a \link{dist} object for all rows of \code{x} (e.g., \code{dist_snn(x, k = 5)}). The sample is
+always taken from the data first (see \code{sample}) and a given \link{dist} object is
+subsetted to the sample. Use a function (e.g.,
+\code{function(x) dist_snn(x, k = 5)}) to calculate the dissimilarities only for the
+sample. Default is \code{"euclidean"}. See \code{\link[=dissplot]{dissplot()}} for examples.}
 
-\item{sample_method}{\code{"random"} (default) draws a simple random sample.
-\code{"mmrs"} uses maximin random sampling (see \code{\link[=sample_mmrs]{sample_mmrs()}}), which keeps outliers
-and objects of small clusters in the sample, but over-represents sparse regions.
-For data matrices, MMRS supports the distance measures \code{"euclidean"}, \code{"manhattan"},
-\code{"maximum"} and \code{"minkowski"}. \code{"kmeans"} uses the objects closest to the centers
-of a k-means clustering (see \code{\link[=sample_kmeans]{sample_kmeans()}}). It only works for data
-matrices with \code{dist_measure = "euclidean"}. \code{"d2"} uses D2 sampling
-(see \code{\link[=sample_d2]{sample_d2()}}), a randomized version of maximin sampling; it supports the
-same distance measures as MMRS.}
+\item{use_weights}{logical; if the sample has weights (see \link{sample_methods}),
+draw sampled objects with a size proportional to their weight (the size of the
+cells in \code{\link[=VAT]{VAT()}}, \code{\link[=dissplot]{dissplot()}} and \code{\link[=copheneticVAT]{copheneticVAT()}}, the symbol area in
+\code{\link[=order_plot]{order_plot()}} and the bar width in \code{\link[=profile_plot]{profile_plot()}})? Use \code{FALSE} for equal
+sizes. The ggplot2 versions do not use weights.}
 
-\item{main}{title of the plot created by \code{profile_plot()}. The ggplot2
-version has no \code{main} argument: add a title with \code{\link[ggplot2:labs]{ggplot2::labs()}}.}
+\item{main}{title of the plot. The ggplot2 versions have no \code{main} argument:
+add a title with \code{\link[ggplot2:labs]{ggplot2::labs()}}.}
 
-\item{sub}{subtitle of the plot created by \code{profile_plot()} shown below the
-title. The default \code{NULL} shows the distance measure and the seriation method
-(e.g., "Euclidean distance · GW_single order"). Use \code{""} to show no subtitle.}
+\item{sub}{subtitle of the plot shown below the title. The default \code{NULL}
+shows the distance measure and the seriation method (e.g., "Euclidean
+distance · GW_single order"). Use \code{""} to show no subtitle.}
 
 \item{...}{further arguments are passed on to \code{\link[graphics:plot]{graphics::plot()}}. For
 example, \code{log = "y"} shows the profile on a logarithmic scale. For
@@ -96,6 +108,9 @@ if the method of a \link{dist} object is not known),
 and \code{sample} (the row numbers of the objects in \code{x} that were used, so
 \code{sample[order]} is the order in terms of the rows of \code{x}; all rows if no
 sample is used).
+If the sample has weights that are not all equal (see \link{sample_methods}),
+\code{weight} (the weights of the used objects in their original order) is also
+returned.
 \code{ggprofile_plot()} returns a \code{\link[ggplot2:ggplot]{ggplot2::ggplot()}} object. \code{profile_values()}
 returns only the profile as a numeric vector.
 }
@@ -145,31 +160,36 @@ can be computed for any seriation order. VATdt also includes an
 automatic procedure to find the number of clusters from the curve, which
 is not part of this function.
 }
+
+Sampling (argument \code{sample}) is only used if \code{order} is created by
+seriation (not for an existing order).
+
+If the sample has weights (e.g., from \code{\link[=sample_kmeans]{sample_kmeans()}}) and the
+weights are not all equal, \code{profile_plot()} draws the width of each bar (or
+the spacing of the line points) proportional to the weight of the object, so
+the x-axis shows the number of represented objects.
 }
 \examples{
 set.seed(2)
 
-n <- 400
-
-x <- cbind(
- x = runif(4, 0, 1) + rnorm(n, sd = 0.1),
- y = runif(4, 0, 1) + rnorm(n, sd = 0.1)
-)
-
-plot(x, col=rep(1:4, times = 100), asp = 1)
+# four clusters in random order
+x <- create_mixture_data(400, k = 4, sd = .5)
+plot(x, col = attr(x, "id"), asp = 1)
 
 # Spikes in the profile mark the borders between the 4 clusters shown as 
 # valleys. The plot returns the used order which can be used in other plots. 
 o <- profile_plot(x)
+o
+
 order_plot(x, order = o)
 
 # Use a line
 profile_plot(x, type = "l")
 
 # Use cophenetic distances
-profile_plot(x, dist_measure = cophenetic_dist)
+profile_plot(x, dist_measure = dist_cophenetic)
 profile_plot(x, dist_measure = 
-                function(x) cophenetic_dist(x, hclust_method = "complete"))
+                function(x) dist_cophenetic(x, hclust_method = "complete"))
 
 o <- profile_plot(x, order = "TSP")
 order_plot(x, order = o)
@@ -197,6 +217,9 @@ profile_plot(x, order = "MST_OPTICS", dist_measure = function(x)
 plot(dbscan::optics(x, minPts = 5))
 }
 
+# With sampling. Bars are resized depending on the sampled points represent
+profile_plot(x, sample = \(x) sample_mmrs(x, size = 20))
+
 }
 \references{
 Hu, Y. (2012): VATdt: Visual Assessment of Cluster Tendency Using
@@ -218,7 +241,7 @@ Other plots:
 \code{\link[=order_plot]{order_plot()}},
 \code{\link{palette}},
 \code{\link[=pimage]{pimage()}},
-\code{\link{sample_methods}}
+\code{\link{plot_order}}
 }
 \author{
 Michael Hahsler

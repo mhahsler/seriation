@@ -132,6 +132,49 @@ profile_plot(d, o)
 par(mfrow = c(1, 1))
 ```
 
+## Visualize large data sets and different notions of distance
+
+The plots `VAT()`, `order_plot()`, `profile_plot()` and `dissplot()` need all
+pairwise distances, so their cost grows with the square of the number of
+objects. For large data sets, the argument `sample` draws a sample of the
+objects first. The default is a simple random sample, which can miss small
+clusters and outliers. Other samplers (`sample_mmrs()`, `sample_kmeans()`,
+`sample_d2()` and `sample_leader()`, see `?sample_methods`) can be used with
+`sample = \(x) sample_mmrs(x, 500)`, and the sampled objects are drawn with a
+size that reflects how many objects they represent (see the vignette
+[How to visualize clusters in large data sets using sampling](sampling.html)).
+
+```{r sampling}
+#| fig-width: 9
+#| fig-height: 4
+#| fig-show: hold
+x <- create_mixture_data(5000, k = 3, size = c(10, 10, 1), outliers = 10)
+
+par(mfrow = c(1, 2))
+VAT(x, sample = \(x) sample_mmrs(x, 500))
+profile_plot(x, order = "MST_VAT", sample = \(x) sample_mmrs(x, 500))
+par(mfrow = c(1, 1))
+```
+
+The distance transformations `dist_path()`, `dist_cophenetic()`,
+`dist_gaussian_kernel()`, `dist_isolation_kernel()` and `dist_snn()` (see
+`?dist_transform`) accept a `dist` object or a data set and return a `dist`
+object. They can also be used through the argument `dist_measure` of the plots
+to emphasize cluster structure. For example, the minimax path distance
+used by `iVAT()` makes elongated clusters stand out.
+
+```{r dist-transform}
+#| fig-width: 9
+#| fig-height: 4
+#| fig-show: hold
+x <- create_lines_data(250)
+
+par(mfrow = c(1, 2))
+VAT(x, main = "VAT")
+VAT(x, dist_measure = dist_path, main = "VAT with the minimax path distance")
+par(mfrow = c(1, 1))
+```
+
 ## Seriate a data matrix
 
 For a rectangular matrix, rows and columns can be seriated separately. The
@@ -218,8 +261,14 @@ The package includes more focused guides:
   correlations.
 - [Seriation and clustering](clustering.html) demonstrates reordered
   dissimilarity plots, profile plots, and cluster visualization.
+- [Sampling](sampling.html) shows how to visualize clusters in large data sets
+  with `sample_*()` methods and weighted plots.
 - [Visual patterns in dissimilarity plots](visual_patterns.html) shows how
   clusters, chains, and outliers look in dissimilarity, profile, and order plots.
 
 The help pages `?seriate`, `?permute`, `?criterion`, and `?pimage` provide the
 complete function reference.
+
+## References
+
+Hahsler M, Buchta C, Hornik K (2026): *seriation: Infrastructure for Ordering Objects Using Seriation*. R package version `r packageVersion("seriation")`. <https://doi.org/10.32614/CRAN.package.seriation>

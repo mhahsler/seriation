@@ -1,35 +1,35 @@
-test_that("path_dist() is the cophenetic distance of single linkage", {
+test_that("dist_path() is the cophenetic distance of single linkage", {
   set.seed(1234)
   d <- dist(matrix(rnorm(200), ncol = 2))
-  expect_equal(as.matrix(path_dist(d)),
+  expect_equal(as.matrix(dist_path(d)),
     as.matrix(cophenetic(hclust(d, method = "single"))),
     ignore_attr = TRUE)
 
   # the minimax distance is never larger than the direct distance
-  expect_true(all(path_dist(d) <= d + 1e-12))
+  expect_true(all(dist_path(d) <= d + 1e-12))
 })
 
-test_that("cophenetic_dist() works", {
+test_that("dist_cophenetic() works", {
   set.seed(1234)
   x <- matrix(rnorm(200), ncol = 2)
   d <- dist(x)
 
   # default is single linkage, which is the path distance
-  expect_s3_class(cophenetic_dist(d), "dist")
-  expect_equal(c(cophenetic_dist(d)), c(path_dist(d)))
+  expect_s3_class(dist_cophenetic(d), "dist")
+  expect_equal(c(dist_cophenetic(d)), c(dist_path(d)))
   # data are converted with dist_measure
-  expect_equal(cophenetic_dist(x), cophenetic_dist(d))
-  expect_equal(c(cophenetic_dist(x, dist_measure = "manhattan")),
-    c(path_dist(dist(x, method = "manhattan"))))
+  expect_equal(dist_cophenetic(x), dist_cophenetic(d))
+  expect_equal(c(dist_cophenetic(x, dist_measure = "manhattan")),
+    c(dist_path(dist(x, method = "manhattan"))))
 
   # other linkage methods
-  expect_equal(c(cophenetic_dist(d, hclust_method = "complete")),
+  expect_equal(c(dist_cophenetic(d, hclust_method = "complete")),
     c(cophenetic(hclust(d, method = "complete"))))
-  expect_error(cophenetic_dist(d, hclust_method = "nope"))
+  expect_error(dist_cophenetic(d, hclust_method = "nope"))
 
   d_na <- d
   d_na[1] <- NA
-  expect_error(cophenetic_dist(d_na))
+  expect_error(dist_cophenetic(d_na))
 })
 
 test_that("VAT() and iVAT() return the order, sample, and distances", {
@@ -40,7 +40,7 @@ test_that("VAT() and iVAT() return the order, sample, and distances", {
   on.exit(dev.off())
 
   r <- VAT(d, sample = NULL)
-  expect_named(r, c("order", "sample", "dist"))
+  expect_named(r, c("order", "sample", "weight", "dist"))
   expect_s3_class(r$order, "ser_permutation_vector")
   expect_identical(get_method(r$order), "MST_VAT")
   expect_equal(as.integer(r$order), as.integer(get_order(seriate(d, "MST_VAT"))))
@@ -49,13 +49,13 @@ test_that("VAT() and iVAT() return the order, sample, and distances", {
 
   set.seed(1)
   ri <- iVAT(x, sample = NULL)
-  expect_named(ri, c("order", "sample", "path_dist"))
-  expect_equal(as.matrix(ri$path_dist), as.matrix(path_dist(d)), ignore_attr = TRUE)
+  expect_named(ri, c("order", "sample", "weight", "dist_path"))
+  expect_equal(as.matrix(ri$dist_path), as.matrix(dist_path(d)), ignore_attr = TRUE)
   expect_equal(sort(as.integer(ri$order)), 1:40)
   expect_s3_class(ri$order, "ser_permutation_vector")
   expect_identical(get_method(ri$order), "MST_VAT")
   set.seed(1)
-  expect_equal(as.integer(ri$order), as.integer(get_order(seriate(path_dist(d), "MST_VAT"))))
+  expect_equal(as.integer(ri$order), as.integer(get_order(seriate(dist_path(d), "MST_VAT"))))
 
   # sampling
   set.seed(1)
@@ -82,19 +82,19 @@ test_that("MST ties = \"closest_to_last\" breaks ties by the most recently added
   expect_error(seriate(d, "MST_VAT", control = list(ties = "x")))
 })
 
-test_that("gaussian_kernel_dist() works", {
+test_that("dist_gaussian_kernel() works", {
   set.seed(1234)
   x <- matrix(rnorm(100), ncol = 2)
   d <- dist(x)
 
-  g <- gaussian_kernel_dist(x, sigma = 1)
+  g <- dist_gaussian_kernel(x, sigma = 1)
   expect_s3_class(g, "dist")
   expect_equal(c(g), 1 - exp(-c(d)^2 / 2))
-  expect_equal(c(gaussian_kernel_dist(d, sigma = 1)), c(g))
+  expect_equal(c(dist_gaussian_kernel(d, sigma = 1)), c(g))
   expect_true(all(g >= 0 & g < 1))
 
   # default bandwidth is the median distance
-  expect_equal(c(gaussian_kernel_dist(d)), c(gaussian_kernel_dist(d, sigma = median(d))))
+  expect_equal(c(dist_gaussian_kernel(d)), c(dist_gaussian_kernel(d, sigma = median(d))))
 
   # monotone transform: same MST order
   expect_equal(
@@ -102,31 +102,31 @@ test_that("gaussian_kernel_dist() works", {
     as.integer(get_order(seriate(d, "MST_VAT", control = list(start = 1)))))
 
   # use as dist_measure
-  r <- iVAT(x, sample = NULL, dist_measure = function(x) gaussian_kernel_dist(x, sigma = .5))
+  r <- iVAT(x, sample = NULL, dist_measure = function(x) dist_gaussian_kernel(x, sigma = .5))
   expect_equal(sort(as.integer(r$order)), 1:50)
 
-  expect_error(gaussian_kernel_dist(d, sigma = -1))
-  expect_error(gaussian_kernel_dist(d, sigma = c(1, 2)))
+  expect_error(dist_gaussian_kernel(d, sigma = -1))
+  expect_error(dist_gaussian_kernel(d, sigma = c(1, 2)))
 })
 
-test_that("isolation_kernel_dist() works", {
+test_that("dist_isolation_kernel() works", {
   set.seed(1234)
   x <- rbind(matrix(rnorm(60, 0, .2), ncol = 2), matrix(rnorm(60, 5, .2), ncol = 2))
   d <- dist(x)
 
   set.seed(1)
-  g <- isolation_kernel_dist(x, psi = 8, t = 50)
+  g <- dist_isolation_kernel(x, psi = 8, t = 50)
   expect_s3_class(g, "dist")
   expect_equal(attr(g, "Size"), 60)
   expect_true(all(g >= 0 & g <= 1))
 
   # reproducible and the same for data and dist input
   set.seed(1)
-  expect_equal(c(isolation_kernel_dist(d, psi = 8, t = 50)), c(g))
+  expect_equal(c(dist_isolation_kernel(d, psi = 8, t = 50)), c(g))
 
   # compare with a direct implementation
   set.seed(2)
-  g <- isolation_kernel_dist(d, psi = 5, t = 20)
+  g <- dist_isolation_kernel(d, psi = 5, t = 20)
   set.seed(2)
   m <- as.matrix(d)
   K <- Reduce(`+`, lapply(1:20, function(i) {
@@ -137,17 +137,17 @@ test_that("isolation_kernel_dist() works", {
 
   # separated clusters are never in the same cell
   set.seed(3)
-  g <- as.matrix(isolation_kernel_dist(d, psi = 16, t = 100))
+  g <- as.matrix(dist_isolation_kernel(d, psi = 16, t = 100))
   expect_true(all(g[1:30, 31:60] > .9))
 
   # works with iVAT
   set.seed(1)
-  r <- iVAT(x, sample = NULL, dist_measure = function(x) isolation_kernel_dist(x, psi = 8))
+  r <- iVAT(x, sample = NULL, dist_measure = function(x) dist_isolation_kernel(x, psi = 8))
   expect_equal(sort(as.integer(r$order)), 1:60)
 
-  expect_error(isolation_kernel_dist(d, psi = 1))
-  expect_error(isolation_kernel_dist(d, psi = 100))
-  expect_error(isolation_kernel_dist(d, t = 0))
+  expect_error(dist_isolation_kernel(d, psi = 1))
+  expect_error(dist_isolation_kernel(d, psi = 100))
+  expect_error(dist_isolation_kernel(d, t = 0))
 })
 
 test_that("plot functions return the order as a ser_permutation_vector", {
@@ -198,23 +198,23 @@ test_that("the distance transformation functions set the method attribute", {
   d <- dist(x)
 
   for (inp in list(x, d)) {
-    expect_identical(attr(path_dist(inp), "method"), "path")
-    expect_identical(attr(cophenetic_dist(inp), "method"), "cophenetic")
-    expect_identical(attr(cophenetic_dist(inp, hclust_method = "average"), "method"), "cophenetic")
-    expect_identical(attr(gaussian_kernel_dist(inp), "method"), "Gaussian kernel")
-    expect_identical(attr(isolation_kernel_dist(inp, psi = 8, t = 20), "method"), "Isolation kernel")
+    expect_identical(attr(dist_path(inp), "method"), "path")
+    expect_identical(attr(dist_cophenetic(inp), "method"), "cophenetic")
+    expect_identical(attr(dist_cophenetic(inp, hclust_method = "average"), "method"), "cophenetic")
+    expect_identical(attr(dist_gaussian_kernel(inp), "method"), "Gaussian kernel")
+    expect_identical(attr(dist_isolation_kernel(inp, psi = 8, t = 20), "method"), "Isolation kernel")
   }
 
   # the result is a valid dist object that keeps size and labels
-  for (r in list(path_dist(d), cophenetic_dist(d), gaussian_kernel_dist(d),
-    isolation_kernel_dist(d, psi = 8, t = 20))) {
+  for (r in list(dist_path(d), dist_cophenetic(d), dist_gaussian_kernel(d),
+    dist_isolation_kernel(d, psi = 8, t = 20))) {
     expect_s3_class(r, "dist")
     expect_identical(attr(r, "Size"), 30L)
     expect_identical(labels(r), rownames(x))
   }
 
   # the method is used by the plot functions as the name of the distance
-  expect_identical(seriation:::.dist_label(path_dist(d)), "path")
+  expect_identical(seriation:::.dist_label(dist_path(d)), "path")
   expect_identical(seriation:::.dist_label_sub("Gaussian kernel"), "Gaussian kernel distance")
 })
 
@@ -233,38 +233,59 @@ test_that("plots name the distance created by a function in dist_measure", {
   pdf(NULL)
   on.exit(dev.off())
 
-  expect_identical(profile_plot(x, dist_measure = cophenetic_dist)$dist_measure, "cophenetic")
-  expect_identical(order_plot(x, dist_measure = cophenetic_dist)$dist_measure, "cophenetic")
-  expect_identical(profile_plot(x, dist_measure = path_dist)$dist_measure, "path")
-  expect_identical(order_plot(x, dist_measure = gaussian_kernel_dist)$dist_measure, "Gaussian kernel")
+  expect_identical(profile_plot(x, dist_measure = dist_cophenetic)$dist_measure, "cophenetic")
+  expect_identical(order_plot(x, dist_measure = dist_cophenetic)$dist_measure, "cophenetic")
+  expect_identical(profile_plot(x, dist_measure = dist_path)$dist_measure, "path")
+  expect_identical(order_plot(x, dist_measure = dist_gaussian_kernel)$dist_measure, "Gaussian kernel")
   # a function that returns a dist without a method
   no_method <- function(x) as.dist(as.matrix(dist(x)))
   expect_identical(profile_plot(x, dist_measure = no_method)$dist_measure, "custom")
   expect_identical(order_plot(x, dist_measure = no_method)$dist_measure, "custom")
 
   # subtitles
-  mtext_texts <- function(...) {
-    options(seriation_test_mtext = NULL)
-    suppressMessages(trace("mtext",
-      quote(options(seriation_test_mtext =
-          c(getOption("seriation_test_mtext"), text))),
-      where = asNamespace("graphics"), print = FALSE))
-    on.exit({
-      suppressMessages(untrace("mtext", where = asNamespace("graphics")))
-      options(seriation_test_mtext = NULL)
-    })
-    force(...)
-    getOption("seriation_test_mtext")
-  }
-  expect_match(mtext_texts(profile_plot(x, dist_measure = cophenetic_dist)), "^Cophenetic distance")
-  expect_match(mtext_texts(order_plot(x, dist_measure = cophenetic_dist)), "^Cophenetic distance")
+  expect_match(mtext_texts(profile_plot(x, dist_measure = dist_cophenetic)), "^Cophenetic distance")
+  expect_match(mtext_texts(order_plot(x, dist_measure = dist_cophenetic)), "^Cophenetic distance")
 
-  get_labels <- function() {
-    g <- grid::grid.get(grid::gPath(".*"), grep = TRUE, global = TRUE)
-    unlist(lapply(g, function(g) if (inherits(g, "text")) g$label))
-  }
-  copheneticVAT(x, dist_measure = path_dist, pop = FALSE)
-  expect_true(any(grepl("^Path distance", get_labels())))
-  copheneticVAT(x, dist_measure = no_method, pop = FALSE)
-  expect_true(any(grepl("^Custom distance", get_labels())))
+  expect_true(any(grepl("^Path distance", mtext_texts(copheneticVAT(x, dist_measure = dist_path)))))
+  expect_true(any(grepl("^Custom distance", mtext_texts(copheneticVAT(x, dist_measure = no_method)))))
+})
+
+test_that("sVAT() and siVAT() use MMRS sampling", {
+  set.seed(1)
+  x <- create_mixture_data(500, k = 3, size = c(10, 10, 1), outliers = 5)
+
+  expect_message(r <- sVAT(x, sample = 60), "MMRS")
+  expect_length(r$sample, 60)
+  expect_equal(attr(r$dist, "Size"), 60L)
+  set.seed(2); a <- suppressMessages(sVAT(x, sample = 60))
+  set.seed(2); b <- suppressMessages(VAT(x, sample = function(x) sample_mmrs(x, 60)))
+  expect_identical(a$sample, b$sample)
+  expect_identical(as.integer(a$order), as.integer(b$order))
+
+  # outliers are in the MMRS sample
+  expect_true(any(attr(x, "id")[a$sample] == 0))
+
+  set.seed(2); a <- suppressMessages(siVAT(x, sample = 60))
+  set.seed(2); b <- suppressMessages(iVAT(x, sample = function(x) sample_mmrs(x, 60)))
+  expect_identical(a$sample, b$sample)
+  expect_equal(as.vector(a$dist_path), as.vector(b$dist_path))
+
+  # no sampling
+  expect_no_message(r <- sVAT(x[1:50, ], sample = NULL))
+  expect_equal(r$sample, 1:50)
+})
+
+test_that("ggsVAT() and ggsiVAT() use MMRS sampling", {
+  skip_if_not_installed("ggplot2")
+  set.seed(1)
+  x <- create_mixture_data(500, k = 3, size = c(10, 10, 1), outliers = 5)
+
+  expect_message(g <- ggsVAT(x, sample = 60), "MMRS")
+  expect_s3_class(g, "ggplot")
+  expect_message(g <- ggsiVAT(x, sample = 60), "MMRS")
+  expect_s3_class(g, "ggplot")
+  expect_no_message(g <- ggsVAT(x[1:50, ], sample = NULL))
+  set.seed(3); g1 <- suppressMessages(ggsVAT(x, sample = 40))
+  set.seed(3); g2 <- suppressMessages(ggVAT(x, sample = function(x) sample_mmrs(x, 40)))
+  expect_equal(g1$data, g2$data)
 })

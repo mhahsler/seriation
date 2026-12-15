@@ -45,29 +45,12 @@
 #'
 #' @family plots
 #'
-#' @param x a \code{dist} object or a data set (a data matrix or a data.frame
-#' with objects as rows). Note that only objects of class [dist] are
-#' interpreted as distances.
+#' @inheritParams plot_params
 #' @param order the order shown: the name of a seriation method for
 #' distance matrices (see [list_seriation_methods()]), `TRUE` (default method),
 #' `FALSE` (identity), a function that creates the order from a `dist` object,
 #' or an existing order (e.g., a [ser_permutation_vector] or an integer vector).
 #' See [find_order()].
-#' @param sample integer; number of objects to sample for larger data sets
-#' (`NULL` means no sampling). Sampling is only used if `order` is created
-#' by seriation (not for an existing order).
-#' @param sample_method `"random"` (default) draws a simple random sample.
-#' `"mmrs"` uses maximin random sampling (see [sample_mmrs()]), which keeps outliers
-#' and objects of small clusters in the sample, but over-represents sparse regions.
-#' For data matrices, MMRS supports the distance measures `"euclidean"`, `"manhattan"`,
-#' `"maximum"` and `"minkowski"`. `"kmeans"` uses the objects closest to the centers
-#' of a k-means clustering (see [sample_kmeans()]). It only works for data
-#' matrices with `dist_measure = "euclidean"`. `"d2"` uses D2 sampling
-#' (see [sample_d2()]), a randomized version of maximin sampling; it supports the
-#' same distance measures as MMRS.
-#' @param dist_measure distance measure used to seriate if `x` is a data set.
-#' Either the name of a measure supported by [stats::dist()] or a function that
-#' returns a [dist] object for the rows of a data matrix.
 #' @param line_args a list with additional arguments for [graphics::lines()]
 #' (e.g., `col`, `lwd`, `lty`) used to draw the order. The default is a
 #' red line. For `ggorder_plot()`, the list is passed on to
@@ -76,15 +59,18 @@
 #' first object with a circle and adding an arrow head to the last
 #' step of the path pointing to the last object. Both use the color of the
 #' path (red by default, see `line_args`).
-#' @param main title of the plot created by `order_plot()`. The ggplot2 version
-#' has no `main` argument: add a title with [ggplot2::labs()].
-#' @param sub subtitle of the plot created by `order_plot()` shown below the
-#' title. The default `NULL` shows the distance measure and the seriation method
-#' (e.g., "Euclidean distance · GW_single order"). Use `""` to show no subtitle.
-#' The explained variance of a projection is shown at the bottom of the plot.
 #' @param ... further arguments are passed on to [graphics::plot()] which draws
 #' the objects (e.g., `pch`, `col`, `main`). For `ggorder_plot()`, they are
 #' passed on to [ggplot2::geom_point()] (e.g., `color`, `size`).
+#'
+#' @details Sampling (argument `sample`) is only used if `order` is created by
+#' seriation (not for an existing order). The explained variance of a
+#' projection is shown at the bottom of the plot.
+#'
+#' If the sample has weights (e.g., from [sample_kmeans()], see
+#' [sample_methods]) and the weights are not all equal, `order_plot()` draws
+#' each object with a symbol area proportional to its weight (`cex`; a `cex`
+#' given in `...` is multiplied by this factor).
 #'
 #' @returns `order_plot()` returns invisibly a list with the elements
 #' `order` (the order shown as row indices of `coordinates`; a
@@ -94,6 +80,7 @@
 #' `sample` (the row numbers of the objects in `x` that were used, so
 #' `sample[order]` is the order in terms of the rows of `x`; all rows if no
 #' sample is used), and
+#' `weight` (only if weights are used: the weights of the plotted objects),
 #' `explained` (the proportion of explained variance, `NA` if the data are not
 #' projected), and `dist_measure` (the name of the distance measure used: the
 #' name of the measure for data, the method of a [dist] object, `"custom"` for a
@@ -104,12 +91,8 @@
 #'
 #' @examples
 #' set.seed(1234)
-#' x <- rbind(
-#'   cbind(rnorm(50, 0, .5), rnorm(50, 0, .5)),
-#'   cbind(rnorm(50, 5, .5), rnorm(50, 5, .5)),
-#'   cbind(rnorm(50, 10, .5), rnorm(50, 0, .5))
-#' )
-#' x <- x[sample(nrow(x)), ]
+#' # three clusters in random order
+#' x <- create_mixture_data(150, k = 3, sd = .5, outliers = 10)
 #'
 #' # Original randomized order
 #' order_plot(x, order = "Identity")
@@ -127,23 +110,33 @@
 #' o <- seriate(d, "GW")
 #' order_plot(d, order = o, 
 #'            line_args = list(col = "blue", lwd = 2, lty = 2))
+#' 
+#' # With sampling. Points are resized depending on the sampled points represent
+#' order_plot(x, sample = \(x) sample_mmrs(x, size = 15))
 #' @export
 order_plot <- function(x,
   order = "GW_single",
   sample = 1000,
   dist_measure = "euclidean",
-  sample_method = "random",
   line_args = NULL,
   show_direction = TRUE,
+  use_weights = TRUE,
   main = "Order plot",
   sub = NULL,
   ...) {
-  r <- .order_plot_data(x, order, sample, dist_measure, sample_method)
+  r <- .order_plot_data(x, order, sample, dist_measure)
+  if (!use_weights)
+    r$weight <- NULL
   coords <- r$coordinates
   o <- r$order
 
   args <- c(list(main = main), list(...))
   defaults <- list(xlab = r$xlab, ylab = r$ylab, pch = 19, col = "gray40")
+  # sampled objects that represent several objects are drawn larger
+  if (!is.null(r$weight))
+    defaults$cex <- .weight_cex(r$weight)
+  if (!is.null(r$weight) && !is.null(args$cex))
+    args$cex <- args$cex * .weight_cex(r$weight)
   # the explained variance is shown at the bottom
   if (is.null(args$sub))
     args$sub <- .explained_subtitle(r$explained)
@@ -171,7 +164,9 @@ order_plot <- function(x,
     graphics::mtext(sub, side = 3, line = 0.4, cex = 0.85)
 
   r$order <- .order_vector(r$order, r$labels, method = r$method)
-  invisible(r[c("order", "coordinates", "sample", "explained", "dist_measure")])
+  invisible(.plot_order(r[c("order", "coordinates", "sample", "explained",
+    "dist_measure", "weight")[c(TRUE, TRUE, TRUE, TRUE, TRUE, !is.null(r$weight))]],
+    "order_plot", r, r$dist_measure))
 }
 
 #' @rdname order_plot
@@ -180,13 +175,12 @@ ggorder_plot <- function(x,
   order = "GW_single",
   sample = 1000,
   dist_measure = "euclidean",
-  sample_method = "random",
   line_args = NULL,
   show_direction = TRUE,
   ...) {
   check_installed("ggplot2")
 
-  r <- .order_plot_data(x, order, sample, dist_measure, sample_method)
+  r <- .order_plot_data(x, order, sample, dist_measure)
   pts <- data.frame(x = r$coordinates[, 1L], y = r$coordinates[, 2L])
   path <- pts[r$order, , drop = FALSE]
 
@@ -194,8 +188,6 @@ ggorder_plot <- function(x,
   pargs <- c(pargs, list(color = "gray40")[setdiff("color", names(pargs))])
   largs <- c(line_args, list(color = "red")[setdiff("color", names(line_args))])
 
-  # for CRAN tests
-  y <- NULL
   ggplot2::ggplot(pts, ggplot2::aes(x = x, y = y)) +
     do.call(ggplot2::geom_path, c(list(data = path), largs)) +
     do.call(ggplot2::geom_point, pargs) +
@@ -214,8 +206,7 @@ ggorder_plot <- function(x,
 }
 
 ## Projection and order for order_plot() and ggorder_plot()
-.order_plot_data <- function(x, order, sample, dist_measure,
-  sample_method = "random") {
+.order_plot_data <- function(x, order, sample, dist_measure) {
   is_dist <- inherits(x, "dist")
   x_in <- x
 
@@ -223,14 +214,31 @@ ggorder_plot <- function(x,
     stop("Argument 'x' needs to be a dist object, a data.frame or a matrix.")
 
   # sampling is only used if the order is created by seriation
+  given <- .check_given_dist(x, dist_measure)
   take <- NULL
-  if (.order_needs_seriation(order)) {
-    s <- if (is_dist) .sample_dist(x, NULL, sample, sample_method) else
-      .sample_data(x, NULL, sample, sample_method, dist_measure)
+  weight <- NULL
+  sample_method <- NULL
+  # an order that is the result of a plot of a sample (e.g., sVAT()) also gives
+  # the sample (and the weights)
+  n <- if (is_dist) attr(x, "Size") else nrow(x)
+  order_sample <- if (.order_needs_seriation(order)) NULL else
+    .order_sample(order, n)
+  if (!is.null(order_sample))
+    sample <- order_sample
+  if (.order_needs_seriation(order) || !is.null(order_sample)) {
+    s <- if (is_dist) .sample_dist(x, NULL, sample) else
+      .sample_data(x, NULL, sample)
     take <- s$take
+    weight <- s$weight
+    sample_method <- s$sample_method
     x <- s$x
   }
-  d <- if (is_dist) x else .dist_data(x, dist_measure)
+  d <- if (is_dist) x else if (given)
+    (if (is.null(take)) dist_measure else .rearrange_dist(dist_measure, take)) else
+    .dist_data(x, dist_measure)
+  # weights of an existing order that is the result of a plot (e.g., VAT())
+  if (!.order_needs_seriation(order) && is.null(order_sample))
+    weight <- .order_weight(order, attr(d, "Size"))
   o <- .find_order_vector(order, d)
   method <- attr(o, "method")
   o <- as.integer(o)
@@ -261,7 +269,13 @@ ggorder_plot <- function(x,
   list(coordinates = unname(coords), order = o,
     method = method, labels = attr(d, "Labels"), dist_measure = .dist_label(x_in, dist_measure, d),
     sample = .sample_index(take, attr(d, "Size")), explained = explained,
-    xlab = xlab, ylab = ylab)
+    xlab = xlab, ylab = ylab, weight = weight, n = n, sample_method = sample_method)
+}
+
+## symbol size for weighted objects: proportional to the square root of the
+## weight (area proportional to the weight) relative to the median weight
+.weight_cex <- function(weight) {
+  pmin(pmax(sqrt(weight / stats::median(weight)), 0.4), 5)
 }
 
 ## subtitle with the explained variance (NULL if there is no projection)

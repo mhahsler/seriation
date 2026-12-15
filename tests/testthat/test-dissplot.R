@@ -22,7 +22,53 @@ test_that("dissplot() shows a subtitle with the distance measure and methods", {
   expect_no_error(dissplot(x, l))
   expect_no_error(dissplot(x, l, sub = "My subtitle"))
   expect_no_error(dissplot(x, l, sub = ""))
-  expect_no_error(dissplot(x, l, silhouettes = TRUE))
+  expect_warning(dissplot(x, l, silhouettes = TRUE), "silhouette panel was removed")
+  expect_warning(dissplot(x, l, newpage = FALSE), "not used anymore")
+})
+
+test_that("dissplot() uses base graphics and can be combined with mfrow", {
+  set.seed(1234)
+  x <- rbind(matrix(rnorm(40), ncol = 2), matrix(rnorm(40, 5), ncol = 2))
+  l <- rep(1:2, each = 20)
+  pdf(NULL); on.exit(dev.off())
+
+  par(mfrow = c(1, 2))
+  dissplot(x, l)
+  f1 <- par("fig")
+  dissplot(x, l, options = list(reverse_columns = TRUE))
+  expect_equal(f1, c(0, .5, 0, 1))
+  expect_equal(par("fig"), c(.5, 1, 0, 1))
+  expect_equal(par("mfrow"), c(1, 2))
+  par(mfrow = c(1, 1))
+
+  # re-plotting the returned object
+  a <- dissplot(x, l, options = list(plot = FALSE))
+  expect_no_error(plot(a, main = "other", options = list(key = FALSE)))
+  expect_no_error(plot(a, col = grDevices::gray(seq(1, 0, length.out = 10)), zlim = c(0, 5)))
+  expect_no_error(plot(a, threshold = 3))
+  expect_no_error(plot(a, cluster_lines = FALSE, cluster_labels = FALSE))
+  # grid graphical parameters for lines and labels are translated
+  expect_no_error(plot(a, gp_lines = grid::gpar(col = "red", lwd = 2),
+    gp_labels = grid::gpar(col = "blue", fontsize = 8)))
+
+  # labels of the clusters and the objects
+  txt <- function(...) {
+    options(dp_text = NULL)
+    suppressMessages(trace("text", print = FALSE, where = asNamespace("graphics"),
+      tracer = quote(options(dp_text = c(getOption("dp_text"), list(list(...)$labels))))))
+    on.exit({suppressMessages(untrace("text", where = asNamespace("graphics")))
+      options(dp_text = NULL)})
+    force(...)
+    getOption("dp_text")
+  }
+  res <- txt(plot(a, key = FALSE))
+  expect_length(res, 2)  # top and left cluster labels
+  expect_equal(as.character(res[[1]]), c("1", "2"))
+  res <- txt(plot(a, key = FALSE, cluster_labels = FALSE))
+  expect_length(res, 0)
+
+  # without clusters
+  expect_no_error(dissplot(x))
 })
 
 test_that("dissplot() unpacks the cluster labels from clustering results", {

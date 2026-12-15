@@ -40,8 +40,17 @@ or \verb{\\(d) seriate(d, "MST_VAT", control = list(start = "largest_distance_lo
 \item An existing order: an object of class \link{ser_permutation},
 \link{ser_permutation_vector}, or any data that can be coerced to these classes
 (e.g., an integer vector). A list with an element \code{order} (e.g., the
-value returned by \code{\link[=profile_plot]{profile_plot()}} or \code{\link[=order_plot]{order_plot()}}) is also accepted and
-its \code{order} element is used.
+value returned by \code{\link[=VAT]{VAT()}}, \code{\link[=profile_plot]{profile_plot()}} or \code{\link[=order_plot]{order_plot()}}) is also
+accepted and its \code{order} element is used. If the list also has an element
+\code{weight} (the weights of the sampled objects, see \link{sample_methods}), then the
+plotting functions that support weights (\code{\link[=pimage]{pimage()}}, \code{\link[=order_plot]{order_plot()}} and
+\code{\link[=profile_plot]{profile_plot()}}) use them to draw the objects with a size proportional to
+their weight (for \code{pimage()} the objects need to be the sampled objects,
+e.g., the \code{dist} object returned by \code{\link[=VAT]{VAT()}} in \code{dist}). If the list also has
+an element \code{sample} (the objects used, e.g., from \code{\link[=sVAT]{sVAT()}} or \code{\link[=VAT]{VAT()}} with
+sampling) and \code{x} contains all objects, then \code{\link[=order_plot]{order_plot()}} and
+\code{\link[=profile_plot]{profile_plot()}} use this sample, so \code{order_plot(x, order = sVAT(x, sample = 50))}
+shows the sampled objects. \code{find_order()} itself only returns the order.
 }
 }
 \examples{

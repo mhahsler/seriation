@@ -39,8 +39,17 @@
 #' * An existing order: an object of class [ser_permutation],
 #'   [ser_permutation_vector], or any data that can be coerced to these classes
 #'   (e.g., an integer vector). A list with an element `order` (e.g., the
-#'   value returned by [profile_plot()] or [order_plot()]) is also accepted and
-#'   its `order` element is used.
+#'   value returned by [VAT()], [profile_plot()] or [order_plot()]) is also
+#'   accepted and its `order` element is used. If the list also has an element
+#'   `weight` (the weights of the sampled objects, see [sample_methods]), then the
+#'   plotting functions that support weights ([pimage()], [order_plot()] and
+#'   [profile_plot()]) use them to draw the objects with a size proportional to
+#'   their weight (for `pimage()` the objects need to be the sampled objects,
+#'   e.g., the `dist` object returned by [VAT()] in `dist`). If the list also has
+#'   an element `sample` (the objects used, e.g., from [sVAT()] or [VAT()] with
+#'   sampling) and `x` contains all objects, then [order_plot()] and
+#'   [profile_plot()] use this sample, so `order_plot(x, order = sVAT(x, sample = 50))`
+#'   shows the sampled objects. `find_order()` itself only returns the order.
 #'
 #' @family permutation
 #'
@@ -99,6 +108,47 @@ find_order <- function(x, order, ...) {
     order <- ser_permutation(order)
 
   order
+}
+
+## Weights of the objects (in their original order) in a list that contains an
+## order, e.g., the result of VAT() or order_plot(). Returns NULL if the order is
+## not a list with weights or if the number of weights is not n.
+.order_weight <- function(order, n) {
+  if (!is.list(order) || inherits(order, "ser_permutation") ||
+      is.null(order[["order"]]) || is.null(order[["weight"]]))
+    return(NULL)
+  w <- as.numeric(order[["weight"]])
+  if (length(w) != n || anyNA(w))
+    return(NULL)
+  # the weights in the result of dissplot() are in the order of the plot
+  if (inherits(order, "reordered_cluster_dissimilarity_matrix")) {
+    w_orig <- numeric(n)
+    w_orig[as.integer(order[["order"]])] <- w
+    w <- w_orig
+  }
+  w
+}
+
+## The sample in a list that contains an order, e.g., the result of sVAT() or
+## VAT() with sampling, as a take vector with the weights (attribute weight). It
+## is used if the order is for fewer objects than the n objects in x (i.e.,
+## x contains all objects, and the order is for the sample). Returns NULL
+## if there is no such sample.
+.order_sample <- function(order, n) {
+  if (!is.list(order) || inherits(order, "ser_permutation") ||
+      is.null(order[["order"]]) || is.null(order[["sample"]]))
+    return(NULL)
+  take <- order[["sample"]]
+  m <- length(as.integer(order[["order"]]))
+  if (!is.numeric(take) || length(take) != m || m >= n || anyNA(take) ||
+      any(take < 1L) || any(take > n))
+    return(NULL)
+  take <- as.integer(take)
+  w <- .order_weight(order, m)
+  if (!is.null(w))
+    attr(take, "weight") <- w
+  attr(take, "sample_method") <- attr(order, "sample_method")
+  take
 }
 
 ## Orders that need to be computed by seriation (and not given as a permutation).
