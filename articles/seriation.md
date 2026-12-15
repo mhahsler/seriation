@@ -161,6 +161,72 @@ par(mfrow = c(1, 1))
 
 ![](seriation_files/figure-html/plot-order-1.png)
 
+## Visualize large data sets and different notions of distance
+
+The plots
+[`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+[`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
+[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+and
+[`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+need all pairwise distances, so their cost grows with the square of the
+number of objects. For large data sets, the argument `sample` draws a
+sample of the objects first. The default is a simple random sample,
+which can miss small clusters and outliers. Other samplers
+([`sample_mmrs()`](https://michael.hahsler.net/seriation/reference/sample_methods.md),
+[`sample_kmeans()`](https://michael.hahsler.net/seriation/reference/sample_methods.md),
+[`sample_d2()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+and
+[`sample_leader()`](https://michael.hahsler.net/seriation/reference/sample_methods.md),
+see
+[`?sample_methods`](https://michael.hahsler.net/seriation/reference/sample_methods.md))
+can be used with `sample = \(x) sample_mmrs(x, 500)`, and the sampled
+objects are drawn with a size that reflects how many objects they
+represent (see the vignette [How to visualize clusters in large data
+sets using
+sampling](https://michael.hahsler.net/seriation/articles/sampling.md)).
+
+``` r
+
+x <- create_mixture_data(5000, k = 3, size = c(10, 10, 1), outliers = 10)
+
+par(mfrow = c(1, 2))
+VAT(x, sample = \(x) sample_mmrs(x, 500))
+#> Using a maximin random (MMRS) sample of 500 of 5000 objects. Use 'sample = NULL' to plot all objects.
+profile_plot(x, order = "MST_VAT", sample = \(x) sample_mmrs(x, 500))
+#> Using a maximin random (MMRS) sample of 500 of 5000 objects. Use 'sample = NULL' to plot all objects.
+par(mfrow = c(1, 1))
+```
+
+![](seriation_files/figure-html/sampling-1.png)
+
+The distance transformations
+[`dist_path()`](https://michael.hahsler.net/seriation/reference/dist_transform.md),
+[`dist_cophenetic()`](https://michael.hahsler.net/seriation/reference/dist_transform.md),
+[`dist_gaussian_kernel()`](https://michael.hahsler.net/seriation/reference/dist_transform.md),
+[`dist_isolation_kernel()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
+and
+[`dist_snn()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
+(see
+[`?dist_transform`](https://michael.hahsler.net/seriation/reference/dist_transform.md))
+accept a `dist` object or a data set and return a `dist` object. They
+can also be used through the argument `dist_measure` of the plots to
+emphasize cluster structure. For example, the minimax path distance used
+by [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
+makes elongated clusters stand out.
+
+``` r
+
+x <- create_lines_data(250)
+
+par(mfrow = c(1, 2))
+VAT(x, main = "VAT")
+VAT(x, dist_measure = dist_path, main = "VAT with the minimax path distance")
+par(mfrow = c(1, 1))
+```
+
+![](seriation_files/figure-html/dist-transform-1.png)
+
 ## Seriate a data matrix
 
 For a rectangular matrix, rows and columns can be seriated separately.
@@ -310,6 +376,9 @@ The package includes more focused guides:
   clustering](https://michael.hahsler.net/seriation/articles/clustering.md)
   demonstrates reordered dissimilarity plots, profile plots, and cluster
   visualization.
+- [Sampling](https://michael.hahsler.net/seriation/articles/sampling.md)
+  shows how to visualize clusters in large data sets with `sample_*()`
+  methods and weighted plots.
 - [Visual patterns in dissimilarity
   plots](https://michael.hahsler.net/seriation/articles/visual_patterns.md)
   shows how clusters, chains, and outliers look in dissimilarity,
@@ -322,3 +391,9 @@ The help pages
 and
 [`?pimage`](https://michael.hahsler.net/seriation/reference/pimage.md)
 provide the complete function reference.
+
+## References
+
+Hahsler M, Buchta C, Hornik K (2026): *seriation: Infrastructure for
+Ordering Objects Using Seriation*. R package version 1.6.1.
+<https://doi.org/10.32614/CRAN.package.seriation>

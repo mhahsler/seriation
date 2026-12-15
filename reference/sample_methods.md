@@ -5,20 +5,36 @@ distance matrix. The sample is used by the plotting functions (e.g.,
 [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
 [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md))
-with the argument `sample_method` to reduce the number of objects. All
+via their argument `sample` to reduce the number of objects. All
 functions return the indices of the sampled objects and share the
 interface `sample_*(x, size, ...)`.
 
 ## Usage
 
 ``` r
-sample_random(x, size, dist_measure = "euclidean")
+sample_random(
+  x,
+  size,
+  dist_measure = NULL,
+  cluster = NULL,
+  outliers = c("sample", "keep", "remove"),
+  remove_small_clusters = NULL
+)
 
 sample_mmrs(x, size, k = 10L, dist_measure = "euclidean")
 
-sample_kmeans(x, size, iter.max = 10L, nstart = 1L)
+sample_kmeans(
+  x,
+  size,
+  dist_measure = "euclidean",
+  remove_small_clusters = NULL,
+  iter.max = 10L,
+  nstart = 1L
+)
 
 sample_d2(x, size, dist_measure = "euclidean")
+
+sample_leader(x, size = NULL, dist_measure = "euclidean", radius = NULL)
 ```
 
 ## Arguments
@@ -31,12 +47,42 @@ sample_d2(x, size, dist_measure = "euclidean")
 - size:
 
   the number of objects in the sample. If `x` has not more than `size`
-  objects, then all objects are returned.
+  objects, then all objects are returned (with a warning if `size` is
+  larger than the number of objects).
 
 - dist_measure:
 
   used only if `x` is a data matrix or a data.frame: the name of a
-  distance measure (see Details). Ignored by `sample_random()`.
+  distance measure (see Details). `sample_random()` does not use a
+  distance measure and ignores `dist_measure`. `sample_kmeans()` only
+  works for Euclidean distance and stops with an error if `dist_measure`
+  is not `"euclidean"`.
+
+- cluster:
+
+  a clustering vector with one entry per object for stratified sampling
+  in `sample_random()`. A list with a `cluster` or `clustering` element
+  (e.g., the result of
+  [`stats::kmeans()`](https://rdrr.io/r/stats/kmeans.html)) is also
+  accepted. `0` indicates noise (outliers). `NULL` means no
+  stratification.
+
+- outliers:
+
+  how to handle outliers (objects with cluster 0) in `sample_random()`
+  with `cluster`: `"sample"` (default) samples them like any other
+  cluster, `"keep"` includes all outliers in the sample and `"remove"`
+  removes them before sampling.
+
+- remove_small_clusters:
+
+  `NULL` or a number; remove objects in clusters with fewer than this
+  number of members before sampling (`sample_random()` with `cluster`).
+  Counts are taken after outliers are removed. For `sample_kmeans()`,
+  the representatives of k-means clusters with fewer members are removed
+  from the sample. This can be used to drop outliers that form their own
+  tiny clusters, but the sample then contains fewer than `size` objects.
+  It is not used if all objects are returned.
 
 - k:
 
@@ -49,23 +95,58 @@ sample_d2(x, size, dist_measure = "euclidean")
   by `sample_kmeans()`. Clustering does not need to converge, so a
   warning about convergence is suppressed.
 
+- radius:
+
+  the distance within which objects are represented by a leader in
+  `sample_leader()`. `NULL` (default) means that the radius is chosen so
+  that there are at most `size` leaders.
+
 ## Value
 
-A sorted integer vector with the indices of the sampled objects (rows of
-`x` or objects in the `dist` object).
+A sorted integer vector (a take vector) with the indices of the sampled
+objects (rows of `x` or objects in the `dist` object). The attribute
+`"sample_method"` contains the name of the sampling method (`"random"`,
+`"mmrs"`, `"kmeans"`, `"d2"` or `"leader"`). It is used in the message
+when a take vector is used as `sample` in plotting functions. The
+attribute `"weight"` contains for each sampled object the number of
+objects it represents (they add up to the number of objects, unless
+objects were removed or all objects are returned with weight 1). For
+`sample_random()` it is the size of the stratum divided by the number of
+sampled objects in the stratum, for `sample_mmrs()` the same for the
+partitions, for `sample_kmeans()` the size of the k-means cluster and
+for `sample_d2()` the number of objects closest to the sampled object
+and for `sample_leader()` the number of objects assigned to the leader
+(the attribute `"radius"` contains the radius used). The weights can be
+used with the argument `weight` of
+[`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
+to show the sample in proportion to the data.
 
 ## Methods
 
-- `sample_random()` (`sample_method = "random"`) draws objects uniformly
-  at random without replacement. It is fast and reflects the density of
-  the data, but small clusters and outliers are likely to be missed. It
-  works for `dist` objects and data and does not need any distance
-  calculation (`dist_measure` is accepted only for a consistent
-  interface and ignored).
+- `sample_random()` draws objects uniformly at random without
+  replacement. It is fast and reflects the density of the data, but
+  small clusters and outliers are likely to be missed. It works for
+  `dist` objects and data and does not need any distance calculation
+  (`dist_measure` is not used and ignored; it only exists for a
+  consistent interface). If a clustering is given in `cluster`, then a
+  *stratified* random sample is drawn: the clusters are the strata and
+  the number of objects drawn from a cluster is proportional to its size
+  (largest remainder method), but at least one object per cluster if
+  `size` is not smaller than the number of clusters. Noise points
+  (cluster 0, e.g., from
+  [`dbscan::dbscan()`](https://michael.hahsler.net/dbscan/reference/dbscan.html))
+  are handled by `outliers`: `"sample"` (default) treats them as their
+  own stratum, `"keep"` always includes all outliers in the sample (if
+  there are at least `size` outliers, then a random sample of the
+  outliers is returned with a warning) and `"remove"` removes them
+  before sampling. Clusters with fewer than `remove_small_clusters`
+  objects can also be removed before sampling. Removed objects are never
+  sampled. If the remaining objects are not more than `size`, all of
+  them are returned.
 
-- `sample_mmrs()` (`sample_method = "mmrs"`) implements maximin random
-  sampling (MMRS) that was introduced for scalable VAT (Hathaway et al.,
-  2006). It works in three steps:
+- `sample_mmrs()` implements maximin random sampling (MMRS) that was
+  introduced for scalable VAT (Hathaway et al., 2006). It works in three
+  steps:
 
   1.  `k` *distinguished objects* are selected by maximin
       (farthest-point) sampling: the first object is drawn at random and
@@ -89,8 +170,7 @@ A sorted integer vector with the indices of the sampled objects (rows of
   implementation. The exact rules in the original paper were not
   consulted.
 
-- `sample_kmeans()` (`sample_method = "kmeans"`) clusters the data into
-  `size` clusters using k-means
+- `sample_kmeans()` clusters the data into `size` clusters using k-means
   ([`stats::kmeans()`](https://rdrr.io/r/stats/kmeans.html)) and uses
   the object closest to each cluster center as the representative of the
   cluster. The sample consists of real objects, so the indices can be
@@ -101,34 +181,91 @@ A sorted integer vector with the indices of the sampled objects (rows of
   for data with Euclidean distance. It does not work with `dist` objects
   or other distance measures. If the data contains not more than `size`
   distinct objects, then the first object of each distinct row is
-  returned.
+  returned. With `remove_small_clusters`, the representatives of k-means
+  clusters with fewer members are dropped.
 
-- `sample_d2()` (`sample_method = "d2"`) chooses each new object with a
-  probability proportional to the squared distance (D\\^2\\) to the
-  nearest object that is already in the sample. This is the seeding
-  strategy of the k-means++ algorithm (Arthur and Vassilvitskii, 2007).
-  The first object is chosen uniformly at random. D\\^2\\ sampling is a
-  randomized version of the maximin sampling used in MMRS: Objects far
-  away from the sample (outliers and small clusters) are likely to be
-  selected, but the choice is not deterministic, so a single extreme
-  object does not always dominate the sample. Objects already in the
-  sample, and objects identical to them, are never selected again. Dense
-  regions are under-represented compared with the data.
+- `sample_d2()` chooses each new object with a probability proportional
+  to the squared distance (D\\^2\\) to the nearest object that is
+  already in the sample. This is the seeding strategy of the k-means++
+  algorithm (Arthur and Vassilvitskii, 2007). The first object is chosen
+  uniformly at random. D\\^2\\ sampling is a randomized version of the
+  maximin sampling used in MMRS: Objects far away from the sample
+  (outliers and small clusters) are likely to be selected, but the
+  choice is not deterministic, so a single extreme object does not
+  always dominate the sample. Objects already in the sample, and objects
+  identical to them, are never selected again. Dense regions are
+  under-represented compared with the data.
+
+- `sample_leader()` (`sample_method = "leader"`) uses the leader
+  algorithm (Hartigan, 1975). The objects are processed in random order.
+  An object that is not within distance `radius` of an existing leader
+  becomes a new leader. All objects within `radius` of it that are not
+  yet represented by another leader are assigned to it. The leaders are
+  the sample, so every object in the data is within `radius` of a
+  sampled object. Isolated objects and small clusters always become
+  leaders, and dense regions are thinned out to a spacing of about
+  `radius`, so the sample is similar to MMRS. In contrast to the other
+  methods, the sample size is controlled by `radius` and the number of
+  leaders is not known in advance. If `radius` is not given, it is found
+  by bisection so that there are at most `size` leaders (usually a
+  little fewer). If `radius` is given, then `size` is not used and the
+  number of leaders can be large for a small `radius`. The leaders
+  depend on the order of the objects, which is random, so use
+  [`set.seed()`](https://rdrr.io/r/base/Random.html) for reproducible
+  samples. The implementation does not use a spatial index (e.g., a k-d
+  tree), so it works for `dist` objects and all supported distance
+  measures.
+
+## Using the sampling methods in plots
+
+The plotting functions (e.g.,
+[`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+[`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md))
+have the argument `sample`. A single number (default 1000) draws a
+random sample with `sample_random()`. Other sampling methods are used by
+passing a function that creates the sample (or the result of a sampling
+function, a take vector):
+
+    VAT(x, sample = \(x) sample_mmrs(x, size = 500))
+    VAT(x, sample = function(x) sample_mmrs(x, size = 500))
+    VAT(x, sample = sample_mmrs(x, 500))
+
+If `sample` is a function, then the plotting function calls it with the
+data. Since the sample is created inside the plotting function, the
+sampling happens before the dissimilarities are calculated.
+
+The attribute `"sample_method"` of the result is used in the message
+that is shown when a sample is used. The attribute `"weight"` is used by
+[`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md) and
+[`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+to draw the sampled objects with a size proportional to the number of
+objects they represent.
+[`sVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md) and
+[`siVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md) use
+MMRS.
 
 ## Choosing a method
 
-The plotting functions use `sample_method = "random"` by default. It is
-fast and keeps the density of the data, but small clusters and outliers
-are likely to be missing from the sample, which can hide cluster
-structure. When small clusters or outliers matter (e.g., for cluster
-tendency assessment with
+Random sampling is fast and keeps the density of the data, but small
+clusters and outliers are likely to be missing from the sample, which
+can hide cluster structure. It is the default of the plotting functions.
+When small clusters or outliers matter (e.g., for cluster tendency
+assessment with
 [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md) or
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)),
-we recommend `"mmrs"`. It works for `dist` objects and data, and is
-fast. Note that MMRS over-represents sparse regions, so the sizes of
-clusters in the plot do not reflect the data. `"kmeans"` gives an evenly
-thinned-out sample for Euclidean data, and `"d2"` is a randomized
-alternative to MMRS that can be slow for large data.
+we recommend MMRS. It works for `dist` objects and data, and is fast.
+Note that MMRS over-represents sparse regions, so the sizes of clusters
+in a sample do not reflect the data.
+[`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+[`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+and
+[`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
+use the weights of the sample to draw objects with a size proportional
+to the number of objects they represent. k-means sampling gives an
+evenly thinned-out sample for Euclidean data and D\\^2\\ sampling is a
+randomized alternative to MMRS that can be slow for large data. Leader
+sampling guarantees that every object is within `radius` of a sampled
+object, which is useful if the sample needs a fixed resolution.
 
 ## Time complexity
 
@@ -137,7 +274,11 @@ MMRS needs the distances of all objects to `k` objects, i.e., it runs in
 with \\p\\ columns). D\\^2\\ sampling needs the distances of all objects
 to every sampled object, i.e., it runs in \\O(n s)\\ time for a `dist`
 object and in \\O(n p s)\\ time for data, where \\s\\ is the sample
-size. Neither needs to calculate the full distance matrix. k-means uses
+size. Neither needs to calculate the full distance matrix. Leader
+sampling needs the distances of all objects to each leader, i.e., \\O(n
+L)\\ time for \\L\\ leaders. If `radius` is not given, this is repeated
+about 30 times for the bisection (a pass stops as soon as there are more
+than `size` leaders). k-means uses
 [`stats::kmeans()`](https://rdrr.io/r/stats/kmeans.html) which needs
 \\O(n s p)\\ time per iteration and can be slow for a large `size`.
 Random sampling runs in \\O(n)\\ time or less.
@@ -157,22 +298,11 @@ Hathaway, R.J., Bezdek, J.C., and Huband, J.M. (2006): Scalable visual
 assessment of cluster tendency for large data sets. *Pattern
 Recognition,* 2006. <https://doi.org/10.1016/j.patcog.2006.02.011>
 
+Hartigan, J.A. (1975): *Clustering Algorithms.* John Wiley & Sons.
+
 Arthur, D. and Vassilvitskii, S. (2007): k-means++: The advantages of
 careful seeding. *Proceedings of the Eighteenth Annual ACM-SIAM
 Symposium on Discrete Algorithms (SODA '07),* 1027–1035.
-
-## See also
-
-Other plots:
-[`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
-[`bertinplot()`](https://michael.hahsler.net/seriation/reference/bertinplot.md),
-[`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
-[`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
-[`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md),
-[`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
-[`palette`](https://michael.hahsler.net/seriation/reference/palette.md),
-[`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
-[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
 
 ## Author
 
@@ -183,49 +313,101 @@ Michael Hahsler
 ``` r
 set.seed(1234)
 # two large clusters, a small cluster and 10 outliers
-x <- create_mixture_data(2000, k = 3, size = c(10, 10, 1), outliers = 10)
+x <- create_mixture_data(2000, k = 3, size = c(50, 20, 1), outliers = 10)
 
 # compare the samples (red) with the data (gray)
-op <- par(mfrow = c(2, 2))
-for (m in c("random", "mmrs", "kmeans", "d2")) {
+op <- par(mfrow = c(2, 3))
+for (m in c("random", "mmrs", "kmeans", "d2", "leader")) {
   take <- get(paste0("sample_", m))(x, 50)
   plot(x, pch = 19, col = "gray", main = m)
   points(x[take, ], col = "red", pch = 19)
 }
-
 par(op)
+
+
+# stratified random sampling using a clustering (cluster 0 = noise)
+cl <- attr(x, "id")
+take <- sample_random(x, 50, cluster = cl)
+table(cl[take])
+#> 
+#>  0  1  2  3 
+#>  1 34 14  1 
+plot(x, pch = 19, col = "gray", main = "Stratified Sampling")
+points(x[take, ], col = "red", pch = 19)
+
+
+# keep all outliers in the sample
+take <- sample_random(x, 50, cluster = cl, outliers = "keep")
+table(cl[take])
+#> 
+#>  0  1  2  3 
+#> 10 28 11  1 
+plot(x, pch = 19, col = "gray", main = "Stratified Sampling (keep outliers)")
+points(x[take, ], col = "red", pch = 19)
+
+
+# remove outliers and clusters with less than 100 members before sampling
+take <- sample_random(x, 50, cluster = cl, outliers = "remove")
+table(cl[take])
+#> 
+#>  1  2  3 
+#> 35 14  1 
+plot(x, pch = 19, col = "gray", main = "Stratified Sampling (remove outliers)")
+points(x[take, ], col = "red", pch = 19)
+
+
+take <- sample_random(x, 50, cluster = cl, remove_small_clusters = 100)
+table(cl[take])
+#> 
+#>  1  2 
+#> 36 14 
+plot(x, pch = 19, col = "gray", main = "Stratified Sampling (remove small clusters)")
+points(x[take, ], col = "red", pch = 19)
+
 
 # all but sample_kmeans() also work for dist objects
 sample_random(dist(x), 50)
-#>  [1]   96  101  109  194  226  238  245  281  295  326  356  362  402  480  515
-#> [16]  539  683  734  746  807  825  842  906  951  954  976 1028 1066 1083 1086
-#> [31] 1166 1303 1315 1333 1349 1390 1466 1510 1557 1575 1588 1667 1699 1741 1746
-#> [46] 1754 1781 1851 1897 1965
-sample_mmrs(dist(x), 50)
-#>  [1]   25   54   68   87  209  233  234  235  244  311  341  429  433  443  466
-#> [16]  511  680  756  824  834  842  878  879  992 1114 1123 1152 1164 1193 1212
-#> [31] 1257 1275 1294 1304 1340 1367 1388 1429 1532 1556 1579 1623 1774 1806 1861
-#> [46] 1886 1906 1944 1952 1970
-sample_d2(dist(x), 50)
-#>  [1]   25  103  112  118  167  171  235  249  253  301  320  399  453  474  558
-#> [16]  625  683  684  698  716  752  808  842  854  950  955  965 1084 1094 1152
-#> [31] 1233 1270 1281 1501 1513 1533 1561 1579 1653 1690 1709 1742 1756 1795 1800
-#> [46] 1825 1932 1938 1944 1974
+#>  [1]   27   40   54  161  167  185  258  313  382  394  406  416  457  462  510
+#> [16]  599  638  699  740  764  798  920  958  998 1016 1047 1066 1267 1356 1361
+#> [31] 1433 1438 1473 1503 1507 1516 1608 1611 1639 1666 1684 1719 1739 1758 1825
+#> [46] 1835 1836 1962 1984 1991
+#> attr(,"sample_method")
+#> [1] "random"
+#> attr(,"weight")
+#>  [1] 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40
+#> [26] 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40
 
-# use the sampling methods in the plots
-o <- VAT(x, sample = 50, sample_method = "kmeans")
-#> Using a k-means representative sample of 50 of 2000 objects. Use 'sample = NULL' to plot all objects.
-
-order_plot(x[o$sample, ], o$order)
-
-
-# use MMRS to create sVAT and siVAT
-o <- VAT(x, sample = 50, sample_method = "mmrs", main = "sVAT plot")
+# use the sampling methods in the plots with a function that creates the
+# sample (the sampling is done by the plotting function)
+VAT(x, sample = \(x) sample_mmrs(x, size = 50))
 #> Using a maximin random (MMRS) sample of 50 of 2000 objects. Use 'sample = NULL' to plot all objects.
 
-order_plot(x[o$sample, ], o$order)
+profile_plot(x, sample = \(x) sample_random(x, size = 50))
+#> Using a random sample of 50 of 2000 objects. Use 'sample = NULL' to plot all objects.
+
+order_plot(x, sample = \(x) sample_kmeans(x, size = 50))
+#> Using a k-means representative sample of 50 of 2000 objects. Use 'sample = NULL' to plot all objects.
+
+order_plot(x, sample = \(x) sample_kmeans(x, size = 50, remove_small_clusters = 5))
+#> Using a k-means representative sample of 45 of 2000 objects. Use 'sample = NULL' to plot all objects.
 
 
-iVAT(x, sample = 50, sample_method = "mmrs", main = "siVAT plot")
+# the take vector can also be calculated first
+VAT(x, sample = sample_mmrs(x, 50))
+#> Using a maximin random (MMRS) sample of 50 of 2000 objects. Use 'sample = NULL' to plot all objects.
+
+
+# a number is a stratified random sample if dissplot() has a clustering
+dissplot(x, cluster = cl, sample = 50)
+#> Using a random sample of 50 of 2000 objects. Use 'sample = NULL' to plot all objects.
+
+
+# siVAT is sVAT with MMRS sampling
+set.seed(1)
+siVAT(x, sample = 50)
+#> Using a maximin random (MMRS) sample of 50 of 2000 objects. Use 'sample = NULL' to plot all objects.
+
+set.seed(1)
+iVAT(x, sample = \(x) sample_mmrs(x, size = 50))
 #> Using a maximin random (MMRS) sample of 50 of 2000 objects. Use 'sample = NULL' to plot all objects.
 ```

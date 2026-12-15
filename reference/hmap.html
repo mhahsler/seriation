@@ -37,6 +37,7 @@ seriation-based heat maps."><meta property="og:image" content="https://michael.h
     <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/sampling.html">How to Visualize Clusters in Large Data Sets Using Sampling</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -168,20 +169,35 @@ equal width and height.</p></dd>
     <p>For dendrogram based heat maps, the arguments are passed on to
 <code><a href="https://rdrr.io/r/stats/heatmap.html" class="external-link">stats::heatmap()</a></code> in <span class="pkg">stats</span>. The following arguments for <code><a href="https://rdrr.io/r/stats/heatmap.html" class="external-link">heatmap()</a></code>
 cannot be used: <code>margins</code>, <code>Rowv</code>, <code>Colv</code>, <code>hclustfun</code>, <code>reorderfun</code>.</p>
-<p>For seriation-based heat maps further arguments include:</p><ul><li><p><code>gp</code> an object of class <code>gpar</code> containing graphical
-parameters (see <code><a href="https://rdrr.io/r/grid/gpar.html" class="external-link">gpar()</a></code> in package <span class="pkg">grid</span>).</p></li>
-<li><p><code>newpage</code> a logical indicating whether to start plot on a new
-page</p></li>
-<li><p><code>prop</code> a logical indicating whether the height and width of <code>x</code> should
+<p>For dendrogram based heat maps, <code><a href="https://rdrr.io/r/stats/heatmap.html" class="external-link">stats::heatmap()</a></code> creates its own layout
+(using <code><a href="https://rdrr.io/r/graphics/layout.html" class="external-link">graphics::layout()</a></code>), so these plots cannot be combined with
+<code>par(mfrow)</code> or <code><a href="https://rdrr.io/r/graphics/layout.html" class="external-link">layout()</a></code>.</p>
+<p>Heat maps that show the seriated distance matrices in the margins
+(<code>plot_margins = "distances"</code>) and heat maps without margins
+(<code>plot_margins = "none"</code>) are drawn with <code><a href="pimage.html">pimage()</a></code> using base graphics in
+a single plot, so they can be combined with <code>par(mfrow)</code>, <code><a href="https://rdrr.io/r/graphics/layout.html" class="external-link">layout()</a></code> and
+<code><a href="https://rdrr.io/r/graphics/screen.html" class="external-link">split.screen()</a></code>. For distance margins, the distances between the rows are
+shown left of the image and the distances between the columns above the image.
+Both are drawn as squares (of the size of the image's height and width), each with
+its own color range and color key: the key for the row distances is above the
+row distances and the key for the column distances is right of the column
+distances. The row labels and the color key of the image are shown right of
+the image (as in <code><a href="pimage.html">pimage()</a></code>). The title is centered over the image and the
+row distances.
+Further arguments include:</p><ul><li><p><code>prop</code> a logical indicating whether the height and width of <code>x</code> should
 be plotted proportional to its dimensions.</p></li>
 <li><p><code>showdist</code> Display seriated dissimilarity matrices? Values are
 <code>"none"</code>, <code>"both"</code>, <code>"rows"</code> or <code>"columns"</code>.</p></li>
-<li><p><code>key</code> logical; show a colorkey?</p></li>
+<li><p><code>key</code> which color keys are shown: <code>"none"</code> (or <code>FALSE</code>), <code>"matrix"</code> (the key
+for the image) or <code>"both"</code> (the default, also <code>TRUE</code>; the key for the image and
+the keys for the distance matrices shown in the margins).</p></li>
 <li><p><code>key.lab</code> Label plotted next to the color key.</p></li>
-<li><p><code>margins</code> bottom and right-hand-side margins are calculated
-automatically or can be specifies as a vector of two numbers (in lines).</p></li>
+<li><p><code>margins</code> the margins for the labels below and right of the image
+are calculated automatically or can be specified as a vector of two
+numbers (in lines).</p></li>
 <li><p><code>zlim</code> range of values displayed.</p></li>
 <li><p><code>col</code>, <code>col_dist</code> color palettes used.</p></li>
+<li><p><code>main</code> plot title and <code>keylab</code> label of the color key.</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -193,8 +209,8 @@ automatically or can be specifies as a vector of two numbers (in lines).</p></li
 <code><a href="order_plot.html">order_plot()</a></code>,
 <code><a href="palette.html">palette</a></code>,
 <code><a href="pimage.html">pimage()</a></code>,
-<code><a href="profile_plot.html">profile_plot()</a></code>,
-<code><a href="sample_methods.html">sample_methods</a></code></p></div>
+<code><a href="plot_order.html">plot_order</a></code>,
+<code><a href="profile_plot.html">profile_plot()</a></code></p></div>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>

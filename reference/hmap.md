@@ -118,12 +118,30 @@ following arguments for
 [`heatmap()`](https://rdrr.io/r/stats/heatmap.html) cannot be used:
 `margins`, `Rowv`, `Colv`, `hclustfun`, `reorderfun`.
 
-For seriation-based heat maps further arguments include:
+For dendrogram based heat maps,
+[`stats::heatmap()`](https://rdrr.io/r/stats/heatmap.html) creates its
+own layout (using
+[`graphics::layout()`](https://rdrr.io/r/graphics/layout.html)), so
+these plots cannot be combined with `par(mfrow)` or
+[`layout()`](https://rdrr.io/r/graphics/layout.html).
 
-- `gp` an object of class `gpar` containing graphical parameters (see
-  [`gpar()`](https://rdrr.io/r/grid/gpar.html) in package grid).
-
-- `newpage` a logical indicating whether to start plot on a new page
+Heat maps that show the seriated distance matrices in the margins
+(`plot_margins = "distances"`) and heat maps without margins
+(`plot_margins = "none"`) are drawn with
+[`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
+using base graphics in a single plot, so they can be combined with
+`par(mfrow)`, [`layout()`](https://rdrr.io/r/graphics/layout.html) and
+[`split.screen()`](https://rdrr.io/r/graphics/screen.html). For distance
+margins, the distances between the rows are shown left of the image and
+the distances between the columns above the image. Both are drawn as
+squares (of the size of the image's height and width), each with its own
+color range and color key: the key for the row distances is above the
+row distances and the key for the column distances is right of the
+column distances. The row labels and the color key of the image are
+shown right of the image (as in
+[`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)).
+The title is centered over the image and the row distances. Further
+arguments include:
 
 - `prop` a logical indicating whether the height and width of `x` should
   be plotted proportional to its dimensions.
@@ -131,17 +149,22 @@ For seriation-based heat maps further arguments include:
 - `showdist` Display seriated dissimilarity matrices? Values are
   `"none"`, `"both"`, `"rows"` or `"columns"`.
 
-- `key` logical; show a colorkey?
+- `key` which color keys are shown: `"none"` (or `FALSE`), `"matrix"`
+  (the key for the image) or `"both"` (the default, also `TRUE`; the key
+  for the image and the keys for the distance matrices shown in the
+  margins).
 
 - `key.lab` Label plotted next to the color key.
 
-- `margins` bottom and right-hand-side margins are calculated
-  automatically or can be specifies as a vector of two numbers (in
-  lines).
+- `margins` the margins for the labels below and right of the image are
+  calculated automatically or can be specified as a vector of two
+  numbers (in lines).
 
 - `zlim` range of values displayed.
 
 - `col`, `col_dist` color palettes used.
+
+- `main` plot title and `keylab` label of the color key.
 
 ## See also
 
@@ -153,8 +176,8 @@ Other plots:
 [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
 [`palette`](https://michael.hahsler.net/seriation/reference/palette.md),
 [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
-[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md),
-[`sample_methods`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+[`plot_order`](https://michael.hahsler.net/seriation/reference/plot_order.md),
+[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
 
 ## Author
 

@@ -2248,7 +2248,6 @@ d_reordered <-  permute(d, order)
 pimage(d_reordered, main = "Distances (Reordered)")
 
 
-
 ### Seriate a matrix (50 flowers from iris)
 
 # To make the variables comparable, we scale the data
@@ -2293,7 +2292,6 @@ order <- c(
     seriate(dist(t(x)), method = "OLO")
 )
 pimage(x, order, main = "Heatmap seriation", prop = FALSE)
-
 criterion(x, order)
 #>          Cor_R        DiagSum             ME   Moore_stress Neumann_stress 
 #>     -0.2758385      2.4399829    331.4898548     64.6917229     23.7732305 

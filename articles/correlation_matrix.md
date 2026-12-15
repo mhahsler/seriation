@@ -259,3 +259,6 @@ corrplot(m_R2E , order = "original")
   Statistical Software,* 25(3), 2008. DOI: 10.18637/jss.v025.i03
 - Friendly, M. (2002): Corrgrams: Exploratory Displays for Correlation
   Matrices. , (4), 316–324. DOI: 10.1198/000313002533
+- Hahsler M, Buchta C, Hornik K (2026): *seriation: Infrastructure for
+  Ordering Objects Using Seriation*. R package version 1.6.1.
+  <https://doi.org/10.32614/CRAN.package.seriation>

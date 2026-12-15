@@ -16,8 +16,8 @@ copheneticVAT(
   order = "OLO",
   sample = 1000,
   dist_measure = "euclidean",
-  sample_method = "random",
   transform = "stretch",
+  use_weights = TRUE,
   col = rev(blues(100)),
   main = "copheneticVAT plot",
   sub = NULL,
@@ -30,7 +30,6 @@ ggcopheneticVAT(
   order = "OLO",
   sample = 1000,
   dist_measure = "euclidean",
-  sample_method = "random",
   transform = "stretch",
   ...
 )
@@ -64,34 +63,43 @@ ggcopheneticVAT(
 
 - sample:
 
-  integer; number of objects to sample for larger data sets (`NULL`
-  means no sampling). A message is shown when a sample is used.
+  `NULL`, a single integer, a vector of object indices or a function. If
+  `x` contains more than `sample` objects (rows for data), then a random
+  sample of `sample` objects is drawn using
+  [`sample_random()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+  and used instead of all objects. This keeps the runtime and the size
+  of the plot manageable for large data sets. A message is shown when a
+  sample is used. Use [`set.seed()`](https://rdrr.io/r/base/Random.html)
+  for reproducible samples or `NULL` to always use all objects. For
+  other sampling methods, use a function that is called with `x` and
+  returns a take vector, e.g., `\(x) sample_kmeans(x, size = 1000)`, or
+  a vector of at least 2 object indices (a take vector, e.g., the result
+  of `sample_mmrs(x, 500)`). See
+  [sample_methods](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+  for the available sampling methods. If the sample has different
+  weights (attribute `weight` of the sample, e.g., the sizes of the
+  k-means clusters or the MMRS partitions), then the sampled objects are
+  drawn with a size proportional to their weight (see `use_weights`), so
+  the sizes of the clusters in the plot reflect the data.
 
 - dist_measure:
 
   used only if `x` is a data matrix or a data.frame. Either the name of
   a distance measure supported by
-  [`stats::dist()`](https://rdrr.io/r/stats/dist.html) or a function
-  that takes the data (matrix or data.frame, objects are rows) and
-  returns a [dist](https://rdrr.io/r/stats/dist.html) object. Default is
-  `"euclidean"`.
-
-- sample_method:
-
-  `"random"` (default) draws a simple random sample. `"mmrs"` uses
-  maximin random sampling (see
-  [`sample_mmrs()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)),
-  which keeps outliers and objects of small clusters in the sample, but
-  over-represents sparse regions. For data matrices, MMRS supports the
-  distance measures `"euclidean"`, `"manhattan"`, `"maximum"` and
-  `"minkowski"`. `"kmeans"` uses the objects closest to the centers of a
-  k-means clustering (see
-  [`sample_kmeans()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)).
-  It only works for data matrices with `dist_measure = "euclidean"`.
-  `"d2"` uses D2 sampling (see
-  [`sample_d2()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)),
-  a randomized version of maximin sampling; it supports the same
-  distance measures as MMRS.
+  [`stats::dist()`](https://rdrr.io/r/stats/dist.html) (`"euclidean"`,
+  `"maximum"`, `"manhattan"`, `"canberra"`, `"binary"` or `"minkowski"`;
+  the data needs to be numeric) or a function that takes the (sampled)
+  data (matrix or data.frame, objects are rows) and returns a
+  [dist](https://rdrr.io/r/stats/dist.html) object, or a
+  [dist](https://rdrr.io/r/stats/dist.html) object for all rows of `x`
+  (e.g., `dist_snn(x, k = 5)`). The sample is always taken from the data
+  first (see `sample`) and a given
+  [dist](https://rdrr.io/r/stats/dist.html) object is subsetted to the
+  sample. Use a function (e.g., `function(x) dist_snn(x, k = 5)`) to
+  calculate the dissimilarities only for the sample. Default is
+  `"euclidean"`. See
+  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+  for examples.
 
 - transform:
 
@@ -100,13 +108,29 @@ ggcopheneticVAT(
   (square root) or `"stretch"` (cophenetic distances rescaled to the
   range of the original distances). The default is `"stretch"`.
 
+- use_weights:
+
+  logical; if the sample has weights (see
+  [sample_methods](https://michael.hahsler.net/seriation/reference/sample_methods.md)),
+  draw sampled objects with a size proportional to their weight (the
+  size of the cells in
+  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+  and `copheneticVAT()`, the symbol area in
+  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+  and the bar width in
+  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md))?
+  Use `FALSE` for equal sizes. The ggplot2 versions do not use weights.
+
 - col:
 
   colors used for the image. Small distances are dark by default.
 
 - main:
 
-  title of the plot.
+  title of the plot. The ggplot2 versions have no `main` argument: add a
+  title with
+  [`ggplot2::labs()`](https://ggplot2.tidyverse.org/reference/labs.html).
 
 - sub:
 
@@ -133,7 +157,9 @@ ggcopheneticVAT(
 [`get_method()`](https://michael.hahsler.net/seriation/reference/ser_permutation_vector.md)
 gives the seriation method)), `sample` (the row numbers of the objects
 in `x` that were used, so `sample[order]` is the order in terms of the
-rows of `x`; all rows if no sample is used), `hclust` (the
+rows of `x`; all rows if no sample is used), `weight` (the weights of
+the sampled objects in their original order, `NULL` if all objects have
+the same weight or `use_weights = FALSE`), `hclust` (the
 [stats::hclust](https://rdrr.io/r/stats/hclust.html) object) and
 `cophenetic` (the [dist](https://rdrr.io/r/stats/dist.html) object with
 the cophenetic distances for the used objects in their original order).
@@ -145,8 +171,9 @@ object.
 
 The upper triangle shows the larger structure of the data by using the
 cophenetic distance between objects. The cophenetic distance between two
-objects is the height at which they are merged in the dendrogram (see
-[`cophenetic_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)).
+objects is the height at which they are merged in the dendrogram (Sokal
+and Rohlf, 1962; see
+[`dist_cophenetic()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)).
 For `"single"` linkage by
 [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md). The
 default clustering linkage is `"average"`, which gives a tradeoff
@@ -220,9 +247,13 @@ is consistent with them. Any linkage method of
 The cophenetic distances do not depend on the order.
 
 The cophenetic distances alone can be calculated with
-[`cophenetic_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md).
+[`dist_cophenetic()`](https://michael.hahsler.net/seriation/reference/dist_transform.md).
 
 ## References
+
+Sokal, R.R. and F.J. Rohlf (1962): The Comparison of Dendrograms by
+Objective Methods, *Taxon,* **11**(2), 33–40.
+[doi:10.2307/1217208](https://doi.org/10.2307/1217208)
 
 Hahsler M, Buchta C, Hornik K (2026). seriation: Infrastructure for
 Ordering Objects Using Seriation.
@@ -233,8 +264,8 @@ Ordering Objects Using Seriation.
 
 [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
 [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
-[`cophenetic_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md),
-[`path_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md),
+[`dist_cophenetic()`](https://michael.hahsler.net/seriation/reference/dist_transform.md),
+[`dist_path()`](https://michael.hahsler.net/seriation/reference/dist_transform.md),
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
 
 Other plots:
@@ -245,8 +276,8 @@ Other plots:
 [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
 [`palette`](https://michael.hahsler.net/seriation/reference/palette.md),
 [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
-[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md),
-[`sample_methods`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+[`plot_order`](https://michael.hahsler.net/seriation/reference/plot_order.md),
+[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
 
 ## Author
 

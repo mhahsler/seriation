@@ -305,3 +305,9 @@ Any dendrogram-based seriation method from `seriation` can be supplied.
 o <- seriate(Wood, method = "Heatmap", seriation_method = "OLO_ward")
 heatmaply(Wood, Rowv = o[[1]], Colv = o[[2]], main = "OLO (Ward)")
 ```
+
+### References
+
+Hahsler M, Buchta C, Hornik K (2026): *seriation: Infrastructure for
+Ordering Objects Using Seriation*. R package version 1.6.1.
+<https://doi.org/10.32614/CRAN.package.seriation>

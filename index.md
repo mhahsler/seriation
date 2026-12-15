@@ -19,11 +19,17 @@ provides the infrastructure for ordering objects with an implementation
 of many
 [seriation](https://en.wikipedia.org/wiki/Seriation_(archaeology))/[ordination](https://en.wikipedia.org/wiki/Ordination_(statistics))
 techniques to reorder data matrices, dissimilarity matrices, correlation
-matrices, and dendrograms (see below for a complete list). The package
-provides several visualizations (grid and ggplot2) to reveal structural
-information, including permuted image plots, reordered heatmaps, Bertin
-plots, clustering visualizations like dissimilarity plots, and visual
-assessment of cluster tendency plots (VAT and iVAT).
+matrices, and dendrograms.
+
+The package provides several visualizations (including ggplot2) to
+reveal structural information, including permuted image plots, order,
+configuration and profile plots, reordered heatmaps, and Bertin plots.  
+Clustering tendency can be visualized using visual assessment of cluster
+tendency plots (VAT, iVAT, sVAT, siVAT), dissimilarity plots and
+cophenetic VAT plots including options for distance transformation
+(e.g., path distance, cophenetic distance, kernel distance). For the
+visualization of large data sets, several structure preserving sampling
+methods are implemented.
 
 Implemented seriation methods and criteria:
 
@@ -33,7 +39,9 @@ Implemented seriation methods and criteria:
   criteria](https://michael.hahsler.net/seriation/articles/seriation_criteria.html)
 
 A good starting point is the vignette [Getting started with
-seriation](https://michael.hahsler.net/seriation/articles/seriation.html)
+seriation](https://michael.hahsler.net/seriation/articles/seriation.html).
+See also [How to visualize clusters in large data sets using
+sampling](https://michael.hahsler.net/seriation/articles/sampling.html).
 
 The following R packages use `seriation`:
 [adepro](https://CRAN.R-project.org/package=adepro),
@@ -134,8 +142,10 @@ using a heuristic approach.
 ### Other Methods
 
 - **Identity** permutation
-- **MST** - Order in which Prim’s algorithm adds the objects to a
+- **MST_VAT** - Order in which Prim’s algorithm adds the objects to a
   minimum spanning tree (the order used by VAT)
+- **MST_OPTICS** - The same minimum spanning tree order with the
+  starting point and tie-breaking of OPTICS
 - **OPTICS** - Order of ordering points to identify the clustering
   structure
 - **R2E** - Rank-two ellipse seriation
@@ -326,8 +336,6 @@ plot_config(order)
 ```
 
 ![](reference/figures/README-configuration-1.png)
-
-We can see a clear divide between the two groups in the configuration.
 
 ## Citation request
 

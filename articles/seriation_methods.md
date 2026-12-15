@@ -2114,8 +2114,8 @@ Hahsler, M. (2017): An experimental comparison of seriation methods for
 one-mode two-way data. *European Journal of Operational Research,*
 **257**, 133–143. <https://doi.org/10.1016/j.ejor.2016.08.066>
 
-Hahsler M, Buchta C, Hornik K (2023): *seriation: Infrastructure for
-Ordering Objects Using Seriation*. R package version 1.5.0.
+Hahsler M, Buchta C, Hornik K (2026): *seriation: Infrastructure for
+Ordering Objects Using Seriation*. R package version 1.6.1.
 <https://doi.org/10.32614/CRAN.package.seriation>
 
 Hahsler, M., Hornik, K., and Buchta, C. (2008): Getting things in order:

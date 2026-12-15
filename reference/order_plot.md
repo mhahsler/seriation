@@ -14,9 +14,9 @@ order_plot(
   order = "GW_single",
   sample = 1000,
   dist_measure = "euclidean",
-  sample_method = "random",
   line_args = NULL,
   show_direction = TRUE,
+  use_weights = TRUE,
   main = "Order plot",
   sub = NULL,
   ...
@@ -27,7 +27,6 @@ ggorder_plot(
   order = "GW_single",
   sample = 1000,
   dist_measure = "euclidean",
-  sample_method = "random",
   line_args = NULL,
   show_direction = TRUE,
   ...
@@ -39,7 +38,9 @@ ggorder_plot(
 - x:
 
   a `dist` object or a data set (a data matrix or a data.frame with
-  objects as rows). Note that only objects of class
+  objects as rows). For a data set, the distances between objects are
+  calculated internally using `dist_measure` (after sampling, see
+  `sample`). Note that only objects of class
   [dist](https://rdrr.io/r/stats/dist.html) are interpreted as
   distances.
 
@@ -56,34 +57,43 @@ ggorder_plot(
 
 - sample:
 
-  integer; number of objects to sample for larger data sets (`NULL`
-  means no sampling). Sampling is only used if `order` is created by
-  seriation (not for an existing order).
+  `NULL`, a single integer, a vector of object indices or a function. If
+  `x` contains more than `sample` objects (rows for data), then a random
+  sample of `sample` objects is drawn using
+  [`sample_random()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+  and used instead of all objects. This keeps the runtime and the size
+  of the plot manageable for large data sets. A message is shown when a
+  sample is used. Use [`set.seed()`](https://rdrr.io/r/base/Random.html)
+  for reproducible samples or `NULL` to always use all objects. For
+  other sampling methods, use a function that is called with `x` and
+  returns a take vector, e.g., `\(x) sample_kmeans(x, size = 1000)`, or
+  a vector of at least 2 object indices (a take vector, e.g., the result
+  of `sample_mmrs(x, 500)`). See
+  [sample_methods](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+  for the available sampling methods. If the sample has different
+  weights (attribute `weight` of the sample, e.g., the sizes of the
+  k-means clusters or the MMRS partitions), then the sampled objects are
+  drawn with a size proportional to their weight (see `use_weights`), so
+  the sizes of the clusters in the plot reflect the data.
 
 - dist_measure:
 
-  distance measure used to seriate if `x` is a data set. Either the name
-  of a measure supported by
-  [`stats::dist()`](https://rdrr.io/r/stats/dist.html) or a function
-  that returns a [dist](https://rdrr.io/r/stats/dist.html) object for
-  the rows of a data matrix.
-
-- sample_method:
-
-  `"random"` (default) draws a simple random sample. `"mmrs"` uses
-  maximin random sampling (see
-  [`sample_mmrs()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)),
-  which keeps outliers and objects of small clusters in the sample, but
-  over-represents sparse regions. For data matrices, MMRS supports the
-  distance measures `"euclidean"`, `"manhattan"`, `"maximum"` and
-  `"minkowski"`. `"kmeans"` uses the objects closest to the centers of a
-  k-means clustering (see
-  [`sample_kmeans()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)).
-  It only works for data matrices with `dist_measure = "euclidean"`.
-  `"d2"` uses D2 sampling (see
-  [`sample_d2()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)),
-  a randomized version of maximin sampling; it supports the same
-  distance measures as MMRS.
+  used only if `x` is a data matrix or a data.frame. Either the name of
+  a distance measure supported by
+  [`stats::dist()`](https://rdrr.io/r/stats/dist.html) (`"euclidean"`,
+  `"maximum"`, `"manhattan"`, `"canberra"`, `"binary"` or `"minkowski"`;
+  the data needs to be numeric) or a function that takes the (sampled)
+  data (matrix or data.frame, objects are rows) and returns a
+  [dist](https://rdrr.io/r/stats/dist.html) object, or a
+  [dist](https://rdrr.io/r/stats/dist.html) object for all rows of `x`
+  (e.g., `dist_snn(x, k = 5)`). The sample is always taken from the data
+  first (see `sample`) and a given
+  [dist](https://rdrr.io/r/stats/dist.html) object is subsetted to the
+  sample. Use a function (e.g., `function(x) dist_snn(x, k = 5)`) to
+  calculate the dissimilarities only for the sample. Default is
+  `"euclidean"`. See
+  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+  for examples.
 
 - line_args:
 
@@ -101,19 +111,31 @@ ggorder_plot(
   pointing to the last object. Both use the color of the path (red by
   default, see `line_args`).
 
+- use_weights:
+
+  logical; if the sample has weights (see
+  [sample_methods](https://michael.hahsler.net/seriation/reference/sample_methods.md)),
+  draw sampled objects with a size proportional to their weight (the
+  size of the cells in
+  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+  and
+  [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
+  the symbol area in `order_plot()` and the bar width in
+  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md))?
+  Use `FALSE` for equal sizes. The ggplot2 versions do not use weights.
+
 - main:
 
-  title of the plot created by `order_plot()`. The ggplot2 version has
-  no `main` argument: add a title with
+  title of the plot. The ggplot2 versions have no `main` argument: add a
+  title with
   [`ggplot2::labs()`](https://ggplot2.tidyverse.org/reference/labs.html).
 
 - sub:
 
-  subtitle of the plot created by `order_plot()` shown below the title.
-  The default `NULL` shows the distance measure and the seriation method
-  (e.g., "Euclidean distance · GW_single order"). Use `""` to show no
-  subtitle. The explained variance of a projection is shown at the
-  bottom of the plot.
+  subtitle of the plot shown below the title. The default `NULL` shows
+  the distance measure and the seriation method (e.g., "Euclidean
+  distance · GW_single order"). Use `""` to show no subtitle.
 
 - ...:
 
@@ -134,7 +156,8 @@ with the object labels as names and the seriation method, see
 `coordinates` (the 2D coordinates of the plotted objects, one row per
 object), `sample` (the row numbers of the objects in `x` that were used,
 so `sample[order]` is the order in terms of the rows of `x`; all rows if
-no sample is used), and `explained` (the proportion of explained
+no sample is used), and `weight` (only if weights are used: the weights
+of the plotted objects), `explained` (the proportion of explained
 variance, `NA` if the data are not projected), and `dist_measure` (the
 name of the distance measure used: the name of the measure for data, the
 method of a [dist](https://rdrr.io/r/stats/dist.html) object, `"custom"`
@@ -171,6 +194,18 @@ No subtitle is shown for data with two columns.
 The path connecting the objects in the order is drawn with
 [`graphics::lines()`](https://rdrr.io/r/graphics/lines.html).
 
+Sampling (argument `sample`) is only used if `order` is created by
+seriation (not for an existing order). The explained variance of a
+projection is shown at the bottom of the plot.
+
+If the sample has weights (e.g., from
+[`sample_kmeans()`](https://michael.hahsler.net/seriation/reference/sample_methods.md),
+see
+[sample_methods](https://michael.hahsler.net/seriation/reference/sample_methods.md))
+and the weights are not all equal, `order_plot()` draws each object with
+a symbol area proportional to its weight (`cex`; a `cex` given in `...`
+is multiplied by this factor).
+
 ## See also
 
 Other plots:
@@ -181,8 +216,8 @@ Other plots:
 [`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md),
 [`palette`](https://michael.hahsler.net/seriation/reference/palette.md),
 [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
-[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md),
-[`sample_methods`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+[`plot_order`](https://michael.hahsler.net/seriation/reference/plot_order.md),
+[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
 
 ## Author
 
@@ -192,12 +227,8 @@ Michael Hahsler
 
 ``` r
 set.seed(1234)
-x <- rbind(
-  cbind(rnorm(50, 0, .5), rnorm(50, 0, .5)),
-  cbind(rnorm(50, 5, .5), rnorm(50, 5, .5)),
-  cbind(rnorm(50, 10, .5), rnorm(50, 0, .5))
-)
-x <- x[sample(nrow(x)), ]
+# three clusters in random order
+x <- create_mixture_data(150, k = 3, sd = .5, outliers = 10)
 
 # Original randomized order
 order_plot(x, order = "Identity")
@@ -209,12 +240,17 @@ o <- order_plot(x, order = "TSP")
 
 str(o)
 #> List of 5
-#>  $ order       : 'ser_permutation_vector' int [1:150] 68 150 93 20 86 35 97 26 60 14 ...
+#>  $ order       : 'ser_permutation_vector' Named int [1:150] 27 60 120 96 107 82 35 116 73 84 ...
+#>   ..- attr(*, "names")= chr [1:150] "27" "60" "120" "96" ...
 #>   ..- attr(*, "method")= chr "TSP"
-#>  $ coordinates : num [1:150, 1:2] 10.20223 10.33871 10.211 10.38023 -0.00757 ...
+#>  $ coordinates : num [1:150, 1:2] -5.39 9.65 -4.18 -5.01 -5.6 ...
 #>  $ sample      : int [1:150] 1 2 3 4 5 6 7 8 9 10 ...
 #>  $ explained   : num NA
 #>  $ dist_measure: chr "euclidean"
+#>  - attr(*, "plot")= chr "order_plot"
+#>  - attr(*, "n")= int 150
+#>  - attr(*, "dist_measure")= chr "euclidean"
+#>  - attr(*, "class")= chr "plot_order"
 
 # Distance matrix: the projection uses MDS
 d <- dist(x)
@@ -225,4 +261,9 @@ order_plot(d, order = "OLO")
 o <- seriate(d, "GW")
 order_plot(d, order = o, 
            line_args = list(col = "blue", lwd = 2, lty = 2))
+
+
+# With sampling. Points are resized depending on the sampled points represent
+order_plot(x, sample = \(x) sample_mmrs(x, size = 15))
+#> Using a maximin random (MMRS) sample of 15 of 150 objects. Use 'sample = NULL' to plot all objects.
 ```

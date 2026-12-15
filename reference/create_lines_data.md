@@ -162,6 +162,9 @@ plot(x, asp = 1, col = attr(x, "id"))
 
 d <- dist(x)
 pimage(d, order = "GW_single")
+#> Registered S3 method overwritten by 'gclus':
+#>   method         from     
+#>   reorder.hclust seriation
 
 
 ## create_ordered_data can produce many types of "orderable" data

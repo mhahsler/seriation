@@ -72,10 +72,35 @@ An object of class
   [ser_permutation_vector](https://michael.hahsler.net/seriation/reference/ser_permutation_vector.md),
   or any data that can be coerced to these classes (e.g., an integer
   vector). A list with an element `order` (e.g., the value returned by
+  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
   [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
   or
   [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md))
-  is also accepted and its `order` element is used.
+  is also accepted and its `order` element is used. If the list also has
+  an element `weight` (the weights of the sampled objects, see
+  [sample_methods](https://michael.hahsler.net/seriation/reference/sample_methods.md)),
+  then the plotting functions that support weights
+  ([`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
+  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+  and
+  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md))
+  use them to draw the objects with a size proportional to their weight
+  (for
+  [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
+  the objects need to be the sampled objects, e.g., the `dist` object
+  returned by
+  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md) in
+  `dist`). If the list also has an element `sample` (the objects used,
+  e.g., from
+  [`sVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md) or
+  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md) with
+  sampling) and `x` contains all objects, then
+  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+  and
+  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+  use this sample, so `order_plot(x, order = sVAT(x, sample = 50))`
+  shows the sampled objects. `find_order()` itself only returns the
+  order.
 
 ## See also
 

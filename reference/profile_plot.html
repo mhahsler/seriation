@@ -43,6 +43,7 @@ dark blocks along the diagonal."><meta property="og:image" content="https://mich
     <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/sampling.html">How to Visualize Clusters in Large Data Sets Using Sampling</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -77,7 +78,7 @@ dark blocks along the diagonal.</p>
 <span>  type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"h"</span>, <span class="st">"l"</span><span class="op">)</span>,</span>
 <span>  sample <span class="op">=</span> <span class="fl">1000</span>,</span>
 <span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>,</span>
-<span>  sample_method <span class="op">=</span> <span class="st">"random"</span>,</span>
+<span>  use_weights <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  main <span class="op">=</span> <span class="st">"Seriation profile plot"</span>,</span>
 <span>  sub <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span></span>
@@ -89,7 +90,6 @@ dark blocks along the diagonal.</p>
 <span>  type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"h"</span>, <span class="st">"l"</span><span class="op">)</span>,</span>
 <span>  sample <span class="op">=</span> <span class="fl">1000</span>,</span>
 <span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>,</span>
-<span>  sample_method <span class="op">=</span> <span class="st">"random"</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -97,8 +97,7 @@ dark blocks along the diagonal.</p>
 <span>  <span class="va">x</span>,</span>
 <span>  order <span class="op">=</span> <span class="st">"GW_single"</span>,</span>
 <span>  sample <span class="op">=</span> <span class="fl">1000</span>,</span>
-<span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>,</span>
-<span>  sample_method <span class="op">=</span> <span class="st">"random"</span></span>
+<span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -128,38 +127,52 @@ line. See the argument <code>type</code> in <code><a href="https://rdrr.io/r/gra
 
 
 <dt id="arg-sample">sample<a class="anchor" aria-label="anchor" href="#arg-sample"></a></dt>
-<dd><p>integer; number of objects to sample for larger data sets
-(<code>NULL</code> means no sampling). Sampling is only used if <code>order</code> is created
-by seriation (not for an existing order).</p></dd>
+<dd><p><code>NULL</code>, a single integer, a vector of object indices or a
+function. If <code>x</code> contains more than <code>sample</code> objects (rows for data), then a
+random sample of <code>sample</code> objects is drawn using <code><a href="sample_methods.html">sample_random()</a></code> and used
+instead of all objects. This keeps the runtime and the size of the plot
+manageable for large data sets. A message is shown when a sample is used.
+Use <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed()</a></code> for reproducible samples or <code>NULL</code> to always use all
+objects. For other sampling methods, use a function that is called with <code>x</code>
+and returns a take vector, e.g., <code>\(x) sample_kmeans(x, size = 1000)</code>, or a
+vector of at least 2 object indices (a take vector, e.g., the result of
+<code>sample_mmrs(x, 500)</code>). See <a href="sample_methods.html">sample_methods</a> for the available sampling
+methods. If the sample has different weights (attribute <code>weight</code> of the
+sample, e.g., the sizes of the k-means clusters or the MMRS partitions), then
+the sampled objects are drawn with a size proportional to their weight (see
+<code>use_weights</code>), so the sizes of the clusters in the plot reflect the data.</p></dd>
 
 
 <dt id="arg-dist-measure">dist_measure<a class="anchor" aria-label="anchor" href="#arg-dist-measure"></a></dt>
-<dd><p>distance measure used if <code>x</code> is a data set. Either the
-name of a measure supported by <code><a href="https://rdrr.io/r/stats/dist.html" class="external-link">stats::dist()</a></code> or a function that returns a
-<a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> object for the rows of a data matrix.</p></dd>
+<dd><p>used only if <code>x</code> is a data matrix or a data.frame. Either
+the name of a distance measure supported by <code><a href="https://rdrr.io/r/stats/dist.html" class="external-link">stats::dist()</a></code> (<code>"euclidean"</code>,
+<code>"maximum"</code>, <code>"manhattan"</code>, <code>"canberra"</code>, <code>"binary"</code> or <code>"minkowski"</code>; the
+data needs to be numeric) or a function that takes the (sampled) data
+(matrix or data.frame, objects are rows) and returns a <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> object, or
+a <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> object for all rows of <code>x</code> (e.g., <code>dist_snn(x, k = 5)</code>). The sample is
+always taken from the data first (see <code>sample</code>) and a given <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> object is
+subsetted to the sample. Use a function (e.g.,
+<code>function(x) dist_snn(x, k = 5)</code>) to calculate the dissimilarities only for the
+sample. Default is <code>"euclidean"</code>. See <code><a href="dissplot.html">dissplot()</a></code> for examples.</p></dd>
 
 
-<dt id="arg-sample-method">sample_method<a class="anchor" aria-label="anchor" href="#arg-sample-method"></a></dt>
-<dd><p><code>"random"</code> (default) draws a simple random sample.
-<code>"mmrs"</code> uses maximin random sampling (see <code><a href="sample_methods.html">sample_mmrs()</a></code>), which keeps outliers
-and objects of small clusters in the sample, but over-represents sparse regions.
-For data matrices, MMRS supports the distance measures <code>"euclidean"</code>, <code>"manhattan"</code>,
-<code>"maximum"</code> and <code>"minkowski"</code>. <code>"kmeans"</code> uses the objects closest to the centers
-of a k-means clustering (see <code><a href="sample_methods.html">sample_kmeans()</a></code>). It only works for data
-matrices with <code>dist_measure = "euclidean"</code>. <code>"d2"</code> uses D2 sampling
-(see <code><a href="sample_methods.html">sample_d2()</a></code>), a randomized version of maximin sampling; it supports the
-same distance measures as MMRS.</p></dd>
+<dt id="arg-use-weights">use_weights<a class="anchor" aria-label="anchor" href="#arg-use-weights"></a></dt>
+<dd><p>logical; if the sample has weights (see <a href="sample_methods.html">sample_methods</a>),
+draw sampled objects with a size proportional to their weight (the size of the
+cells in <code><a href="VAT.html">VAT()</a></code>, <code><a href="dissplot.html">dissplot()</a></code> and <code><a href="copheneticVAT.html">copheneticVAT()</a></code>, the symbol area in
+<code><a href="order_plot.html">order_plot()</a></code> and the bar width in <code>profile_plot()</code>)? Use <code>FALSE</code> for equal
+sizes. The ggplot2 versions do not use weights.</p></dd>
 
 
 <dt id="arg-main">main<a class="anchor" aria-label="anchor" href="#arg-main"></a></dt>
-<dd><p>title of the plot created by <code>profile_plot()</code>. The ggplot2
-version has no <code>main</code> argument: add a title with <code><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">ggplot2::labs()</a></code>.</p></dd>
+<dd><p>title of the plot. The ggplot2 versions have no <code>main</code> argument:
+add a title with <code><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">ggplot2::labs()</a></code>.</p></dd>
 
 
 <dt id="arg-sub">sub<a class="anchor" aria-label="anchor" href="#arg-sub"></a></dt>
-<dd><p>subtitle of the plot created by <code>profile_plot()</code> shown below the
-title. The default <code>NULL</code> shows the distance measure and the seriation method
-(e.g., "Euclidean distance · GW_single order"). Use <code>""</code> to show no subtitle.</p></dd>
+<dd><p>subtitle of the plot shown below the title. The default <code>NULL</code>
+shows the distance measure and the seriation method (e.g., "Euclidean
+distance · GW_single order"). Use <code>""</code> to show no subtitle.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -184,6 +197,9 @@ if the method of a <a href="https://rdrr.io/r/stats/dist.html" class="external-l
 and <code>sample</code> (the row numbers of the objects in <code>x</code> that were used, so
 <code>sample[order]</code> is the order in terms of the rows of <code>x</code>; all rows if no
 sample is used).
+If the sample has weights that are not all equal (see <a href="sample_methods.html">sample_methods</a>),
+<code>weight</code> (the weights of the used objects in their original order) is also
+returned.
 <code>ggprofile_plot()</code> returns a <code><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot2::ggplot()</a></code> object. <code>profile_values()</code>
 returns only the profile as a numeric vector.</p>
     </div>
@@ -219,7 +235,13 @@ averaged away. VATdt is tied to the VAT order, while the profile
 can be computed for any seriation order. VATdt also includes an
 automatic procedure to find the number of clusters from the curve, which
 is not part of this function.</p></li>
-</ul></div>
+</ul><p>Sampling (argument <code>sample</code>) is only used if <code>order</code> is created by
+seriation (not for an existing order).</p>
+<p>If the sample has weights (e.g., from <code><a href="sample_methods.html">sample_kmeans()</a></code>) and the
+weights are not all equal, <code>profile_plot()</code> draws the width of each bar (or
+the spacing of the line points) proportional to the weight of the object, so
+the x-axis shows the number of represented objects.</p>
+    </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
     <p>Hu, Y. (2012): VATdt: Visual Assessment of Cluster Tendency Using
@@ -241,7 +263,7 @@ OPTICS: Ordering Points To Identify the Clustering Structure.
 <code><a href="order_plot.html">order_plot()</a></code>,
 <code><a href="palette.html">palette</a></code>,
 <code><a href="pimage.html">pimage()</a></code>,
-<code><a href="sample_methods.html">sample_methods</a></code></p></div>
+<code><a href="plot_order.html">plot_order</a></code></p></div>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
@@ -252,20 +274,23 @@ OPTICS: Ordering Points To Identify the Clustering Structure.
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">400</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span> x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="va">n</span>, sd <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span> y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="va">n</span>, sd <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, col<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">4</span>, times <span class="op">=</span> <span class="fl">100</span><span class="op">)</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># four clusters in random order</span></span></span>
+<span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="create_lines_data.html">create_mixture_data</a></span><span class="op">(</span><span class="fl">400</span>, k <span class="op">=</span> <span class="fl">4</span>, sd <span class="op">=</span> <span class="fl">.5</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">x</span>, <span class="st">"id"</span><span class="op">)</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="profile_plot-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Spikes in the profile mark the borders between the 4 clusters shown as </span></span></span>
 <span class="r-in"><span><span class="co"># valleys. The plot returns the used order which can be used in other plots. </span></span></span>
 <span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu">profile_plot</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="profile_plot-2.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span><span class="va">o</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> profile_plot(): Order of the objects used for plotting</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   objects in the order: 400</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   seriation method:     GW_single</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   distance measure:     euclidean</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   sample:               none (all objects are used)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   elements:             order, profile, sample, dist_measure</span>
+<span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="order_plot.html">order_plot</a></span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="va">o</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="profile_plot-3.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
@@ -274,10 +299,10 @@ OPTICS: Ordering Points To Identify the Clustering Structure.
 <span class="r-plt img"><img src="profile_plot-4.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Use cophenetic distances</span></span></span>
-<span class="r-in"><span><span class="fu">profile_plot</span><span class="op">(</span><span class="va">x</span>, dist_measure <span class="op">=</span> <span class="va">cophenetic_dist</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">profile_plot</span><span class="op">(</span><span class="va">x</span>, dist_measure <span class="op">=</span> <span class="va">dist_cophenetic</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="profile_plot-5.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="fu">profile_plot</span><span class="op">(</span><span class="va">x</span>, dist_measure <span class="op">=</span> </span></span>
-<span class="r-in"><span>                <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="dist_transform.html">cophenetic_dist</a></span><span class="op">(</span><span class="va">x</span>, hclust_method <span class="op">=</span> <span class="st">"complete"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span>                <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="dist_transform.html">dist_cophenetic</a></span><span class="op">(</span><span class="va">x</span>, hclust_method <span class="op">=</span> <span class="st">"complete"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="profile_plot-6.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu">profile_plot</span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="st">"TSP"</span><span class="op">)</span></span></span>
@@ -316,6 +341,11 @@ OPTICS: Ordering Points To Identify the Clustering Structure.
 <span class="r-msg co"><span class="r-pr">#&gt;</span>     as.dendrogram</span>
 <span class="r-plt img"><img src="profile_plot-10.png" alt="" width="700" height="433"></span>
 <span class="r-plt img"><img src="profile_plot-11.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># With sampling. Bars are resized depending on the sampled points represent</span></span></span>
+<span class="r-in"><span><span class="fu">profile_plot</span><span class="op">(</span><span class="va">x</span>, sample <span class="op">=</span> \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="sample_methods.html">sample_mmrs</a></span><span class="op">(</span><span class="va">x</span>, size <span class="op">=</span> <span class="fl">20</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Using a maximin random (MMRS) sample of 20 of 400 objects. Use 'sample = NULL' to plot all objects.</span>
+<span class="r-plt img"><img src="profile_plot-12.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

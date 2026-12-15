@@ -3,13 +3,15 @@
 matrix (including correlation matrices and data frames) and dist objects given an
 optional permutation. The plot arranges colored rectangles to represent the
 values in the matrix. This visualization is also know as a heatmap.
-Implementations based on the
-grid graphics engine and based n ggplot2 are provided."><meta property="og:description" content="Provides methods for matrix shading, i.e., displaying a color image for
+Three implementations are provided: pimage() uses base graphics,
+pimage_grid() uses the grid graphics engine and ggpimage() uses
+ggplot2."><meta property="og:description" content="Provides methods for matrix shading, i.e., displaying a color image for
 matrix (including correlation matrices and data frames) and dist objects given an
 optional permutation. The plot arranges colored rectangles to represent the
 values in the matrix. This visualization is also know as a heatmap.
-Implementations based on the
-grid graphics engine and based n ggplot2 are provided."><meta property="og:image" content="https://michael.hahsler.net/seriation/logo.svg"></head><body>
+Three implementations are provided: pimage() uses base graphics,
+pimage_grid() uses the grid graphics engine and ggpimage() uses
+ggplot2."><meta property="og:image" content="https://michael.hahsler.net/seriation/logo.svg"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -43,6 +45,7 @@ grid graphics engine and based n ggplot2 are provided."><meta property="og:image
     <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/sampling.html">How to Visualize Clusters in Large Data Sets Using Sampling</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -56,7 +59,7 @@ grid graphics engine and based n ggplot2 are provided."><meta property="og:image
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.svg" class="logo" alt=""><h1>Permutation Image Plot</h1>
-      <small class="dont-index">Source: <a href="https://github.com/mhahsler/seriation/blob/master/R/pimage.R" class="external-link"><code>R/pimage.R</code></a>, <a href="https://github.com/mhahsler/seriation/blob/master/R/ggpimage.R" class="external-link"><code>R/ggpimage.R</code></a>, <a href="https://github.com/mhahsler/seriation/blob/master/R/pimage_base.R" class="external-link"><code>R/pimage_base.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mhahsler/seriation/blob/master/R/pimage.R" class="external-link"><code>R/pimage.R</code></a>, <a href="https://github.com/mhahsler/seriation/blob/master/R/ggpimage.R" class="external-link"><code>R/ggpimage.R</code></a>, <a href="https://github.com/mhahsler/seriation/blob/master/R/pimage_grid.R" class="external-link"><code>R/pimage_grid.R</code></a></small>
       <div class="d-none name"><code>pimage.Rd</code></div>
     </div>
 
@@ -65,16 +68,14 @@ grid graphics engine and based n ggplot2 are provided."><meta property="og:image
 matrix (including correlation matrices and data frames) and <code>dist</code> objects given an
 optional permutation. The plot arranges colored rectangles to represent the
 values in the matrix. This visualization is also know as a heatmap.
-Implementations based on the
-<span class="pkg">grid</span> graphics engine and based n <span class="pkg">ggplot2</span> are provided.</p>
+Three implementations are provided: <code>pimage()</code> uses base graphics,
+<code>pimage_grid()</code> uses the <span class="pkg">grid</span> graphics engine and <code>ggpimage()</code> uses
+<span class="pkg">ggplot2</span>.</p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">pimage</span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="cn">FALSE</span>, <span class="va">...</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># S3 method for class 'matrix'</span></span>
-<span><span class="fu">pimage</span><span class="op">(</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">pimage</span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  order <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  col <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -91,46 +92,11 @@ Implementations based on the
 <span>  diag <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  row_labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  col_labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  prop <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/isSymmetric.html" class="external-link">isSymmetric</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>,</span>
+<span>  prop <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  flip_axes <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  reverse_columns <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  <span class="va">...</span>,</span>
-<span>  newpage <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  pop <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  gp <span class="op">=</span> <span class="cn">NULL</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># S3 method for class 'table'</span></span>
-<span><span class="fu">pimage</span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># S3 method for class 'data.frame'</span></span>
-<span><span class="fu">pimage</span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># S3 method for class 'dist'</span></span>
-<span><span class="fu">pimage</span><span class="op">(</span></span>
-<span>  <span class="va">x</span>,</span>
-<span>  order <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  col <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  main <span class="op">=</span> <span class="st">""</span>,</span>
-<span>  sub <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  xlab <span class="op">=</span> <span class="st">""</span>,</span>
-<span>  ylab <span class="op">=</span> <span class="st">""</span>,</span>
-<span>  zlim <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  key <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  keylab <span class="op">=</span> <span class="st">""</span>,</span>
-<span>  symkey <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  upper_tri <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  lower_tri <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  diag <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  row_labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  col_labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  prop <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  flip_axes <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  reverse_columns <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  <span class="va">...</span>,</span>
-<span>  newpage <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  pop <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  gp <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  weight <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">ggpimage</span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span>
@@ -167,7 +133,10 @@ Implementations based on the
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">pimage_base</span><span class="op">(</span></span>
+<span><span class="fu">pimage_grid</span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="cn">FALSE</span>, <span class="va">...</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S3 method for class 'matrix'</span></span>
+<span><span class="fu">pimage_grid</span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  order <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  col <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -184,10 +153,48 @@ Implementations based on the
 <span>  diag <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  row_labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  col_labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  prop <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  prop <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/isSymmetric.html" class="external-link">isSymmetric</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>,</span>
 <span>  flip_axes <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  reverse_columns <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  <span class="va">...</span></span>
+<span>  weight <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  <span class="va">...</span>,</span>
+<span>  newpage <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  pop <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  gp <span class="op">=</span> <span class="cn">NULL</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S3 method for class 'table'</span></span>
+<span><span class="fu">pimage_grid</span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S3 method for class 'data.frame'</span></span>
+<span><span class="fu">pimage_grid</span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S3 method for class 'dist'</span></span>
+<span><span class="fu">pimage_grid</span><span class="op">(</span></span>
+<span>  <span class="va">x</span>,</span>
+<span>  order <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  col <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  main <span class="op">=</span> <span class="st">""</span>,</span>
+<span>  sub <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  xlab <span class="op">=</span> <span class="st">""</span>,</span>
+<span>  ylab <span class="op">=</span> <span class="st">""</span>,</span>
+<span>  zlim <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  key <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  keylab <span class="op">=</span> <span class="st">""</span>,</span>
+<span>  symkey <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  upper_tri <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  lower_tri <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  diag <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  row_labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  col_labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  prop <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  flip_axes <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  reverse_columns <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  weight <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  <span class="va">...</span>,</span>
+<span>  newpage <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  pop <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  gp <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -205,11 +212,6 @@ a permutation using the default seriation method for the type of <code>x</code>.
 the name of a seriation method, a function that creates the order, or
 any object that can be coerced to class <code>ser_permutation</code>
 can be supplied. See <code><a href="find_order.html">find_order()</a></code>.</p></dd>
-
-
-<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>if <code>order</code> is the name of a seriation method then further arguments are passed
-on to the seriation method, otherwise they are ignored.</p></dd>
 
 
 <dt id="arg-col">col<a class="anchor" aria-label="anchor" href="#arg-col"></a></dt>
@@ -279,8 +281,29 @@ equal width and height.</p></dd>
 displayed.</p></dd>
 
 
+<dt id="arg-weight">weight<a class="anchor" aria-label="anchor" href="#arg-weight"></a></dt>
+<dd><p><code>NULL</code> (default) or a vector with a positive weight for each
+row of <code>x</code>. If a weight vector is given, then the width (and height) of a
+cell is proportional to the weight of its object, so objects that
+represent several objects (e.g., from sampling, see <a href="sample_methods.html">sample_methods</a>) take
+up more space. For distance matrices the weights are used for rows and
+columns. For other matrices, the weights are used for rows and a list with
+the two elements (weights for rows, weights for columns; <code>NULL</code> means equal
+weights) can be used to also weight the columns. Weights are given in the
+original order of the objects and are reordered with <code>order</code>. If <code>weight</code> is
+<code>NULL</code> and <code>order</code> is the result of a plot function that returns weights
+(e.g., <code><a href="VAT.html">VAT()</a></code> on a sample; see <code><a href="find_order.html">find_order()</a></code>), then these weights are used.
+The default uses cells of equal size. Weighted images draw every cell as a rectangle
+and are slower for large matrices.</p></dd>
+
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+<dd><p>if <code>order</code> is the name of a seriation method then further arguments are passed
+on to the seriation method, otherwise they are ignored.</p></dd>
+
+
 <dt id="arg-newpage-pop-gp">newpage, pop, gp<a class="anchor" aria-label="anchor" href="#arg-newpage-pop-gp"></a></dt>
-<dd><p>Start plot on a new page, pop the viewports after
+<dd><p>used only by <code>pimage_grid()</code>: start plot on a new page, pop the viewports after
 plotting, and use the supplied <code>gpar</code> object (see <span class="pkg">grid</span>).</p></dd>
 
 </dl></div>
@@ -295,21 +318,20 @@ plotting, and use the supplied <code>gpar</code> object (see <span class="pkg">g
 reverses the rows). This means, in a
 plot the columns become the x-coordinates and the rows the y-coordinates (in
 reverse order).</p>
-<p><strong>Grid-based plot:</strong> The viewports used for plotting are called:
-<code>"plot"</code>, <code>"image"</code> and <code>"colorkey"</code>.  Use <span class="pkg">grid</span> functions
-to manipulate the plots (see Examples section).</p>
+<p><strong>Base graphics plot:</strong> <code>pimage()</code> draws with <code><a href="https://rdrr.io/r/graphics/image.html" class="external-link">graphics::image()</a></code> using
+<code>useRaster = TRUE</code>, which is fast for large matrices. It uses only the plot
+region and the margins of the current figure (the color key is drawn in the
+right margin), so it can be combined with <code>par(mfrow)</code>, <code>par(mfcol)</code>,
+<code><a href="https://rdrr.io/r/graphics/layout.html" class="external-link">graphics::layout()</a></code> or <code><a href="https://rdrr.io/r/graphics/screen.html" class="external-link">graphics::split.screen()</a></code> to put several plots on a
+page. The graphics parameters <code>mar</code>, <code>pty</code> and <code>xpd</code> are restored on exit.
+With <code>prop = TRUE</code> the image is placed in the middle of the figure.</p>
+<p><strong>Grid-based plot:</strong> <code>pimage_grid()</code> has the same interface as <code>pimage()</code>
+with the additional arguments <code>newpage</code>, <code>pop</code> and <code>gp</code>. The viewports used for
+plotting are called: <code>"plot"</code>, <code>"image"</code> and <code>"colorkey"</code>. Use <span class="pkg">grid</span>
+functions to manipulate the plots (see Examples section).</p>
 <p><strong>ggplot2-based plot:</strong> A ggplot2 object is returned. Colors, axis limits
 and other visual aspects can be added using standard ggplot2 functions
 (<code>labs</code>, <code>scale_fill_continuous</code>, <code>labs</code>, etc.).</p>
-<p><strong>Base graphics plot:</strong> <code>pimage_base()</code> has the same interface as <code>pimage()</code>
-but draws with <code><a href="https://rdrr.io/r/graphics/image.html" class="external-link">graphics::image()</a></code> using <code>useRaster = TRUE</code>, which is
-fast for large matrices. It is intended for single plots: it sets up its own
-<code><a href="https://rdrr.io/r/graphics/layout.html" class="external-link">graphics::layout()</a></code> (for the color key) and restores the graphics
-parameters on exit, so it cannot be combined with <code>par(mfrow)</code> or <code><a href="https://rdrr.io/r/graphics/layout.html" class="external-link">layout()</a></code>
-to put several plots on a page. Use <code>pimage()</code> with grid viewports and
-<code>newpage = FALSE</code> for multi-plot pages. The grid-specific arguments <code>newpage</code>,
-<code>pop</code> and <code>gp</code> are not available. With <code>prop = TRUE</code> no box is drawn around
-the image.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -321,8 +343,8 @@ the image.</p>
 <code><a href="hmap.html">hmap()</a></code>,
 <code><a href="order_plot.html">order_plot()</a></code>,
 <code><a href="palette.html">palette</a></code>,
-<code><a href="profile_plot.html">profile_plot()</a></code>,
-<code><a href="sample_methods.html">sample_methods</a></code></p></div>
+<code><a href="plot_order.html">plot_order</a></code>,
+<code><a href="profile_plot.html">profile_plot()</a></code></p></div>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
@@ -392,14 +414,23 @@ the image.</p>
 <span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">d</span>, order <span class="op">=</span> <span class="cn">TRUE</span>, main <span class="op">=</span> <span class="st">"Distances"</span>, sub <span class="op">=</span> <span class="st">"seriated with the default method"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="pimage-10.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">## the base graphics version can be used with par(mfrow) or layout()</span></span></span>
+<span class="r-in"><span><span class="va">op</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">x</span>, main <span class="op">=</span> <span class="st">"Data"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">d</span>, order <span class="op">=</span> <span class="cn">TRUE</span>, main <span class="op">=</span> <span class="st">"Distances"</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="pimage-11.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span><span class="va">op</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">##-------------------------------------------------------------</span></span></span>
+<span class="r-in"><span><span class="co">## grid version: pimage_grid()</span></span></span>
 <span class="r-in"><span><span class="co"># Add to the plot using functions in package grid</span></span></span>
 <span class="r-in"><span><span class="co"># Note: pop = FALSE allows us to manipulate viewports</span></span></span>
 <span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st">"grid"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="cn">TRUE</span>, pop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">pimage_grid</span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="cn">TRUE</span>, pop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># available viewports are: "main", "colorkey", "plot", "image"</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/current.viewport.html" class="external-link">current.vpTree</a></span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> viewport[ROOT]-&gt;(viewport[GRID.VP.334]-&gt;(viewport[main], viewport[GRID.VP.335]-&gt;(viewport[GRID.VP.336]-&gt;(viewport[colorkey]-&gt;(viewport[colorkey]), viewport[plot]-&gt;(viewport[image]))))) </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> viewport[ROOT]-&gt;(viewport[GRID.VP.129]-&gt;(viewport[main], viewport[GRID.VP.130]-&gt;(viewport[GRID.VP.131]-&gt;(viewport[colorkey]-&gt;(viewport[colorkey]), viewport[plot]-&gt;(viewport[image]))))) </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Highlight cell 2/2 with a red arrow</span></span></span>
 <span class="r-in"><span><span class="co"># Note: columns are x and rows are y.</span></span></span>
@@ -414,9 +445,20 @@ the image.</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## remove the viewports</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/viewports.html" class="external-link">popViewport</a></span><span class="op">(</span><span class="fl">0</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="pimage-11.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="pimage-12.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co">## put several pimages on a page (use grid viewports and newpage = FALSE)</span></span></span>
+<span class="r-in"><span><span class="co">## weighted images: the size of a cell is proportional to the number of</span></span></span>
+<span class="r-in"><span><span class="co">## objects it represents (here, the size of the k-means clusters)</span></span></span>
+<span class="r-in"><span><span class="va">x_large</span> <span class="op">&lt;-</span> <span class="fu"><a href="create_lines_data.html">create_mixture_data</a></span><span class="op">(</span><span class="fl">2000</span>, k <span class="op">=</span> <span class="fl">3</span>, size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">10</span>, <span class="fl">1</span><span class="op">)</span>, outliers <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">take</span> <span class="op">&lt;-</span> <span class="fu"><a href="sample_methods.html">sample_kmeans</a></span><span class="op">(</span><span class="va">x_large</span>, <span class="fl">60</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">d_sample</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a></span><span class="op">(</span><span class="va">x_large</span><span class="op">[</span><span class="va">take</span>, <span class="op">]</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu"><a href="seriate.html">seriate</a></span><span class="op">(</span><span class="va">d_sample</span>, <span class="st">"MST_VAT"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">d_sample</span>, <span class="va">o</span>, main <span class="op">=</span> <span class="st">"Equal cell sizes"</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="pimage-13.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">d_sample</span>, <span class="va">o</span>, weight <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">take</span>, <span class="st">"weight"</span><span class="op">)</span>, main <span class="op">=</span> <span class="st">"Weighted by cluster size"</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="pimage-14.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">## put several pimage_grid() plots on a page (use grid viewports and newpage = FALSE)</span></span></span>
 <span class="r-in"><span><span class="co"># set up grid layout</span></span></span>
 <span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">grid</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/grid.newpage.html" class="external-link">grid.newpage</a></span><span class="op">(</span><span class="op">)</span></span></span>
@@ -429,21 +471,16 @@ the image.</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/viewports.html" class="external-link">seekViewport</a></span><span class="op">(</span><span class="st">"col1_vp"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu"><a href="seriate.html">seriate</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">x</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">o</span>, <span class="cn">NA</span><span class="op">)</span>, col_labels <span class="op">=</span> <span class="cn">FALSE</span>, main <span class="op">=</span> <span class="st">"Data"</span>,</span></span>
+<span class="r-in"><span><span class="fu">pimage_grid</span><span class="op">(</span><span class="va">x</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">o</span>, <span class="cn">NA</span><span class="op">)</span>, col_labels <span class="op">=</span> <span class="cn">FALSE</span>, main <span class="op">=</span> <span class="st">"Data"</span>,</span></span>
 <span class="r-in"><span>  newpage <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/viewports.html" class="external-link">seekViewport</a></span><span class="op">(</span><span class="st">"col2_vp"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="co">## add the reordered dissimilarity matrix for rows</span></span></span>
-<span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">d</span>, <span class="va">o</span>, main <span class="op">=</span> <span class="st">"Distances"</span>,</span></span>
+<span class="r-in"><span><span class="fu">pimage_grid</span><span class="op">(</span><span class="va">d</span>, <span class="va">o</span>, main <span class="op">=</span> <span class="st">"Distances"</span>,</span></span>
 <span class="r-in"><span>  newpage <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/viewports.html" class="external-link">popViewport</a></span><span class="op">(</span><span class="fl">0</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="pimage-12.png" alt="" width="700" height="433"></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co">##-------------------------------------------------------------</span></span></span>
-<span class="r-in"><span><span class="co">## base R version using R's image()</span></span></span>
-<span class="r-in"><span><span class="fu">pimage_base</span><span class="op">(</span><span class="va">d</span>, order <span class="op">=</span> <span class="cn">TRUE</span>, upper_tri <span class="op">=</span> <span class="cn">FALSE</span>, diag <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="pimage-13.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="pimage-15.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">##-------------------------------------------------------------</span></span></span>
@@ -505,7 +542,7 @@ the image.</p>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Adding another scale for <span style="color: #00BB00;">fill</span>, which will replace the existing scale.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Scale for <span style="color: #00BB00;">fill</span> is already present.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Adding another scale for <span style="color: #00BB00;">fill</span>, which will replace the existing scale.</span>
-<span class="r-plt img"><img src="pimage-14.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="pimage-16.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

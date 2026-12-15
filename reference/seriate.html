@@ -41,6 +41,7 @@ permute()."><meta property="og:image" content="https://michael.hahsler.net/seria
     <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/sampling.html">How to Visualize Clusters in Large Data Sets Using Sampling</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -1058,7 +1059,6 @@ visualization by ordering distance matrices, <em>Bioinformatics,</em>
 <span class="r-in"><span><span class="co"># Reorder the distance matrix</span></span></span>
 <span class="r-in"><span><span class="va">d_reordered</span> <span class="op">&lt;-</span>  <span class="fu"><a href="permute.html">permute</a></span><span class="op">(</span><span class="va">d</span>, <span class="va">order</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="pimage.html">pimage</a></span><span class="op">(</span><span class="va">d_reordered</span>, main <span class="op">=</span> <span class="st">"Distances (Reordered)"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="seriate-3.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">### Seriate a matrix (50 flowers from iris)</span></span></span>
@@ -1068,7 +1068,7 @@ visualization by ordering distance matrices, <em>Bioinformatics,</em>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># The iris flowers are ordered by species in the data set</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="pimage.html">pimage</a></span><span class="op">(</span><span class="va">x</span>, main <span class="op">=</span> <span class="st">"original data"</span>, prop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="seriate-4.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="seriate-3.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="fu"><a href="criterion.html">criterion</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>          Cor_R        DiagSum             ME   Moore_stress Neumann_stress </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   7.916791e-03   3.383587e+00   3.065939e+02   2.752647e+02   1.317923e+02 </span>
@@ -1076,21 +1076,21 @@ visualization by ordering distance matrices, <em>Bioinformatics,</em>
 <span class="r-in"><span><span class="co"># Apply some methods</span></span></span>
 <span class="r-in"><span><span class="va">order</span> <span class="op">&lt;-</span> <span class="fu">seriate</span><span class="op">(</span><span class="va">x</span>, method <span class="op">=</span> <span class="st">"BEA_TSP"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="pimage.html">pimage</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">order</span>, main <span class="op">=</span> <span class="st">"TSP to optimize ME"</span>, prop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="seriate-5.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="seriate-4.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="fu"><a href="criterion.html">criterion</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">order</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>          Cor_R        DiagSum             ME   Moore_stress Neumann_stress </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      -0.242765       3.410857     334.919513      70.131874      26.119724 </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">order</span> <span class="op">&lt;-</span> <span class="fu">seriate</span><span class="op">(</span><span class="va">x</span>, method <span class="op">=</span> <span class="st">"PCA"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="pimage.html">pimage</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">order</span>, main <span class="op">=</span> <span class="st">"First principal component"</span>, prop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="seriate-6.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="seriate-5.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="fu"><a href="criterion.html">criterion</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">order</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>          Cor_R        DiagSum             ME   Moore_stress Neumann_stress </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     -0.2838146      6.2348981    330.2424475     65.4999866     25.5094953 </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">order</span> <span class="op">&lt;-</span> <span class="fu">seriate</span><span class="op">(</span><span class="va">x</span>, method <span class="op">=</span> <span class="st">"heatmap"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="pimage.html">pimage</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">order</span>, main <span class="op">=</span> <span class="st">"Heatmap seriation"</span>, prop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="seriate-7.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="seriate-6.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="fu"><a href="criterion.html">criterion</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">order</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>          Cor_R        DiagSum             ME   Moore_stress Neumann_stress </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     -0.2758385      2.4399829    331.4898548     64.6917229     23.7732305 </span>
@@ -1105,7 +1105,6 @@ visualization by ordering distance matrices, <em>Bioinformatics,</em>
 <span class="r-in"><span>    <span class="fu">seriate</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span>, method <span class="op">=</span> <span class="st">"OLO"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="pimage.html">pimage</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">order</span>, main <span class="op">=</span> <span class="st">"Heatmap seriation"</span>, prop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="seriate-8.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="fu"><a href="criterion.html">criterion</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">order</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>          Cor_R        DiagSum             ME   Moore_stress Neumann_stress </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     -0.2758385      2.4399829    331.4898548     64.6917229     23.7732305 </span>
@@ -1115,11 +1114,11 @@ visualization by ordering distance matrices, <em>Bioinformatics,</em>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># plot in original order</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="pimage.html">pimage</a></span><span class="op">(</span><span class="va">corr</span>, main <span class="op">=</span> <span class="st">"Correlation matrix"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="seriate-9.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="seriate-7.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># reorder the correlation matrix using the angle of eigenvectors</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="pimage.html">pimage</a></span><span class="op">(</span><span class="va">corr</span>, order <span class="op">=</span> <span class="st">"AOE"</span>, main <span class="op">=</span> <span class="st">"Correlation matrix (AOE)"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="seriate-10.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="seriate-8.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># we can also define a distance (we used d = sqrt(1 - r)) and</span></span></span>
 <span class="r-in"><span><span class="co"># then reorder the matrix (rows and columns) using any seriation method.</span></span></span>
@@ -1127,7 +1126,7 @@ visualization by ordering distance matrices, <em>Bioinformatics,</em>
 <span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu">seriate</span><span class="op">(</span><span class="va">d</span>, method <span class="op">=</span> <span class="st">"R2E"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">corr_reordered</span> <span class="op">&lt;-</span> <span class="fu"><a href="permute.html">permute</a></span><span class="op">(</span><span class="va">corr</span>, order <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">o</span>, <span class="va">o</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="pimage.html">pimage</a></span><span class="op">(</span><span class="va">corr_reordered</span>, main <span class="op">=</span> <span class="st">"Correlation matrix (R2E)"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="seriate-11.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="seriate-9.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -286,3 +286,7 @@ before concluding that there is no structure.
 Hahsler, M. and Hornik, K. (2011): Dissimilarity plots: A visual
 exploration tool for partitional clustering. *Journal of Computational
 and Graphical Statistics,* **20**(2), 335–354.
+
+Hahsler M, Buchta C, Hornik K (2026): *seriation: Infrastructure for
+Ordering Objects Using Seriation*. R package version 1.6.1.
+<https://doi.org/10.32614/CRAN.package.seriation>

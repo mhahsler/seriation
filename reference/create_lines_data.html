@@ -35,6 +35,7 @@ seriation algorithms and criterion functions."><meta property="og:image" content
     <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/sampling.html">How to Visualize Clusters in Large Data Sets Using Sampling</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -211,6 +212,9 @@ Ordering Objects Using Seriation. R package version 1.3.2.
 <span class="r-plt img"><img src="create_lines_data-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="pimage.html">pimage</a></span><span class="op">(</span><span class="va">d</span>, order <span class="op">=</span> <span class="st">"GW_single"</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Registered S3 method overwritten by 'gclus':</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   method         from     </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   reorder.hclust seriation</span>
 <span class="r-plt img"><img src="create_lines_data-2.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## create_ordered_data can produce many types of "orderable" data</span></span></span>

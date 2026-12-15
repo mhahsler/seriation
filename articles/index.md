@@ -24,3 +24,5 @@
   Seriation](https://michael.hahsler.net/seriation/articles/correlation_matrix.md):
 - [How to Assess Cluster Quality Using Dissimilarity
   Plots](https://michael.hahsler.net/seriation/articles/clustering.md):
+- [How to Visualize Clusters in Large Data Sets Using
+  Sampling](https://michael.hahsler.net/seriation/articles/sampling.md):

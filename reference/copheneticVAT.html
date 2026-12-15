@@ -43,6 +43,7 @@ cells represent small distances."><meta property="og:image" content="https://mic
     <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/sampling.html">How to Visualize Clusters in Large Data Sets Using Sampling</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -77,8 +78,8 @@ cells represent small distances.</p>
 <span>  order <span class="op">=</span> <span class="st">"OLO"</span>,</span>
 <span>  sample <span class="op">=</span> <span class="fl">1000</span>,</span>
 <span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>,</span>
-<span>  sample_method <span class="op">=</span> <span class="st">"random"</span>,</span>
 <span>  transform <span class="op">=</span> <span class="st">"stretch"</span>,</span>
+<span>  use_weights <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rev.html" class="external-link">rev</a></span><span class="op">(</span><span class="fu"><a href="palette.html">blues</a></span><span class="op">(</span><span class="fl">100</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  main <span class="op">=</span> <span class="st">"copheneticVAT plot"</span>,</span>
 <span>  sub <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -91,7 +92,6 @@ cells represent small distances.</p>
 <span>  order <span class="op">=</span> <span class="st">"OLO"</span>,</span>
 <span>  sample <span class="op">=</span> <span class="fl">1000</span>,</span>
 <span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>,</span>
-<span>  sample_method <span class="op">=</span> <span class="st">"random"</span>,</span>
 <span>  transform <span class="op">=</span> <span class="st">"stretch"</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -122,27 +122,33 @@ case sensitive.</p></dd>
 
 
 <dt id="arg-sample">sample<a class="anchor" aria-label="anchor" href="#arg-sample"></a></dt>
-<dd><p>integer; number of objects to sample for larger data sets
-(<code>NULL</code> means no sampling). A message is shown when a sample is used.</p></dd>
+<dd><p><code>NULL</code>, a single integer, a vector of object indices or a
+function. If <code>x</code> contains more than <code>sample</code> objects (rows for data), then a
+random sample of <code>sample</code> objects is drawn using <code><a href="sample_methods.html">sample_random()</a></code> and used
+instead of all objects. This keeps the runtime and the size of the plot
+manageable for large data sets. A message is shown when a sample is used.
+Use <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed()</a></code> for reproducible samples or <code>NULL</code> to always use all
+objects. For other sampling methods, use a function that is called with <code>x</code>
+and returns a take vector, e.g., <code>\(x) sample_kmeans(x, size = 1000)</code>, or a
+vector of at least 2 object indices (a take vector, e.g., the result of
+<code>sample_mmrs(x, 500)</code>). See <a href="sample_methods.html">sample_methods</a> for the available sampling
+methods. If the sample has different weights (attribute <code>weight</code> of the
+sample, e.g., the sizes of the k-means clusters or the MMRS partitions), then
+the sampled objects are drawn with a size proportional to their weight (see
+<code>use_weights</code>), so the sizes of the clusters in the plot reflect the data.</p></dd>
 
 
 <dt id="arg-dist-measure">dist_measure<a class="anchor" aria-label="anchor" href="#arg-dist-measure"></a></dt>
 <dd><p>used only if <code>x</code> is a data matrix or a data.frame. Either
-the name of a distance measure supported by <code><a href="https://rdrr.io/r/stats/dist.html" class="external-link">stats::dist()</a></code> or a function
-that takes the data (matrix or data.frame, objects are rows) and returns a
-<a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> object. Default is <code>"euclidean"</code>.</p></dd>
-
-
-<dt id="arg-sample-method">sample_method<a class="anchor" aria-label="anchor" href="#arg-sample-method"></a></dt>
-<dd><p><code>"random"</code> (default) draws a simple random sample.
-<code>"mmrs"</code> uses maximin random sampling (see <code><a href="sample_methods.html">sample_mmrs()</a></code>), which keeps outliers
-and objects of small clusters in the sample, but over-represents sparse regions.
-For data matrices, MMRS supports the distance measures <code>"euclidean"</code>, <code>"manhattan"</code>,
-<code>"maximum"</code> and <code>"minkowski"</code>. <code>"kmeans"</code> uses the objects closest to the centers
-of a k-means clustering (see <code><a href="sample_methods.html">sample_kmeans()</a></code>). It only works for data
-matrices with <code>dist_measure = "euclidean"</code>. <code>"d2"</code> uses D2 sampling
-(see <code><a href="sample_methods.html">sample_d2()</a></code>), a randomized version of maximin sampling; it supports the
-same distance measures as MMRS.</p></dd>
+the name of a distance measure supported by <code><a href="https://rdrr.io/r/stats/dist.html" class="external-link">stats::dist()</a></code> (<code>"euclidean"</code>,
+<code>"maximum"</code>, <code>"manhattan"</code>, <code>"canberra"</code>, <code>"binary"</code> or <code>"minkowski"</code>; the
+data needs to be numeric) or a function that takes the (sampled) data
+(matrix or data.frame, objects are rows) and returns a <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> object, or
+a <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> object for all rows of <code>x</code> (e.g., <code>dist_snn(x, k = 5)</code>). The sample is
+always taken from the data first (see <code>sample</code>) and a given <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> object is
+subsetted to the sample. Use a function (e.g.,
+<code>function(x) dist_snn(x, k = 5)</code>) to calculate the dissimilarities only for the
+sample. Default is <code>"euclidean"</code>. See <code><a href="dissplot.html">dissplot()</a></code> for examples.</p></dd>
 
 
 <dt id="arg-transform">transform<a class="anchor" aria-label="anchor" href="#arg-transform"></a></dt>
@@ -152,12 +158,21 @@ before plotting: <code>"none"</code>, <code>"rank"</code> (rank rescaled to 0 to
 original distances). The default is <code>"stretch"</code>.</p></dd>
 
 
+<dt id="arg-use-weights">use_weights<a class="anchor" aria-label="anchor" href="#arg-use-weights"></a></dt>
+<dd><p>logical; if the sample has weights (see <a href="sample_methods.html">sample_methods</a>),
+draw sampled objects with a size proportional to their weight (the size of the
+cells in <code><a href="VAT.html">VAT()</a></code>, <code><a href="dissplot.html">dissplot()</a></code> and <code>copheneticVAT()</code>, the symbol area in
+<code><a href="order_plot.html">order_plot()</a></code> and the bar width in <code><a href="profile_plot.html">profile_plot()</a></code>)? Use <code>FALSE</code> for equal
+sizes. The ggplot2 versions do not use weights.</p></dd>
+
+
 <dt id="arg-col">col<a class="anchor" aria-label="anchor" href="#arg-col"></a></dt>
 <dd><p>colors used for the image. Small distances are dark by default.</p></dd>
 
 
 <dt id="arg-main">main<a class="anchor" aria-label="anchor" href="#arg-main"></a></dt>
-<dd><p>title of the plot.</p></dd>
+<dd><p>title of the plot. The ggplot2 versions have no <code>main</code> argument:
+add a title with <code><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">ggplot2::labs()</a></code>.</p></dd>
 
 
 <dt id="arg-sub">sub<a class="anchor" aria-label="anchor" href="#arg-sub"></a></dt>
@@ -178,6 +193,8 @@ to <code><a href="pimage.html">ggpimage()</a></code> for <code>ggcopheneticVAT()
 <code>order</code> (the order shown as indices of the used objects, a <a href="ser_permutation_vector.html">ser_permutation_vector</a> (the object labels are its names and <code><a href="ser_permutation_vector.html">get_method()</a></code> gives the seriation method)), <code>sample</code> (the
 row numbers of the objects in <code>x</code> that were used, so <code>sample[order]</code> is the
 order in terms of the rows of <code>x</code>; all rows if no sample is used),
+<code>weight</code> (the weights of the sampled objects in their original order, <code>NULL</code>
+if all objects have the same weight or <code>use_weights = FALSE</code>),
 <code>hclust</code> (the <a href="https://rdrr.io/r/stats/hclust.html" class="external-link">stats::hclust</a> object) and <code>cophenetic</code> (the <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> object with
 the cophenetic distances for the used objects in their original order).
 <code>ggcopheneticVAT()</code> returns a <code><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot2::ggplot()</a></code> object.</p>
@@ -187,7 +204,7 @@ the cophenetic distances for the used objects in their original order).
     <p>The upper triangle shows the larger structure of the data by using
 the cophenetic distance between objects.
 The cophenetic distance between two objects is the height at which they are
-merged in the dendrogram (see <code><a href="dist_transform.html">cophenetic_dist()</a></code>). For <code>"single"</code> linkage
+merged in the dendrogram (Sokal and Rohlf, 1962; see <code><a href="dist_transform.html">dist_cophenetic()</a></code>). For <code>"single"</code> linkage
 by <code><a href="VAT.html">iVAT()</a></code>. The default clustering linkage is <code>"average"</code>, which
 gives a tradeoff between detecting elongated clusters and suppress noise vs
 detecting spherical clusters that may overlap.</p>
@@ -237,18 +254,21 @@ seriation method <code>order</code> (e.g., <code>"OLO"</code>), see <code><a hre
 the same dendrogram for the cophenetic distances, so the order is
 consistent with them. Any linkage method of <code><a href="https://rdrr.io/r/stats/hclust.html" class="external-link">stats::hclust()</a></code> can be used.
 The cophenetic distances do not depend on the order.</p>
-<p>The cophenetic distances alone can be calculated with <code><a href="dist_transform.html">cophenetic_dist()</a></code>.</p>
+<p>The cophenetic distances alone can be calculated with <code><a href="dist_transform.html">dist_cophenetic()</a></code>.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
-    <p>Hahsler M, Buchta C, Hornik K (2026).
+    <p>Sokal, R.R. and F.J. Rohlf (1962): The Comparison of Dendrograms
+by Objective Methods, <em>Taxon,</em> <b>11</b>(2), 33–40.
+<a href="https://doi.org/10.2307/1217208" class="external-link">doi:10.2307/1217208</a></p>
+<p>Hahsler M, Buchta C, Hornik K (2026).
 seriation: Infrastructure for Ordering Objects Using Seriation.
 <a href="https://doi.org/10.32614/CRAN.package.seriation" class="external-link">doi:10.32614/CRAN.package.seriation</a>
 . R package version 1.6.1, https://CRAN.R-project.org/package=seriation.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="VAT.html">VAT()</a></code>, <code><a href="VAT.html">iVAT()</a></code>, <code><a href="dist_transform.html">cophenetic_dist()</a></code>, <code><a href="dist_transform.html">path_dist()</a></code>,
+    <div class="dont-index"><p><code><a href="VAT.html">VAT()</a></code>, <code><a href="VAT.html">iVAT()</a></code>, <code><a href="dist_transform.html">dist_cophenetic()</a></code>, <code><a href="dist_transform.html">dist_path()</a></code>,
 <code><a href="dissplot.html">dissplot()</a></code></p>
 <p>Other plots:
 <code><a href="VAT.html">VAT()</a></code>,
@@ -258,8 +278,8 @@ seriation: Infrastructure for Ordering Objects Using Seriation.
 <code><a href="order_plot.html">order_plot()</a></code>,
 <code><a href="palette.html">palette</a></code>,
 <code><a href="pimage.html">pimage()</a></code>,
-<code><a href="profile_plot.html">profile_plot()</a></code>,
-<code><a href="sample_methods.html">sample_methods</a></code></p></div>
+<code><a href="plot_order.html">plot_order</a></code>,
+<code><a href="profile_plot.html">profile_plot()</a></code></p></div>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>

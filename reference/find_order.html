@@ -39,6 +39,7 @@ specification of how to create one by seriation."><meta property="og:image" cont
     <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/sampling.html">How to Visualize Clusters in Large Data Sets Using Sampling</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -105,8 +106,17 @@ or <code>\(d) seriate(d, "MST_VAT", control = list(start = "largest_distance_low
 <li><p>An existing order: an object of class <a href="ser_permutation.html">ser_permutation</a>,
 <a href="ser_permutation_vector.html">ser_permutation_vector</a>, or any data that can be coerced to these classes
 (e.g., an integer vector). A list with an element <code>order</code> (e.g., the
-value returned by <code><a href="profile_plot.html">profile_plot()</a></code> or <code><a href="order_plot.html">order_plot()</a></code>) is also accepted and
-its <code>order</code> element is used.</p></li>
+value returned by <code><a href="VAT.html">VAT()</a></code>, <code><a href="profile_plot.html">profile_plot()</a></code> or <code><a href="order_plot.html">order_plot()</a></code>) is also
+accepted and its <code>order</code> element is used. If the list also has an element
+<code>weight</code> (the weights of the sampled objects, see <a href="sample_methods.html">sample_methods</a>), then the
+plotting functions that support weights (<code><a href="pimage.html">pimage()</a></code>, <code><a href="order_plot.html">order_plot()</a></code> and
+<code><a href="profile_plot.html">profile_plot()</a></code>) use them to draw the objects with a size proportional to
+their weight (for <code><a href="pimage.html">pimage()</a></code> the objects need to be the sampled objects,
+e.g., the <code>dist</code> object returned by <code><a href="VAT.html">VAT()</a></code> in <code>dist</code>). If the list also has
+an element <code>sample</code> (the objects used, e.g., from <code><a href="VAT.html">sVAT()</a></code> or <code><a href="VAT.html">VAT()</a></code> with
+sampling) and <code>x</code> contains all objects, then <code><a href="order_plot.html">order_plot()</a></code> and
+<code><a href="profile_plot.html">profile_plot()</a></code> use this sample, so <code>order_plot(x, order = sVAT(x, sample = 50))</code>
+shows the sampled objects. <code>find_order()</code> itself only returns the order.</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

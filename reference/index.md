@@ -89,7 +89,7 @@ Visualize seriated data to discover patterns.
 
 - [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
   [`ggpimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
-  [`pimage_base()`](https://michael.hahsler.net/seriation/reference/pimage.md)
+  [`pimage_grid()`](https://michael.hahsler.net/seriation/reference/pimage.md)
   : Permutation Image Plot
 - [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
   [`plot(`*`<reordered_cluster_dissimilarity_matrix>`*`)`](https://michael.hahsler.net/seriation/reference/dissplot.md)
@@ -101,9 +101,14 @@ Visualize seriated data to discover patterns.
   : Plot Heat Map Reordered Using Seriation
 - [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
   [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
+  [`sVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
+  [`siVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
   [`ggVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
-  [`ggiVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md) :
-  Visual Analysis for Cluster Tendency Assessment (VAT/iVAT)
+  [`ggiVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
+  [`ggsVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
+  [`ggsiVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
+  : Visual Analysis for Cluster Tendency Assessment
+  (VAT/iVAT/sVAT/siVAT)
 - [`bertinplot()`](https://michael.hahsler.net/seriation/reference/bertinplot.md)
   [`panel.bars()`](https://michael.hahsler.net/seriation/reference/bertinplot.md)
   [`panel.circles()`](https://michael.hahsler.net/seriation/reference/bertinplot.md)
@@ -130,25 +135,34 @@ Visualize seriated data to discover patterns.
   [`greys()`](https://michael.hahsler.net/seriation/reference/palette.md)
   [`grays()`](https://michael.hahsler.net/seriation/reference/palette.md)
   : Different Useful Color Palettes
+- [`print(`*`<plot_order>`*`)`](https://michael.hahsler.net/seriation/reference/plot_order.md)
+  : Results of Plots that Order Objects
 - [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
   [`ggprofile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
   [`profile_values()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
   : Profile Plot: A 1D View of the Cluster Structure in a Seriation
   Order
+
+## Sampling
+
+Reduce the number of objects for large data sets.
+
 - [`sample_random()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
   [`sample_mmrs()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
   [`sample_kmeans()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
   [`sample_d2()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+  [`sample_leader()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
   : Sampling Methods to Reduce the Number of Objects
 
 ## Distance Transformations
 
 Dissimilarities that make cluster structure easier to see.
 
-- [`path_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
-  [`gaussian_kernel_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
-  [`isolation_kernel_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
-  [`cophenetic_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
+- [`dist_path()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
+  [`dist_gaussian_kernel()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
+  [`dist_isolation_kernel()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
+  [`dist_snn()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
+  [`dist_cophenetic()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
   : Distance Transformations for Cluster Tendency Assessment
 
 ## Data Sets

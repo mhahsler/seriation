@@ -41,6 +41,7 @@ clustering tendency of data as well as cluster quality."><meta property="og:imag
     <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/sampling.html">How to Visualize Clusters in Large Data Sets Using Sampling</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -70,18 +71,20 @@ clustering tendency of data as well as cluster quality.</p>
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">dissplot</span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
-<span>  labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  cluster <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>inter_cluster <span class="op">=</span> <span class="st">"QAP_LS"</span>, intra_cluster <span class="op">=</span> <span class="st">"GW_single"</span><span class="op">)</span>,</span>
 <span>  control <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  sample <span class="op">=</span> <span class="fl">1000</span>,</span>
 <span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>,</span>
-<span>  sample_method <span class="op">=</span> <span class="st">"random"</span>,</span>
+<span>  outliers <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"sample"</span>, <span class="st">"keep"</span>, <span class="st">"remove"</span><span class="op">)</span>,</span>
+<span>  remove_small_clusters <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  lower_tri <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  upper_tri <span class="op">=</span> <span class="st">"average"</span>,</span>
 <span>  diag <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  cluster_labels <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  cluster_lines <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  reverse_columns <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  use_weights <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  options <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
@@ -101,12 +104,13 @@ clustering tendency of data as well as cluster quality.</p>
 <span></span>
 <span><span class="fu">ggdissplot</span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
-<span>  labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  cluster <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>inter_cluster <span class="op">=</span> <span class="st">"QAP_LS"</span>, intra_cluster <span class="op">=</span> <span class="st">"GW_single"</span><span class="op">)</span>,</span>
 <span>  control <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  sample <span class="op">=</span> <span class="fl">1000</span>,</span>
 <span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>,</span>
-<span>  sample_method <span class="op">=</span> <span class="st">"random"</span>,</span>
+<span>  outliers <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"sample"</span>, <span class="st">"keep"</span>, <span class="st">"remove"</span><span class="op">)</span>,</span>
+<span>  remove_small_clusters <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  lower_tri <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  upper_tri <span class="op">=</span> <span class="st">"average"</span>,</span>
 <span>  diag <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -122,25 +126,25 @@ clustering tendency of data as well as cluster quality.</p>
 
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>an object of class <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> or a data set (a data matrix or a
-data.frame with objects as rows). For a data set, the distances between
-objects are calculated internally using <code>dist_measure</code> (after sampling, see
-<code>sample</code>). Note that only objects of class <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> are interpreted as
-distances.</p></dd>
+<dd><p>a <code>dist</code> object or a data set (a data matrix or a data.frame
+with objects as rows). For a data set, the distances between objects are
+calculated internally using <code>dist_measure</code> (after sampling, see <code>sample</code>).
+Note that only objects of class <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> are interpreted as distances.</p></dd>
 
 
-<dt id="arg-labels">labels<a class="anchor" aria-label="anchor" href="#arg-labels"></a></dt>
+<dt id="arg-cluster">cluster<a class="anchor" aria-label="anchor" href="#arg-cluster"></a></dt>
 <dd><p><code>NULL</code> or an integer vector of the same length as
 rows/columns in <code>x</code> indicating the cluster membership for each object
-in <code>x</code> as consecutive integers starting with one. The labels are used
+in <code>x</code> as consecutive integers starting with one. The cluster labels are used
 to reorder the matrix. The result of a clustering function can also be
 used: a list with an element <code>cluster</code> (e.g., from <code><a href="https://rdrr.io/r/stats/kmeans.html" class="external-link">stats::kmeans()</a></code> or
-<code><a href="https://michael.hahsler.net/dbscan/reference/dbscan.html" class="external-link">dbscan::dbscan()</a></code>) or <code>clustering</code> (e.g., from <code><a href="https://rdrr.io/pkg/cluster/man/pam.html" class="external-link">cluster::pam()</a></code>) is unpacked.</p></dd>
+<code><a href="https://michael.hahsler.net/dbscan/reference/dbscan.html" class="external-link">dbscan::dbscan()</a></code>) or <code>clustering</code> (e.g., from <code><a href="https://rdrr.io/pkg/cluster/man/pam.html" class="external-link">cluster::pam()</a></code>) is unpacked.
+The former name of this argument, <code>labels</code>, is deprecated and still accepted via <code>...</code>.</p></dd>
 
 
 <dt id="arg-method">method<a class="anchor" aria-label="anchor" href="#arg-method"></a></dt>
 <dd><p>a list with three named elements</p><ul><li><p><code>inter_cluster</code>: seriation method for objects within clusters (default: <code>"GW_single"</code>)</p></li>
-<li><p><code>intra_cluster</code>: seriation method for reordering clusters when <code>labels</code>
+<li><p><code>intra_cluster</code>: seriation method for reordering clusters when <code>cluster</code>
 are specified (default: <code>"spectral"</code>).</p></li>
 <li><p><code>aggregation</code>: controls how
 inter cluster dissimilarities are computed from from the given dissimilarity
@@ -162,35 +166,53 @@ the respective algorithm.</p></dd>
 
 
 <dt id="arg-sample">sample<a class="anchor" aria-label="anchor" href="#arg-sample"></a></dt>
-<dd><p><code>NULL</code> or a single integer. If <code>x</code> contains more than <code>sample</code>
-objects (rows for data), then a random sample of <code>sample</code> objects (and their <code>labels</code>) is
-drawn and plotted instead of all objects. This keeps the runtime and the size
-of the plot manageable for large data sets. Use <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed()</a></code> for reproducible
-samples. If sampling removes all objects of a cluster, the remaining clusters
-are renumbered consecutively if needed and a warning is issued. Use <code>NULL</code> to always use all objects.</p></dd>
+<dd><p><code>NULL</code>, a single integer, a vector of object indices or a
+function. If <code>x</code> contains more than <code>sample</code> objects (rows for data), then a
+random sample of <code>sample</code> objects is drawn using <code><a href="sample_methods.html">sample_random()</a></code> and used
+instead of all objects. This keeps the runtime and the size of the plot
+manageable for large data sets. A message is shown when a sample is used.
+Use <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed()</a></code> for reproducible samples or <code>NULL</code> to always use all
+objects. For other sampling methods, use a function that is called with <code>x</code>
+and returns a take vector, e.g., <code>\(x) sample_kmeans(x, size = 1000)</code>, or a
+vector of at least 2 object indices (a take vector, e.g., the result of
+<code>sample_mmrs(x, 500)</code>). See <a href="sample_methods.html">sample_methods</a> for the available sampling
+methods. If the sample has different weights (attribute <code>weight</code> of the
+sample, e.g., the sizes of the k-means clusters or the MMRS partitions), then
+the sampled objects are drawn with a size proportional to their weight (see
+<code>use_weights</code>), so the sizes of the clusters in the plot reflect the data.</p></dd>
 
 
 <dt id="arg-dist-measure">dist_measure<a class="anchor" aria-label="anchor" href="#arg-dist-measure"></a></dt>
 <dd><p>used only if <code>x</code> is a data matrix or a data.frame. Either
-the name of a distance measure supported by <code><a href="https://rdrr.io/r/stats/dist.html" class="external-link">stats::dist()</a></code>. Default is <code>"euclidean"</code>.</p></dd>
+the name of a distance measure supported by <code><a href="https://rdrr.io/r/stats/dist.html" class="external-link">stats::dist()</a></code> (<code>"euclidean"</code>,
+<code>"maximum"</code>, <code>"manhattan"</code>, <code>"canberra"</code>, <code>"binary"</code> or <code>"minkowski"</code>; the
+data needs to be numeric) or a function that takes the (sampled) data
+(matrix or data.frame, objects are rows) and returns a <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> object, or
+a <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> object for all rows of <code>x</code> (e.g., <code>dist_snn(x, k = 5)</code>). The sample is
+always taken from the data first (see <code>sample</code>) and a given <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> object is
+subsetted to the sample. Use a function (e.g.,
+<code>function(x) dist_snn(x, k = 5)</code>) to calculate the dissimilarities only for the
+sample. Default is <code>"euclidean"</code>. See <code>dissplot()</code> for examples.</p></dd>
 
 
-<dt id="arg-sample-method">sample_method<a class="anchor" aria-label="anchor" href="#arg-sample-method"></a></dt>
-<dd><p><code>"random"</code> (default) draws a simple random sample.
-<code>"mmrs"</code> uses maximin random sampling (see <code><a href="sample_methods.html">sample_mmrs()</a></code>), which keeps outliers
-and objects of small clusters in the sample, but over-represents sparse regions.
-For data matrices, MMRS supports the distance measures <code>"euclidean"</code>, <code>"manhattan"</code>,
-<code>"maximum"</code> and <code>"minkowski"</code>. <code>"kmeans"</code> uses the objects closest to the centers
-of a k-means clustering (see <code><a href="sample_methods.html">sample_kmeans()</a></code>). It only works for data
-matrices with <code>dist_measure = "euclidean"</code>. <code>"d2"</code> uses D2 sampling
-(see <code><a href="sample_methods.html">sample_d2()</a></code>), a randomized version of maximin sampling; it supports the
-same distance measures as MMRS.</p></dd>
+<dt id="arg-outliers">outliers<a class="anchor" aria-label="anchor" href="#arg-outliers"></a></dt>
+<dd><p>how to handle outliers (objects with cluster 0, e.g.,
+from <code><a href="https://michael.hahsler.net/dbscan/reference/dbscan.html" class="external-link">dbscan::dbscan()</a></code>). <code>"sample"</code> (default) samples them like any other
+cluster, <code>"keep"</code> always includes all outliers in a random sample
+(see <code><a href="sample_methods.html">sample_random()</a></code>) and <code>"remove"</code> removes them before sampling and
+plotting. Needs <code>cluster</code>.</p></dd>
+
+
+<dt id="arg-remove-small-clusters">remove_small_clusters<a class="anchor" aria-label="anchor" href="#arg-remove-small-clusters"></a></dt>
+<dd><p><code>NULL</code> or a number; remove all objects in
+clusters with fewer than this number of members before sampling and plotting
+(counted after outliers are removed). Needs <code>cluster</code>. The remaining clusters
+are renumbered consecutively.</p></dd>
 
 
 <dt id="arg-upper-tri-lower-tri-diag">upper_tri, lower_tri, diag<a class="anchor" aria-label="anchor" href="#arg-upper-tri-lower-tri-diag"></a></dt>
-<dd><p>a logical indicating whether to show the upper triangle, the
-lower triangle or the diagonal of the distance matrix. The string "average" can also be used
-to display within and between cluster averages in the two triangles.</p></dd>
+<dd><p>a logical indicating whether to show the
+upper triangle, the lower triangle or the diagonal of the (distance) matrix.</p></dd>
 
 
 <dt id="arg-cluster-labels">cluster_labels<a class="anchor" aria-label="anchor" href="#arg-cluster-labels"></a></dt>
@@ -209,32 +231,43 @@ the diagonal from north-west to south-east (<code>FALSE</code>; default) or from
 north-east to south-west (<code>TRUE</code>).</p></dd>
 
 
+<dt id="arg-use-weights">use_weights<a class="anchor" aria-label="anchor" href="#arg-use-weights"></a></dt>
+<dd><p>logical; if the sample has weights (see <a href="sample_methods.html">sample_methods</a>),
+draw sampled objects with a size proportional to their weight (the size of the
+cells in <code><a href="VAT.html">VAT()</a></code>, <code>dissplot()</code> and <code><a href="copheneticVAT.html">copheneticVAT()</a></code>, the symbol area in
+<code><a href="order_plot.html">order_plot()</a></code> and the bar width in <code><a href="profile_plot.html">profile_plot()</a></code>)? Use <code>FALSE</code> for equal
+sizes. The ggplot2 versions do not use weights.</p></dd>
+
+
 <dt id="arg-options">options<a class="anchor" aria-label="anchor" href="#arg-options"></a></dt>
 <dd><p>a list with options for plotting the matrix (<code>dissplot</code>
 only).</p><ul><li><p><code>plot</code> a logical indicating if a plot should
 be produced.  if <code>FALSE</code>, the returned object can be plotted later
 using the function <code>plot</code> which takes as the second argument a list of
 plotting options (see <code>options</code> below).</p></li>
-<li><p><code>silhouettes</code> a logical indicating whether to include a silhouette plot
-(see Rousseeuw, 1987).</p></li>
+<li><p><code>silhouettes</code> removed (a warning is shown if <code>TRUE</code>).</p></li>
+<li><p><code>use_weights</code> a logical (default <code>TRUE</code>) indicating whether to draw the
+objects with a size proportional to the weights of the sampled objects
+(see <code>sample</code>). Use <code>FALSE</code> for equal sizes (faster for large samples).
+For <code>dissplot()</code> this is also available as the argument <code>use_weights</code>.</p></li>
 <li><p><code>threshold</code> a numeric. If used, only plot distances
 below the threshold are displayed. Consider also using <code>zlim</code> for this
 purpose.</p></li>
 <li><p><code>col</code> colors used for the image plot.</p></li>
-<li><p><code>key</code> a logical indicating whether to place a color key below the plot.</p></li>
+<li><p><code>key</code> a logical indicating whether to place a color key right of the plot.</p></li>
 <li><p><code>zlim</code> range of values to display (defaults to range <code>x</code>).</p></li>
-<li><p><code>axes</code> <code>"auto"</code> (default; enabled for less than 25 objects), <code>"y"</code> or <code>"none"</code>.</p></li>
+<li><p><code>axes</code> <code>"auto"</code> (default; row labels for less than 25 objects), <code>"y"</code> (row
+labels), <code>"x"</code> (column labels), <code>"both"</code> or <code>"none"</code>. The row labels are
+shown left of the plot.</p></li>
 <li><p><code>main</code> title for the plot.</p></li>
 <li><p><code>sub</code> subtitle shown right below the title in a smaller, non-bold font. The default <code>NULL</code>
 shows the distance measure and the seriation methods
 (e.g., "Euclidean distance · QAP_LS cluster order · GW_single within clusters").
 Use <code>""</code> to show no subtitle.</p></li>
-<li><p><code>newpage</code> a logical indicating whether to start plot on a new page
-(see <code><a href="https://rdrr.io/r/grid/grid.newpage.html" class="external-link">grid.newpage()</a></code>.</p></li>
-<li><p><code>pop</code> a logical indicating whether to pop the created viewports?
-(see package <span class="pkg">grid</span>)</p></li>
-<li><p><code>gp</code>, <code>gp_lines</code>, <code>gp_labels</code> objects of class <code>gpar</code> containing graphical parameters for the plot
-lines and labels (see <code><a href="https://rdrr.io/r/grid/gpar.html" class="external-link">gpar()</a></code>.</p></li>
+<li><p><code>gp_lines</code>, <code>gp_labels</code> objects of class <code>gpar</code> (see <code><a href="https://rdrr.io/r/grid/gpar.html" class="external-link">grid::gpar()</a></code>)
+containing graphical parameters for the cluster lines and cluster labels
+(only <code>col</code>, <code>lwd</code>, <code>lty</code>, <code>cex</code> and <code>fontsize</code> are used).</p></li>
+<li><p><code>newpage</code>, <code>pop</code>, <code>gp</code> are not used anymore.</p></li>
 </ul></dd>
 
 
@@ -326,7 +359,7 @@ similar to visualizations like <code><a href="VAT.html">VAT()</a></code> and <co
 <h3 id="assessing-clustering-quality">Assessing clustering quality<a class="anchor" aria-label="anchor" href="#assessing-clustering-quality"></a></h3>
 
 
-<p>If clusters are provided as a cluster vector as <code>labels</code>, then
+<p>If clusters are provided as a cluster vector in <code>cluster</code>, then
 Objects belonging to the same cluster are displayed in consecutive order.
 The placement of clusters and the within cluster order is obtained by a
 seriation algorithm which tries to place large similarities/small
@@ -341,10 +374,10 @@ by their silhouette width.</p>
 <p>Clusters are by default reordered using <code>"QAP_LS"</code>, a heuristic that optimizes
 the linear seriation problem criterion and moves similar clusters closer
 together.</p>
-<p>A Silhouette plot (Rousseeuw 1987) can be added by using the option
-<code>options = list(silhouette = TRUE)</code>. This visualization is similar to
-CLUSION (see Strehl and Ghosh 2002) but allows for using arbitrary
-seriation algorithms.</p>
+<p>The silhouette panel (Rousseeuw 1987) that could be added with the option
+<code>silhouettes</code> in earlier versions was removed since the plot now uses base
+graphics. The option is ignored with a warning. The silhouette width can
+still be used to order objects within clusters (see <code>method</code>).</p>
 <p>See <code><a href="seriate.html">seriate()</a></code> for other available seriation methods for distance matrices.</p>
 </div>
 
@@ -359,12 +392,15 @@ a fast heuristic method and sampling.</p>
 sw we use sampling for larger data sets.
 If more than <code>sample</code> objects (default is 1000) are supplied,
 a simple random sample of <code>sample</code> objects is drawn
-(together with the corresponding cluster <code>labels</code>) and
+(together with the corresponding <code>cluster</code> labels) and
 seriated and plotted. For a data set, the sample is drawn before the
-distances are calculated, so the full distance matrix is never created. The sample is
-not stratified by cluster, so small clusters may be underrepresented or
-missing in the plot. Clusters that lose all their objects are removed and the
-remaining clusters are renumbered consecutively if needed and a warning is issued.
+distances are calculated, so the full distance matrix is never created. If <code>cluster</code>
+is given, the random sample is stratified by cluster (see <code><a href="sample_methods.html">sample_random()</a></code>),
+so every cluster is represented. Other sampling methods (see <code>sample</code>) do not
+use <code>cluster</code> unless a function with a <code>cluster</code> argument is given, so
+small clusters may be missing in the plot. Clusters that lose all their
+objects are removed and the remaining clusters are renumbered consecutively
+if needed and a warning is issued.
 A message reports when a sample is used.</p>
 <p>Use <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed()</a></code> to make the plot reproducible or set <code>sample = NULL</code>
 to always plot all objects (this can be very slow and memory intensive
@@ -375,9 +411,11 @@ for large data sets).</p>
 <h3 id="more-plotting-options">More plotting options<a class="anchor" aria-label="anchor" href="#more-plotting-options"></a></h3>
 
 
-<p>The standard <code>dissplot()</code> calls <code><a href="pimage.html">pimage()</a></code> which uses the <span class="pkg">grid</span> drawing
-system. It should not be mixed
-with base R primitive plotting functions.</p>
+<p><code>dissplot()</code> draws now with base graphics (using the same code as <code><a href="pimage.html">pimage()</a></code>),
+The grid options <code>gp</code>, <code>newpage</code> and <code>pop</code> of
+earlier versions are not used anymore (a warning is shown), while <code>gp_lines</code>
+and <code>gp_labels</code> are still accepted: the elements <code>col</code>, <code>lwd</code>, <code>lty</code>, <code>cex</code>
+and <code>fontsize</code> of the <code><a href="https://rdrr.io/r/grid/gpar.html" class="external-link">grid::gpar()</a></code> objects are translated to base graphics.</p>
 <p>A <code>ggplot</code> version is available as <code>ggdissplot()</code>.</p>
 <p>A 1D view of the seriation order is available with <code><a href="profile_plot.html">profile_plot()</a></code>, and
 <code><a href="order_plot.html">order_plot()</a></code> shows the order as a path through a 2D projection of the data.</p>
@@ -412,8 +450,8 @@ Computing,</em> <b>15</b>(2), 208–230.
 <code><a href="order_plot.html">order_plot()</a></code>,
 <code><a href="palette.html">palette</a></code>,
 <code><a href="pimage.html">pimage()</a></code>,
-<code><a href="profile_plot.html">profile_plot()</a></code>,
-<code><a href="sample_methods.html">sample_methods</a></code></p></div>
+<code><a href="plot_order.html">plot_order</a></code>,
+<code><a href="profile_plot.html">profile_plot()</a></code></p></div>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
@@ -437,76 +475,60 @@ Computing,</em> <b>15</b>(2), 208–230.
 <span class="r-in"><span><span class="fu">dissplot</span><span class="op">(</span><span class="va">x_iris</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="dissplot-2.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Plot froma distance matrix</span></span></span>
+<span class="r-in"><span><span class="co"># Plot from a distance matrix</span></span></span>
 <span class="r-in"><span><span class="fu">dissplot</span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="dissplot-3.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Use a function to calculate other dissimilarities</span></span></span>
 <span class="r-in"><span><span class="co"># Correlation distance</span></span></span>
 <span class="r-in"><span><span class="fu">dissplot</span><span class="op">(</span><span class="va">x_iris</span>, </span></span>
 <span class="r-in"><span>  dist_measure <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">as.dist</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  main <span class="op">=</span> <span class="st">"Data (correlation distance)"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="dissplot-4.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="dissplot-3.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span>  </span></span>
 <span class="r-in"><span><span class="co"># Cophenetic distance: the height at which two objects are first merged </span></span></span>
-<span class="r-in"><span><span class="co"># in the dendrogram. This is equivalent to VAT's path_dist() and makes</span></span></span>
+<span class="r-in"><span><span class="co"># in the dendrogram. This is equivalent to VAT's dist_path() and makes</span></span></span>
 <span class="r-in"><span><span class="co"># clusters more visible.</span></span></span>
 <span class="r-in"><span><span class="fu">dissplot</span><span class="op">(</span><span class="va">x_iris</span>, </span></span>
-<span class="r-in"><span>  dist_measure <span class="op">=</span> <span class="va">cophenetic_dist</span>,</span></span>
+<span class="r-in"><span>  dist_measure <span class="op">=</span> <span class="va">dist_cophenetic</span>,</span></span>
 <span class="r-in"><span>  main <span class="op">=</span> <span class="st">"Data (cophenetic distance)"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="dissplot-5.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="dissplot-4.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Assess the a k-means clustering and 3 clusters (which does not work well!)</span></span></span>
 <span class="r-in"><span><span class="va">l</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/kmeans.html" class="external-link">kmeans</a></span><span class="op">(</span><span class="va">x_iris</span>, centers <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">$</span><span class="va">cluster</span></span></span>
-<span class="r-in"><span><span class="fu">dissplot</span><span class="op">(</span><span class="va">x_iris</span>, labels <span class="op">=</span> <span class="va">l</span>, main <span class="op">=</span> <span class="st">"k-means"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">dissplot</span><span class="op">(</span><span class="va">x_iris</span>, cluster <span class="op">=</span> <span class="va">l</span>, main <span class="op">=</span> <span class="st">"k-means"</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="dissplot-5.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Order the objects in the clusters by their silhouette width</span></span></span>
+<span class="r-in"><span><span class="fu">dissplot</span><span class="op">(</span><span class="va">x_iris</span>, cluster <span class="op">=</span> <span class="va">l</span>,</span></span>
+<span class="r-in"><span>  method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>inter_cluster <span class="op">=</span> <span class="st">"QAP_LS"</span>, intra_cluster <span class="op">=</span> <span class="st">"silhouette"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="dissplot-6.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Add silhouette width</span></span></span>
-<span class="r-in"><span><span class="fu">dissplot</span><span class="op">(</span><span class="va">x_iris</span>, labels <span class="op">=</span> <span class="va">l</span>, </span></span>
-<span class="r-in"><span>  method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>inter_cluster <span class="op">=</span> <span class="st">"QAP_LS"</span>, intra_cluster <span class="op">=</span> <span class="st">"silhouette"</span><span class="op">)</span>, </span></span>
-<span class="r-in"><span>  options <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>silhouette <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="dissplot-7.png" alt="" width="700" height="433"></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Use a grid layout to place several plots on a page</span></span></span>
-<span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st">"grid"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/grid.newpage.html" class="external-link">grid.newpage</a></span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/viewports.html" class="external-link">pushViewport</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/grid/viewport.html" class="external-link">viewport</a></span><span class="op">(</span>layout<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/grid/grid.layout.html" class="external-link">grid.layout</a></span><span class="op">(</span>nrow <span class="op">=</span> <span class="fl">2</span>, ncol <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>    gp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/gpar.html" class="external-link">gpar</a></span><span class="op">(</span>fontsize <span class="op">=</span> <span class="fl">8</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/viewports.html" class="external-link">pushViewport</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/grid/viewport.html" class="external-link">viewport</a></span><span class="op">(</span>layout.pos.row <span class="op">=</span> <span class="fl">1</span>, layout.pos.col <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># Use par(mfrow) to place several plots on a page</span></span></span>
+<span class="r-in"><span><span class="va">op</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Visualize the clustering (using Spectral between clusters and MDS within)</span></span></span>
-<span class="r-in"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu">dissplot</span><span class="op">(</span><span class="va">d</span>, <span class="va">l</span>, method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>inter_cluster <span class="op">=</span> <span class="st">"Spectral"</span>, </span></span>
+<span class="r-in"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu">dissplot</span><span class="op">(</span><span class="va">d</span>, <span class="va">l</span>, method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>inter_cluster <span class="op">=</span> <span class="st">"Spectral"</span>,</span></span>
 <span class="r-in"><span>                                    intra_cluster <span class="op">=</span> <span class="st">"MDS"</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>    main <span class="op">=</span> <span class="st">"K-Means + Seriation"</span>, newpage <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/viewports.html" class="external-link">popViewport</a></span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/viewports.html" class="external-link">pushViewport</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/grid/viewport.html" class="external-link">viewport</a></span><span class="op">(</span>layout.pos.row <span class="op">=</span> <span class="fl">1</span>, layout.pos.col <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span>    main <span class="op">=</span> <span class="st">"K-Means + Seriation"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># More visualization options. Note that we reuse the reordered object res!</span></span></span>
 <span class="r-in"><span><span class="co"># color: use 10 shades red-blue, biased towards small distances</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">res</span>, main <span class="op">=</span> <span class="st">"K-Means + Seriation (red-blue + biased)"</span>,</span></span>
-<span class="r-in"><span>    col<span class="op">=</span> <span class="fu"><a href="palette.html">bluered</a></span><span class="op">(</span><span class="fl">10</span>, bias <span class="op">=</span> <span class="fl">.5</span><span class="op">)</span>, newpage <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/viewports.html" class="external-link">popViewport</a></span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/viewports.html" class="external-link">pushViewport</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/grid/viewport.html" class="external-link">viewport</a></span><span class="op">(</span>layout.pos.row <span class="op">=</span> <span class="fl">2</span>, layout.pos.col <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span>    col<span class="op">=</span> <span class="fu"><a href="palette.html">bluered</a></span><span class="op">(</span><span class="fl">10</span>, bias <span class="op">=</span> <span class="fl">.5</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Threshold (using zlim) and cubic scale to highlight differences</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">res</span>, main <span class="op">=</span> <span class="st">"K-Means + Seriation (cubic + threshold)"</span>,</span></span>
-<span class="r-in"><span>    zlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">2</span><span class="op">)</span>, col <span class="op">=</span> <span class="fu"><a href="palette.html">grays</a></span><span class="op">(</span><span class="fl">100</span>, power <span class="op">=</span> <span class="fl">3</span><span class="op">)</span>, newpage <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/viewports.html" class="external-link">popViewport</a></span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/viewports.html" class="external-link">pushViewport</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/grid/viewport.html" class="external-link">viewport</a></span><span class="op">(</span>layout.pos.row <span class="op">=</span> <span class="fl">2</span>, layout.pos.col <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span>    zlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">2</span><span class="op">)</span>, col <span class="op">=</span> <span class="fu"><a href="palette.html">grays</a></span><span class="op">(</span><span class="fl">100</span>, power <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Use gray scale with logistic transformation</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">res</span>, main <span class="op">=</span> <span class="st">"K-Means + Seriation (logistic scale)"</span>,</span></span>
 <span class="r-in"><span>  col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/gray.html" class="external-link">gray</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>    <span class="fu"><a href="https://rdrr.io/r/stats/Logistic.html" class="external-link">plogis</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">x_reordered</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">x_reordered</span><span class="op">)</span>, length.out <span class="op">=</span> <span class="fl">100</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>      location <span class="op">=</span> <span class="fl">2</span>, scale <span class="op">=</span> <span class="fl">1</span><span class="op">/</span><span class="fl">2</span>, log.p <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-in"><span>    <span class="op">)</span>,</span></span>
-<span class="r-in"><span>  newpage <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
+<span class="r-in"><span>    <span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="dissplot-7.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/viewports.html" class="external-link">popViewport</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="dissplot-8.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span><span class="va">op</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># The reordered_cluster_dissimilarity_matrix object</span></span></span>
 <span class="r-in"><span><span class="va">res</span></span></span>
@@ -546,11 +568,11 @@ Computing,</em> <b>15</b>(2), 208–230.
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Assess cluster quality of k-means clustering and 3 clusters</span></span></span>
 <span class="r-in"><span><span class="va">l</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/kmeans.html" class="external-link">kmeans</a></span><span class="op">(</span><span class="va">x_iris</span>, centers <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">$</span><span class="va">cluster</span></span></span>
-<span class="r-in"><span><span class="fu">ggdissplot</span><span class="op">(</span><span class="va">x_iris</span>, labels <span class="op">=</span> <span class="va">l</span><span class="op">)</span> <span class="op">+</span></span></span>
+<span class="r-in"><span><span class="fu">ggdissplot</span><span class="op">(</span><span class="va">x_iris</span>, cluster <span class="op">=</span> <span class="va">l</span><span class="op">)</span> <span class="op">+</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Clustering Quality (K-means)"</span>, fill <span class="op">=</span> <span class="st">"Distances\n(Euclidean)"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># show only lower triangle</span></span></span>
-<span class="r-in"><span><span class="fu">ggdissplot</span><span class="op">(</span><span class="va">x_iris</span>, labels <span class="op">=</span> <span class="va">l</span>, lower_tri <span class="op">=</span> <span class="cn">TRUE</span>, upper_tri <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span></span>
+<span class="r-in"><span><span class="fu">ggdissplot</span><span class="op">(</span><span class="va">x_iris</span>, cluster <span class="op">=</span> <span class="va">l</span>, lower_tri <span class="op">=</span> <span class="cn">TRUE</span>, upper_tri <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Clustering Quality (K-means)"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Diverging color palette with manual set midpoint and different seriation methods</span></span></span>
@@ -596,7 +618,7 @@ Computing,</em> <b>15</b>(2), 208–230.
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Adding another scale for <span style="color: #00BB00;">fill</span>, which will replace the existing scale.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Scale for <span style="color: #00BB00;">fill</span> is already present.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Adding another scale for <span style="color: #00BB00;">fill</span>, which will replace the existing scale.</span>
-<span class="r-plt img"><img src="dissplot-9.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="dissplot-8.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

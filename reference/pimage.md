@@ -4,15 +4,13 @@ Provides methods for matrix shading, i.e., displaying a color image for
 matrix (including correlation matrices and data frames) and `dist`
 objects given an optional permutation. The plot arranges colored
 rectangles to represent the values in the matrix. This visualization is
-also know as a heatmap. Implementations based on the grid graphics
-engine and based n ggplot2 are provided.
+also know as a heatmap. Three implementations are provided: `pimage()`
+uses base graphics, `pimage_grid()` uses the grid graphics engine and
+`ggpimage()` uses ggplot2.
 
 ## Usage
 
 ``` r
-pimage(x, order = FALSE, ...)
-
-# S3 method for class 'matrix'
 pimage(
   x,
   order = FALSE,
@@ -30,46 +28,11 @@ pimage(
   diag = TRUE,
   row_labels = NULL,
   col_labels = NULL,
-  prop = isSymmetric(x),
+  prop = NULL,
   flip_axes = FALSE,
   reverse_columns = FALSE,
-  ...,
-  newpage = TRUE,
-  pop = TRUE,
-  gp = NULL
-)
-
-# S3 method for class 'table'
-pimage(x, order = NULL, ...)
-
-# S3 method for class 'data.frame'
-pimage(x, order = NULL, ...)
-
-# S3 method for class 'dist'
-pimage(
-  x,
-  order = NULL,
-  col = NULL,
-  main = "",
-  sub = NULL,
-  xlab = "",
-  ylab = "",
-  zlim = NULL,
-  key = TRUE,
-  keylab = "",
-  symkey = TRUE,
-  upper_tri = TRUE,
-  lower_tri = TRUE,
-  diag = TRUE,
-  row_labels = NULL,
-  col_labels = NULL,
-  prop = TRUE,
-  flip_axes = FALSE,
-  reverse_columns = FALSE,
-  ...,
-  newpage = TRUE,
-  pop = TRUE,
-  gp = NULL
+  weight = NULL,
+  ...
 )
 
 ggpimage(x, order = NULL, ...)
@@ -106,7 +69,10 @@ ggpimage(
   ...
 )
 
-pimage_base(
+pimage_grid(x, order = FALSE, ...)
+
+# S3 method for class 'matrix'
+pimage_grid(
   x,
   order = FALSE,
   col = NULL,
@@ -123,10 +89,48 @@ pimage_base(
   diag = TRUE,
   row_labels = NULL,
   col_labels = NULL,
-  prop = NULL,
+  prop = isSymmetric(x),
   flip_axes = FALSE,
   reverse_columns = FALSE,
-  ...
+  weight = NULL,
+  ...,
+  newpage = TRUE,
+  pop = TRUE,
+  gp = NULL
+)
+
+# S3 method for class 'table'
+pimage_grid(x, order = NULL, ...)
+
+# S3 method for class 'data.frame'
+pimage_grid(x, order = NULL, ...)
+
+# S3 method for class 'dist'
+pimage_grid(
+  x,
+  order = NULL,
+  col = NULL,
+  main = "",
+  sub = NULL,
+  xlab = "",
+  ylab = "",
+  zlim = NULL,
+  key = TRUE,
+  keylab = "",
+  symkey = TRUE,
+  upper_tri = TRUE,
+  lower_tri = TRUE,
+  diag = TRUE,
+  row_labels = NULL,
+  col_labels = NULL,
+  prop = TRUE,
+  flip_axes = FALSE,
+  reverse_columns = FALSE,
+  weight = NULL,
+  ...,
+  newpage = TRUE,
+  pop = TRUE,
+  gp = NULL
 )
 ```
 
@@ -144,11 +148,6 @@ pimage_base(
   the order, or any object that can be coerced to class
   `ser_permutation` can be supplied. See
   [`find_order()`](https://michael.hahsler.net/seriation/reference/find_order.md).
-
-- ...:
-
-  if `order` is the name of a seriation method then further arguments
-  are passed on to the seriation method, otherwise they are ignored.
 
 - col:
 
@@ -215,10 +214,37 @@ pimage_base(
 
   logical; revers the order of how the columns are displayed.
 
+- weight:
+
+  `NULL` (default) or a vector with a positive weight for each row of
+  `x`. If a weight vector is given, then the width (and height) of a
+  cell is proportional to the weight of its object, so objects that
+  represent several objects (e.g., from sampling, see
+  [sample_methods](https://michael.hahsler.net/seriation/reference/sample_methods.md))
+  take up more space. For distance matrices the weights are used for
+  rows and columns. For other matrices, the weights are used for rows
+  and a list with the two elements (weights for rows, weights for
+  columns; `NULL` means equal weights) can be used to also weight the
+  columns. Weights are given in the original order of the objects and
+  are reordered with `order`. If `weight` is `NULL` and `order` is the
+  result of a plot function that returns weights (e.g.,
+  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md) on a
+  sample; see
+  [`find_order()`](https://michael.hahsler.net/seriation/reference/find_order.md)),
+  then these weights are used. The default uses cells of equal size.
+  Weighted images draw every cell as a rectangle and are slower for
+  large matrices.
+
+- ...:
+
+  if `order` is the name of a seriation method then further arguments
+  are passed on to the seriation method, otherwise they are ignored.
+
 - newpage, pop, gp:
 
-  Start plot on a new page, pop the viewports after plotting, and use
-  the supplied `gpar` object (see grid).
+  used only by `pimage_grid()`: start plot on a new page, pop the
+  viewports after plotting, and use the supplied `gpar` object (see
+  grid).
 
 ## Value
 
@@ -234,27 +260,27 @@ Plots a matrix in its original row and column orientation
 rows). This means, in a plot the columns become the x-coordinates and
 the rows the y-coordinates (in reverse order).
 
-**Grid-based plot:** The viewports used for plotting are called:
-`"plot"`, `"image"` and `"colorkey"`. Use grid functions to manipulate
-the plots (see Examples section).
+**Base graphics plot:** `pimage()` draws with
+[`graphics::image()`](https://rdrr.io/r/graphics/image.html) using
+`useRaster = TRUE`, which is fast for large matrices. It uses only the
+plot region and the margins of the current figure (the color key is
+drawn in the right margin), so it can be combined with `par(mfrow)`,
+`par(mfcol)`,
+[`graphics::layout()`](https://rdrr.io/r/graphics/layout.html) or
+[`graphics::split.screen()`](https://rdrr.io/r/graphics/screen.html) to
+put several plots on a page. The graphics parameters `mar`, `pty` and
+`xpd` are restored on exit. With `prop = TRUE` the image is placed in
+the middle of the figure.
+
+**Grid-based plot:** `pimage_grid()` has the same interface as
+`pimage()` with the additional arguments `newpage`, `pop` and `gp`. The
+viewports used for plotting are called: `"plot"`, `"image"` and
+`"colorkey"`. Use grid functions to manipulate the plots (see Examples
+section).
 
 **ggplot2-based plot:** A ggplot2 object is returned. Colors, axis
 limits and other visual aspects can be added using standard ggplot2
 functions (`labs`, `scale_fill_continuous`, `labs`, etc.).
-
-**Base graphics plot:** `pimage_base()` has the same interface as
-`pimage()` but draws with
-[`graphics::image()`](https://rdrr.io/r/graphics/image.html) using
-`useRaster = TRUE`, which is fast for large matrices. It is intended for
-single plots: it sets up its own
-[`graphics::layout()`](https://rdrr.io/r/graphics/layout.html) (for the
-color key) and restores the graphics parameters on exit, so it cannot be
-combined with `par(mfrow)` or
-[`layout()`](https://rdrr.io/r/graphics/layout.html) to put several
-plots on a page. Use `pimage()` with grid viewports and
-`newpage = FALSE` for multi-plot pages. The grid-specific arguments
-`newpage`, `pop` and `gp` are not available. With `prop = TRUE` no box
-is drawn around the image.
 
 ## See also
 
@@ -266,8 +292,8 @@ Other plots:
 [`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md),
 [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
 [`palette`](https://michael.hahsler.net/seriation/reference/palette.md),
-[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md),
-[`sample_methods`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+[`plot_order`](https://michael.hahsler.net/seriation/reference/plot_order.md),
+[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
 
 ## Author
 
@@ -337,14 +363,23 @@ pimage(r, order = c(o, o),
 pimage(d, order = TRUE, main = "Distances", sub = "seriated with the default method")
 
 
+## the base graphics version can be used with par(mfrow) or layout()
+op <- par(mfrow = c(1, 2))
+pimage(x, main = "Data")
+pimage(d, order = TRUE, main = "Distances")
+
+par(op)
+
+##-------------------------------------------------------------
+## grid version: pimage_grid()
 # Add to the plot using functions in package grid
 # Note: pop = FALSE allows us to manipulate viewports
 library("grid")
-pimage(x, order = TRUE, pop = FALSE)
+pimage_grid(x, order = TRUE, pop = FALSE)
 
 # available viewports are: "main", "colorkey", "plot", "image"
 current.vpTree()
-#> viewport[ROOT]->(viewport[GRID.VP.334]->(viewport[main], viewport[GRID.VP.335]->(viewport[GRID.VP.336]->(viewport[colorkey]->(viewport[colorkey]), viewport[plot]->(viewport[image]))))) 
+#> viewport[ROOT]->(viewport[GRID.VP.129]->(viewport[main], viewport[GRID.VP.130]->(viewport[GRID.VP.131]->(viewport[colorkey]->(viewport[colorkey]), viewport[plot]->(viewport[image]))))) 
 
 # Highlight cell 2/2 with a red arrow
 # Note: columns are x and rows are y.
@@ -361,7 +396,18 @@ grid.rect(x = 1 + .5 , y = 4 + .5, width = 1, height = 4,
 popViewport(0)
 
 
-## put several pimages on a page (use grid viewports and newpage = FALSE)
+## weighted images: the size of a cell is proportional to the number of
+## objects it represents (here, the size of the k-means clusters)
+x_large <- create_mixture_data(2000, k = 3, size = c(10, 10, 1), outliers = 10)
+take <- sample_kmeans(x_large, 60)
+d_sample <- dist(x_large[take, ])
+o <- seriate(d_sample, "MST_VAT")
+pimage(d_sample, o, main = "Equal cell sizes")
+
+pimage(d_sample, o, weight = attr(take, "weight"), main = "Weighted by cluster size")
+
+
+## put several pimage_grid() plots on a page (use grid viewports and newpage = FALSE)
 # set up grid layout
 library(grid)
 grid.newpage()
@@ -374,20 +420,15 @@ pushViewport(splot)
 
 seekViewport("col1_vp")
 o <- seriate(d)
-pimage(x, c(o, NA), col_labels = FALSE, main = "Data",
+pimage_grid(x, c(o, NA), col_labels = FALSE, main = "Data",
   newpage = FALSE)
 
 seekViewport("col2_vp")
 ## add the reordered dissimilarity matrix for rows
-pimage(d, o, main = "Distances",
+pimage_grid(d, o, main = "Distances",
   newpage = FALSE)
 
 popViewport(0)
-
-
-##-------------------------------------------------------------
-## base R version using R's image()
-pimage_base(d, order = TRUE, upper_tri = FALSE, diag = FALSE)
 
 
 

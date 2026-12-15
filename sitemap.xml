@@ -6,6 +6,7 @@
 <url><loc>https://michael.hahsler.net/seriation/articles/correlation_matrix.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/articles/heatmaps.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/articles/index.html</loc></url>
+<url><loc>https://michael.hahsler.net/seriation/articles/sampling.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/articles/seriation.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/articles/seriation_criteria.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/articles/seriation_methods.html</loc></url>
@@ -41,6 +42,8 @@
 <url><loc>https://michael.hahsler.net/seriation/reference/permutation_vector2matrix.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/reference/permute.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/reference/pimage.html</loc></url>
+<url><loc>https://michael.hahsler.net/seriation/reference/plot_order.html</loc></url>
+<url><loc>https://michael.hahsler.net/seriation/reference/plot_params.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/reference/profile_plot.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/reference/register_DendSer.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/reference/register_GA.html</loc></url>

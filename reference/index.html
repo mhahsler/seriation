@@ -33,6 +33,7 @@
     <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/sampling.html">How to Visualize Clusters in Large Data Sets Using Sampling</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -227,7 +228,7 @@
 
       <dl><dt>
 
-          <code><a href="pimage.html">pimage()</a></code> <code><a href="pimage.html">ggpimage()</a></code> <code><a href="pimage.html">pimage_base()</a></code>
+          <code><a href="pimage.html">pimage()</a></code> <code><a href="pimage.html">ggpimage()</a></code> <code><a href="pimage.html">pimage_grid()</a></code>
 
         </dt>
         <dd>Permutation Image Plot</dd>
@@ -248,10 +249,10 @@
 
         <dt>
 
-          <code><a href="VAT.html">VAT()</a></code> <code><a href="VAT.html">iVAT()</a></code> <code><a href="VAT.html">ggVAT()</a></code> <code><a href="VAT.html">ggiVAT()</a></code>
+          <code><a href="VAT.html">VAT()</a></code> <code><a href="VAT.html">iVAT()</a></code> <code><a href="VAT.html">sVAT()</a></code> <code><a href="VAT.html">siVAT()</a></code> <code><a href="VAT.html">ggVAT()</a></code> <code><a href="VAT.html">ggiVAT()</a></code> <code><a href="VAT.html">ggsVAT()</a></code> <code><a href="VAT.html">ggsiVAT()</a></code>
 
         </dt>
-        <dd>Visual Analysis for Cluster Tendency Assessment (VAT/iVAT)</dd>
+        <dd>Visual Analysis for Cluster Tendency Assessment (VAT/iVAT/sVAT/siVAT)</dd>
 
         <dt>
 
@@ -283,14 +284,30 @@
 
         <dt>
 
+          <code><a href="plot_order.html">print(<i>&lt;plot_order&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Results of Plots that Order Objects</dd>
+
+        <dt>
+
           <code><a href="profile_plot.html">profile_plot()</a></code> <code><a href="profile_plot.html">ggprofile_plot()</a></code> <code><a href="profile_plot.html">profile_values()</a></code>
 
         </dt>
         <dd>Profile Plot: A 1D View of the Cluster Structure in a Seriation Order</dd>
+      </dl></div><div class="section level2">
+      <h2 id="sampling">Sampling<a class="anchor" aria-label="anchor" href="#sampling"></a></h2>
 
-        <dt>
+      <div class="section-desc"><p>Reduce the number of objects for large data sets.</p></div>
 
-          <code><a href="sample_methods.html">sample_random()</a></code> <code><a href="sample_methods.html">sample_mmrs()</a></code> <code><a href="sample_methods.html">sample_kmeans()</a></code> <code><a href="sample_methods.html">sample_d2()</a></code>
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="sample_methods.html">sample_random()</a></code> <code><a href="sample_methods.html">sample_mmrs()</a></code> <code><a href="sample_methods.html">sample_kmeans()</a></code> <code><a href="sample_methods.html">sample_d2()</a></code> <code><a href="sample_methods.html">sample_leader()</a></code>
 
         </dt>
         <dd>Sampling Methods to Reduce the Number of Objects</dd>
@@ -306,7 +323,7 @@
 
       <dl><dt>
 
-          <code><a href="dist_transform.html">path_dist()</a></code> <code><a href="dist_transform.html">gaussian_kernel_dist()</a></code> <code><a href="dist_transform.html">isolation_kernel_dist()</a></code> <code><a href="dist_transform.html">cophenetic_dist()</a></code>
+          <code><a href="dist_transform.html">dist_path()</a></code> <code><a href="dist_transform.html">dist_gaussian_kernel()</a></code> <code><a href="dist_transform.html">dist_isolation_kernel()</a></code> <code><a href="dist_transform.html">dist_snn()</a></code> <code><a href="dist_transform.html">dist_cophenetic()</a></code>
 
         </dt>
         <dd>Distance Transformations for Cluster Tendency Assessment</dd>

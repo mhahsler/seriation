@@ -297,14 +297,14 @@ copheneticVAT(x_lines)
 
 ``` r
 
-VAT(x_lines)
+sVAT(x_lines)
 ```
 
 ![](clustering_files/figure-html/lines1-3.png)
 
 ``` r
 
-iVAT(x_lines)
+siVAT(x_lines)
 ```
 
 ![](clustering_files/figure-html/lines1-4.png)
@@ -318,7 +318,7 @@ order_plot(x_lines)
 
 ``` r
 
-profile_plot(x_lines, dist_measure = cophenetic_dist)
+profile_plot(x_lines, dist_measure = dist_cophenetic)
 ```
 
 ![](clustering_files/figure-html/lines1-6.png)
@@ -473,3 +473,6 @@ easy to use. Details on the method can be found in Hahsler and Hornik
   [doi:10.1198/jcgs.2010.09139](http://dx.doi.org/10.1198/jcgs.2010.09139)
   (read the
   [preprint](https://michael.hahsler.net/research/paper/dissplot_JCGS2011_preprint.pdf))
+- Hahsler M, Buchta C, Hornik K (2026): *seriation: Infrastructure for
+  Ordering Objects Using Seriation*. R package version 1.6.1.
+  <https://doi.org/10.32614/CRAN.package.seriation>

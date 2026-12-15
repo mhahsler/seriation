@@ -56,6 +56,7 @@
     <li><a class="dropdown-item" href="articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
     <li><a class="dropdown-item" href="articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="articles/sampling.html">How to Visualize Clusters in Large Data Sets Using Sampling</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
@@ -83,13 +84,15 @@
 <div class="section level2">
 <h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
-<p>Seriation arranges a set of objects into a linear order given available data with the goal of revealing structural information. This package provides the infrastructure for ordering objects with an implementation of many <a href="https://en.wikipedia.org/wiki/Seriation_(archaeology)" class="external-link">seriation</a>/<a href="https://en.wikipedia.org/wiki/Ordination_(statistics)" class="external-link">ordination</a> techniques to reorder data matrices, dissimilarity matrices, correlation matrices, and dendrograms (see below for a complete list). The package provides several visualizations (grid and ggplot2) to reveal structural information, including permuted image plots, reordered heatmaps, Bertin plots, clustering visualizations like dissimilarity plots, and visual assessment of cluster tendency plots (VAT and iVAT).</p>
+<p>Seriation arranges a set of objects into a linear order given available data with the goal of revealing structural information. This package provides the infrastructure for ordering objects with an implementation of many <a href="https://en.wikipedia.org/wiki/Seriation_(archaeology)" class="external-link">seriation</a>/<a href="https://en.wikipedia.org/wiki/Ordination_(statistics)" class="external-link">ordination</a> techniques to reorder data matrices, dissimilarity matrices, correlation matrices, and dendrograms.</p>
+<p>The package provides several visualizations (including ggplot2) to reveal structural information, including permuted image plots, order, configuration and profile plots, reordered heatmaps, and Bertin plots.<br>
+Clustering tendency can be visualized using visual assessment of cluster tendency plots (VAT, iVAT, sVAT, siVAT), dissimilarity plots and cophenetic VAT plots including options for distance transformation (e.g., path distance, cophenetic distance, kernel distance). For the visualization of large data sets, several structure preserving sampling methods are implemented.</p>
 <p>Implemented seriation methods and criteria:</p>
 <ul>
 <li><a href="https://michael.hahsler.net/seriation/articles/seriation_methods.html">Documentation of the implemented seriation methods</a></li>
 <li><a href="https://michael.hahsler.net/seriation/articles/seriation_criteria.html">Documentation of the implemented seriation criteria</a></li>
 </ul>
-<p>A good starting point is the vignette <a href="https://michael.hahsler.net/seriation/articles/seriation.html">Getting started with seriation</a></p>
+<p>A good starting point is the vignette <a href="https://michael.hahsler.net/seriation/articles/seriation.html">Getting started with seriation</a>. See also <a href="https://michael.hahsler.net/seriation/articles/sampling.html">How to visualize clusters in large data sets using sampling</a>.</p>
 <p>The following R packages use <code>seriation</code>: <a href="https://CRAN.R-project.org/package=adepro" class="external-link">adepro</a>, <a href="https://CRAN.R-project.org/package=arulesViz" class="external-link">arulesViz</a>, <a href="https://CRAN.R-project.org/package=baizer" class="external-link">baizer</a>, <a href="https://CRAN.R-project.org/package=cellGeometry" class="external-link">cellGeometry</a>, <a href="https://CRAN.R-project.org/package=ChemoSpec" class="external-link">ChemoSpec</a>, <a href="https://CRAN.R-project.org/package=ClusteredMutations" class="external-link">ClusteredMutations</a>, <a href="https://CRAN.R-project.org/package=corrgram" class="external-link">corrgram</a>, <a href="https://CRAN.R-project.org/package=corrplot" class="external-link">corrplot</a>, <a href="https://CRAN.R-project.org/package=corrr" class="external-link">corrr</a>, <a href="https://CRAN.R-project.org/package=dendextend" class="external-link">dendextend</a>, <a href="https://CRAN.R-project.org/package=DendSer" class="external-link">DendSer</a>, <a href="https://CRAN.R-project.org/package=dendsort" class="external-link">dendsort</a>, <a href="https://CRAN.R-project.org/package=disclapmix" class="external-link">disclapmix</a>, <a href="https://CRAN.R-project.org/package=elaborator" class="external-link">elaborator</a>, <a href="https://CRAN.R-project.org/package=flexclust" class="external-link">flexclust</a>, <a href="https://CRAN.R-project.org/package=futurize" class="external-link">futurize</a>, <a href="https://CRAN.R-project.org/package=GAPR" class="external-link">GAPR</a>, <a href="https://CRAN.R-project.org/package=ggraph" class="external-link">ggraph</a>, <a href="https://CRAN.R-project.org/package=heatmaply" class="external-link">heatmaply</a>, <a href="https://CRAN.R-project.org/package=MEDseq" class="external-link">MEDseq</a>, <a href="https://CRAN.R-project.org/package=ockc" class="external-link">ockc</a>, <a href="https://CRAN.R-project.org/package=PairViz" class="external-link">PairViz</a>, <a href="https://CRAN.R-project.org/package=protti" class="external-link">protti</a>, <a href="https://CRAN.R-project.org/package=Proximum" class="external-link">Proximum</a>, <a href="https://CRAN.R-project.org/package=RMaCzek" class="external-link">RMaCzek</a>, <a href="https://CRAN.R-project.org/package=tidygraph" class="external-link">tidygraph</a>, <a href="https://CRAN.R-project.org/package=treeheatr" class="external-link">treeheatr</a>, <a href="https://CRAN.R-project.org/package=vcdExtra" class="external-link">vcdExtra</a></p>
 </div>
 <div class="section level2">
@@ -169,7 +172,9 @@
 <li>
 <strong>Identity</strong> permutation</li>
 <li>
-<strong>MST</strong> - Order in which Prim’s algorithm adds the objects to a minimum spanning tree (the order used by VAT)</li>
+<strong>MST_VAT</strong> - Order in which Prim’s algorithm adds the objects to a minimum spanning tree (the order used by VAT)</li>
+<li>
+<strong>MST_OPTICS</strong> - The same minimum spanning tree order with the starting point and tie-breaking of OPTICS</li>
 <li>
 <strong>OPTICS</strong> - Order of ordering points to identify the clustering structure</li>
 <li>
@@ -319,7 +324,6 @@
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/uniscale.html">plot_config</a></span><span class="op">(</span><span class="va">order</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/README-configuration-1.png" alt="" style="display: block; margin: auto;"></p>
-<p>We can see a clear divide between the two groups in the configuration.</p>
 </div>
 <div class="section level2">
 <h2 id="citation-request">Citation request<a class="anchor" aria-label="anchor" href="#citation-request"></a>

@@ -1,8 +1,9 @@
-# Visual Analysis for Cluster Tendency Assessment (VAT/iVAT)
+# Visual Analysis for Cluster Tendency Assessment (VAT/iVAT/sVAT/siVAT)
 
 Implements Visual Analysis for Cluster Tendency Assessment (VAT; Bezdek
-and Hathaway, 2002) and Improved Visual Analysis for Cluster Tendency
-Assessment (iVAT; Wang et al, 2010).
+and Hathaway, 2002), Improved Visual Analysis for Cluster Tendency
+Assessment (iVAT; Wang et al, 2010) and their scalable versions sVAT and
+siVAT (Hathaway et al, 2006) for large data sets.
 
 ## Usage
 
@@ -13,7 +14,7 @@ VAT(
   lower_tri = TRUE,
   sample = 1000,
   dist_measure = "euclidean",
-  sample_method = "random",
+  use_weights = TRUE,
   main = "VAT plot",
   ...
 )
@@ -24,8 +25,30 @@ iVAT(
   lower_tri = TRUE,
   sample = 1000,
   dist_measure = "euclidean",
-  sample_method = "random",
+  use_weights = TRUE,
   main = "iVAT plot",
+  ...
+)
+
+sVAT(
+  x,
+  upper_tri = TRUE,
+  lower_tri = TRUE,
+  sample = 1000,
+  dist_measure = "euclidean",
+  use_weights = TRUE,
+  main = "sVAT plot",
+  ...
+)
+
+siVAT(
+  x,
+  upper_tri = TRUE,
+  lower_tri = TRUE,
+  sample = 1000,
+  dist_measure = "euclidean",
+  use_weights = TRUE,
+  main = "siVAT plot",
   ...
 )
 
@@ -35,7 +58,6 @@ ggVAT(
   lower_tri = TRUE,
   sample = 1000,
   dist_measure = "euclidean",
-  sample_method = "random",
   ...
 )
 
@@ -45,7 +67,24 @@ ggiVAT(
   lower_tri = TRUE,
   sample = 1000,
   dist_measure = "euclidean",
-  sample_method = "random",
+  ...
+)
+
+ggsVAT(
+  x,
+  upper_tri = TRUE,
+  lower_tri = TRUE,
+  sample = 1000,
+  dist_measure = "euclidean",
+  ...
+)
+
+ggsiVAT(
+  x,
+  upper_tri = TRUE,
+  lower_tri = TRUE,
+  sample = 1000,
+  dist_measure = "euclidean",
   ...
 )
 ```
@@ -68,15 +107,24 @@ ggiVAT(
 
 - sample:
 
-  `NULL` or a single integer. If `x` contains more than `sample` objects
-  (rows for data), then a random sample of `sample` objects is drawn and
-  used instead of all objects. This keeps the runtime and the size of
-  the plot manageable for large data sets. This is especially important
-  for `iVAT()` and `ggiVAT()` since calculating path distances needs
-  time that grows with the cube of the number of objects. A message is
-  shown when a sample is used. Use
-  [`set.seed()`](https://rdrr.io/r/base/Random.html) for reproducible
-  samples or `NULL` to always use all objects.
+  `NULL`, a single integer, a vector of object indices or a function. If
+  `x` contains more than `sample` objects (rows for data), then a random
+  sample of `sample` objects is drawn using
+  [`sample_random()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+  and used instead of all objects. This keeps the runtime and the size
+  of the plot manageable for large data sets. A message is shown when a
+  sample is used. Use [`set.seed()`](https://rdrr.io/r/base/Random.html)
+  for reproducible samples or `NULL` to always use all objects. For
+  other sampling methods, use a function that is called with `x` and
+  returns a take vector, e.g., `\(x) sample_kmeans(x, size = 1000)`, or
+  a vector of at least 2 object indices (a take vector, e.g., the result
+  of `sample_mmrs(x, 500)`). See
+  [sample_methods](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+  for the available sampling methods. If the sample has different
+  weights (attribute `weight` of the sample, e.g., the sizes of the
+  k-means clusters or the MMRS partitions), then the sampled objects are
+  drawn with a size proportional to their weight (see `use_weights`), so
+  the sizes of the clusters in the plot reflect the data.
 
 - dist_measure:
 
@@ -84,34 +132,38 @@ ggiVAT(
   a distance measure supported by
   [`stats::dist()`](https://rdrr.io/r/stats/dist.html) (`"euclidean"`,
   `"maximum"`, `"manhattan"`, `"canberra"`, `"binary"` or `"minkowski"`;
-  the data needs to be numeric) or a function that takes the data
-  (matrix or data.frame, objects are rows) and returns a
-  [dist](https://rdrr.io/r/stats/dist.html) object. Default is
+  the data needs to be numeric) or a function that takes the (sampled)
+  data (matrix or data.frame, objects are rows) and returns a
+  [dist](https://rdrr.io/r/stats/dist.html) object, or a
+  [dist](https://rdrr.io/r/stats/dist.html) object for all rows of `x`
+  (e.g., `dist_snn(x, k = 5)`). The sample is always taken from the data
+  first (see `sample`) and a given
+  [dist](https://rdrr.io/r/stats/dist.html) object is subsetted to the
+  sample. Use a function (e.g., `function(x) dist_snn(x, k = 5)`) to
+  calculate the dissimilarities only for the sample. Default is
   `"euclidean"`. See
   [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
   for examples.
 
-- sample_method:
+- use_weights:
 
-  `"random"` (default) draws a simple random sample. `"mmrs"` uses
-  maximin random sampling (see
-  [`sample_mmrs()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)),
-  which keeps outliers and objects of small clusters in the sample, but
-  over-represents sparse regions. For data matrices, MMRS supports the
-  distance measures `"euclidean"`, `"manhattan"`, `"maximum"` and
-  `"minkowski"`. `"kmeans"` uses the objects closest to the centers of a
-  k-means clustering (see
-  [`sample_kmeans()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)).
-  It only works for data matrices with `dist_measure = "euclidean"`.
-  `"d2"` uses D2 sampling (see
-  [`sample_d2()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)),
-  a randomized version of maximin sampling; it supports the same
-  distance measures as MMRS.
+  logical; if the sample has weights (see
+  [sample_methods](https://michael.hahsler.net/seriation/reference/sample_methods.md)),
+  draw sampled objects with a size proportional to their weight (the
+  size of the cells in `VAT()`,
+  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+  and
+  [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
+  the symbol area in
+  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+  and the bar width in
+  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md))?
+  Use `FALSE` for equal sizes. The ggplot2 versions do not use weights.
 
 - main:
 
-  title of the plot created by `VAT()` and `iVAT()`. The ggplot2
-  versions have no `main` argument: add a title with
+  title of the plot. The ggplot2 versions have no `main` argument: add a
+  title with
   [`ggplot2::labs()`](https://ggplot2.tidyverse.org/reference/labs.html).
 
 - ...:
@@ -120,22 +172,25 @@ ggiVAT(
   [`pimage`](https://michael.hahsler.net/seriation/reference/pimage.md)
   for the regular plots and
   [`ggpimage`](https://michael.hahsler.net/seriation/reference/pimage.md)
-  for the ggplot2 plots.
+  for the ggplot2 plots. The regular plots use base graphics and can be
+  combined with `par(mfrow)` and
+  [`layout()`](https://rdrr.io/r/graphics/layout.html).
 
 ## Value
 
-`VAT()` and `iVAT()` return invisibly a list with the elements `order`
-(the order shown as indices of the used objects, a
+`VAT()`, `iVAT()`, `sVAT()` and `siVAT()` return invisibly a list with
+the elements `order` (the order shown as indices of the used objects, a
 [ser_permutation_vector](https://michael.hahsler.net/seriation/reference/ser_permutation_vector.md)
 (the object labels are its names and
 [`get_method()`](https://michael.hahsler.net/seriation/reference/ser_permutation_vector.md)
 gives the seriation method)), `sample` (the row numbers of the objects
 in `x` that were used, so `sample[order]` is the order in terms of the
-rows of `x`; all rows if no sample is used), and `dist` (the
-[dist](https://rdrr.io/r/stats/dist.html) object of the used objects in
-their original order; for `iVAT()` this element is called `path_dist`
-and contains the minimax path distances). `ggVAT()` and `ggiVAT()`
-return a
+rows of `x`; all rows if no sample is used), `weight` (the weights of
+the sampled objects, `NULL` if all objects have the same weight, see
+below), and `dist` (the [dist](https://rdrr.io/r/stats/dist.html) object
+of the used objects in their original order; for `iVAT()` and `siVAT()`
+this element is called `dist_path` and contains the minimax path
+distances). `ggVAT()`, `ggiVAT()`, `ggsVAT()` and `ggsiVAT()` return a
 [`ggplot2::ggplot()`](https://ggplot2.tidyverse.org/reference/ggplot.html)
 object.
 
@@ -172,21 +227,21 @@ shows the order as a path through a 2D projection of the data.
 ### iVAT
 
 iVAT uses
-[`path_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
-to redefine the distance between two objects by the minimax (bottleneck)
-path distance (Havens and Bezdek, 2012). Two points in the same
-chain-like cluster get a small distance, because every hop along the
-chain is small. See
-[`path_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
+[`dist_path()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
+to redefine the distance between two objects by the minimax path
+distance (Havens and Bezdek, 2012). Two points in the same chain-like
+cluster get a small distance, because every hop along the chain is
+small. See
+[`dist_path()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
 for details and for the relationship to single-linkage clustering. Other
 distance transformations (e.g., kernels) can be used with the argument
 `dist_measure`, see
-[`gaussian_kernel_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
+[`dist_gaussian_kernel()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
 and
-[`isolation_kernel_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md).
+[`dist_isolation_kernel()`](https://michael.hahsler.net/seriation/reference/dist_transform.md).
 
 `iVAT()` orders the objects with the VAT order (see above) of the
-transformed distances `path_dist(d)`, so the order can differ from the
+transformed distances `dist_path(d)`, so the order can differ from the
 order used by `VAT()` for the original distances. The reason is ties:
 all objects that are connected through the same largest MST edge get
 exactly the same path distance, so the transformed distances contain
@@ -205,6 +260,36 @@ any shape together and makes the separation of clusters more pronounced.
 An issue is that overlapping clusters and noise points can be adversely
 affected by chaining.
 
+### sVAT and siVAT
+
+sVAT (scalable VAT; Hathaway et al, 2006) is VAT for large data sets.
+Since the full dissimilarity matrix is too large to calculate and to
+show, VAT is applied to a sample of the objects that is drawn using
+maximin random sampling (MMRS, see
+[`sample_mmrs()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)).
+In contrast to a simple random sample, MMRS keeps objects from small
+clusters and outliers in the sample, so that the number of clusters in
+the plot is not underestimated. The sample over-represents sparse
+regions, but the sampled objects are drawn with a size proportional to
+the number of objects they represent (see `sample`), so the sizes of the
+dark blocks reflect the sizes of the clusters (the ggplot2 versions do
+not use weights). `sVAT()` is `VAT()` with
+`sample = function(x) sample_mmrs(x, size)` and `siVAT()` is `iVAT()`
+with the same sample (`ggsVAT()` and `ggsiVAT()` are the ggplot2
+versions), where `size` is the argument `sample`. For data matrices, the
+distance measures `"euclidean"`, `"manhattan"`, `"maximum"` and
+`"minkowski"` are supported since the distances to the sampled objects
+are calculated directly without creating the full distance matrix. Use
+the argument `sample` of `VAT()` or `iVAT()` for other sampling methods
+(see
+[sample_methods](https://michael.hahsler.net/seriation/reference/sample_methods.md)).
+
+### Sampling
+
+Calculating path distances for `iVAT()` and `ggiVAT()` needs time that
+grows with the cube of the number of objects, so sampling (argument
+`sample`) is especially important for them.
+
 A related visualization of clustering tendency is available as
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md).
 The patterns in VAT images can be interpreted like those in
@@ -221,6 +306,11 @@ Havens, T.C. and Bezdek, J.C. (2012): An Efficient Formulation of the
 Improved Visual Assessment of Cluster Tendency (iVAT) Algorithm, *IEEE
 Transactions on Knowledge and Data Engineering,* **24**(5), 813–822.
 
+Hathaway, R.J., Bezdek, J.C., and Huband, J.M. (2006): Scalable visual
+assessment of cluster tendency for large data sets. *Pattern
+Recognition,* 39(7), 1315–1324.
+<https://doi.org/10.1016/j.patcog.2006.02.011>
+
 Wang L., U.T.V. Nguyen, J.C. Bezdek, C.A. Leckie and K. Ramamohanarao
 (2010): iVAT and aVAT: Enhanced Visual Analysis for Cluster Tendency
 Assessment, *Proceedings of the PAKDD 2010, Part I, LNAI 6118,* 16–27.
@@ -235,8 +325,8 @@ Other plots:
 [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
 [`palette`](https://michael.hahsler.net/seriation/reference/palette.md),
 [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
-[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md),
-[`sample_methods`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+[`plot_order`](https://michael.hahsler.net/seriation/reference/plot_order.md),
+[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
 
 ## Author
 
@@ -260,6 +350,20 @@ VAT(x, main = "VAT for Lines")
 pimage(d, seriate(d, "MST_VAT"))
 
 
+## VAT returns the order 
+o <- VAT(x, main = "VAT for Lines")
+
+o
+#> VAT(): Order of the objects used for plotting
+#>   objects in the order: 250
+#>   seriation method:     MST_VAT
+#>   distance measure:     euclidean
+#>   sample:               none (all objects are used)
+#>   elements:             order, sample, weight, dist
+
+order_plot(x, order = o)
+
+
 ## ggplot2 version
 if (require("ggplot2")) {
   ggVAT(d) + labs(title = "VAT")
@@ -272,13 +376,13 @@ iVAT(x, main = "iVAT for Lines")
 
 
 ## same plot is created by
-VAT(x, dist_measure = path_dist)
+VAT(x, dist_measure = dist_path())
 
-pimage(path_dist(x), order = "MST_VAT")
+pimage(dist_path(x), order = "MST_VAT")
 
 
-## other distance transformations (e.g., kernels) are available, see ? path_dist
-iVAT(x, dist_measure = function(x) isolation_kernel_dist(x, psi = 16),
+## other distance transformations (e.g., kernels) are available, see ? dist_path
+iVAT(x, dist_measure = function(x) dist_isolation_kernel(x, psi = 16),
   main = "iVAT with Isolation kernel")
 
 
@@ -288,11 +392,27 @@ VAT(x, main = "VAT for Lines (data)")
 #> Using a random sample of 1000 of 10000 objects. Use 'sample = NULL' to plot all objects.
 
 
-## dissplot is another visualization of clustering tendency that uses a 
-## different ordering strategy which may show the structure better
-dissplot(x)
-#> Using a random sample of 1000 of 10000 objects. Use 'sample = NULL' to plot all objects.
-#> Registered S3 method overwritten by 'gclus':
-#>   method         from     
-#>   reorder.hclust seriation
+## sVAT and siVAT use maximin random sampling which keeps small clusters
+## and outliers in the sample
+x <- create_mixture_data(10000, k = 3, size = c(10, 10, 1), outliers = 10)
+plot(x)
+
+
+sVAT(x, sample = 50, use_weight= FALSE)
+#> Using a maximin random (MMRS) sample of 50 of 10000 objects. Use 'sample = NULL' to plot all objects.
+
+
+# this implementation can size the points so the clusters are represented 
+# proportional.
+o <- sVAT(x, sample = 50, use_weight= TRUE)
+#> Using a maximin random (MMRS) sample of 50 of 10000 objects. Use 'sample = NULL' to plot all objects.
+
+
+# the resulting order can be visualized
+order_plot(x, order = o)
+#> Using a maximin random (MMRS) sample of 50 of 10000 objects. Use 'sample = NULL' to plot all objects.
+
+
+siVAT(x)
+#> Using a maximin random (MMRS) sample of 1000 of 10000 objects. Use 'sample = NULL' to plot all objects.
 ```

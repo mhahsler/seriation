@@ -12,18 +12,20 @@ quality.
 ``` r
 dissplot(
   x,
-  labels = NULL,
+  cluster = NULL,
   method = list(inter_cluster = "QAP_LS", intra_cluster = "GW_single"),
   control = NULL,
   sample = 1000,
   dist_measure = "euclidean",
-  sample_method = "random",
+  outliers = c("sample", "keep", "remove"),
+  remove_small_clusters = NULL,
   lower_tri = TRUE,
   upper_tri = "average",
   diag = TRUE,
   cluster_labels = TRUE,
   cluster_lines = TRUE,
   reverse_columns = FALSE,
+  use_weights = TRUE,
   options = NULL,
   ...
 )
@@ -43,12 +45,13 @@ print(x, ...)
 
 ggdissplot(
   x,
-  labels = NULL,
+  cluster = NULL,
   method = list(inter_cluster = "QAP_LS", intra_cluster = "GW_single"),
   control = NULL,
   sample = 1000,
   dist_measure = "euclidean",
-  sample_method = "random",
+  outliers = c("sample", "keep", "remove"),
+  remove_small_clusters = NULL,
   lower_tri = TRUE,
   upper_tri = "average",
   diag = TRUE,
@@ -63,25 +66,26 @@ ggdissplot(
 
 - x:
 
-  an object of class [dist](https://rdrr.io/r/stats/dist.html) or a data
-  set (a data matrix or a data.frame with objects as rows). For a data
-  set, the distances between objects are calculated internally using
-  `dist_measure` (after sampling, see `sample`). Note that only objects
-  of class [dist](https://rdrr.io/r/stats/dist.html) are interpreted as
+  a `dist` object or a data set (a data matrix or a data.frame with
+  objects as rows). For a data set, the distances between objects are
+  calculated internally using `dist_measure` (after sampling, see
+  `sample`). Note that only objects of class
+  [dist](https://rdrr.io/r/stats/dist.html) are interpreted as
   distances.
 
-- labels:
+- cluster:
 
   `NULL` or an integer vector of the same length as rows/columns in `x`
   indicating the cluster membership for each object in `x` as
-  consecutive integers starting with one. The labels are used to reorder
-  the matrix. The result of a clustering function can also be used: a
-  list with an element `cluster` (e.g., from
+  consecutive integers starting with one. The cluster labels are used to
+  reorder the matrix. The result of a clustering function can also be
+  used: a list with an element `cluster` (e.g., from
   [`stats::kmeans()`](https://rdrr.io/r/stats/kmeans.html) or
   [`dbscan::dbscan()`](https://michael.hahsler.net/dbscan/reference/dbscan.html))
   or `clustering` (e.g., from
   [`cluster::pam()`](https://rdrr.io/pkg/cluster/man/pam.html)) is
-  unpacked.
+  unpacked. The former name of this argument, `labels`, is deprecated
+  and still accepted via `...`.
 
 - method:
 
@@ -91,7 +95,7 @@ ggdissplot(
     (default: `"GW_single"`)
 
   - `intra_cluster`: seriation method for reordering clusters when
-    `labels` are specified (default: `"spectral"`).
+    `cluster` are specified (default: `"spectral"`).
 
   - `aggregation`: controls how inter cluster dissimilarities are
     computed from from the given dissimilarity matrix. The choices are
@@ -112,45 +116,63 @@ ggdissplot(
 
 - sample:
 
-  `NULL` or a single integer. If `x` contains more than `sample` objects
-  (rows for data), then a random sample of `sample` objects (and their
-  `labels`) is drawn and plotted instead of all objects. This keeps the
-  runtime and the size of the plot manageable for large data sets. Use
-  [`set.seed()`](https://rdrr.io/r/base/Random.html) for reproducible
-  samples. If sampling removes all objects of a cluster, the remaining
-  clusters are renumbered consecutively if needed and a warning is
-  issued. Use `NULL` to always use all objects.
+  `NULL`, a single integer, a vector of object indices or a function. If
+  `x` contains more than `sample` objects (rows for data), then a random
+  sample of `sample` objects is drawn using
+  [`sample_random()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+  and used instead of all objects. This keeps the runtime and the size
+  of the plot manageable for large data sets. A message is shown when a
+  sample is used. Use [`set.seed()`](https://rdrr.io/r/base/Random.html)
+  for reproducible samples or `NULL` to always use all objects. For
+  other sampling methods, use a function that is called with `x` and
+  returns a take vector, e.g., `\(x) sample_kmeans(x, size = 1000)`, or
+  a vector of at least 2 object indices (a take vector, e.g., the result
+  of `sample_mmrs(x, 500)`). See
+  [sample_methods](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+  for the available sampling methods. If the sample has different
+  weights (attribute `weight` of the sample, e.g., the sizes of the
+  k-means clusters or the MMRS partitions), then the sampled objects are
+  drawn with a size proportional to their weight (see `use_weights`), so
+  the sizes of the clusters in the plot reflect the data.
 
 - dist_measure:
 
   used only if `x` is a data matrix or a data.frame. Either the name of
   a distance measure supported by
-  [`stats::dist()`](https://rdrr.io/r/stats/dist.html). Default is
-  `"euclidean"`.
+  [`stats::dist()`](https://rdrr.io/r/stats/dist.html) (`"euclidean"`,
+  `"maximum"`, `"manhattan"`, `"canberra"`, `"binary"` or `"minkowski"`;
+  the data needs to be numeric) or a function that takes the (sampled)
+  data (matrix or data.frame, objects are rows) and returns a
+  [dist](https://rdrr.io/r/stats/dist.html) object, or a
+  [dist](https://rdrr.io/r/stats/dist.html) object for all rows of `x`
+  (e.g., `dist_snn(x, k = 5)`). The sample is always taken from the data
+  first (see `sample`) and a given
+  [dist](https://rdrr.io/r/stats/dist.html) object is subsetted to the
+  sample. Use a function (e.g., `function(x) dist_snn(x, k = 5)`) to
+  calculate the dissimilarities only for the sample. Default is
+  `"euclidean"`. See `dissplot()` for examples.
 
-- sample_method:
+- outliers:
 
-  `"random"` (default) draws a simple random sample. `"mmrs"` uses
-  maximin random sampling (see
-  [`sample_mmrs()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)),
-  which keeps outliers and objects of small clusters in the sample, but
-  over-represents sparse regions. For data matrices, MMRS supports the
-  distance measures `"euclidean"`, `"manhattan"`, `"maximum"` and
-  `"minkowski"`. `"kmeans"` uses the objects closest to the centers of a
-  k-means clustering (see
-  [`sample_kmeans()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)).
-  It only works for data matrices with `dist_measure = "euclidean"`.
-  `"d2"` uses D2 sampling (see
-  [`sample_d2()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)),
-  a randomized version of maximin sampling; it supports the same
-  distance measures as MMRS.
+  how to handle outliers (objects with cluster 0, e.g., from
+  [`dbscan::dbscan()`](https://michael.hahsler.net/dbscan/reference/dbscan.html)).
+  `"sample"` (default) samples them like any other cluster, `"keep"`
+  always includes all outliers in a random sample (see
+  [`sample_random()`](https://michael.hahsler.net/seriation/reference/sample_methods.md))
+  and `"remove"` removes them before sampling and plotting. Needs
+  `cluster`.
+
+- remove_small_clusters:
+
+  `NULL` or a number; remove all objects in clusters with fewer than
+  this number of members before sampling and plotting (counted after
+  outliers are removed). Needs `cluster`. The remaining clusters are
+  renumbered consecutively.
 
 - upper_tri, lower_tri, diag:
 
   a logical indicating whether to show the upper triangle, the lower
-  triangle or the diagonal of the distance matrix. The string "average"
-  can also be used to display within and between cluster averages in the
-  two triangles.
+  triangle or the diagonal of the (distance) matrix.
 
 - cluster_labels:
 
@@ -166,6 +188,21 @@ ggdissplot(
   from north-west to south-east (`FALSE`; default) or from north-east to
   south-west (`TRUE`).
 
+- use_weights:
+
+  logical; if the sample has weights (see
+  [sample_methods](https://michael.hahsler.net/seriation/reference/sample_methods.md)),
+  draw sampled objects with a size proportional to their weight (the
+  size of the cells in
+  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  `dissplot()` and
+  [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
+  the symbol area in
+  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+  and the bar width in
+  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md))?
+  Use `FALSE` for equal sizes. The ggplot2 versions do not use weights.
+
 - options:
 
   a list with options for plotting the matrix (`dissplot` only).
@@ -175,8 +212,13 @@ ggdissplot(
     `plot` which takes as the second argument a list of plotting options
     (see `options` below).
 
-  - `silhouettes` a logical indicating whether to include a silhouette
-    plot (see Rousseeuw, 1987).
+  - `silhouettes` removed (a warning is shown if `TRUE`).
+
+  - `use_weights` a logical (default `TRUE`) indicating whether to draw
+    the objects with a size proportional to the weights of the sampled
+    objects (see `sample`). Use `FALSE` for equal sizes (faster for
+    large samples). For `dissplot()` this is also available as the
+    argument `use_weights`.
 
   - `threshold` a numeric. If used, only plot distances below the
     threshold are displayed. Consider also using `zlim` for this
@@ -184,13 +226,14 @@ ggdissplot(
 
   - `col` colors used for the image plot.
 
-  - `key` a logical indicating whether to place a color key below the
+  - `key` a logical indicating whether to place a color key right of the
     plot.
 
   - `zlim` range of values to display (defaults to range `x`).
 
-  - `axes` `"auto"` (default; enabled for less than 25 objects), `"y"`
-    or `"none"`.
+  - `axes` `"auto"` (default; row labels for less than 25 objects),
+    `"y"` (row labels), `"x"` (column labels), `"both"` or `"none"`. The
+    row labels are shown left of the plot.
 
   - `main` title for the plot.
 
@@ -199,15 +242,12 @@ ggdissplot(
     seriation methods (e.g., "Euclidean distance · QAP_LS cluster order
     · GW_single within clusters"). Use `""` to show no subtitle.
 
-  - `newpage` a logical indicating whether to start plot on a new page
-    (see [`grid.newpage()`](https://rdrr.io/r/grid/grid.newpage.html).
+  - `gp_lines`, `gp_labels` objects of class `gpar` (see
+    [`grid::gpar()`](https://rdrr.io/r/grid/gpar.html)) containing
+    graphical parameters for the cluster lines and cluster labels (only
+    `col`, `lwd`, `lty`, `cex` and `fontsize` are used).
 
-  - `pop` a logical indicating whether to pop the created viewports?
-    (see package grid)
-
-  - `gp`, `gp_lines`, `gp_labels` objects of class `gpar` containing
-    graphical parameters for the plot lines and labels (see
-    [`gpar()`](https://rdrr.io/r/grid/gpar.html).
+  - `newpage`, `pop`, `gp` are not used anymore.
 
 - ...:
 
@@ -315,7 +355,7 @@ similar to visualizations like
 
 ### Assessing clustering quality
 
-If clusters are provided as a cluster vector as `labels`, then Objects
+If clusters are provided as a cluster vector in `cluster`, then Objects
 belonging to the same cluster are displayed in consecutive order. The
 placement of clusters and the within cluster order is obtained by a
 seriation algorithm which tries to place large similarities/small
@@ -333,10 +373,10 @@ Clusters are by default reordered using `"QAP_LS"`, a heuristic that
 optimizes the linear seriation problem criterion and moves similar
 clusters closer together.
 
-A Silhouette plot (Rousseeuw 1987) can be added by using the option
-`options = list(silhouette = TRUE)`. This visualization is similar to
-CLUSION (see Strehl and Ghosh 2002) but allows for using arbitrary
-seriation algorithms.
+The silhouette panel (Rousseeuw 1987) that could be added with the
+option `silhouettes` in earlier versions was removed since the plot now
+uses base graphics. The option is ignored with a warning. The silhouette
+width can still be used to order objects within clusters (see `method`).
 
 See
 [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)
@@ -351,14 +391,18 @@ heuristic method and sampling.
 Typical displays do not have the resolution to visualize 1000s of
 points, sw we use sampling for larger data sets. If more than `sample`
 objects (default is 1000) are supplied, a simple random sample of
-`sample` objects is drawn (together with the corresponding cluster
-`labels`) and seriated and plotted. For a data set, the sample is drawn
+`sample` objects is drawn (together with the corresponding `cluster`
+labels) and seriated and plotted. For a data set, the sample is drawn
 before the distances are calculated, so the full distance matrix is
-never created. The sample is not stratified by cluster, so small
-clusters may be underrepresented or missing in the plot. Clusters that
-lose all their objects are removed and the remaining clusters are
-renumbered consecutively if needed and a warning is issued. A message
-reports when a sample is used.
+never created. If `cluster` is given, the random sample is stratified by
+cluster (see
+[`sample_random()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)),
+so every cluster is represented. Other sampling methods (see `sample`)
+do not use `cluster` unless a function with a `cluster` argument is
+given, so small clusters may be missing in the plot. Clusters that lose
+all their objects are removed and the remaining clusters are renumbered
+consecutively if needed and a warning is issued. A message reports when
+a sample is used.
 
 Use [`set.seed()`](https://rdrr.io/r/base/Random.html) to make the plot
 reproducible or set `sample = NULL` to always plot all objects (this can
@@ -366,10 +410,13 @@ be very slow and memory intensive for large data sets).
 
 ### More plotting options
 
-The standard `dissplot()` calls
-[`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
-which uses the grid drawing system. It should not be mixed with base R
-primitive plotting functions.
+`dissplot()` draws now with base graphics (using the same code as
+[`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)),
+The grid options `gp`, `newpage` and `pop` of earlier versions are not
+used anymore (a warning is shown), while `gp_lines` and `gp_labels` are
+still accepted: the elements `col`, `lwd`, `lty`, `cex` and `fontsize`
+of the [`grid::gpar()`](https://rdrr.io/r/grid/gpar.html) objects are
+translated to base graphics.
 
 A `ggplot` version is available as `ggdissplot()`.
 
@@ -410,8 +457,8 @@ Other plots:
 [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
 [`palette`](https://michael.hahsler.net/seriation/reference/palette.md),
 [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
-[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md),
-[`sample_methods`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+[`plot_order`](https://michael.hahsler.net/seriation/reference/plot_order.md),
+[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
 
 ## Author
 
@@ -435,9 +482,8 @@ dissplot(x_iris, method = "Identity", main = "Original Distance Matrix")
 dissplot(x_iris)
 
 
-# Plot froma distance matrix
+# Plot from a distance matrix
 dissplot(d)
-
 
 # Use a function to calculate other dissimilarities
 # Correlation distance
@@ -447,64 +493,49 @@ dissplot(x_iris,
 
   
 # Cophenetic distance: the height at which two objects are first merged 
-# in the dendrogram. This is equivalent to VAT's path_dist() and makes
+# in the dendrogram. This is equivalent to VAT's dist_path() and makes
 # clusters more visible.
 dissplot(x_iris, 
-  dist_measure = cophenetic_dist,
+  dist_measure = dist_cophenetic,
   main = "Data (cophenetic distance)")
 
 
 # Assess the a k-means clustering and 3 clusters (which does not work well!)
 l <- kmeans(x_iris, centers = 3)$cluster
-dissplot(x_iris, labels = l, main = "k-means")
+dissplot(x_iris, cluster = l, main = "k-means")
 
 
-# Add silhouette width
-dissplot(x_iris, labels = l, 
-  method = list(inter_cluster = "QAP_LS", intra_cluster = "silhouette"), 
-  options = list(silhouette = TRUE))
+# Order the objects in the clusters by their silhouette width
+dissplot(x_iris, cluster = l,
+  method = list(inter_cluster = "QAP_LS", intra_cluster = "silhouette"))
 
 
-# Use a grid layout to place several plots on a page
-library("grid")
-grid.newpage()
-pushViewport(viewport(layout=grid.layout(nrow = 2, ncol = 2),
-    gp = gpar(fontsize = 8)))
-pushViewport(viewport(layout.pos.row = 1, layout.pos.col = 1))
+# Use par(mfrow) to place several plots on a page
+op <- par(mfrow = c(2, 2))
 
 # Visualize the clustering (using Spectral between clusters and MDS within)
-res <- dissplot(d, l, method = list(inter_cluster = "Spectral", 
+res <- dissplot(d, l, method = list(inter_cluster = "Spectral",
                                     intra_cluster = "MDS"),
-    main = "K-Means + Seriation", newpage = FALSE)
-
-popViewport()
-pushViewport(viewport(layout.pos.row = 1, layout.pos.col = 2))
+    main = "K-Means + Seriation")
 
 # More visualization options. Note that we reuse the reordered object res!
 # color: use 10 shades red-blue, biased towards small distances
 plot(res, main = "K-Means + Seriation (red-blue + biased)",
-    col= bluered(10, bias = .5), newpage = FALSE)
-
-popViewport()
-pushViewport(viewport(layout.pos.row = 2, layout.pos.col = 1))
+    col= bluered(10, bias = .5))
 
 # Threshold (using zlim) and cubic scale to highlight differences
 plot(res, main = "K-Means + Seriation (cubic + threshold)",
-    zlim = c(0, 2), col = grays(100, power = 3), newpage = FALSE)
-
-popViewport()
-pushViewport(viewport(layout.pos.row = 2, layout.pos.col = 2))
+    zlim = c(0, 2), col = grays(100, power = 3))
 
 # Use gray scale with logistic transformation
 plot(res, main = "K-Means + Seriation (logistic scale)",
   col = gray(
     plogis(seq(max(res$x_reordered), min(res$x_reordered), length.out = 100),
       location = 2, scale = 1/2, log.p = FALSE)
-    ),
-  newpage = FALSE)
+    ))
 
-popViewport(2)
 
+par(op)
 
 # The reordered_cluster_dissimilarity_matrix object
 res
@@ -544,11 +575,11 @@ ggdissplot(x_iris) +
 
 # Assess cluster quality of k-means clustering and 3 clusters
 l <- kmeans(x_iris, centers = 3)$cluster
-ggdissplot(x_iris, labels = l) +
+ggdissplot(x_iris, cluster = l) +
   labs(title = "Clustering Quality (K-means)", fill = "Distances\n(Euclidean)")
 
 # show only lower triangle
-ggdissplot(x_iris, labels = l, lower_tri = TRUE, upper_tri = FALSE) +
+ggdissplot(x_iris, cluster = l, lower_tri = TRUE, upper_tri = FALSE) +
   labs(title = "Clustering Quality (K-means)")
 
 # Diverging color palette with manual set midpoint and different seriation methods

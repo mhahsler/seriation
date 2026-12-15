@@ -2,27 +2,138 @@
 
 ## seriation 1.6.1 (unreleased)
 
-### Changes
+### New Features
 
+- **Seriation methods:** New methods `"MST_VAT"` and `"MST_OPTICS"`.
+  Methods have a new field `complexity` with the worst-case time
+  complexity.
+- **Scalable VAT:** New
+  [`sVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`siVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`ggsVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
+  and
+  [`ggsiVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
+  for large data sets. They use maximin random sampling
+  ([`sample_mmrs()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)),
+  which keeps small clusters and outliers.
+- **Sampling:** New
+  [`sample_random()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+  (supports stratification by a clustering, `outliers` and
+  `remove_small_clusters`),
+  [`sample_mmrs()`](https://michael.hahsler.net/seriation/reference/sample_methods.md),
+  [`sample_kmeans()`](https://michael.hahsler.net/seriation/reference/sample_methods.md),
+  [`sample_d2()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+  and
+  [`sample_leader()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+  (see
+  [`?sample_methods`](https://michael.hahsler.net/seriation/reference/sample_methods.md)).
+  The result has the attribute `sample_method`. A warning is given if
+  `size` is larger than the number of objects.
+- **New plots:**
+  [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md)
+  and
+  [`ggcopheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md);
+  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+  and
+  [`ggprofile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+  (1D profile of an order);
+  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+  and
+  [`ggorder_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+  (order on projected data).
+  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+  draws symbol areas and
+  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+  bar widths proportional to the sample weights (if they differ, e.g.,
+  for
+  [`sample_kmeans()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)).
+- **Dissimilarities:** New
+  [`dist_gaussian_kernel()`](https://michael.hahsler.net/seriation/reference/dist_transform.md),
+  [`dist_isolation_kernel()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
+  and
+  [`dist_snn()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
+  (for use in
+  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)/[`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)),
+  documented with
+  [`dist_path()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
+  and
+  [`dist_cophenetic()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
+  on
+  [`?dist_transform`](https://michael.hahsler.net/seriation/reference/dist_transform.md).
+  All `dist_*()` functions return a function if `x` is missing. The
+  `dist` objects returned by them and by
+  [`ser_dist()`](https://michael.hahsler.net/seriation/reference/ser_dist.md)
+  have the attribute `method` set.
 - New data creation function
   [`create_mixture_data()`](https://michael.hahsler.net/seriation/reference/create_lines_data.md).
-- New sampling functions
-  [`sample_random()`](https://michael.hahsler.net/seriation/reference/sample_methods.md),
-  [`sample_mmrs()`](https://michael.hahsler.net/seriation/reference/sample_methods.md),
-  [`sample_kmeans()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+
+### Changes
+
+- **Renamed functions:** Functions that calculate dissimilarities now
+  start with `dist_`:
+  [`dist_path()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
+  (was `path_dist()`, old name removed),
+  [`dist_cophenetic()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
+  (was `cophenetic_dist()`), and the new `dist_*()` functions above.
+  [`ser_dist()`](https://michael.hahsler.net/seriation/reference/ser_dist.md)
+  keeps its name.
+- **Sampling:**
+  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
+  [`ggdissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
+  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`ggVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`ggiVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
+  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
   and
-  [`sample_d2()`](https://michael.hahsler.net/seriation/reference/sample_methods.md).
-- Seriation methods have a new field `complexity` with the worst-case
-  time complexity.
-- [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
-  shows a subtitle with the distance measure and the seriation methods
-  (option `sub`). The returned object contains `dist_measure`.
-- New
-  [`pimage_base()`](https://michael.hahsler.net/seriation/reference/pimage.md)
-  alternative to
-  [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md).
-- New seriation methods `"MST_VAT"` and `"MST_OPTICS"`.
-- [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+  gained the argument `sample` (default 1000 for larger inputs). It can
+  be a sample size, a vector of object indices (e.g., from
+  [`sample_mmrs()`](https://michael.hahsler.net/seriation/reference/sample_methods.md))
+  or a function of the data, e.g.,
+  `sample = \(x) sample_kmeans(x, size = 1000)`.
+- **Sample weights:**
+  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`sVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`siVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
+  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+  and
+  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+  gained `use_weights` (default `TRUE`) to turn off scaling by the
+  sample weights (replaces the
+  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+  plot option `weight`). An order returned by a plot function that
+  contains `weight` (and `sample`) can be passed on to
+  [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
+  [`pimage_grid()`](https://michael.hahsler.net/seriation/reference/pimage.md),
+  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+  and
+  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md),
+  e.g., `order_plot(x, order = sVAT(x, sample = 50))`. The `weight`
+  returned by
+  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+  is now in the original object order.
+- **`dist_measure`:**
+  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`sVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`siVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
+  [`ggdissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
+  [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
+  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
+  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+  and
+  [`dist_path()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
+  accept data matrices and data.frames instead of distances. It can also
+  be a `dist` object for all objects (sampled afterwards) or a function,
+  e.g., `dist_measure = dist_snn(k = 5)`, which only computes the
+  dissimilarities for the sample.
+- **VAT:**
+  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
   [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
   [`ggVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
   and
@@ -30,102 +141,72 @@
   use `"MST_VAT"`.
   [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
   orders the objects using the path distances.
-- The `dist` objects returned by
-  [`path_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md),
-  [`cophenetic_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md),
-  [`gaussian_kernel_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md),
-  [`isolation_kernel_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
+- **[`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
   and
-  [`ser_dist()`](https://michael.hahsler.net/seriation/reference/ser_dist.md)
-  have the attribute `method` set.
-- New functions
-  [`gaussian_kernel_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
-  and
-  [`isolation_kernel_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
-  for use in
-  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)/[`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md).
-  They are documented with
-  [`path_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
-  and
-  [`cophenetic_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
-  on the new help page
-  [`?dist_transform`](https://michael.hahsler.net/seriation/reference/dist_transform.md).
-- New functions
-  [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
-  [`ggcopheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md)
-  and
-  [`cophenetic_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md).
-- New functions
-  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md),
-  [`ggprofile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
-  and
-  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
-  [`ggorder_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
-  show a 1D profile of a seriation order and the order on projected
-  data.
-- [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
-  [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
-  [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
-  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md),
-  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
-  and
-  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
-  return the order as a `ser_permutation_vector` with labels and method.
-  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
-  and
-  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
-  also return `dist_measure`.
-- [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
-  gained the argument `sub` for a subtitle.
-  [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
-  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
-  and
-  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
-  show the used distance and method as the default subtitle.
-- [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
-  now invisibly returns the order (a `ser_permutation`) used to arrange
-  the image.
-- [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)
-  for matrices now accepts the name of a distance seriation method
-  (e.g., “OLO”) and automatically uses the “Heatmap” method with it for
-  rows and columns.
-- [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
-  [`ggdissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
+  [`ggdissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md):**
+  default to the faster `"GW_single"` method. The argument `labels` was
+  renamed to `cluster` (`labels` is deprecated). Random sampling is
+  stratified by `cluster`; new arguments `outliers` and
+  `remove_small_clusters` control the handling of outliers (cluster 0)
+  and small clusters.
+- **Return values:**
   [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
   [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
-  [`ggVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
-  and
-  [`ggiVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
-  gained the arguments `sample` (default 1000) to sample larger inputs,
-  and `dist_measure` to accept data matrices and data.frames instead of
-  distances.
-- [`path_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
-  also gained `dist_measure` to accept data matrices and data.frames
-  instead of distances.
-- [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
-  and
-  [`ggdissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md):
-  Default now to the faster `"GW_single"` method.
-- New vignette “Visual Patterns in Dissimilarity Plots”
-- [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)
-  is faster (no garbage collection for timing). SPIN_NH and SPIN_STS are
-  faster.
-- [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
-  [`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md)
+  [`sVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`siVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
+  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
+  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
   and
   [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
-  use now faster color mapping.
-- seriation and criterion man page and vignettes are now build from the
+  return the order as a `ser_permutation_vector` with labels and method,
+  and the `dist_measure`. Except for
+  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
+  the result has the class `plot_order` with a
+  [`print()`](https://rdrr.io/r/base/print.html) method.
+  [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
+  invisibly returns the order (a `ser_permutation`) used to arrange the
+  image.
+- **Plot appearance:**
+  [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
+  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
+  the VAT plots and
+  [`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md)
+  now draw with base R instead of grid
+  ([`pimage_grid()`](https://michael.hahsler.net/seriation/reference/pimage.md)
+  is the grid version) and use faster color mapping.
+  [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
+  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
+  [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
+  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+  and
+  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+  have a subtitle (argument `sub`) that shows the distance measure and
+  seriation method.
+- **Speed:**
+  [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)
+  is faster (no garbage collection for timing), as are `"SPIN_NH"` and
+  `"SPIN_STS"`.
+- [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)
+  for matrices accepts the name of a distance seriation method (e.g.,
+  `"OLO"`) and then uses the `"Heatmap"` method with it for rows and
+  columns.
+
+### Documentation
+
+- The seriation and criterion man pages and vignettes are built from the
   registry.
+- New vignettes “Visual Patterns in Dissimilarity Plots” and “How to
+  Visualize Clusters in Large Data Sets Using Sampling”.
 
 ### Bug Fixes
 
 - [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md):
-  The space on the right of the plot now adapts to the width of the row
-  labels (`axes = "y"`), so long labels are no longer cut off.
+  The space on the right adapts to the width of the row labels
+  (`axes = "y"`), so long labels are no longer cut off.
 - [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
-  now leaves enough space right of the color key for the key label.
-- [`path_dist()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
+  leaves enough space right of the color key for the key label.
+- [`dist_path()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
   keeps the object labels.
 - [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)
   with method `"GSA"` no longer warns for very small problems.

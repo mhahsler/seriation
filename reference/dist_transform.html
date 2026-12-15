@@ -41,6 +41,7 @@ VAT(), iVAT(), profile_plot(), order_plot(), dissplot() and others."><meta prope
     <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/sampling.html">How to Visualize Clusters in Large Data Sets Using Sampling</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -68,13 +69,15 @@ return a <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist<
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">path_dist</span><span class="op">(</span><span class="va">x</span>, dist_measure <span class="op">=</span> <span class="st">"euclidean"</span><span class="op">)</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">dist_path</span><span class="op">(</span><span class="va">x</span>, dist_measure <span class="op">=</span> <span class="st">"euclidean"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">gaussian_kernel_dist</span><span class="op">(</span><span class="va">x</span>, sigma <span class="op">=</span> <span class="cn">NULL</span>, dist_measure <span class="op">=</span> <span class="st">"euclidean"</span><span class="op">)</span></span>
+<span><span class="fu">dist_gaussian_kernel</span><span class="op">(</span><span class="va">x</span>, sigma <span class="op">=</span> <span class="cn">NULL</span>, dist_measure <span class="op">=</span> <span class="st">"euclidean"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">isolation_kernel_dist</span><span class="op">(</span><span class="va">x</span>, psi <span class="op">=</span> <span class="fl">16</span>, t <span class="op">=</span> <span class="fl">200</span>, dist_measure <span class="op">=</span> <span class="st">"euclidean"</span><span class="op">)</span></span>
+<span><span class="fu">dist_isolation_kernel</span><span class="op">(</span><span class="va">x</span>, psi <span class="op">=</span> <span class="fl">16</span>, t <span class="op">=</span> <span class="fl">200</span>, dist_measure <span class="op">=</span> <span class="st">"euclidean"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">cophenetic_dist</span><span class="op">(</span><span class="va">x</span>, dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>, hclust_method <span class="op">=</span> <span class="st">"single"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">dist_snn</span><span class="op">(</span><span class="va">x</span>, <span class="va">k</span>, dist_measure <span class="op">=</span> <span class="st">"euclidean"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">dist_cophenetic</span><span class="op">(</span><span class="va">x</span>, dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>, hclust_method <span class="op">=</span> <span class="st">"single"</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -85,7 +88,11 @@ return a <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist<
 <dd><p>a <code>dist</code> object or a data set (a data matrix or a data.frame
 with objects as rows). For a data set, the distances between objects are
 calculated internally using <code>dist_measure</code>.
-Note that only objects of class <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> are interpreted as distances.</p></dd>
+Note that only objects of class <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> are interpreted as distances.
+If <code>x</code> is missing, the function returns a function of the data with the
+other arguments fixed, e.g., <code>dist_snn(k = 5)</code>. Use it as <code>dist_measure</code>
+in <code><a href="VAT.html">VAT()</a></code> and other plots so the dissimilarities are only calculated for
+the sampled objects, e.g., <code>VAT(x, dist_measure = dist_snn(k = 5))</code>.</p></dd>
 
 
 <dt id="arg-dist-measure">dist_measure<a class="anchor" aria-label="anchor" href="#arg-dist-measure"></a></dt>
@@ -110,6 +117,11 @@ median of the non-zero pairwise distances.</p></dd>
 <dd><p>number of random partitions.</p></dd>
 
 
+<dt id="arg-k">k<a class="anchor" aria-label="anchor" href="#arg-k"></a></dt>
+<dd><p>number of nearest neighbors used to find shared neighbors by
+<code>dist_snn()</code>. Needs to be smaller than the number of objects.</p></dd>
+
+
 <dt id="arg-hclust-method">hclust_method<a class="anchor" aria-label="anchor" href="#arg-hclust-method"></a></dt>
 <dd><p>the linkage method for hierarchical clustering used to
 calculate the cophenetic distances. Any
@@ -121,7 +133,8 @@ method supported by <code><a href="https://rdrr.io/r/stats/hclust.html" class="e
     <p>A <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> object with the transformed dissimilarities (the minimax
 path distances, the cophenetic distances, or the kernel dissimilarities).
 The attribute <code>method</code> is set to the type of distance (<code>"path"</code>,
-<code>"cophenetic"</code>, <code>"Gaussian kernel"</code> or <code>"Isolation kernel"</code>).</p>
+<code>"cophenetic"</code>, <code>"Gaussian kernel"</code>, <code>"Isolation kernel"</code> or
+<code>"shared nearest neighbor"</code>).</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -130,8 +143,8 @@ The attribute <code>method</code> is set to the type of distance (<code>"path"</
 <h3 id="minimax-path-distance">Minimax path distance<a class="anchor" aria-label="anchor" href="#minimax-path-distance"></a></h3>
 
 
-<p><code>path_dist()</code> calculates the minimax (bottleneck) path distance used by
-<code><a href="VAT.html">iVAT()</a></code> (Fischer et al, 2001; Havens and Bezdek, 2012). It is the minimum,
+<p><code>dist_path()</code> calculates the minimax path distance used by
+<code><a href="VAT.html">iVAT()</a></code> (Fischer and Buhmann, 2003; Havens and Bezdek, 2012). It is the minimum,
 over all possible paths between two objects, of the maximum edge weight
 along the path:
 $$d'_{ij} = \min_{p \in P_{ij}} \max_{1 \le h &lt; |p|} d_{p[h]p[h+1]},$$
@@ -143,8 +156,9 @@ chains points in a cluster of any shape together and makes the separation of
 clusters more pronounced. An issue is that overlapping clusters and noise
 points can be adversely affected by chaining. The calculation needs time
 that grows with the cube of the number of objects.</p>
-<p>The minimax path distance is also known as the bottleneck distance
-(Hu, 1961) and is used in machine learning as the minimax distance
+<p>The minimax path distance is the min-max counterpart of the maximum
+capacity route problem (Hu, 1961), whose solutions also lie on a spanning
+tree. It is used in machine learning as the minimax distance
 (Kim and Choi, 2007).</p>
 </div>
 
@@ -152,13 +166,13 @@ that grows with the cube of the number of objects.</p>
 <h3 id="cophenetic-distance">Cophenetic distance<a class="anchor" aria-label="anchor" href="#cophenetic-distance"></a></h3>
 
 
-<p><code>cophenetic_dist()</code> calculates the cophenetic distance of a hierarchical
+<p><code>dist_cophenetic()</code> calculates the cophenetic distance of a hierarchical
 clustering: the height at which two objects are first merged in the
 dendrogram created by <code><a href="https://rdrr.io/r/stats/hclust.html" class="external-link">stats::hclust()</a></code> with the linkage method
 <code>hclust_method</code>. It is used by <code><a href="copheneticVAT.html">copheneticVAT()</a></code>.</p>
 <p><strong>Relationship between path and cophenetic distance:</strong> With the default
 <code>hclust_method = "single"</code>, the cophenetic distance is the minimax path
-distance, so <code>path_dist(d)</code> is equal to
+distance, so <code>dist_path(d)</code> is equal to
 <code>cophenetic(hclust(d, method = "single"))</code>. This follows from the fact that
 the single-linkage dendrogram can be obtained from the minimum spanning tree
 (Gower and Ross, 1969). The iVAT image is therefore the VAT-ordered
@@ -172,7 +186,7 @@ clusters that may overlap.</p>
 <h3 id="kernel-dissimilarities">Kernel dissimilarities<a class="anchor" aria-label="anchor" href="#kernel-dissimilarities"></a></h3>
 
 
-<p><code>gaussian_kernel_dist()</code> calculates the dissimilarity \(1 - K(x, y)\) for the
+<p><code>dist_gaussian_kernel()</code> calculates the dissimilarity \(1 - K(x, y)\) for the
 Gaussian kernel (Zhang et al, 2024)
 $$K(x, y) = \exp\left(-\frac{d(x, y)^2}{2\sigma^2}\right),$$
 where \(d(x, y)\) is the distance between the objects \(x\) and \(y\)
@@ -184,7 +198,7 @@ dissimilarities is the same as for the original distances, except for
 ties that are created when the dissimilarities of distant objects
 reach 1 (see the discussion of ties in <code><a href="VAT.html">iVAT()</a></code>). The overall visible
 structure stays the same and mostly the contrast of the image changes.</p>
-<p><code>isolation_kernel_dist()</code> calculates the dissimilarity \(1 - K_\psi(x, y)\)
+<p><code>dist_isolation_kernel()</code> calculates the dissimilarity \(1 - K_\psi(x, y)\)
 for the Isolation kernel (Ting et al, 2018; Zhang et al, 2024)
 $$K_\psi(x, y) = \frac{1}{t} \sum_{k=1}^{t} \mathbb{1}\left(x, y \text{ are in the same cell of partition } H_k\right),$$
 where each of the \(t\) partitions \(H_k\) is a Voronoi diagram
@@ -198,15 +212,31 @@ and the structure shown. Since the partitions are random, use
 <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed()</a></code> for reproducible results. The calculation needs time in
 \(O(n^2 t)\) and works with any <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> object, since only the
 distances to the sampled objects are used.</p>
+<p><code>dist_snn()</code> calculates a shared nearest neighbor (SNN) dissimilarity
+(Jarvis and Patrick, 1973; Ertoez et al, 2003). The SNN similarity of two
+objects is the number \(s\) of objects that are among the <code>k</code> nearest
+neighbors of both objects (an object is not its own neighbor). The
+dissimilarity is \(1 - s/k\), so it is 0 if both objects have the same
+neighbors and 1 if they share none. It depends on neighborhoods and not on
+the size of the distances. Therefore, clusters with different densities
+look alike, and it helps in high-dimensional data. The dissimilarity can
+take only <code>k + 1</code> different values and all pairs of objects that do not
+share neighbors, including objects in different clusters, get
+the maximum dissimilarity 1. This leads to many ties (see <code><a href="VAT.html">iVAT()</a></code>), and
+<code>k</code> needs to be large enough to connect the objects within each cluster
+(about the size of the smallest cluster to be found). Nearest neighbors are
+found using the given distances. Ties are broken by object id. The
+calculation needs time in \(O(n^2 \log n)\) and works with any
+<a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> object.</p>
 </div>
 
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
-    <p>Fischer, B., T. Zöller, and J.M. Buhmann (2001): Path Based Pairwise Data
-Clustering with Application to Texture Segmentation. In: <em>Energy
-Minimization Methods in Computer Vision and Pattern Recognition (EMMCVPR
-2001), LNCS 2134,</em> 235–250.</p>
+    <p>Fischer, B. and J.M. Buhmann (2003): Path-Based Clustering for Grouping of
+Smooth Curves and Texture Segmentation, <em>IEEE Transactions on Pattern
+Analysis and Machine Intelligence,</em> <b>25</b>(4), 513–518.
+<a href="https://doi.org/10.1109/TPAMI.2003.1190577" class="external-link">doi:10.1109/TPAMI.2003.1190577</a></p>
 <p>Gower, J.C. and G.J.S. Ross (1969): Minimum Spanning Trees and Single
 Linkage Cluster Analysis, <em>Journal of the Royal Statistical Society,
 Series C (Applied Statistics),</em> <b>18</b>(1), 54–64.
@@ -220,6 +250,13 @@ Research,</em> <b>9</b>(6), 898–900. <a href="https://doi.org/10.1287/opre.9.6
 Minimax Message Passing Algorithm, <em>Proceedings of the 24th
 International Conference on Machine Learning (ICML 2007),</em> 401–408.
 <a href="https://doi.org/10.1145/1273496.1273547" class="external-link">doi:10.1145/1273496.1273547</a></p>
+<p>Ertoez, L., M. Steinbach, and V. Kumar (2003): Finding Clusters of Different
+Sizes, Shapes, and Densities in Noisy, High Dimensional Data,
+<em>Proceedings of the 2003 SIAM International Conference on Data Mining
+(SDM),</em> 47–58.</p>
+<p>Jarvis, R.A. and E.A. Patrick (1973): Clustering Using a Similarity Measure
+Based on Shared Near Neighbors, <em>IEEE Transactions on Computers,</em>
+<b>C-22</b>(11), 1025–1034.</p>
 <p>Ting, K.M., Y. Zhu and Z.-H. Zhou (2018): Isolation Kernel and Its Effect
 on SVM, <em>Proceedings of the 24th ACM SIGKDD International Conference on
 Knowledge Discovery &amp; Data Mining (KDD '18),</em> 2329–2337.
@@ -247,20 +284,20 @@ Information Systems,</em> <b>66</b>, 7057–7076.
 <span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## minimax path distance: the distances within each line become small</span></span></span>
-<span class="r-in"><span><span class="va">pd</span> <span class="op">&lt;-</span> <span class="fu">path_dist</span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">pd</span> <span class="op">&lt;-</span> <span class="fu">dist_path</span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="pimage.html">pimage</a></span><span class="op">(</span><span class="va">pd</span>, order <span class="op">=</span> <span class="st">"MST_VAT"</span>, main <span class="op">=</span> <span class="st">"Minimax path distance"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="dist_transform-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## data can be used directly. This is the same as iVAT().</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="VAT.html">iVAT</a></span><span class="op">(</span><span class="va">x</span>, main <span class="op">=</span> <span class="st">"iVAT for Lines"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="dist_transform-2.png" alt="" width="700" height="433"></span>
-<span class="r-in"><span><span class="fu"><a href="VAT.html">VAT</a></span><span class="op">(</span><span class="va">x</span>, dist_measure <span class="op">=</span> <span class="va">path_dist</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="VAT.html">VAT</a></span><span class="op">(</span><span class="va">x</span>, dist_measure <span class="op">=</span> <span class="va">dist_path</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="dist_transform-3.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## the cophenetic distance for single linkage is the path distance</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu">cophenetic_dist</span><span class="op">(</span><span class="va">d</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">pd</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu">dist_cophenetic</span><span class="op">(</span><span class="va">d</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">pd</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
-<span class="r-in"><span><span class="fu"><a href="pimage.html">pimage</a></span><span class="op">(</span><span class="fu">cophenetic_dist</span><span class="op">(</span><span class="va">x</span>, hclust_method <span class="op">=</span> <span class="st">"average"</span><span class="op">)</span>, order <span class="op">=</span> <span class="st">"OLO_single"</span>,</span></span>
+<span class="r-in"><span><span class="fu"><a href="pimage.html">pimage</a></span><span class="op">(</span><span class="fu">dist_cophenetic</span><span class="op">(</span><span class="va">x</span>, hclust_method <span class="op">=</span> <span class="st">"average"</span><span class="op">)</span>, order <span class="op">=</span> <span class="st">"OLO_single"</span>,</span></span>
 <span class="r-in"><span>  main <span class="op">=</span> <span class="st">"Cophenetic distance (average linkage)"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="dist_transform-4.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
@@ -269,14 +306,19 @@ Information Systems,</em> <b>66</b>, 7057–7076.
 <span class="r-plt img"><img src="dist_transform-5.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Gaussian kernel dissimilarity (same order, different contrast)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="VAT.html">iVAT</a></span><span class="op">(</span><span class="va">x</span>, dist_measure <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu">gaussian_kernel_dist</span><span class="op">(</span><span class="va">x</span>, sigma <span class="op">=</span> <span class="fl">.3</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span><span class="fu"><a href="VAT.html">iVAT</a></span><span class="op">(</span><span class="va">x</span>, dist_measure <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu">dist_gaussian_kernel</span><span class="op">(</span><span class="va">x</span>, sigma <span class="op">=</span> <span class="fl">.3</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  main <span class="op">=</span> <span class="st">"iVAT with Gaussian kernel"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="dist_transform-6.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Isolation kernel dissimilarity (data-dependent, changes the order)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="VAT.html">iVAT</a></span><span class="op">(</span><span class="va">x</span>, dist_measure <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu">isolation_kernel_dist</span><span class="op">(</span><span class="va">x</span>, psi <span class="op">=</span> <span class="fl">32</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span><span class="fu"><a href="VAT.html">iVAT</a></span><span class="op">(</span><span class="va">x</span>, dist_measure <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu">dist_isolation_kernel</span><span class="op">(</span><span class="va">x</span>, psi <span class="op">=</span> <span class="fl">32</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  main <span class="op">=</span> <span class="st">"iVAT with Isolation kernel"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="dist_transform-7.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">## Shared nearest neighbor dissimilarity (k is about the cluster size)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="VAT.html">iVAT</a></span><span class="op">(</span><span class="va">x</span>, dist_measure <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu">dist_snn</span><span class="op">(</span><span class="va">x</span>, k <span class="op">=</span> <span class="fl">30</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  main <span class="op">=</span> <span class="st">"iVAT with shared nearest neighbors"</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="dist_transform-8.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
