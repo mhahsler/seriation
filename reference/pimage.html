@@ -38,7 +38,7 @@ ggplot2."><meta property="og:image" content="https://michael.hahsler.net/seriati
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>About Seriation Methods</h6></li>
     <li><a class="dropdown-item" href="../articles/comparison.html">A Comparison of Seriation Methods</a></li>
-    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Seriation Patterns in Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Inspection of Seriation Patterns</a></li>
     <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
@@ -99,9 +99,6 @@ Three implementations are provided: <code>pimage()</code> uses base graphics,
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">ggpimage</span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># S3 method for class 'matrix'</span></span>
 <span><span class="fu">ggpimage</span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  order <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -111,31 +108,12 @@ Three implementations are provided: <code>pimage()</code> uses base graphics,
 <span>  diag <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  row_labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  col_labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  prop <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/isSymmetric.html" class="external-link">isSymmetric</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>,</span>
+<span>  prop <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  flip_axes <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  reverse_columns <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># S3 method for class 'dist'</span></span>
-<span><span class="fu">ggpimage</span><span class="op">(</span></span>
-<span>  <span class="va">x</span>,</span>
-<span>  order <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  zlim <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  upper_tri <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  lower_tri <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  diag <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  row_labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  col_labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  prop <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  flip_axes <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  reverse_columns <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  <span class="va">...</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu">pimage_grid</span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="cn">FALSE</span>, <span class="va">...</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># S3 method for class 'matrix'</span></span>
 <span><span class="fu">pimage_grid</span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  order <span class="op">=</span> <span class="cn">FALSE</span>,</span>
@@ -153,41 +131,7 @@ Three implementations are provided: <code>pimage()</code> uses base graphics,
 <span>  diag <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  row_labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  col_labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  prop <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/isSymmetric.html" class="external-link">isSymmetric</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>,</span>
-<span>  flip_axes <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  reverse_columns <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  weight <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  <span class="va">...</span>,</span>
-<span>  newpage <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  pop <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  gp <span class="op">=</span> <span class="cn">NULL</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># S3 method for class 'table'</span></span>
-<span><span class="fu">pimage_grid</span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># S3 method for class 'data.frame'</span></span>
-<span><span class="fu">pimage_grid</span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># S3 method for class 'dist'</span></span>
-<span><span class="fu">pimage_grid</span><span class="op">(</span></span>
-<span>  <span class="va">x</span>,</span>
-<span>  order <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  col <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  main <span class="op">=</span> <span class="st">""</span>,</span>
-<span>  sub <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  xlab <span class="op">=</span> <span class="st">""</span>,</span>
-<span>  ylab <span class="op">=</span> <span class="st">""</span>,</span>
-<span>  zlim <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  key <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  keylab <span class="op">=</span> <span class="st">""</span>,</span>
-<span>  symkey <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  upper_tri <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  lower_tri <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  diag <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  row_labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  col_labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  prop <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  prop <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  flip_axes <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  reverse_columns <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  weight <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -203,7 +147,8 @@ Three implementations are provided: <code>pimage()</code> uses base graphics,
 
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>a matrix, a data.frame, or an object of class <code>dist</code>.</p></dd>
+<dd><p>a matrix, a data.frame, a table (e.g., a contingency table created
+with <code><a href="https://rdrr.io/r/base/table.html" class="external-link">table()</a></code>), or an object of class <code>dist</code>.</p></dd>
 
 
 <dt id="arg-order">order<a class="anchor" aria-label="anchor" href="#arg-order"></a></dt>
@@ -319,12 +264,11 @@ reverses the rows). This means, in a
 plot the columns become the x-coordinates and the rows the y-coordinates (in
 reverse order).</p>
 <p><strong>Base graphics plot:</strong> <code>pimage()</code> draws with <code><a href="https://rdrr.io/r/graphics/image.html" class="external-link">graphics::image()</a></code> using
-<code>useRaster = TRUE</code>, which is fast for large matrices. It uses only the plot
-region and the margins of the current figure (the color key is drawn in the
-right margin), so it can be combined with <code>par(mfrow)</code>, <code>par(mfcol)</code>,
+<code>useRaster = TRUE</code>, which is fast for large matrices. It
+can be used with
+<code>par(mfrow)</code>, <code>par(mfcol)</code>,
 <code><a href="https://rdrr.io/r/graphics/layout.html" class="external-link">graphics::layout()</a></code> or <code><a href="https://rdrr.io/r/graphics/screen.html" class="external-link">graphics::split.screen()</a></code> to put several plots on a
-page. The graphics parameters <code>mar</code>, <code>pty</code> and <code>xpd</code> are restored on exit.
-With <code>prop = TRUE</code> the image is placed in the middle of the figure.</p>
+page. The graphics parameters <code>mar</code>, <code>pty</code> and <code>xpd</code> are restored on exit.</p>
 <p><strong>Grid-based plot:</strong> <code>pimage_grid()</code> has the same interface as <code>pimage()</code>
 with the additional arguments <code>newpage</code>, <code>pop</code> and <code>gp</code>. The viewports used for
 plotting are called: <code>"plot"</code>, <code>"image"</code> and <code>"colorkey"</code>. Use <span class="pkg">grid</span>
@@ -337,10 +281,11 @@ and other visual aspects can be added using standard ggplot2 functions
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other plots:
 <code><a href="VAT.html">VAT()</a></code>,
+<code><a href="VATdt.html">VATdt()</a></code>,
 <code><a href="bertinplot.html">bertinplot()</a></code>,
 <code><a href="copheneticVAT.html">copheneticVAT()</a></code>,
 <code><a href="dissplot.html">dissplot()</a></code>,
-<code><a href="hmap.html">hmap()</a></code>,
+<code><a href="hmap.html">hmap_dist()</a></code>,
 <code><a href="order_plot.html">order_plot()</a></code>,
 <code><a href="palette.html">palette</a></code>,
 <code><a href="plot_order.html">plot_order</a></code>,
@@ -430,7 +375,7 @@ and other visual aspects can be added using standard ggplot2 functions
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># available viewports are: "main", "colorkey", "plot", "image"</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/current.viewport.html" class="external-link">current.vpTree</a></span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> viewport[ROOT]-&gt;(viewport[GRID.VP.129]-&gt;(viewport[main], viewport[GRID.VP.130]-&gt;(viewport[GRID.VP.131]-&gt;(viewport[colorkey]-&gt;(viewport[colorkey]), viewport[plot]-&gt;(viewport[image]))))) </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> viewport[ROOT]-&gt;(viewport[GRID.VP.130]-&gt;(viewport[main], viewport[GRID.VP.131]-&gt;(viewport[GRID.VP.132]-&gt;(viewport[colorkey]-&gt;(viewport[colorkey]), viewport[plot]-&gt;(viewport[image]))))) </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Highlight cell 2/2 with a red arrow</span></span></span>
 <span class="r-in"><span><span class="co"># Note: columns are x and rows are y.</span></span></span>

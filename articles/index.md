@@ -11,8 +11,8 @@
 
 - [A Comparison of Seriation
   Methods](https://michael.hahsler.net/seriation/articles/comparison.md):
-- [Visual Seriation Patterns in Dissimilarity
-  Plots](https://michael.hahsler.net/seriation/articles/visual_patterns.md):
+- [Visual Inspection of Seriation
+  Patterns](https://michael.hahsler.net/seriation/articles/visual_patterns.md):
 - [How to use Tree-Penalized Path Length Criterion with Package
   seriation](https://michael.hahsler.net/seriation/articles/tpPL.md):
 

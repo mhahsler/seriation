@@ -285,7 +285,7 @@ no parameters
 #### Lazy_path_length
 
 Lazy path length: A weighted version of the Hamiltonian path criterion
-where later distances are less important (Earl and Hurley, 2015).
+where later distances are less important (Earle and Hurley, 2015).
 
 **Details**
 

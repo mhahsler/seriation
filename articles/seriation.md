@@ -11,6 +11,8 @@ methods and tools for applying, assessing, and visualizing the resulting
 orders. This vignette introduces how to use seriation for distance and
 data matrices, and how to assess the quality of an resulting order.
 Finally, some guidance for choosing an appropriate method are given.
+Surveys of seriation and matrix reordering are given by Liiv (2010) and,
+with a focus on visualization, by Behrisch et al. (2016).
 
 ## Installation
 
@@ -393,6 +395,15 @@ and
 provide the complete function reference.
 
 ## References
+
+Behrisch, M., B. Bach, N. Henry Riche, T. Schreck and J.-D. Fekete
+(2016): Matrix reordering methods for table and network visualization.
+*Computer Graphics Forum,* **35**(3), 693–716.
+<https://doi.org/10.1111/cgf.12935>
+
+Liiv, I. (2010): Seriation and matrix reordering methods: An historical
+overview. *Statistical Analysis and Data Mining,* **3**(2), 70–91.
+<https://doi.org/10.1002/sam.10071>
 
 Hahsler M, Buchta C, Hornik K (2026): *seriation: Infrastructure for
 Ordering Objects Using Seriation*. R package version 1.6.1.

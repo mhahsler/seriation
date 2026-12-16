@@ -34,7 +34,7 @@ along a curve follows the curve."><meta property="og:image" content="https://mic
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>About Seriation Methods</h6></li>
     <li><a class="dropdown-item" href="../articles/comparison.html">A Comparison of Seriation Methods</a></li>
-    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Seriation Patterns in Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Inspection of Seriation Patterns</a></li>
     <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
@@ -76,7 +76,7 @@ along a curve follows the curve.</p>
 <span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>,</span>
 <span>  line_args <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  show_direction <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  use_weights <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  use_sample_weights <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  main <span class="op">=</span> <span class="st">"Order plot"</span>,</span>
 <span>  sub <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span></span>
@@ -101,7 +101,10 @@ along a curve follows the curve.</p>
 <dd><p>a <code>dist</code> object or a data set (a data matrix or a data.frame
 with objects as rows). For a data set, the distances between objects are
 calculated internally using <code>dist_measure</code> (after sampling, see <code>sample</code>).
-Note that only objects of class <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> are interpreted as distances.</p></dd>
+Note that only objects of class <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> are interpreted as distances.
+For data with mixed numeric and categorical columns, calculate a <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a>
+object first (e.g., with <code><a href="https://rdrr.io/pkg/cluster/man/daisy.html" class="external-link">cluster::daisy()</a></code>; see Foss et al., 2019, for an
+overview of distances for mixed-type data).</p></dd>
 
 
 <dt id="arg-order">order<a class="anchor" aria-label="anchor" href="#arg-order"></a></dt>
@@ -126,7 +129,7 @@ vector of at least 2 object indices (a take vector, e.g., the result of
 methods. If the sample has different weights (attribute <code>weight</code> of the
 sample, e.g., the sizes of the k-means clusters or the MMRS partitions), then
 the sampled objects are drawn with a size proportional to their weight (see
-<code>use_weights</code>), so the sizes of the clusters in the plot reflect the data.</p></dd>
+<code>use_sample_weights</code>), so the sizes of the clusters in the plot reflect the data.</p></dd>
 
 
 <dt id="arg-dist-measure">dist_measure<a class="anchor" aria-label="anchor" href="#arg-dist-measure"></a></dt>
@@ -156,12 +159,18 @@ step of the path pointing to the last object. Both use the color of the
 path (red by default, see <code>line_args</code>).</p></dd>
 
 
-<dt id="arg-use-weights">use_weights<a class="anchor" aria-label="anchor" href="#arg-use-weights"></a></dt>
-<dd><p>logical; if the sample has weights (see <a href="sample_methods.html">sample_methods</a>),
+<dt id="arg-use-sample-weights">use_sample_weights<a class="anchor" aria-label="anchor" href="#arg-use-sample-weights"></a></dt>
+<dd><p>if the sample has weights (see <a href="sample_methods.html">sample_methods</a>),
 draw sampled objects with a size proportional to their weight (the size of the
 cells in <code><a href="VAT.html">VAT()</a></code>, <code><a href="dissplot.html">dissplot()</a></code> and <code><a href="copheneticVAT.html">copheneticVAT()</a></code>, the symbol area in
-<code>order_plot()</code> and the bar width in <code><a href="profile_plot.html">profile_plot()</a></code>)? Use <code>FALSE</code> for equal
-sizes. The ggplot2 versions do not use weights.</p></dd>
+<code>order_plot()</code> and the bar width in <code><a href="profile_plot.html">profile_plot()</a></code>)? <code>TRUE</code>, <code>FALSE</code> (equal
+sizes) or, for the plots with an image (<code><a href="VAT.html">VAT()</a></code>, <code><a href="dissplot.html">dissplot()</a></code> and
+<code><a href="copheneticVAT.html">copheneticVAT()</a></code>), a number (default 500) that is the maximal number of
+objects for which weights are used. Drawing cells of different sizes is slow
+for many objects and the sizes make little visible difference for large
+samples, so above the number the fast image with equal sizes is drawn and a
+message is shown. The default for <code>order_plot()</code> and <code><a href="profile_plot.html">profile_plot()</a></code> is
+<code>TRUE</code>. The ggplot2 versions do not use weights.</p></dd>
 
 
 <dt id="arg-main">main<a class="anchor" aria-label="anchor" href="#arg-main"></a></dt>
@@ -226,10 +235,11 @@ given in <code>...</code> is multiplied by this factor).</p>
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other plots:
 <code><a href="VAT.html">VAT()</a></code>,
+<code><a href="VATdt.html">VATdt()</a></code>,
 <code><a href="bertinplot.html">bertinplot()</a></code>,
 <code><a href="copheneticVAT.html">copheneticVAT()</a></code>,
 <code><a href="dissplot.html">dissplot()</a></code>,
-<code><a href="hmap.html">hmap()</a></code>,
+<code><a href="hmap.html">hmap_dist()</a></code>,
 <code><a href="palette.html">palette</a></code>,
 <code><a href="pimage.html">pimage()</a></code>,
 <code><a href="plot_order.html">plot_order</a></code>,

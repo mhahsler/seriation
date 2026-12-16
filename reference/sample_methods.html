@@ -34,7 +34,7 @@ objects and share the interface sample_*(x, size, ...)."><meta property="og:imag
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>About Seriation Methods</h6></li>
     <li><a class="dropdown-item" href="../articles/comparison.html">A Comparison of Seriation Methods</a></li>
-    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Seriation Patterns in Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Inspection of Seriation Patterns</a></li>
     <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
@@ -216,8 +216,20 @@ and outliers are very likely represented in the sample, while random
 sampling alone may miss them. As a consequence, the sample
 over-represents sparse regions: the density of objects and the size of
 clusters in the sample do not reflect the data. The proportional
-allocation in step 3 and the default value for <code>k</code> are choices of this
-implementation. The exact rules in the original paper were not consulted.</p></li>
+allocation and the default value for <code>k</code> are choices of this
+implementation that differ in some details from the algorithm in the
+original paper (Hathaway et al., 2006): the paper starts with the first
+object and this implementation with a random object; the paper draws
+\(\lceil n |S_t| / N \rceil\) objects at random from each partition \(S_t\)
+(the distinguished object is not necessarily included), so the sample
+size is only approximately <code>size</code>, while this implementation always
+includes the distinguished objects and distributes the remaining objects
+with the largest remainder method, so the sample has exactly <code>size</code>
+objects; and <code>k</code> is chosen by the user in the paper (the examples use 5).
+MMRS is also used by clusiVAT (Kumar et al., 2013) to find clusters in
+big data: it shows a VAT image of the sample to estimate the number of
+clusters and then extends the labels to all objects using the nearest
+prototype (not implemented here).</p></li>
 <li><p><code>sample_kmeans()</code> clusters the data into
 <code>size</code> clusters using k-means (<code><a href="https://rdrr.io/r/stats/kmeans.html" class="external-link">stats::kmeans()</a></code>) and uses the object
 closest to each cluster center as the representative of the cluster.
@@ -329,7 +341,11 @@ Use <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
     <p>Hathaway, R.J., Bezdek, J.C., and Huband, J.M. (2006): Scalable visual
 assessment of cluster tendency for large data sets. <em>Pattern Recognition,</em>
-2006. <a href="https://doi.org/10.1016/j.patcog.2006.02.011" class="external-link">https://doi.org/10.1016/j.patcog.2006.02.011</a></p>
+<strong>39</strong>(7), 1315–1324. <a href="https://doi.org/10.1016/j.patcog.2006.02.011" class="external-link">https://doi.org/10.1016/j.patcog.2006.02.011</a></p>
+<p>Kumar, D., M. Palaniswami, S. Rajasegarar, C. Leckie, J.C. Bezdek and
+T.C. Havens (2013): clusiVAT: A Mixed Visual/Numerical Clustering Algorithm
+for Big Data. <em>Proceedings of the 2013 IEEE International Conference on Big
+Data,</em> 112–117.</p>
 <p>Hartigan, J.A. (1975): <em>Clustering Algorithms.</em> John Wiley &amp; Sons.</p>
 <p>Arthur, D. and Vassilvitskii, S. (2007): k-means++: The advantages of careful
 seeding. <em>Proceedings of the Eighteenth Annual ACM-SIAM Symposium on Discrete
@@ -346,12 +362,20 @@ Algorithms (SODA '07),</em> 1027–1035.</p>
 <span class="r-in"><span><span class="co"># two large clusters, a small cluster and 10 outliers</span></span></span>
 <span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="create_lines_data.html">create_mixture_data</a></span><span class="op">(</span><span class="fl">2000</span>, k <span class="op">=</span> <span class="fl">3</span>, size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">50</span>, <span class="fl">20</span>, <span class="fl">1</span><span class="op">)</span>, outliers <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># helper to show a sample (red) in a scatter plot of the data (gray). The</span></span></span>
+<span class="r-in"><span><span class="co"># symbol area is proportional to the weights if they differ.</span></span></span>
+<span class="r-in"><span><span class="va">plot_sample</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">take</span>, <span class="va">main</span> <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span> <span class="op">{</span></span></span>
+<span class="r-in"><span>  <span class="va">w</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">take</span>, <span class="st">"weight"</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="va">cex</span> <span class="op">&lt;-</span> <span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">w</span><span class="op">)</span><span class="op">)</span> <span class="op">&gt;</span> <span class="fl">1L</span><span class="op">)</span> <span class="fl">0.5</span> <span class="op">+</span> <span class="fl">2</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="va">w</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">w</span><span class="op">)</span><span class="op">)</span> <span class="kw">else</span> <span class="fl">1</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>, pch <span class="op">=</span> <span class="fl">19</span>, col <span class="op">=</span> <span class="st">"gray"</span>, main <span class="op">=</span> <span class="va">main</span>, <span class="va">...</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/graphics/points.html" class="external-link">points</a></span><span class="op">(</span><span class="va">x</span><span class="op">[</span><span class="va">take</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>, col <span class="op">=</span> <span class="st">"red"</span>, pch <span class="op">=</span> <span class="fl">19</span>, cex <span class="op">=</span> <span class="va">cex</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">}</span></span></span>
+<span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># compare the samples (red) with the data (gray)</span></span></span>
-<span class="r-in"><span><span class="va">op</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">op</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="kw">for</span> <span class="op">(</span><span class="va">m</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"random"</span>, <span class="st">"mmrs"</span>, <span class="st">"kmeans"</span>, <span class="st">"d2"</span>, <span class="st">"leader"</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
 <span class="r-in"><span>  <span class="va">take</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/get.html" class="external-link">get</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"sample_"</span>, <span class="va">m</span><span class="op">)</span><span class="op">)</span><span class="op">(</span><span class="va">x</span>, <span class="fl">50</span><span class="op">)</span></span></span>
-<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, pch <span class="op">=</span> <span class="fl">19</span>, col <span class="op">=</span> <span class="st">"gray"</span>, main <span class="op">=</span> <span class="va">m</span><span class="op">)</span></span></span>
-<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/graphics/points.html" class="external-link">points</a></span><span class="op">(</span><span class="va">x</span><span class="op">[</span><span class="va">take</span>, <span class="op">]</span>, col <span class="op">=</span> <span class="st">"red"</span>, pch <span class="op">=</span> <span class="fl">19</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="fu">plot_sample</span><span class="op">(</span><span class="va">x</span>, <span class="va">take</span>, main <span class="op">=</span> <span class="va">m</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span><span class="va">op</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="sample_methods-1.png" alt="" width="700" height="433"></span>
@@ -363,8 +387,7 @@ Algorithms (SODA '07),</em> 1027–1035.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  0  1  2  3 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  1 34 14  1 </span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, pch <span class="op">=</span> <span class="fl">19</span>, col <span class="op">=</span> <span class="st">"gray"</span>, main <span class="op">=</span> <span class="st">"Stratified Sampling"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/points.html" class="external-link">points</a></span><span class="op">(</span><span class="va">x</span><span class="op">[</span><span class="va">take</span>, <span class="op">]</span>, col <span class="op">=</span> <span class="st">"red"</span>, pch <span class="op">=</span> <span class="fl">19</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">plot_sample</span><span class="op">(</span><span class="va">x</span>, <span class="va">take</span>, main <span class="op">=</span> <span class="st">"Stratified Sampling"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="sample_methods-2.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># keep all outliers in the sample</span></span></span>
@@ -373,8 +396,7 @@ Algorithms (SODA '07),</em> 1027–1035.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  0  1  2  3 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 10 28 11  1 </span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, pch <span class="op">=</span> <span class="fl">19</span>, col <span class="op">=</span> <span class="st">"gray"</span>, main <span class="op">=</span> <span class="st">"Stratified Sampling (keep outliers)"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/points.html" class="external-link">points</a></span><span class="op">(</span><span class="va">x</span><span class="op">[</span><span class="va">take</span>, <span class="op">]</span>, col <span class="op">=</span> <span class="st">"red"</span>, pch <span class="op">=</span> <span class="fl">19</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">plot_sample</span><span class="op">(</span><span class="va">x</span>, <span class="va">take</span>, main <span class="op">=</span> <span class="st">"Stratified Sampling (keep outliers)"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="sample_methods-3.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># remove outliers and clusters with less than 100 members before sampling</span></span></span>
@@ -383,8 +405,7 @@ Algorithms (SODA '07),</em> 1027–1035.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  1  2  3 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 35 14  1 </span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, pch <span class="op">=</span> <span class="fl">19</span>, col <span class="op">=</span> <span class="st">"gray"</span>, main <span class="op">=</span> <span class="st">"Stratified Sampling (remove outliers)"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/points.html" class="external-link">points</a></span><span class="op">(</span><span class="va">x</span><span class="op">[</span><span class="va">take</span>, <span class="op">]</span>, col <span class="op">=</span> <span class="st">"red"</span>, pch <span class="op">=</span> <span class="fl">19</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">plot_sample</span><span class="op">(</span><span class="va">x</span>, <span class="va">take</span>, main <span class="op">=</span> <span class="st">"Stratified Sampling (remove outliers)"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="sample_methods-4.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">take</span> <span class="op">&lt;-</span> <span class="fu">sample_random</span><span class="op">(</span><span class="va">x</span>, <span class="fl">50</span>, cluster <span class="op">=</span> <span class="va">cl</span>, remove_small_clusters <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span></span>
@@ -392,8 +413,7 @@ Algorithms (SODA '07),</em> 1027–1035.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  1  2 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 36 14 </span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, pch <span class="op">=</span> <span class="fl">19</span>, col <span class="op">=</span> <span class="st">"gray"</span>, main <span class="op">=</span> <span class="st">"Stratified Sampling (remove small clusters)"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/points.html" class="external-link">points</a></span><span class="op">(</span><span class="va">x</span><span class="op">[</span><span class="va">take</span>, <span class="op">]</span>, col <span class="op">=</span> <span class="st">"red"</span>, pch <span class="op">=</span> <span class="fl">19</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">plot_sample</span><span class="op">(</span><span class="va">x</span>, <span class="va">take</span>, main <span class="op">=</span> <span class="st">"Stratified Sampling (remove small clusters)"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="sample_methods-5.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># all but sample_kmeans() also work for dist objects</span></span></span>

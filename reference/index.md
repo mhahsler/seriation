@@ -96,9 +96,11 @@ Visualize seriated data to discover patterns.
   [`print(`*`<reordered_cluster_dissimilarity_matrix>`*`)`](https://michael.hahsler.net/seriation/reference/dissplot.md)
   [`ggdissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
   : Dissimilarity Plot
-- [`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md)
+- [`hmap_dist()`](https://michael.hahsler.net/seriation/reference/hmap.md)
+  [`hmap_dendrogram()`](https://michael.hahsler.net/seriation/reference/hmap.md)
   [`gghmap()`](https://michael.hahsler.net/seriation/reference/hmap.md)
-  : Plot Heat Map Reordered Using Seriation
+  [`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md) :
+  Plot Heat Map Reordered Using Seriation
 - [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
   [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
   [`sVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
@@ -109,6 +111,9 @@ Visualize seriated data to discover patterns.
   [`ggsiVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
   : Visual Analysis for Cluster Tendency Assessment
   (VAT/iVAT/sVAT/siVAT)
+- [`VATdt()`](https://michael.hahsler.net/seriation/reference/VATdt.md)
+  [`VATdt_k()`](https://michael.hahsler.net/seriation/reference/VATdt.md)
+  : VATdt: Estimating the Number of Clusters by Diagonal Tracing
 - [`bertinplot()`](https://michael.hahsler.net/seriation/reference/bertinplot.md)
   [`panel.bars()`](https://michael.hahsler.net/seriation/reference/bertinplot.md)
   [`panel.circles()`](https://michael.hahsler.net/seriation/reference/bertinplot.md)
@@ -163,6 +168,7 @@ Dissimilarities that make cluster structure easier to see.
   [`dist_isolation_kernel()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
   [`dist_snn()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
   [`dist_cophenetic()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
+  [`dist_cor()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
   : Distance Transformations for Cluster Tendency Assessment
 
 ## Data Sets

@@ -35,9 +35,6 @@ pimage(
   ...
 )
 
-ggpimage(x, order = NULL, ...)
-
-# S3 method for class 'matrix'
 ggpimage(
   x,
   order = NULL,
@@ -47,31 +44,12 @@ ggpimage(
   diag = TRUE,
   row_labels = NULL,
   col_labels = NULL,
-  prop = isSymmetric(x),
+  prop = NULL,
   flip_axes = FALSE,
   reverse_columns = FALSE,
   ...
 )
 
-# S3 method for class 'dist'
-ggpimage(
-  x,
-  order = NULL,
-  zlim = NULL,
-  upper_tri = TRUE,
-  lower_tri = TRUE,
-  diag = TRUE,
-  row_labels = NULL,
-  col_labels = NULL,
-  prop = TRUE,
-  flip_axes = FALSE,
-  reverse_columns = FALSE,
-  ...
-)
-
-pimage_grid(x, order = FALSE, ...)
-
-# S3 method for class 'matrix'
 pimage_grid(
   x,
   order = FALSE,
@@ -89,41 +67,7 @@ pimage_grid(
   diag = TRUE,
   row_labels = NULL,
   col_labels = NULL,
-  prop = isSymmetric(x),
-  flip_axes = FALSE,
-  reverse_columns = FALSE,
-  weight = NULL,
-  ...,
-  newpage = TRUE,
-  pop = TRUE,
-  gp = NULL
-)
-
-# S3 method for class 'table'
-pimage_grid(x, order = NULL, ...)
-
-# S3 method for class 'data.frame'
-pimage_grid(x, order = NULL, ...)
-
-# S3 method for class 'dist'
-pimage_grid(
-  x,
-  order = NULL,
-  col = NULL,
-  main = "",
-  sub = NULL,
-  xlab = "",
-  ylab = "",
-  zlim = NULL,
-  key = TRUE,
-  keylab = "",
-  symkey = TRUE,
-  upper_tri = TRUE,
-  lower_tri = TRUE,
-  diag = TRUE,
-  row_labels = NULL,
-  col_labels = NULL,
-  prop = TRUE,
+  prop = NULL,
   flip_axes = FALSE,
   reverse_columns = FALSE,
   weight = NULL,
@@ -138,7 +82,9 @@ pimage_grid(
 
 - x:
 
-  a matrix, a data.frame, or an object of class `dist`.
+  a matrix, a data.frame, a table (e.g., a contingency table created
+  with [`table()`](https://rdrr.io/r/base/table.html)), or an object of
+  class `dist`.
 
 - order:
 
@@ -262,15 +208,12 @@ the rows the y-coordinates (in reverse order).
 
 **Base graphics plot:** `pimage()` draws with
 [`graphics::image()`](https://rdrr.io/r/graphics/image.html) using
-`useRaster = TRUE`, which is fast for large matrices. It uses only the
-plot region and the margins of the current figure (the color key is
-drawn in the right margin), so it can be combined with `par(mfrow)`,
-`par(mfcol)`,
+`useRaster = TRUE`, which is fast for large matrices. It can be used
+with `par(mfrow)`, `par(mfcol)`,
 [`graphics::layout()`](https://rdrr.io/r/graphics/layout.html) or
 [`graphics::split.screen()`](https://rdrr.io/r/graphics/screen.html) to
 put several plots on a page. The graphics parameters `mar`, `pty` and
-`xpd` are restored on exit. With `prop = TRUE` the image is placed in
-the middle of the figure.
+`xpd` are restored on exit.
 
 **Grid-based plot:** `pimage_grid()` has the same interface as
 `pimage()` with the additional arguments `newpage`, `pop` and `gp`. The
@@ -286,10 +229,11 @@ functions (`labs`, `scale_fill_continuous`, `labs`, etc.).
 
 Other plots:
 [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+[`VATdt()`](https://michael.hahsler.net/seriation/reference/VATdt.md),
 [`bertinplot()`](https://michael.hahsler.net/seriation/reference/bertinplot.md),
 [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
-[`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md),
+[`hmap_dist()`](https://michael.hahsler.net/seriation/reference/hmap.md),
 [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
 [`palette`](https://michael.hahsler.net/seriation/reference/palette.md),
 [`plot_order`](https://michael.hahsler.net/seriation/reference/plot_order.md),
@@ -379,7 +323,7 @@ pimage_grid(x, order = TRUE, pop = FALSE)
 
 # available viewports are: "main", "colorkey", "plot", "image"
 current.vpTree()
-#> viewport[ROOT]->(viewport[GRID.VP.129]->(viewport[main], viewport[GRID.VP.130]->(viewport[GRID.VP.131]->(viewport[colorkey]->(viewport[colorkey]), viewport[plot]->(viewport[image]))))) 
+#> viewport[ROOT]->(viewport[GRID.VP.130]->(viewport[main], viewport[GRID.VP.131]->(viewport[GRID.VP.132]->(viewport[colorkey]->(viewport[colorkey]), viewport[plot]->(viewport[image]))))) 
 
 # Highlight cell 2/2 with a red arrow
 # Note: columns are x and rows are y.

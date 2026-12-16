@@ -16,7 +16,7 @@ order_plot(
   dist_measure = "euclidean",
   line_args = NULL,
   show_direction = TRUE,
-  use_weights = TRUE,
+  use_sample_weights = TRUE,
   main = "Order plot",
   sub = NULL,
   ...
@@ -42,7 +42,11 @@ ggorder_plot(
   calculated internally using `dist_measure` (after sampling, see
   `sample`). Note that only objects of class
   [dist](https://rdrr.io/r/stats/dist.html) are interpreted as
-  distances.
+  distances. For data with mixed numeric and categorical columns,
+  calculate a [dist](https://rdrr.io/r/stats/dist.html) object first
+  (e.g., with
+  [`cluster::daisy()`](https://rdrr.io/pkg/cluster/man/daisy.html); see
+  Foss et al., 2019, for an overview of distances for mixed-type data).
 
 - order:
 
@@ -73,8 +77,9 @@ ggorder_plot(
   for the available sampling methods. If the sample has different
   weights (attribute `weight` of the sample, e.g., the sizes of the
   k-means clusters or the MMRS partitions), then the sampled objects are
-  drawn with a size proportional to their weight (see `use_weights`), so
-  the sizes of the clusters in the plot reflect the data.
+  drawn with a size proportional to their weight (see
+  `use_sample_weights`), so the sizes of the clusters in the plot
+  reflect the data.
 
 - dist_measure:
 
@@ -111,9 +116,9 @@ ggorder_plot(
   pointing to the last object. Both use the color of the path (red by
   default, see `line_args`).
 
-- use_weights:
+- use_sample_weights:
 
-  logical; if the sample has weights (see
+  if the sample has weights (see
   [sample_methods](https://michael.hahsler.net/seriation/reference/sample_methods.md)),
   draw sampled objects with a size proportional to their weight (the
   size of the cells in
@@ -123,7 +128,18 @@ ggorder_plot(
   [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
   the symbol area in `order_plot()` and the bar width in
   [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md))?
-  Use `FALSE` for equal sizes. The ggplot2 versions do not use weights.
+  `TRUE`, `FALSE` (equal sizes) or, for the plots with an image
+  ([`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+  and
+  [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md)),
+  a number (default 500) that is the maximal number of objects for which
+  weights are used. Drawing cells of different sizes is slow for many
+  objects and the sizes make little visible difference for large
+  samples, so above the number the fast image with equal sizes is drawn
+  and a message is shown. The default for `order_plot()` and
+  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+  is `TRUE`. The ggplot2 versions do not use weights.
 
 - main:
 
@@ -210,10 +226,11 @@ is multiplied by this factor).
 
 Other plots:
 [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+[`VATdt()`](https://michael.hahsler.net/seriation/reference/VATdt.md),
 [`bertinplot()`](https://michael.hahsler.net/seriation/reference/bertinplot.md),
 [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
-[`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md),
+[`hmap_dist()`](https://michael.hahsler.net/seriation/reference/hmap.md),
 [`palette`](https://michael.hahsler.net/seriation/reference/palette.md),
 [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
 [`plot_order`](https://michael.hahsler.net/seriation/reference/plot_order.md),

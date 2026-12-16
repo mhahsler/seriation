@@ -183,9 +183,10 @@ Bertin's Graphical Data Analysis. In: Proceedings of the SoftStat '97
 
 Other plots:
 [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+[`VATdt()`](https://michael.hahsler.net/seriation/reference/VATdt.md),
 [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
-[`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md),
+[`hmap_dist()`](https://michael.hahsler.net/seriation/reference/hmap.md),
 [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
 [`palette`](https://michael.hahsler.net/seriation/reference/palette.md),
 [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),

@@ -18,7 +18,7 @@ profile_plot(
   type = c("h", "l"),
   sample = 1000,
   dist_measure = "euclidean",
-  use_weights = TRUE,
+  use_sample_weights = TRUE,
   main = "Seriation profile plot",
   sub = NULL,
   ...
@@ -50,7 +50,11 @@ profile_values(
   calculated internally using `dist_measure` (after sampling, see
   `sample`). Note that only objects of class
   [dist](https://rdrr.io/r/stats/dist.html) are interpreted as
-  distances.
+  distances. For data with mixed numeric and categorical columns,
+  calculate a [dist](https://rdrr.io/r/stats/dist.html) object first
+  (e.g., with
+  [`cluster::daisy()`](https://rdrr.io/pkg/cluster/man/daisy.html); see
+  Foss et al., 2019, for an overview of distances for mixed-type data).
 
 - order:
 
@@ -88,8 +92,9 @@ profile_values(
   for the available sampling methods. If the sample has different
   weights (attribute `weight` of the sample, e.g., the sizes of the
   k-means clusters or the MMRS partitions), then the sampled objects are
-  drawn with a size proportional to their weight (see `use_weights`), so
-  the sizes of the clusters in the plot reflect the data.
+  drawn with a size proportional to their weight (see
+  `use_sample_weights`), so the sizes of the clusters in the plot
+  reflect the data.
 
 - dist_measure:
 
@@ -110,9 +115,9 @@ profile_values(
   [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
   for examples.
 
-- use_weights:
+- use_sample_weights:
 
-  logical; if the sample has weights (see
+  if the sample has weights (see
   [sample_methods](https://michael.hahsler.net/seriation/reference/sample_methods.md)),
   draw sampled objects with a size proportional to their weight (the
   size of the cells in
@@ -122,8 +127,20 @@ profile_values(
   [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
   the symbol area in
   [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
-  and the bar width in `profile_plot()`)? Use `FALSE` for equal sizes.
-  The ggplot2 versions do not use weights.
+  and the bar width in `profile_plot()`)? `TRUE`, `FALSE` (equal sizes)
+  or, for the plots with an image
+  ([`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+  and
+  [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md)),
+  a number (default 500) that is the maximal number of objects for which
+  weights are used. Drawing cells of different sizes is slow for many
+  objects and the sizes make little visible difference for large
+  samples, so above the number the fast image with equal sizes is drawn
+  and a message is shown. The default for
+  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+  and `profile_plot()` is `TRUE`. The ggplot2 versions do not use
+  weights.
 
 - main:
 
@@ -213,7 +230,9 @@ clustering tendency, no clear peaks will be visible.
   object, so single peaks are not averaged away. VATdt is tied to the
   VAT order, while the profile can be computed for any seriation order.
   VATdt also includes an automatic procedure to find the number of
-  clusters from the curve, which is not part of this function.
+  clusters from the curve, which is not part of this function. It is
+  available as
+  [`VATdt()`](https://michael.hahsler.net/seriation/reference/VATdt.md).
 
 Sampling (argument `sample`) is only used if `order` is created by
 seriation (not for an existing order).
@@ -236,14 +255,24 @@ OPTICS: Ordering Points To Identify the Clustering Structure. *ACM
 SIGMOD Record,* **28**(2), 49–60.
 [doi:10.1145/304181.304187](https://doi.org/10.1145/304181.304187)
 
+Bezdek, J.C. and Hathaway, R.J. (2002): VAT: a tool for visual
+assessment of (cluster) tendency. *Proceedings of the 2002 International
+Joint Conference on Neural Networks (IJCNN '02),* Volume: 3, 2225–2230.
+
+Hahsler, M. and Hornik, K. (2011): Dissimilarity plots: A visual
+exploration tool for partitional clustering. *Journal of Computational
+and Graphical Statistics,* **20**(2), 335–354.
+[doi:10.1198/jcgs.2010.09139](https://doi.org/10.1198/jcgs.2010.09139)
+
 ## See also
 
 Other plots:
 [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+[`VATdt()`](https://michael.hahsler.net/seriation/reference/VATdt.md),
 [`bertinplot()`](https://michael.hahsler.net/seriation/reference/bertinplot.md),
 [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
-[`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md),
+[`hmap_dist()`](https://michael.hahsler.net/seriation/reference/hmap.md),
 [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
 [`palette`](https://michael.hahsler.net/seriation/reference/palette.md),
 [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),

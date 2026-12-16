@@ -122,7 +122,7 @@ MMRS sampling, so it is a convenient shortcut.
 
 ``` r
 
-r <- sVAT(x, sample = 100, use_weights = FALSE)
+r <- sVAT(x, sample = 100, use_sample_weights = FALSE)
 ```
 
     ## Using a maximin random (MMRS) sample of 100 of 10000 objects. Use 'sample = NULL' to plot all objects.
@@ -176,19 +176,25 @@ and
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
 use the weights to draw each object with a size proportional to its
 weight. Then the size of the dark blocks reflects the size of the
-clusters. Use `use_weights = FALSE` for equal sizes.
+clusters. Use `use_sample_weights = FALSE` for equal sizes. Drawing
+cells of different sizes is slow for many objects (about 2 seconds for
+1000 objects and about 10 seconds for 2000), and the weights of large
+samples differ little. Therefore, `use_sample_weights` is a number
+(default 500): weights are only used for samples with up to 500 objects.
+For larger samples, the fast image with equal sizes is drawn and a
+message is shown. Use `use_sample_weights = TRUE` to always use weights.
 
 ``` r
 
 op <- par(mfrow = c(1, 2))
-sVAT(x, sample = 100, use_weights = FALSE, main = "sVAT (equal sizes)")
+sVAT(x, sample = 100, use_sample_weights = FALSE, main = "sVAT (equal sizes)")
 ```
 
     ## Using a maximin random (MMRS) sample of 100 of 10000 objects. Use 'sample = NULL' to plot all objects.
 
 ``` r
 
-sVAT(x, sample = 100, use_weights = TRUE, main = "sVAT (weighted)")
+sVAT(x, sample = 100, use_sample_weights = TRUE, main = "sVAT (weighted)")
 ```
 
     ## Using a maximin random (MMRS) sample of 100 of 10000 objects. Use 'sample = NULL' to plot all objects.
@@ -209,16 +215,24 @@ small structures and the second one to judge their size.
 ## Other sampling methods
 
 The other sampling methods select different samples. The following plot
-shows 100 sampled objects (red) for each method.
+shows 100 sampled objects (red) for each method. We define a helper
+function that shows a sample in a scatter plot of the data (gray). The
+size of the sampled objects is proportional to their weight.
 
 ``` r
+
+plot_sample <- function(x, take, main = NULL, ...) {
+  w <- attr(take, "weight")
+  cex <- if (length(unique(w)) > 1L) 0.5 + 2 * sqrt(w / max(w)) else 1
+  plot(x[, 1:2], pch = 20, col = "gray", main = main, ...)
+  points(x[take, 1:2], col = "red", pch = 20, cex = cex)
+}
 
 methods <- c("random", "mmrs", "kmeans", "d2", "leader")
 op <- par(mfrow = c(2, 3), mar = c(2, 2, 3, 1))
 for (m in methods) {
   take <- get(paste0("sample_", m))(x, 100)
-  plot(x, pch = 20, cex = .4, col = "gray", main = m, xlab = "", ylab = "")
-  points(x[take, ], col = "red", pch = 20)
+  plot_sample(x, take, main = m, xlab = "", ylab = "")
 }
 par(op)
 ```
@@ -233,7 +247,7 @@ show how the samples differ.
 op <- par(mfrow = c(2, 3), mar = c(1, 1, 3, 5))
 for (m in methods) {
   take <- get(paste0("sample_", m))(x, 100)
-  VAT(x, sample = take, use_weights = FALSE, main = m)
+  VAT(x, sample = take, use_sample_weights = FALSE, main = m)
 }
 ```
 
@@ -413,7 +427,11 @@ sharpens the cluster structure. Its run time grows with the cube of the
 number of objects, so a sample is needed for large data.
 [`siVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md) is
 [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md) with
-MMRS sampling.
+MMRS sampling. clusiVAT (Kumar et al., 2013) also uses an MMRS sample to
+estimate the number of clusters and then extends the clusters to all
+objects. Deshpande and Kumar (2024) avoid sampling for big Euclidean
+data by computing the minimum spanning tree with a k-d tree. Neither is
+implemented in `seriation`.
 
 ``` r
 
@@ -455,8 +473,16 @@ A few more hints:
 
 - Hathaway, R.J., Bezdek, J.C., and Huband, J.M. (2006): Scalable visual
   assessment of cluster tendency for large data sets. *Pattern
-  Recognition,*
-  2006. [doi:10.1016/j.patcog.2006.02.011](https://doi.org/10.1016/j.patcog.2006.02.011)
+  Recognition,* **39**(7), 1315–1324.
+  [doi:10.1016/j.patcog.2006.02.011](https://doi.org/10.1016/j.patcog.2006.02.011)
+- Deshpande, K.V. and Kumar, D. (2024): Time and memory scalable
+  algorithms for clustering tendency assessment of big data.
+  *Information Sciences,* **664**,
+  120324. [doi:10.1016/j.ins.2024.120324](https://doi.org/10.1016/j.ins.2024.120324)
+- Kumar, D., Palaniswami, M., Rajasegarar, S., Leckie, C., Bezdek, J.C.
+  and Havens, T.C. (2013): clusiVAT: A mixed visual/numerical clustering
+  algorithm for big data. *Proceedings of the 2013 IEEE International
+  Conference on Big Data,* 112–117.
 - Bezdek, J.C. and Hathaway, R.J. (2002): VAT: a tool for visual
   assessment of (cluster) tendency. *Proceedings of the 2002
   International Joint Conference on Neural Networks (IJCNN ’02),*

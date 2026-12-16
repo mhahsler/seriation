@@ -27,6 +27,8 @@ dist_isolation_kernel(x, psi = 16, t = 200, dist_measure = "euclidean")
 dist_snn(x, k, dist_measure = "euclidean")
 
 dist_cophenetic(x, dist_measure = "euclidean", hclust_method = "single")
+
+dist_cor(x)
 ```
 
 ## Arguments
@@ -88,7 +90,8 @@ A [dist](https://rdrr.io/r/stats/dist.html) object with the transformed
 dissimilarities (the minimax path distances, the cophenetic distances,
 or the kernel dissimilarities). The attribute `method` is set to the
 type of distance (`"path"`, `"cophenetic"`, `"Gaussian kernel"`,
-`"Isolation kernel"` or `"shared nearest neighbor"`).
+`"Isolation kernel"`, `"shared nearest neighbor"` or
+`"correlation distance"`).
 
 ## Details
 
@@ -186,6 +189,22 @@ are found using the given distances. Ties are broken by object id. The
 calculation needs time in \\O(n^2 \log n)\\ and works with any
 [dist](https://rdrr.io/r/stats/dist.html) object.
 
+### Correlation distance
+
+`dist_cor()` calculates the dissimilarity \\\sqrt{2(1 - r)}\\ between
+objects (rows), where \\r\\ is the Pearson correlation between the
+values of two objects. Objects with similar profiles (the same
+up-and-down pattern across the variables, independent of the mean and
+the scale) have a small dissimilarity. The dissimilarity is a metric (it
+is proportional to the Euclidean distance between the standardized
+objects). It needs a data set (a data matrix or a data.frame with
+numeric values) since correlations cannot be calculated from distances
+(`dist_measure` is not used). Objects with constant values have no
+correlation and are not allowed. It can be used as `dist_measure` (e.g.,
+in
+[`hmap_dist()`](https://michael.hahsler.net/seriation/reference/hmap.md)),
+where the correlation of the rows and the columns is used.
+
 ## References
 
 Fischer, B. and J.M. Buhmann (2003): Path-Based Clustering for Grouping
@@ -280,6 +299,13 @@ iVAT(x, dist_measure = function(x) dist_gaussian_kernel(x, sigma = .3),
 ## Isolation kernel dissimilarity (data-dependent, changes the order)
 iVAT(x, dist_measure = function(x) dist_isolation_kernel(x, psi = 32),
   main = "iVAT with Isolation kernel")
+
+
+## Correlation distance: rows with similar profiles are close
+data("Wood")
+pimage(dist_cor(Wood), order = "OLO", main = "Correlation distance")
+
+hmap_dist(Wood, dist_measure = dist_cor)
 
 
 ## Shared nearest neighbor dissimilarity (k is about the cluster size)

@@ -28,7 +28,7 @@
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>About Seriation Methods</h6></li>
     <li><a class="dropdown-item" href="../articles/comparison.html">A Comparison of Seriation Methods</a></li>
-    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Seriation Patterns in Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Inspection of Seriation Patterns</a></li>
     <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
@@ -180,7 +180,7 @@ Hubert et al (2001). <code>"Gradient_weighted"</code> uses:</p>
 <p>This is a loss measure (lower is better).</p>
 <p>Optimized by seriation method(s): <code>"DendSer_PL"</code>, <code>"GW"</code>, <code>"GW_average"</code>, <code>"GW_complete"</code>, <code>"GW_single"</code>, <code>"GW_ward"</code>, <code>"OLO"</code>, <code>"OLO_average"</code>, <code>"OLO_complete"</code>, <code>"OLO_single"</code>, <code>"OLO_ward"</code>, <code>"TSP"</code>.</p>
 <p>Control parameters: none</p></li>
-<li><p><strong><code>"Lazy_path_length"</code></strong>: Lazy path length: A weighted version of the Hamiltonian path criterion where later distances are less important (Earl and Hurley, 2015).</p>
+<li><p><strong><code>"Lazy_path_length"</code></strong>: Lazy path length: A weighted version of the Hamiltonian path criterion where later distances are less important (Earle and Hurley, 2015).</p>
 <p>A weighted version of the Hamiltonian path criterion. This loss function postpones larger distances to later in the order (i.e., a lazy traveling salesperson).</p>
 <p>$$L(D) = \sum_{i=1}^{n-1} (n-i) d_{i,i+1}$$</p>
 <p>Earle and Hurley (2015) proposed this criterion for reordering in visualizations to concentrate on closer objects first.</p>

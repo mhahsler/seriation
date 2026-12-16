@@ -6,15 +6,19 @@ A [Heatmap](https://en.wikipedia.org/wiki/Heat_map) uses colored tiles
 to represent the values in a data matrix. Patterns can be easily seen if
 the rows and columns are appropriately reordered. There are many ways to
 reorder a matrix, and the order has a significant impact on the
-visualization’s usefulness. The package `seriation` implements a large
-number of reordering methods (see: the [list with all implemented
-seriation
+visualization’s usefulness. The package `seriation` ([Hahsler et al.,
+2026](#references)) implements a large number of reordering methods
+(see: the [list with all implemented seriation
 methods](https://michael.hahsler.net/seriation/articles/seriation_methods.html)).
-`seriation` also provides a set of functions to display reordered
-heatmaps:
+Reordering methods for matrix visualization are surveyed by [Behrisch et
+al. (2016)](#references). `seriation` also provides a set of functions
+to display reordered heatmaps:
 
 - [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
-- [`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md)
+- [`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md),
+  [`hmap_dendrogram()`](https://michael.hahsler.net/seriation/reference/hmap.md)
+  and
+  [`hmap_dist()`](https://michael.hahsler.net/seriation/reference/hmap.md)
 - [`gghmap()`](https://michael.hahsler.net/seriation/reference/hmap.md)
 
 How to cite the `seriation` package:
@@ -59,17 +63,42 @@ pimage(Wood)
 
 Many seriation methods are available. The [manual page for
 seriate()](https://mhahsler.r-universe.dev/seriation/doc/manual.html#seriate)
-describes the methods available in package `seriation`.
+describes the methods available in package `seriation`. For
+visualization purposes it is important to distinguish between ordering
+based on hierarchical clustering which generate dendrograms and other
+methods that do not. Also, since heatmaps are created for data matrices,
+we need to simultaneously oder rows and columns.
 
-Methods of interest for heatmaps are dendrogram leaf order-based methods
-applied to rows and columns. This is done using `method = "heatmap"`.
-The actual seriation method can be passed on as parameter
-`seriation_method`, but it has a suitable default if it is omitted. Here
-is an example:
+We will first cover dendrogram-based methods and then look at methods
+that do not create dendrograms.
+
+#### Heatmaps with dendrogram-based seriation
+
+The function
+[`hmap_dendrogram()`](https://michael.hahsler.net/seriation/reference/hmap.md)
+automatically calculates distances and dendrograms for rows and columns
+and then plots the heatmap. The order method can be supplied.
 
 ``` r
 
-o <- seriate(Wood, method = "Heatmap", seriation_method = "HC_Mean")
+hmap_dendrogram(Wood, main = "Wood")
+hmap_dendrogram(Wood, order = "HC_mean", main = "Wood")
+hmap_dendrogram(Wood, order = "HC_complete", main = "Wood")
+hmap_dendrogram(Wood, order = "GW_complete", main = "Wood")
+```
+
+    ## Registered S3 method overwritten by 'gclus':
+    ##   method         from     
+    ##   reorder.hclust seriation
+
+![](heatmaps_files/figure-html/unnamed-chunk-3-1.png)![](heatmaps_files/figure-html/unnamed-chunk-3-2.png)![](heatmaps_files/figure-html/unnamed-chunk-3-3.png)![](heatmaps_files/figure-html/unnamed-chunk-3-4.png)
+
+Here are the manual steps. To reorder data matrices with the same method
+for rows and columns, the method `heatmap` is provided.
+
+``` r
+
+o <- seriate(Wood, method = "Heatmap", seriation_method = "HC_Complete")
 o
 ```
 
@@ -80,76 +109,28 @@ o
     ## 1           136          Heatmap
     ## 2             6          Heatmap
 
-This is the order for rows and columns. The method `heatmap`
-automatically performs hierarchical clustering and then applies the
-seriation method for reordering of dendrogram leaves. Here we use the
-row/column mean to reorder the dendrogram. The resulting order (2 means
-second dimension, i.e., columns) can be shown, and the reordered
-dendrogram and a reordered image can be plotted.
+The method `heatmap` automatically performs hierarchical clustering and
+then applies the seriation method for reordering of dendrogram leaves.
+Here we use the row/column mean to reorder the dendrogram. The resulting
+order (2 means second dimension, i.e., columns) can be shown, and the
+reordered dendrogram and a reordered image can be plotted.
 
 ``` r
 
 get_order(o, 2)
 ```
 
-    ## B A P E C D 
-    ## 2 3 5 4 1 6
+    ## P B A E C D 
+    ## 5 2 3 4 1 6
 
 ``` r
 
 plot(o[[2]])
-pimage(Wood, order = o)
+
+hmap_dendrogram(Wood, order = o, main = "Wood")
 ```
 
-![](heatmaps_files/figure-html/unnamed-chunk-5-1.png)![](heatmaps_files/figure-html/unnamed-chunk-5-2.png)
-
-## Built-in heatmap function
-
-Package `seriation` has several functions to display heatmaps.
-
-### Without dendrograms: pimage
-
-The permutation image plot in `seriation` provides a simple heatmap. The
-order argument not only accepts a seriation order, but also a seriation
-method.
-
-``` r
-
-pimage(Wood, order = "Heatmap", seriation_method = "HC_complete", 
-       main = "Wood (hierarchical clustering)")
-pimage(Wood, order = "Heatmap", seriation_method = "HC_Mean", 
-       main = "Wood (reorder by row/col mean)")
-pimage(Wood, order = "Heatmap", seriation_method = "GW_complete", 
-       main = "Wood (reorder by Gruvaeus and Wainer heuristic)")
-```
-
-    ## Registered S3 method overwritten by 'gclus':
-    ##   method         from     
-    ##   reorder.hclust seriation
-
-``` r
-
-pimage(Wood, order = "Heatmap", 
-       main = "Wood (default - optimal leaf ordering)")
-```
-
-![](heatmaps_files/figure-html/unnamed-chunk-6-1.png)![](heatmaps_files/figure-html/unnamed-chunk-6-2.png)![](heatmaps_files/figure-html/unnamed-chunk-6-3.png)![](heatmaps_files/figure-html/unnamed-chunk-6-4.png)
-
-### With dendrograms: hmap
-
-Here are some typical reordering schemes.
-
-``` r
-
-hmap(Wood, method = "HC_complete", main = "Wood (hierarchical clustering)")
-hmap(Wood, method = "HC_Mean", main = "Wood (reorder by row/col mean)")
-hmap(Wood, method = "GW_complete", main = "Wood (reorder by Gruvaeus and Wainer heuristic)")
-hmap(Wood, method = "OLO_complete", main = "Wood (opt. leaf ordering)")
-```
-
-![](heatmaps_files/figure-html/unnamed-chunk-7-1.png)![](heatmaps_files/figure-html/unnamed-chunk-7-2.png)![](heatmaps_files/figure-html/unnamed-chunk-7-3.png)![](heatmaps_files/figure-html/unnamed-chunk-7-4.png)
-
-Different linkage types can be added in the method name.
+![](heatmaps_files/figure-html/unnamed-chunk-6-1.png)![](heatmaps_files/figure-html/unnamed-chunk-6-2.png)
 
 Package `DendSer` offers more dendrogram seriation methods. These
 methods can be registered using \`register_DendSer()\`\`
@@ -173,25 +154,25 @@ register_DendSer()
 
 ``` r
 
-hmap(Wood, method = "DendSer_BAR", main = "Wood (banded anti-Robinson)")
+hmap_dendrogram(Wood, order = "DendSer_BAR", main = "Wood (Banded anti-Robinson)")
 ```
 
-![](heatmaps_files/figure-html/unnamed-chunk-8-1.png)
+![](heatmaps_files/figure-html/unnamed-chunk-7-1.png)
 
-### With distance matrices instead of dendrograms: hmap
+### Heatmaps with distance matrices
 
 Instead of dendrograms, also reordered distance matrices can be
-displayed. Dark block around the diagonal indicate the cluster
-structure.
+displayed in the margins. This follows the matrix visualization approach
+of [Legát (2005)](#references), which shows the data matrix together
+with the proximity matrices of the rows and the columns, all permuted by
+the same seriation orders.
 
 ``` r
 
-hmap(Wood, method = "HC_complete", 
-     plot_margins = "distances",
-     main = "Wood (hierarchical clustering)")
+hmap_dist(Wood, order = "HC_complete", main = "Wood")
 ```
 
-![](heatmaps_files/figure-html/unnamed-chunk-9-1.png)
+![](heatmaps_files/figure-html/unnamed-chunk-8-1.png)
 
 Also non-dendrogram-based reordering methods can be used. These methods
 reorder rows and columns. Instead of the dendrograms, reordered distance
@@ -199,36 +180,38 @@ matrices are shown.
 
 ``` r
 
-hmap(Wood, method = "MDS", main = "Wood (MDS)")
-hmap(Wood, method = "MDS_angle", main = "Wood (Angle in 2D MDS space)")
-hmap(Wood, method = "R2E", main = "Wood (Rank 2 ellipse seriation)")
-hmap(Wood, method = "TSP", main = "Wood (Traveling salesperson)")
+hmap_dist(Wood, order = "MDS", main = "Wood")
+hmap_dist(Wood, order = "MDS_angle", main = "Wood")
+hmap_dist(Wood, order = "R2E", main = "Wood")
+hmap_dist(Wood, order = "TSP", main = "Wood")
 ```
 
-![](heatmaps_files/figure-html/unnamed-chunk-10-1.png)![](heatmaps_files/figure-html/unnamed-chunk-10-2.png)![](heatmaps_files/figure-html/unnamed-chunk-10-3.png)![](heatmaps_files/figure-html/unnamed-chunk-10-4.png)
+![](heatmaps_files/figure-html/unnamed-chunk-9-1.png)![](heatmaps_files/figure-html/unnamed-chunk-9-2.png)![](heatmaps_files/figure-html/unnamed-chunk-9-3.png)![](heatmaps_files/figure-html/unnamed-chunk-9-4.png)
 
-### colors with pimage and hmap
+#### Colors with pimage and hmap
+
+Colors can be specified consistently for heatmaps.
 
 ``` r
 
-hmap(Wood, col = grays())
-hmap(Wood, col = greenred())
+pimage(Wood, col = grays())
+hmap_dendrogram(Wood, col = greenred())
 
-hmap(Wood, col = colorRampPalette(c("brown", "orange", "red"))( 100 ) )
+hmap_dist(Wood, col = colorRampPalette(c("brown", "orange", "red"))( 100 ) )
 
-hmap(Wood, col = viridis::viridis(100))
+hmap_dist(Wood, col = viridis::viridis(100), 
+          margin_parameter = list(col = viridis::viridis(100)))
 ```
 
-![](heatmaps_files/figure-html/unnamed-chunk-11-1.png)![](heatmaps_files/figure-html/unnamed-chunk-11-2.png)![](heatmaps_files/figure-html/unnamed-chunk-11-3.png)![](heatmaps_files/figure-html/unnamed-chunk-11-4.png)
+![](heatmaps_files/figure-html/unnamed-chunk-10-1.png)![](heatmaps_files/figure-html/unnamed-chunk-10-2.png)![](heatmaps_files/figure-html/unnamed-chunk-10-3.png)![](heatmaps_files/figure-html/unnamed-chunk-10-4.png)
 
 There are many other packages to create color palettes in R like
 `RColorBrewer` or `colorspaces`.
 
 ### ggplot2
 
-All options are also available for `ggplot2` using
-[`gghmap()`](https://michael.hahsler.net/seriation/reference/hmap.md).
-Currently there is no support to display dendrograms.
+[`gghmap()`](https://michael.hahsler.net/seriation/reference/hmap.md)
+currently does not support dendrograms or distances.
 
 ``` r
 
@@ -240,10 +223,10 @@ if (!require("ggplot2")) install.packages("ggplot2")
 ``` r
 
 library(ggplot2)
-gghmap(Wood, method = "OLO")
+gghmap(Wood, order = "OLO")
 ```
 
-![](heatmaps_files/figure-html/unnamed-chunk-12-1.png)
+![](heatmaps_files/figure-html/unnamed-chunk-11-1.png)
 
 ## Using seriation with other packages
 
@@ -262,7 +245,7 @@ o <- seriate(Wood, method = "Heatmap", seriation_method = "OLO")
 heatmap(Wood, Rowv = as.dendrogram(o[[1]]), Colv = as.dendrogram(o[[2]]))
 ```
 
-![](heatmaps_files/figure-html/unnamed-chunk-13-1.png)
+![](heatmaps_files/figure-html/unnamed-chunk-12-1.png)
 
 We can also supply the rank order for any seriation method as weights
 and the dendrogram will be reordered as close as possible to the
@@ -274,7 +257,7 @@ o <- seriate(Wood, method = "Heatmap", seriation_method = "Spectral")
 heatmap(Wood, Rowv =  get_rank(o, 1), Colv =  get_rank(o, 2))
 ```
 
-![](heatmaps_files/figure-html/unnamed-chunk-14-1.png)
+![](heatmaps_files/figure-html/unnamed-chunk-13-1.png)
 
 ### Package heatmaply
 
@@ -307,6 +290,14 @@ heatmaply(Wood, Rowv = o[[1]], Colv = o[[2]], main = "OLO (Ward)")
 ```
 
 ### References
+
+Behrisch, M., B. Bach, N. Henry Riche, T. Schreck and J.-D. Fekete
+(2016): Matrix reordering methods for table and network visualization.
+*Computer Graphics Forum,* **35**(3), 693–716.
+<https://doi.org/10.1111/cgf.12935>
+
+Legát, D. (2005): Matrix visualization. *WDS’05 Proceedings of
+Contributed Papers, Part I,* 126–131. Prague: Matfyzpress.
 
 Hahsler M, Buchta C, Hornik K (2026): *seriation: Infrastructure for
 Ordering Objects Using Seriation*. R package version 1.6.1.

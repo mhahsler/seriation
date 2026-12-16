@@ -32,7 +32,7 @@ Hathaway, 2002), Improved Visual Analysis for Cluster Tendency Assessment
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>About Seriation Methods</h6></li>
     <li><a class="dropdown-item" href="../articles/comparison.html">A Comparison of Seriation Methods</a></li>
-    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Seriation Patterns in Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Inspection of Seriation Patterns</a></li>
     <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
@@ -72,7 +72,7 @@ Hathaway, 2002), Improved Visual Analysis for Cluster Tendency Assessment
 <span>  lower_tri <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  sample <span class="op">=</span> <span class="fl">1000</span>,</span>
 <span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>,</span>
-<span>  use_weights <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  use_sample_weights <span class="op">=</span> <span class="fl">500</span>,</span>
 <span>  main <span class="op">=</span> <span class="st">"VAT plot"</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
@@ -83,7 +83,7 @@ Hathaway, 2002), Improved Visual Analysis for Cluster Tendency Assessment
 <span>  lower_tri <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  sample <span class="op">=</span> <span class="fl">1000</span>,</span>
 <span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>,</span>
-<span>  use_weights <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  use_sample_weights <span class="op">=</span> <span class="fl">500</span>,</span>
 <span>  main <span class="op">=</span> <span class="st">"iVAT plot"</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
@@ -94,7 +94,7 @@ Hathaway, 2002), Improved Visual Analysis for Cluster Tendency Assessment
 <span>  lower_tri <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  sample <span class="op">=</span> <span class="fl">1000</span>,</span>
 <span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>,</span>
-<span>  use_weights <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  use_sample_weights <span class="op">=</span> <span class="fl">500</span>,</span>
 <span>  main <span class="op">=</span> <span class="st">"sVAT plot"</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
@@ -105,7 +105,7 @@ Hathaway, 2002), Improved Visual Analysis for Cluster Tendency Assessment
 <span>  lower_tri <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  sample <span class="op">=</span> <span class="fl">1000</span>,</span>
 <span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>,</span>
-<span>  use_weights <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  use_sample_weights <span class="op">=</span> <span class="fl">500</span>,</span>
 <span>  main <span class="op">=</span> <span class="st">"siVAT plot"</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
@@ -155,7 +155,10 @@ Hathaway, 2002), Improved Visual Analysis for Cluster Tendency Assessment
 <dd><p>a <code>dist</code> object or a data set (a data matrix or a data.frame
 with objects as rows). For a data set, the distances between objects are
 calculated internally using <code>dist_measure</code> (after sampling, see <code>sample</code>).
-Note that only objects of class <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> are interpreted as distances.</p></dd>
+Note that only objects of class <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> are interpreted as distances.
+For data with mixed numeric and categorical columns, calculate a <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a>
+object first (e.g., with <code><a href="https://rdrr.io/pkg/cluster/man/daisy.html" class="external-link">cluster::daisy()</a></code>; see Foss et al., 2019, for an
+overview of distances for mixed-type data).</p></dd>
 
 
 <dt id="arg-upper-tri-lower-tri">upper_tri, lower_tri<a class="anchor" aria-label="anchor" href="#arg-upper-tri-lower-tri"></a></dt>
@@ -177,7 +180,7 @@ vector of at least 2 object indices (a take vector, e.g., the result of
 methods. If the sample has different weights (attribute <code>weight</code> of the
 sample, e.g., the sizes of the k-means clusters or the MMRS partitions), then
 the sampled objects are drawn with a size proportional to their weight (see
-<code>use_weights</code>), so the sizes of the clusters in the plot reflect the data.</p></dd>
+<code>use_sample_weights</code>), so the sizes of the clusters in the plot reflect the data.</p></dd>
 
 
 <dt id="arg-dist-measure">dist_measure<a class="anchor" aria-label="anchor" href="#arg-dist-measure"></a></dt>
@@ -193,12 +196,18 @@ subsetted to the sample. Use a function (e.g.,
 sample. Default is <code>"euclidean"</code>. See <code><a href="dissplot.html">dissplot()</a></code> for examples.</p></dd>
 
 
-<dt id="arg-use-weights">use_weights<a class="anchor" aria-label="anchor" href="#arg-use-weights"></a></dt>
-<dd><p>logical; if the sample has weights (see <a href="sample_methods.html">sample_methods</a>),
+<dt id="arg-use-sample-weights">use_sample_weights<a class="anchor" aria-label="anchor" href="#arg-use-sample-weights"></a></dt>
+<dd><p>if the sample has weights (see <a href="sample_methods.html">sample_methods</a>),
 draw sampled objects with a size proportional to their weight (the size of the
 cells in <code>VAT()</code>, <code><a href="dissplot.html">dissplot()</a></code> and <code><a href="copheneticVAT.html">copheneticVAT()</a></code>, the symbol area in
-<code><a href="order_plot.html">order_plot()</a></code> and the bar width in <code><a href="profile_plot.html">profile_plot()</a></code>)? Use <code>FALSE</code> for equal
-sizes. The ggplot2 versions do not use weights.</p></dd>
+<code><a href="order_plot.html">order_plot()</a></code> and the bar width in <code><a href="profile_plot.html">profile_plot()</a></code>)? <code>TRUE</code>, <code>FALSE</code> (equal
+sizes) or, for the plots with an image (<code>VAT()</code>, <code><a href="dissplot.html">dissplot()</a></code> and
+<code><a href="copheneticVAT.html">copheneticVAT()</a></code>), a number (default 500) that is the maximal number of
+objects for which weights are used. Drawing cells of different sizes is slow
+for many objects and the sizes make little visible difference for large
+samples, so above the number the fast image with equal sizes is drawn and a
+message is shown. The default for <code><a href="order_plot.html">order_plot()</a></code> and <code><a href="profile_plot.html">profile_plot()</a></code> is
+<code>TRUE</code>. The ggplot2 versions do not use weights.</p></dd>
 
 
 <dt id="arg-main">main<a class="anchor" aria-label="anchor" href="#arg-main"></a></dt>
@@ -299,13 +308,22 @@ that the number of clusters in the plot is not underestimated. The sample
 over-represents sparse regions, but the sampled objects are drawn with a size
 proportional to the number of objects they represent (see <code>sample</code>), so the
 sizes of the dark blocks reflect the sizes of the clusters (the ggplot2
-versions do not use weights). <code>sVAT()</code> is <code>VAT()</code> with
+versions do not use weights). Drawing cells of different sizes is slow for
+many objects, so weights are only used for samples with up to 500 objects
+(see argument <code>use_sample_weights</code>). For larger samples, the fast image with equal
+sizes is drawn and a message is shown. <code>sVAT()</code> is <code>VAT()</code> with
 <code>sample = function(x) sample_mmrs(x, size)</code> and <code>siVAT()</code> is <code>iVAT()</code> with the
 same sample (<code>ggsVAT()</code> and <code>ggsiVAT()</code> are the ggplot2 versions), where <code>size</code> is the argument <code>sample</code>. For data matrices, the distance measures
 <code>"euclidean"</code>, <code>"manhattan"</code>, <code>"maximum"</code> and <code>"minkowski"</code> are supported
 since the distances to the sampled objects are calculated directly without
 creating the full distance matrix. Use the argument <code>sample</code> of <code>VAT()</code> or
-<code>iVAT()</code> for other sampling methods (see <a href="sample_methods.html">sample_methods</a>).</p>
+<code>iVAT()</code> for other sampling methods (see <a href="sample_methods.html">sample_methods</a>). Sampling is not
+the only way to deal with large data: Deshpande and Kumar (2024) calculate the
+VAT order and the iVAT image of big Euclidean data without the full
+distance matrix by using a k-d tree to find the minimum spanning tree (not
+implemented here). clusiVAT (Kumar et al., 2013) uses the sVAT sample to
+estimate the number of clusters and then extends the clusters to all
+objects.</p>
 </div>
 
 <div class="section">
@@ -334,6 +352,16 @@ Transactions on Knowledge and Data Engineering,</em> <b>24</b>(5), 813–822.</p
 <p>Hathaway, R.J., Bezdek, J.C., and Huband, J.M. (2006): Scalable visual
 assessment of cluster tendency for large data sets. <em>Pattern Recognition,</em>
 39(7), 1315–1324. <a href="https://doi.org/10.1016/j.patcog.2006.02.011" class="external-link">https://doi.org/10.1016/j.patcog.2006.02.011</a></p>
+<p>Deshpande, K.V. and D. Kumar (2024): Time and Memory Scalable Algorithms for
+Clustering Tendency Assessment of Big Data. <em>Information Sciences,</em>
+<strong>664</strong>, 120324. <a href="https://doi.org/10.1016/j.ins.2024.120324" class="external-link">doi:10.1016/j.ins.2024.120324</a></p>
+<p>Foss, A.H., M. Markatou and B. Ray (2019): Distance Metrics and Clustering
+Methods for Mixed-type Data. <em>International Statistical Review,</em>
+<strong>87</strong>(1), 80–109. <a href="https://doi.org/10.1111/insr.12274" class="external-link">doi:10.1111/insr.12274</a></p>
+<p>Kumar, D., M. Palaniswami, S. Rajasegarar, C. Leckie, J.C. Bezdek and
+T.C. Havens (2013): clusiVAT: A Mixed Visual/Numerical Clustering Algorithm
+for Big Data. <em>Proceedings of the 2013 IEEE International Conference on Big
+Data,</em> 112–117.</p>
 <p>Wang L., U.T.V. Nguyen, J.C. Bezdek, C.A. Leckie and K. Ramamohanarao
 (2010): iVAT and aVAT: Enhanced Visual Analysis for Cluster Tendency
 Assessment, <em>Proceedings of the PAKDD 2010, Part I, LNAI 6118,</em> 16–27.</p>
@@ -341,10 +369,11 @@ Assessment, <em>Proceedings of the PAKDD 2010, Part I, LNAI 6118,</em> 16–27.<
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other plots:
+<code><a href="VATdt.html">VATdt()</a></code>,
 <code><a href="bertinplot.html">bertinplot()</a></code>,
 <code><a href="copheneticVAT.html">copheneticVAT()</a></code>,
 <code><a href="dissplot.html">dissplot()</a></code>,
-<code><a href="hmap.html">hmap()</a></code>,
+<code><a href="hmap.html">hmap_dist()</a></code>,
 <code><a href="order_plot.html">order_plot()</a></code>,
 <code><a href="palette.html">palette</a></code>,
 <code><a href="pimage.html">pimage()</a></code>,
@@ -421,13 +450,13 @@ Assessment, <em>Proceedings of the PAKDD 2010, Part I, LNAI 6118,</em> 16–27.<
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="VAT-12.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu">sVAT</span><span class="op">(</span><span class="va">x</span>, sample <span class="op">=</span> <span class="fl">50</span>, use_weight<span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">sVAT</span><span class="op">(</span><span class="va">x</span>, sample <span class="op">=</span> <span class="fl">50</span>, use_sample_weights <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Using a maximin random (MMRS) sample of 50 of 10000 objects. Use 'sample = NULL' to plot all objects.</span>
 <span class="r-plt img"><img src="VAT-13.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># this implementation can size the points so the clusters are represented </span></span></span>
 <span class="r-in"><span><span class="co"># proportional.</span></span></span>
-<span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu">sVAT</span><span class="op">(</span><span class="va">x</span>, sample <span class="op">=</span> <span class="fl">50</span>, use_weight<span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu">sVAT</span><span class="op">(</span><span class="va">x</span>, sample <span class="op">=</span> <span class="fl">50</span>, use_sample_weights <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Using a maximin random (MMRS) sample of 50 of 10000 objects. Use 'sample = NULL' to plot all objects.</span>
 <span class="r-plt img"><img src="VAT-14.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
@@ -438,6 +467,7 @@ Assessment, <em>Proceedings of the PAKDD 2010, Part I, LNAI 6118,</em> 16–27.<
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">siVAT</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Using a maximin random (MMRS) sample of 1000 of 10000 objects. Use 'sample = NULL' to plot all objects.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Sample weights are not used to speed up plotting. Use 'use_sample_weights = TRUE' to use proportional cell sizes.</span>
 <span class="r-plt img"><img src="VAT-16.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>

@@ -19,17 +19,12 @@ dissimilarity plots, and visual assessment of cluster tendency plots
 - Visualization:
   [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
   [`bertinplot()`](https://michael.hahsler.net/seriation/reference/bertinplot.md),
-  [`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md),
+  [`hmap_dist()`](https://michael.hahsler.net/seriation/reference/hmap.md),
+  [`hmap_dendrogram()`](https://michael.hahsler.net/seriation/reference/hmap.md),
   [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
-  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
-
-- Visualizing an order:
-  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
-  shows the objects in a 2D projection connected in the seriation order,
-  and
-  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
-  shows the distance of each object to the closest object earlier in the
-  order.
+  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
+  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md).
 
 - Large data sets: the plots use a sample of the objects (argument
   `sample`). The sampling methods are in
@@ -39,11 +34,8 @@ dissimilarity plots, and visual assessment of cluster tendency plots
   [`sample_kmeans()`](https://michael.hahsler.net/seriation/reference/sample_methods.md),
   [`sample_d2()`](https://michael.hahsler.net/seriation/reference/sample_methods.md),
   [`sample_leader()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)).
-  [`sVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md) and
-  [`siVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
-  are VAT for samples.
 
-- Distance transformations that make clusters easier to see:
+- Distance transformations that make structure (clusters) easier to see:
   [`dist_path()`](https://michael.hahsler.net/seriation/reference/dist_transform.md),
   [`dist_cophenetic()`](https://michael.hahsler.net/seriation/reference/dist_transform.md),
   [`dist_gaussian_kernel()`](https://michael.hahsler.net/seriation/reference/dist_transform.md),
@@ -52,7 +44,6 @@ dissimilarity plots, and visual assessment of cluster tendency plots
   [`dist_snn()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
   (see
   [dist_transform](https://michael.hahsler.net/seriation/reference/dist_transform.md)).
-  They can be used as the argument `dist_measure` of the plots.
 
 ## Available seriation methods and criteria
 

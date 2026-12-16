@@ -14,7 +14,7 @@ VAT(
   lower_tri = TRUE,
   sample = 1000,
   dist_measure = "euclidean",
-  use_weights = TRUE,
+  use_sample_weights = 500,
   main = "VAT plot",
   ...
 )
@@ -25,7 +25,7 @@ iVAT(
   lower_tri = TRUE,
   sample = 1000,
   dist_measure = "euclidean",
-  use_weights = TRUE,
+  use_sample_weights = 500,
   main = "iVAT plot",
   ...
 )
@@ -36,7 +36,7 @@ sVAT(
   lower_tri = TRUE,
   sample = 1000,
   dist_measure = "euclidean",
-  use_weights = TRUE,
+  use_sample_weights = 500,
   main = "sVAT plot",
   ...
 )
@@ -47,7 +47,7 @@ siVAT(
   lower_tri = TRUE,
   sample = 1000,
   dist_measure = "euclidean",
-  use_weights = TRUE,
+  use_sample_weights = 500,
   main = "siVAT plot",
   ...
 )
@@ -98,7 +98,11 @@ ggsiVAT(
   calculated internally using `dist_measure` (after sampling, see
   `sample`). Note that only objects of class
   [dist](https://rdrr.io/r/stats/dist.html) are interpreted as
-  distances.
+  distances. For data with mixed numeric and categorical columns,
+  calculate a [dist](https://rdrr.io/r/stats/dist.html) object first
+  (e.g., with
+  [`cluster::daisy()`](https://rdrr.io/pkg/cluster/man/daisy.html); see
+  Foss et al., 2019, for an overview of distances for mixed-type data).
 
 - upper_tri, lower_tri:
 
@@ -123,8 +127,9 @@ ggsiVAT(
   for the available sampling methods. If the sample has different
   weights (attribute `weight` of the sample, e.g., the sizes of the
   k-means clusters or the MMRS partitions), then the sampled objects are
-  drawn with a size proportional to their weight (see `use_weights`), so
-  the sizes of the clusters in the plot reflect the data.
+  drawn with a size proportional to their weight (see
+  `use_sample_weights`), so the sizes of the clusters in the plot
+  reflect the data.
 
 - dist_measure:
 
@@ -145,9 +150,9 @@ ggsiVAT(
   [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
   for examples.
 
-- use_weights:
+- use_sample_weights:
 
-  logical; if the sample has weights (see
+  if the sample has weights (see
   [sample_methods](https://michael.hahsler.net/seriation/reference/sample_methods.md)),
   draw sampled objects with a size proportional to their weight (the
   size of the cells in `VAT()`,
@@ -158,7 +163,20 @@ ggsiVAT(
   [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
   and the bar width in
   [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md))?
-  Use `FALSE` for equal sizes. The ggplot2 versions do not use weights.
+  `TRUE`, `FALSE` (equal sizes) or, for the plots with an image
+  (`VAT()`,
+  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+  and
+  [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md)),
+  a number (default 500) that is the maximal number of objects for which
+  weights are used. Drawing cells of different sizes is slow for many
+  objects and the sizes make little visible difference for large
+  samples, so above the number the fast image with equal sizes is drawn
+  and a message is shown. The default for
+  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+  and
+  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+  is `TRUE`. The ggplot2 versions do not use weights.
 
 - main:
 
@@ -273,16 +291,25 @@ the plot is not underestimated. The sample over-represents sparse
 regions, but the sampled objects are drawn with a size proportional to
 the number of objects they represent (see `sample`), so the sizes of the
 dark blocks reflect the sizes of the clusters (the ggplot2 versions do
-not use weights). `sVAT()` is `VAT()` with
-`sample = function(x) sample_mmrs(x, size)` and `siVAT()` is `iVAT()`
-with the same sample (`ggsVAT()` and `ggsiVAT()` are the ggplot2
-versions), where `size` is the argument `sample`. For data matrices, the
-distance measures `"euclidean"`, `"manhattan"`, `"maximum"` and
-`"minkowski"` are supported since the distances to the sampled objects
-are calculated directly without creating the full distance matrix. Use
-the argument `sample` of `VAT()` or `iVAT()` for other sampling methods
-(see
+not use weights). Drawing cells of different sizes is slow for many
+objects, so weights are only used for samples with up to 500 objects
+(see argument `use_sample_weights`). For larger samples, the fast image
+with equal sizes is drawn and a message is shown. `sVAT()` is `VAT()`
+with `sample = function(x) sample_mmrs(x, size)` and `siVAT()` is
+`iVAT()` with the same sample (`ggsVAT()` and `ggsiVAT()` are the
+ggplot2 versions), where `size` is the argument `sample`. For data
+matrices, the distance measures `"euclidean"`, `"manhattan"`,
+`"maximum"` and `"minkowski"` are supported since the distances to the
+sampled objects are calculated directly without creating the full
+distance matrix. Use the argument `sample` of `VAT()` or `iVAT()` for
+other sampling methods (see
 [sample_methods](https://michael.hahsler.net/seriation/reference/sample_methods.md)).
+Sampling is not the only way to deal with large data: Deshpande and
+Kumar (2024) calculate the VAT order and the iVAT image of big Euclidean
+data without the full distance matrix by using a k-d tree to find the
+minimum spanning tree (not implemented here). clusiVAT (Kumar et al.,
+2013) uses the sVAT sample to estimate the number of clusters and then
+extends the clusters to all objects.
 
 ### Sampling
 
@@ -311,6 +338,21 @@ assessment of cluster tendency for large data sets. *Pattern
 Recognition,* 39(7), 1315–1324.
 <https://doi.org/10.1016/j.patcog.2006.02.011>
 
+Deshpande, K.V. and D. Kumar (2024): Time and Memory Scalable Algorithms
+for Clustering Tendency Assessment of Big Data. *Information Sciences,*
+**664**, 120324.
+[doi:10.1016/j.ins.2024.120324](https://doi.org/10.1016/j.ins.2024.120324)
+
+Foss, A.H., M. Markatou and B. Ray (2019): Distance Metrics and
+Clustering Methods for Mixed-type Data. *International Statistical
+Review,* **87**(1), 80–109.
+[doi:10.1111/insr.12274](https://doi.org/10.1111/insr.12274)
+
+Kumar, D., M. Palaniswami, S. Rajasegarar, C. Leckie, J.C. Bezdek and
+T.C. Havens (2013): clusiVAT: A Mixed Visual/Numerical Clustering
+Algorithm for Big Data. *Proceedings of the 2013 IEEE International
+Conference on Big Data,* 112–117.
+
 Wang L., U.T.V. Nguyen, J.C. Bezdek, C.A. Leckie and K. Ramamohanarao
 (2010): iVAT and aVAT: Enhanced Visual Analysis for Cluster Tendency
 Assessment, *Proceedings of the PAKDD 2010, Part I, LNAI 6118,* 16–27.
@@ -318,10 +360,11 @@ Assessment, *Proceedings of the PAKDD 2010, Part I, LNAI 6118,* 16–27.
 ## See also
 
 Other plots:
+[`VATdt()`](https://michael.hahsler.net/seriation/reference/VATdt.md),
 [`bertinplot()`](https://michael.hahsler.net/seriation/reference/bertinplot.md),
 [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
-[`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md),
+[`hmap_dist()`](https://michael.hahsler.net/seriation/reference/hmap.md),
 [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
 [`palette`](https://michael.hahsler.net/seriation/reference/palette.md),
 [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
@@ -398,13 +441,13 @@ x <- create_mixture_data(10000, k = 3, size = c(10, 10, 1), outliers = 10)
 plot(x)
 
 
-sVAT(x, sample = 50, use_weight= FALSE)
+sVAT(x, sample = 50, use_sample_weights = FALSE)
 #> Using a maximin random (MMRS) sample of 50 of 10000 objects. Use 'sample = NULL' to plot all objects.
 
 
 # this implementation can size the points so the clusters are represented 
 # proportional.
-o <- sVAT(x, sample = 50, use_weight= TRUE)
+o <- sVAT(x, sample = 50, use_sample_weights = TRUE)
 #> Using a maximin random (MMRS) sample of 50 of 10000 objects. Use 'sample = NULL' to plot all objects.
 
 
@@ -415,4 +458,5 @@ order_plot(x, order = o)
 
 siVAT(x)
 #> Using a maximin random (MMRS) sample of 1000 of 10000 objects. Use 'sample = NULL' to plot all objects.
+#> Sample weights are not used to speed up plotting. Use 'use_sample_weights = TRUE' to use proportional cell sizes.
 ```

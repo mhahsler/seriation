@@ -46,7 +46,7 @@
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>About Seriation Methods</h6></li>
     <li><a class="dropdown-item" href="../articles/comparison.html">A Comparison of Seriation Methods</a></li>
-    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Seriation Patterns in Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Inspection of Seriation Patterns</a></li>
     <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
@@ -178,7 +178,7 @@ objects and draws the rest of the sample at random from these groups.
 <code><a href="../reference/VAT.html">sVAT()</a></code> (scalable VAT) is <code><a href="../reference/VAT.html">VAT()</a></code> with MMRS
 sampling, so it is a convenient shortcut.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/VAT.html">sVAT</a></span><span class="op">(</span><span class="va">x</span>, sample <span class="op">=</span> <span class="fl">100</span>, use_weights <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/VAT.html">sVAT</a></span><span class="op">(</span><span class="va">x</span>, sample <span class="op">=</span> <span class="fl">100</span>, use_sample_weights <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## Using a maximin random (MMRS) sample of 100 of 10000 objects. Use 'sample = NULL' to plot all objects.</span></span></code></pre>
 <p><img src="sampling_files/figure-html/mmrs-1.png" class="r-plt" alt="" width="50%" style="display: block; margin: auto;"></p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
@@ -214,13 +214,20 @@ represent only themselves. <code><a href="../reference/VAT.html">VAT()</a></code
 <code><a href="../reference/copheneticVAT.html">copheneticVAT()</a></code> and <code><a href="../reference/dissplot.html">dissplot()</a></code> use the weights
 to draw each object with a size proportional to its weight. Then the
 size of the dark blocks reflects the size of the clusters. Use
-<code>use_weights = FALSE</code> for equal sizes.</p>
+<code>use_sample_weights = FALSE</code> for equal sizes. Drawing cells
+of different sizes is slow for many objects (about 2 seconds for 1000
+objects and about 10 seconds for 2000), and the weights of large samples
+differ little. Therefore, <code>use_sample_weights</code> is a number
+(default 500): weights are only used for samples with up to 500 objects.
+For larger samples, the fast image with equal sizes is drawn and a
+message is shown. Use <code>use_sample_weights = TRUE</code> to always
+use weights.</p>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">op</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/VAT.html">sVAT</a></span><span class="op">(</span><span class="va">x</span>, sample <span class="op">=</span> <span class="fl">100</span>, use_weights <span class="op">=</span> <span class="cn">FALSE</span>, main <span class="op">=</span> <span class="st">"sVAT (equal sizes)"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/VAT.html">sVAT</a></span><span class="op">(</span><span class="va">x</span>, sample <span class="op">=</span> <span class="fl">100</span>, use_sample_weights <span class="op">=</span> <span class="cn">FALSE</span>, main <span class="op">=</span> <span class="st">"sVAT (equal sizes)"</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## Using a maximin random (MMRS) sample of 100 of 10000 objects. Use 'sample = NULL' to plot all objects.</span></span></code></pre>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/VAT.html">sVAT</a></span><span class="op">(</span><span class="va">x</span>, sample <span class="op">=</span> <span class="fl">100</span>, use_weights <span class="op">=</span> <span class="cn">TRUE</span>, main <span class="op">=</span> <span class="st">"sVAT (weighted)"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/VAT.html">sVAT</a></span><span class="op">(</span><span class="va">x</span>, sample <span class="op">=</span> <span class="fl">100</span>, use_sample_weights <span class="op">=</span> <span class="cn">TRUE</span>, main <span class="op">=</span> <span class="st">"sVAT (weighted)"</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## Using a maximin random (MMRS) sample of 100 of 10000 objects. Use 'sample = NULL' to plot all objects.</span></span></code></pre>
 <p><img src="sampling_files/figure-html/weighted-1.png" class="r-plt" alt="" width="100%"></p>
 <div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
@@ -235,14 +242,22 @@ to find small structures and the second one to judge their size.</p>
 <h2 id="other-sampling-methods">Other sampling methods<a class="anchor" aria-label="anchor" href="#other-sampling-methods"></a>
 </h2>
 <p>The other sampling methods select different samples. The following
-plot shows 100 sampled objects (red) for each method.</p>
+plot shows 100 sampled objects (red) for each method. We define a helper
+function that shows a sample in a scatter plot of the data (gray). The
+size of the sampled objects is proportional to their weight.</p>
 <div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">methods</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"random"</span>, <span class="st">"mmrs"</span>, <span class="st">"kmeans"</span>, <span class="st">"d2"</span>, <span class="st">"leader"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">plot_sample</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">take</span>, <span class="va">main</span> <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">w</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">take</span>, <span class="st">"weight"</span><span class="op">)</span></span>
+<span>  <span class="va">cex</span> <span class="op">&lt;-</span> <span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">w</span><span class="op">)</span><span class="op">)</span> <span class="op">&gt;</span> <span class="fl">1L</span><span class="op">)</span> <span class="fl">0.5</span> <span class="op">+</span> <span class="fl">2</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="va">w</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">w</span><span class="op">)</span><span class="op">)</span> <span class="kw">else</span> <span class="fl">1</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>, pch <span class="op">=</span> <span class="fl">20</span>, col <span class="op">=</span> <span class="st">"gray"</span>, main <span class="op">=</span> <span class="va">main</span>, <span class="va">...</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/points.html" class="external-link">points</a></span><span class="op">(</span><span class="va">x</span><span class="op">[</span><span class="va">take</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>, col <span class="op">=</span> <span class="st">"red"</span>, pch <span class="op">=</span> <span class="fl">20</span>, cex <span class="op">=</span> <span class="va">cex</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="va">methods</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"random"</span>, <span class="st">"mmrs"</span>, <span class="st">"kmeans"</span>, <span class="st">"d2"</span>, <span class="st">"leader"</span><span class="op">)</span></span>
 <span><span class="va">op</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">3</span><span class="op">)</span>, mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="kw">for</span> <span class="op">(</span><span class="va">m</span> <span class="kw">in</span> <span class="va">methods</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">take</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/get.html" class="external-link">get</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"sample_"</span>, <span class="va">m</span><span class="op">)</span><span class="op">)</span><span class="op">(</span><span class="va">x</span>, <span class="fl">100</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, pch <span class="op">=</span> <span class="fl">20</span>, cex <span class="op">=</span> <span class="fl">.4</span>, col <span class="op">=</span> <span class="st">"gray"</span>, main <span class="op">=</span> <span class="va">m</span>, xlab <span class="op">=</span> <span class="st">""</span>, ylab <span class="op">=</span> <span class="st">""</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/points.html" class="external-link">points</a></span><span class="op">(</span><span class="va">x</span><span class="op">[</span><span class="va">take</span>, <span class="op">]</span>, col <span class="op">=</span> <span class="st">"red"</span>, pch <span class="op">=</span> <span class="fl">20</span><span class="op">)</span></span>
+<span>  <span class="fu">plot_sample</span><span class="op">(</span><span class="va">x</span>, <span class="va">take</span>, main <span class="op">=</span> <span class="va">m</span>, xlab <span class="op">=</span> <span class="st">""</span>, ylab <span class="op">=</span> <span class="st">""</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span><span class="va">op</span><span class="op">)</span></span></code></pre></div>
 <p><img src="sampling_files/figure-html/methods-1.png" class="r-plt" alt="" width="100%"></p>
@@ -252,7 +267,7 @@ size) show how the samples differ.</p>
 <code class="sourceCode R"><span><span class="va">op</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">3</span><span class="op">)</span>, mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">3</span>, <span class="fl">5</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="kw">for</span> <span class="op">(</span><span class="va">m</span> <span class="kw">in</span> <span class="va">methods</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">take</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/get.html" class="external-link">get</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"sample_"</span>, <span class="va">m</span><span class="op">)</span><span class="op">)</span><span class="op">(</span><span class="va">x</span>, <span class="fl">100</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="../reference/VAT.html">VAT</a></span><span class="op">(</span><span class="va">x</span>, sample <span class="op">=</span> <span class="va">take</span>, use_weights <span class="op">=</span> <span class="cn">FALSE</span>, main <span class="op">=</span> <span class="va">m</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="../reference/VAT.html">VAT</a></span><span class="op">(</span><span class="va">x</span>, sample <span class="op">=</span> <span class="va">take</span>, use_sample_weights <span class="op">=</span> <span class="cn">FALSE</span>, main <span class="op">=</span> <span class="va">m</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>
 <pre><code><span><span class="co">## Using a random sample of 100 of 10000 objects. Use 'sample = NULL' to plot all objects.</span></span></code></pre>
 <pre><code><span><span class="co">## Using a maximin random (MMRS) sample of 100 of 10000 objects. Use 'sample = NULL' to plot all objects.</span></span></code></pre>
@@ -368,7 +383,12 @@ that are too slow for the full data. <code><a href="../reference/VAT.html">iVAT(
 distances by minimax path distances (see <code><a href="../reference/VAT.html">?VAT</a></code>), which
 sharpens the cluster structure. Its run time grows with the cube of the
 number of objects, so a sample is needed for large data.
-<code><a href="../reference/VAT.html">siVAT()</a></code> is <code><a href="../reference/VAT.html">iVAT()</a></code> with MMRS sampling.</p>
+<code><a href="../reference/VAT.html">siVAT()</a></code> is <code><a href="../reference/VAT.html">iVAT()</a></code> with MMRS sampling. clusiVAT
+(Kumar et al., 2013) also uses an MMRS sample to estimate the number of
+clusters and then extends the clusters to all objects. Deshpande and
+Kumar (2024) avoid sampling for big Euclidean data by computing the
+minimum spanning tree with a k-d tree. Neither is implemented in
+<code>seriation</code>.</p>
 <div class="sourceCode" id="cb48"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">r_i</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/VAT.html">siVAT</a></span><span class="op">(</span><span class="va">x</span>, sample <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## Using a maximin random (MMRS) sample of 100 of 10000 objects. Use 'sample = NULL' to plot all objects.</span></span></code></pre>
@@ -439,11 +459,19 @@ with the number of objects.</li>
 <ul>
 <li>Hathaway, R.J., Bezdek, J.C., and Huband, J.M. (2006): Scalable
 visual assessment of cluster tendency for large data sets. <em>Pattern
-Recognition,</em>
-<ol start="2006" style="list-style-type: decimal">
-<li><a href="https://doi.org/10.1016/j.patcog.2006.02.011" class="external-link">doi:10.1016/j.patcog.2006.02.011</a></li>
+Recognition,</em> <strong>39</strong>(7), 1315–1324. <a href="https://doi.org/10.1016/j.patcog.2006.02.011" class="external-link">doi:10.1016/j.patcog.2006.02.011</a>
+</li>
+<li>Deshpande, K.V. and Kumar, D. (2024): Time and memory scalable
+algorithms for clustering tendency assessment of big data.
+<em>Information Sciences,</em> <strong>664</strong>,
+<ol start="120324" style="list-style-type: decimal">
+<li><a href="https://doi.org/10.1016/j.ins.2024.120324" class="external-link">doi:10.1016/j.ins.2024.120324</a></li>
 </ol>
 </li>
+<li>Kumar, D., Palaniswami, M., Rajasegarar, S., Leckie, C., Bezdek,
+J.C. and Havens, T.C. (2013): clusiVAT: A mixed visual/numerical
+clustering algorithm for big data. <em>Proceedings of the 2013 IEEE
+International Conference on Big Data,</em> 112–117.</li>
 <li>Bezdek, J.C. and Hathaway, R.J. (2002): VAT: a tool for visual
 assessment of (cluster) tendency. <em>Proceedings of the 2002
 International Joint Conference on Neural Networks (IJCNN ’02),</em>

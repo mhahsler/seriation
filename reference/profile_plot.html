@@ -36,7 +36,7 @@ dark blocks along the diagonal."><meta property="og:image" content="https://mich
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>About Seriation Methods</h6></li>
     <li><a class="dropdown-item" href="../articles/comparison.html">A Comparison of Seriation Methods</a></li>
-    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Seriation Patterns in Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Inspection of Seriation Patterns</a></li>
     <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
@@ -78,7 +78,7 @@ dark blocks along the diagonal.</p>
 <span>  type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"h"</span>, <span class="st">"l"</span><span class="op">)</span>,</span>
 <span>  sample <span class="op">=</span> <span class="fl">1000</span>,</span>
 <span>  dist_measure <span class="op">=</span> <span class="st">"euclidean"</span>,</span>
-<span>  use_weights <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  use_sample_weights <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  main <span class="op">=</span> <span class="st">"Seriation profile plot"</span>,</span>
 <span>  sub <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span></span>
@@ -109,7 +109,10 @@ dark blocks along the diagonal.</p>
 <dd><p>a <code>dist</code> object or a data set (a data matrix or a data.frame
 with objects as rows). For a data set, the distances between objects are
 calculated internally using <code>dist_measure</code> (after sampling, see <code>sample</code>).
-Note that only objects of class <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> are interpreted as distances.</p></dd>
+Note that only objects of class <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> are interpreted as distances.
+For data with mixed numeric and categorical columns, calculate a <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a>
+object first (e.g., with <code><a href="https://rdrr.io/pkg/cluster/man/daisy.html" class="external-link">cluster::daisy()</a></code>; see Foss et al., 2019, for an
+overview of distances for mixed-type data).</p></dd>
 
 
 <dt id="arg-order">order<a class="anchor" aria-label="anchor" href="#arg-order"></a></dt>
@@ -140,7 +143,7 @@ vector of at least 2 object indices (a take vector, e.g., the result of
 methods. If the sample has different weights (attribute <code>weight</code> of the
 sample, e.g., the sizes of the k-means clusters or the MMRS partitions), then
 the sampled objects are drawn with a size proportional to their weight (see
-<code>use_weights</code>), so the sizes of the clusters in the plot reflect the data.</p></dd>
+<code>use_sample_weights</code>), so the sizes of the clusters in the plot reflect the data.</p></dd>
 
 
 <dt id="arg-dist-measure">dist_measure<a class="anchor" aria-label="anchor" href="#arg-dist-measure"></a></dt>
@@ -156,12 +159,18 @@ subsetted to the sample. Use a function (e.g.,
 sample. Default is <code>"euclidean"</code>. See <code><a href="dissplot.html">dissplot()</a></code> for examples.</p></dd>
 
 
-<dt id="arg-use-weights">use_weights<a class="anchor" aria-label="anchor" href="#arg-use-weights"></a></dt>
-<dd><p>logical; if the sample has weights (see <a href="sample_methods.html">sample_methods</a>),
+<dt id="arg-use-sample-weights">use_sample_weights<a class="anchor" aria-label="anchor" href="#arg-use-sample-weights"></a></dt>
+<dd><p>if the sample has weights (see <a href="sample_methods.html">sample_methods</a>),
 draw sampled objects with a size proportional to their weight (the size of the
 cells in <code><a href="VAT.html">VAT()</a></code>, <code><a href="dissplot.html">dissplot()</a></code> and <code><a href="copheneticVAT.html">copheneticVAT()</a></code>, the symbol area in
-<code><a href="order_plot.html">order_plot()</a></code> and the bar width in <code>profile_plot()</code>)? Use <code>FALSE</code> for equal
-sizes. The ggplot2 versions do not use weights.</p></dd>
+<code><a href="order_plot.html">order_plot()</a></code> and the bar width in <code>profile_plot()</code>)? <code>TRUE</code>, <code>FALSE</code> (equal
+sizes) or, for the plots with an image (<code><a href="VAT.html">VAT()</a></code>, <code><a href="dissplot.html">dissplot()</a></code> and
+<code><a href="copheneticVAT.html">copheneticVAT()</a></code>), a number (default 500) that is the maximal number of
+objects for which weights are used. Drawing cells of different sizes is slow
+for many objects and the sizes make little visible difference for large
+samples, so above the number the fast image with equal sizes is drawn and a
+message is shown. The default for <code><a href="order_plot.html">order_plot()</a></code> and <code>profile_plot()</code> is
+<code>TRUE</code>. The ggplot2 versions do not use weights.</p></dd>
 
 
 <dt id="arg-main">main<a class="anchor" aria-label="anchor" href="#arg-main"></a></dt>
@@ -234,7 +243,7 @@ exact distance to the nearest earlier object, so single peaks are not
 averaged away. VATdt is tied to the VAT order, while the profile
 can be computed for any seriation order. VATdt also includes an
 automatic procedure to find the number of clusters from the curve, which
-is not part of this function.</p></li>
+is not part of this function. It is available as <code><a href="VATdt.html">VATdt()</a></code>.</p></li>
 </ul><p>Sampling (argument <code>sample</code>) is only used if <code>order</code> is created by
 seriation (not for an existing order).</p>
 <p>If the sample has weights (e.g., from <code><a href="sample_methods.html">sample_kmeans()</a></code>) and the
@@ -251,15 +260,24 @@ Diagonal Tracing. <em>American Journal of Computational Mathematics,</em>
 OPTICS: Ordering Points To Identify the Clustering Structure.
 <em>ACM SIGMOD Record,</em> <strong>28</strong>(2), 49–60.
 <a href="https://doi.org/10.1145/304181.304187" class="external-link">doi:10.1145/304181.304187</a></p>
+<p>Bezdek, J.C. and Hathaway, R.J. (2002): VAT: a tool for visual
+assessment of (cluster) tendency. <em>Proceedings of the 2002
+International Joint Conference on Neural Networks (IJCNN '02),</em> Volume: 3,
+2225–2230.</p>
+<p>Hahsler, M. and Hornik, K. (2011): Dissimilarity plots: A visual
+exploration tool for partitional clustering. <em>Journal of Computational
+and Graphical Statistics,</em> <strong>20</strong>(2), 335–354.
+<a href="https://doi.org/10.1198/jcgs.2010.09139" class="external-link">doi:10.1198/jcgs.2010.09139</a></p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other plots:
 <code><a href="VAT.html">VAT()</a></code>,
+<code><a href="VATdt.html">VATdt()</a></code>,
 <code><a href="bertinplot.html">bertinplot()</a></code>,
 <code><a href="copheneticVAT.html">copheneticVAT()</a></code>,
 <code><a href="dissplot.html">dissplot()</a></code>,
-<code><a href="hmap.html">hmap()</a></code>,
+<code><a href="hmap.html">hmap_dist()</a></code>,
 <code><a href="order_plot.html">order_plot()</a></code>,
 <code><a href="palette.html">palette</a></code>,
 <code><a href="pimage.html">pimage()</a></code>,

@@ -97,6 +97,9 @@ parameters are also described in more detail below.
 Some methods are very slow, and progress can be printed using the
 control parameter `verbose = TRUE`.
 
+Surveys of seriation and matrix reordering methods are given by Liiv
+(2010) and by Behrisch et al. (2016) with a focus on visualization.
+
 Many seriation methods (heuristically) optimize (minimize or maximize)
 an objective function often called seriation criterion. The value of the
 seriation criterion for a given order can be calculated using
@@ -2050,6 +2053,11 @@ assessment of (cluster) tendency. *Proceedings of the 2002 International
 Joint Conference on Neural Networks (IJCNN '02),* Volume: 3, 2225–2230.
 [doi:10.1109/IJCNN.2002.1007487](https://doi.org/10.1109/IJCNN.2002.1007487)
 
+Behrisch, M., B. Bach, N. Henry Riche, T. Schreck and J.-D. Fekete
+(2016): Matrix Reordering Methods for Table and Network Visualization.
+*Computer Graphics Forum,* **35**(3), 693–716.
+[doi:10.1111/cgf.12935](https://doi.org/10.1111/cgf.12935)
+
 Brower, J.C. and Kile, K.M. (1988): Seriation of an original data matrix
 as applied to paleoecology. *Lethaia,* **21**, 79–93.
 [doi:10.1111/j.1502-3931.1988.tb01756.x](https://doi.org/10.1111/j.1502-3931.1988.tb01756.x)
@@ -2110,6 +2118,10 @@ Hurley, Catherine B. (2004): Clustering Visualizations of
 Multidimensional Data. *Journal of Computational and Graphical
 Statistics,* **13**(4), 788–806.
 [doi:10.1198/106186004X12425](https://doi.org/10.1198/106186004X12425)
+
+Liiv, I. (2010): Seriation and Matrix Reordering Methods: An Historical
+Overview. *Statistical Analysis and Data Mining,* **3**(2), 70–91.
+[doi:10.1002/sam.10071](https://doi.org/10.1002/sam.10071)
 
 Kruskal, J.B. (1964). Nonmetric multidimensional scaling: a numerical
 method. *Psychometrika,* **29**, 115–129.

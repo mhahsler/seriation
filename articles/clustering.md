@@ -352,6 +352,8 @@ dissplot(x_lines, cl)
 
     ## Using a random sample of 1000 of 10000 objects. Use 'sample = NULL' to plot all objects.
 
+    ## Sample weights are not used to speed up plotting. Use 'use_sample_weights = TRUE' to use proportional cell sizes.
+
 ![](clustering_files/figure-html/unnamed-chunk-6-1.png) The dissplot
 shows one smaller compact cluster, one cluster with two triangles in the
 intra-cluster structure below the lower diagonal and one with three

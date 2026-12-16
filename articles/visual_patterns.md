@@ -1,4 +1,4 @@
-# Visual Seriation Patterns in Dissimilarity Plots
+# Visual Inspection of Seriation Patterns
 
 ## Introduction
 

@@ -47,13 +47,21 @@
   bar widths proportional to the sample weights (if they differ, e.g.,
   for
   [`sample_kmeans()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)).
+- **VATdt:** New
+  [`VATdt()`](https://michael.hahsler.net/seriation/reference/VATdt.md)
+  and
+  [`VATdt_k()`](https://michael.hahsler.net/seriation/reference/VATdt.md)
+  implement diagonal tracing (Hu, 2012) to estimate the number of
+  clusters from the ordered dissimilarity matrix (default: VAT order).
 - **Dissimilarities:** New
   [`dist_gaussian_kernel()`](https://michael.hahsler.net/seriation/reference/dist_transform.md),
-  [`dist_isolation_kernel()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
-  and
+  [`dist_isolation_kernel()`](https://michael.hahsler.net/seriation/reference/dist_transform.md),
   [`dist_snn()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
-  (for use in
-  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)/[`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)),
+  and
+  [`dist_cor()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
+  (correlation distance; for use in
+  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)/[`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`hmap_dist()`](https://michael.hahsler.net/seriation/reference/hmap.md)),
   documented with
   [`dist_path()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
   and
@@ -66,6 +74,19 @@
   have the attribute `method` set.
 - New data creation function
   [`create_mixture_data()`](https://michael.hahsler.net/seriation/reference/create_lines_data.md).
+- [`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md) is
+  now deprecated, use
+  [`hmap_dist()`](https://michael.hahsler.net/seriation/reference/hmap.md)
+  or
+  [`hmap_dendrogram()`](https://michael.hahsler.net/seriation/reference/hmap.md).
+- [`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md),
+  [`hmap_dist()`](https://michael.hahsler.net/seriation/reference/hmap.md),
+  [`hmap_dendrogram()`](https://michael.hahsler.net/seriation/reference/hmap.md)
+  and
+  [`gghmap()`](https://michael.hahsler.net/seriation/reference/hmap.md):
+  the argument `method` was renamed to `order`. It can now also be a
+  seriation result (e.g., from
+  [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)).
 
 ### Changes
 
@@ -102,20 +123,7 @@
   [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
   and
   [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
-  gained `use_weights` (default `TRUE`) to turn off scaling by the
-  sample weights (replaces the
-  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
-  plot option `weight`). An order returned by a plot function that
-  contains `weight` (and `sample`) can be passed on to
-  [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
-  [`pimage_grid()`](https://michael.hahsler.net/seriation/reference/pimage.md),
-  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
-  and
-  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md),
-  e.g., `order_plot(x, order = sVAT(x, sample = 50))`. The `weight`
-  returned by
-  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
-  is now in the original object order.
+  gained `use_sample_weights` (default `500`).
 - **`dist_measure`:**
   [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
   [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
@@ -129,9 +137,7 @@
   and
   [`dist_path()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
   accept data matrices and data.frames instead of distances. It can also
-  be a `dist` object for all objects (sampled afterwards) or a function,
-  e.g., `dist_measure = dist_snn(k = 5)`, which only computes the
-  dissimilarities for the sample.
+  be a `dist` object.
 - **VAT:**
   [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
   [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),

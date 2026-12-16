@@ -1,16 +1,56 @@
 # Plot Heat Map Reordered Using Seriation
 
 Provides heatmaps reordered using several different seriation methods.
-This includes dendrogram based reordering with optimal leaf order and
-matrix seriation-based heat maps.
+For general seriation orders, distance matrices are shown in the
+margins. For hierarchical clustering-based, dendrograms can be shown.
 
 ## Usage
 
 ``` r
+hmap_dist(
+  x,
+  order = "OLO_complete",
+  sample = 1000,
+  dist_measure = "euclidean",
+  scale = c("none", "row", "column"),
+  col = NULL,
+  main = "",
+  sub = NULL,
+  prop = FALSE,
+  zlim = NULL,
+  showdist = "both",
+  margins = NULL,
+  margin_parameter = list(),
+  ...
+)
+
+hmap_dendrogram(
+  x,
+  order = "OLO_complete",
+  sample = 1000,
+  dist_measure = "euclidean",
+  scale = c("none", "row", "column"),
+  col = NULL,
+  row_labels = NULL,
+  col_labels = NULL,
+  sub = NULL,
+  ...
+)
+
+gghmap(
+  x,
+  distfun = stats::dist,
+  order = "OLO_complete",
+  control = NULL,
+  scale = c("none", "row", "column"),
+  prop = FALSE,
+  ...
+)
+
 hmap(
   x,
   distfun = stats::dist,
-  method = "OLO_complete",
+  order = "OLO_complete",
   control = NULL,
   scale = c("none", "row", "column"),
   plot_margins = "auto",
@@ -18,16 +58,7 @@ hmap(
   col_dist = grays(power = 2),
   row_labels = NULL,
   col_labels = NULL,
-  ...
-)
-
-gghmap(
-  x,
-  distfun = stats::dist,
-  method = "OLO_complete",
-  control = NULL,
-  scale = c("none", "row", "column"),
-  prop = FALSE,
+  margin_parameter = list(),
   ...
 )
 ```
@@ -37,27 +68,41 @@ gghmap(
 - x:
 
   a matrix or a dissimilarity matrix of class dist. If a dissimilarity
-  matrix is used, then the `distfun` is ignored.
+  matrix is used, then `distfun`/`dist_measure` is ignored.
 
-- distfun:
+- order:
 
-  function used to compute the distance (dissimilarity) between both
-  rows and columns. For `gghmap()`, this parameter is passed on in
-  `control`.
-
-- method:
-
-  a character strings indicating the used seriation algorithm (see
-  [`seriate.dist()`](https://michael.hahsler.net/seriation/reference/seriate.md)).
-  If the method results in a dendrogram then
+  a character string with the name of the seriation method used (see
+  [`seriate.dist()`](https://michael.hahsler.net/seriation/reference/seriate.md))
+  or an existing order: the result of a seriation function (see
+  [`find_order()`](https://michael.hahsler.net/seriation/reference/find_order.md))
+  with the permutations for the rows and columns (for a
+  [dist](https://rdrr.io/r/stats/dist.html) object, one permutation). If
+  the order contains dendrograms (e.g., for `"OLO_complete"`) then
   [`stats::heatmap()`](https://rdrr.io/r/stats/heatmap.html) is used to
-  show the dendrograms, otherwise reordered distance matrices are shown
-  instead.
+  show them in the margins of `hmap()`, otherwise reordered distance
+  matrices are shown instead. The former argument `method` was renamed
+  to `order`. Using `method` is deprecated and gives a warning.
 
-- control:
+- sample:
 
-  a list of control options passed on to the seriation algorithm
-  specified in `method`.
+  `NULL`, a single integer, a vector of object indices or a function
+  (see
+  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)).
+  If `x` has more than `sample` rows, a random sample of rows is shown
+  (only used if the order is created by seriation, not for an existing
+  order). The columns are not sampled. Use `NULL` to always show all
+  rows.
+
+- dist_measure:
+
+  used only if `x` is a data matrix or a data.frame. Either the name of
+  a distance measure supported by
+  [`stats::dist()`](https://rdrr.io/r/stats/dist.html) (`"euclidean"`,
+  `"maximum"`, `"manhattan"`, `"canberra"`, `"binary"` or `"minkowski"`)
+  or a function that takes a matrix (objects are rows) and returns a
+  [dist](https://rdrr.io/r/stats/dist.html) object. The measure is used
+  for the rows and the columns (the transposed data).
 
 - scale:
 
@@ -65,18 +110,53 @@ gghmap(
   either the row direction or the column direction, or none. Default is
   none.
 
-- plot_margins:
-
-  character indicating what to show in the margins. Options are:
-  `"auto"`, `"dendrogram"`, `"distances"`, or `"none"`.
-
 - col:
 
   a list of colors used.
 
-- col_dist:
+- main:
 
-  colors used for displaying distances.
+  plot title.
+
+- sub:
+
+  subtitle of the plot (for `hmap()` pass it in `...`). The default
+  `NULL` shows the distance measure and the seriation method (e.g.,
+  "Euclidean distance · OLO_complete order"). Use `""` to show no
+  subtitle.
+
+- prop:
+
+  logical; change the aspect ratio so cells in the image have a equal
+  width and height.
+
+- zlim:
+
+  vector with two elements giving the range (min, max) for representing
+  the values in the matrix.
+
+- showdist:
+
+  which seriated distance matrices to show: `"both"` (default), `"row"`,
+  `"column"` or `"none"`.
+
+- margins:
+
+  number of lines for the labels below and right of the image
+  (calculated automatically if `NULL`).
+
+- margin_parameter:
+
+  a list with options for the two distance matrices in the margins:
+  `col` (colors, default `grays(power = 2)`) and `key` (logical; show a
+  color key for each distance matrix? default `TRUE`).
+
+- ...:
+
+  further arguments. For `hmap_dist()` they are passed on to
+  [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md).
+  Otherwise they are passed on to
+  [`stats::heatmap()`](https://rdrr.io/r/stats/heatmap.html).
 
 - row_labels, col_labels:
 
@@ -86,15 +166,29 @@ gghmap(
   character vector of the appropriate length with labels can also be
   supplied.
 
-- ...:
+- distfun:
 
-  further arguments passed on to
-  [`stats::heatmap()`](https://rdrr.io/r/stats/heatmap.html).
+  function used to compute the distance (dissimilarity) between both
+  rows and columns (`hmap()` and `gghmap()` only; for `gghmap()`, this
+  parameter is passed on in `control`). `hmap_dist()` and
+  `hmap_dendrogram()` use `dist_measure`.
 
-- prop:
+- control:
 
-  logical; change the aspect ratio so cells in the image have a equal
-  width and height.
+  a list of control options passed on to the seriation algorithm
+  specified in `order` (only `hmap()`; for the other functions seriate
+  with
+  [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)
+  and pass the result as `order`).
+
+- plot_margins:
+
+  character indicating what to show in the margins. Options are:
+  `"auto"`, `"dendrogram"`, `"distances"`, or `"none"`.
+
+- col_dist:
+
+  colors used for displaying distances. Same as `margin_parameter$col`.
 
 ## Value
 
@@ -112,64 +206,42 @@ The list may contain additional elements (dendrograms, colors, etc).
 
 ## Details
 
-For dendrogram based heat maps, the arguments are passed on to
+### Heatmaps with distance matrices
+
+`hmap_dist()` draws the heat map with
+[`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
+and adds the seriated distance matrices of the rows (left) and the
+columns (top) in the margins. This follows the matrix visualization
+approach of Legát (2005) and can be used with any seriation method or
+manually created orders. Additional arguments in `...` (e.g., `zlim`,
+`key`, `keylab`, `sub`) are passed on to
+[`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md).
+The distance matrices options are set with `margin_parameter`.
+
+### Heatmaps with dendrograms
+
+For dendrogram-based heat maps, the arguments are passed on to
 [`stats::heatmap()`](https://rdrr.io/r/stats/heatmap.html) in stats. The
 following arguments for
 [`heatmap()`](https://rdrr.io/r/stats/heatmap.html) cannot be used:
-`margins`, `Rowv`, `Colv`, `hclustfun`, `reorderfun`.
+`Rowv`, `Colv`, `hclustfun`, `reorderfun`.
 
-For dendrogram based heat maps,
-[`stats::heatmap()`](https://rdrr.io/r/stats/heatmap.html) creates its
-own layout (using
-[`graphics::layout()`](https://rdrr.io/r/graphics/layout.html)), so
-these plots cannot be combined with `par(mfrow)` or
-[`layout()`](https://rdrr.io/r/graphics/layout.html).
+### Deprecated: hmap()
 
-Heat maps that show the seriated distance matrices in the margins
-(`plot_margins = "distances"`) and heat maps without margins
-(`plot_margins = "none"`) are drawn with
-[`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
-using base graphics in a single plot, so they can be combined with
-`par(mfrow)`, [`layout()`](https://rdrr.io/r/graphics/layout.html) and
-[`split.screen()`](https://rdrr.io/r/graphics/screen.html). For distance
-margins, the distances between the rows are shown left of the image and
-the distances between the columns above the image. Both are drawn as
-squares (of the size of the image's height and width), each with its own
-color range and color key: the key for the row distances is above the
-row distances and the key for the column distances is right of the
-column distances. The row labels and the color key of the image are
-shown right of the image (as in
-[`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)).
-The title is centered over the image and the row distances. Further
-arguments include:
+`hmap()` is deprecated. It is only kept for compatibility and chooses
+between `hmap_dist()` and `hmap_dendrogram()` with `plot_margins`. Use
+`hmap_dist()` or `hmap_dendrogram()` instead.
 
-- `prop` a logical indicating whether the height and width of `x` should
-  be plotted proportional to its dimensions.
+## References
 
-- `showdist` Display seriated dissimilarity matrices? Values are
-  `"none"`, `"both"`, `"rows"` or `"columns"`.
-
-- `key` which color keys are shown: `"none"` (or `FALSE`), `"matrix"`
-  (the key for the image) or `"both"` (the default, also `TRUE`; the key
-  for the image and the keys for the distance matrices shown in the
-  margins).
-
-- `key.lab` Label plotted next to the color key.
-
-- `margins` the margins for the labels below and right of the image are
-  calculated automatically or can be specified as a vector of two
-  numbers (in lines).
-
-- `zlim` range of values displayed.
-
-- `col`, `col_dist` color palettes used.
-
-- `main` plot title and `keylab` label of the color key.
+Legát, D. (2005): Matrix Visualization. *WDS'05 Proceedings of
+Contributed Papers, Part I,* 126–131. Prague: Matfyzpress.
 
 ## See also
 
 Other plots:
 [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+[`VATdt()`](https://michael.hahsler.net/seriation/reference/VATdt.md),
 [`bertinplot()`](https://michael.hahsler.net/seriation/reference/bertinplot.md),
 [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
@@ -191,32 +263,39 @@ data("Wood")
 # Default heatmap does Euclidean distance, hierarchical clustering with
 # complete-link and optimal leaf ordering. Note that the rows are
 # ordered top-down in the seriation order (stats::heatmap orders in reverse)
-hmap(Wood, main = "Wood (opt. leaf ordering)")
+hmap_dendrogram(Wood, main = "Wood")
 
-hmap(Wood, plot_margins = "distances", main = "Wood (opt. leaf ordering)")
+hmap_dist(Wood, main = "Wood")
 
 
-# Heatmap with correlation-based distance, green-red color (greenred is
+# Heatmap with correlation-based distance (see dist_cor()), green-red color (greenred is
 # predefined) and optimal leaf ordering and no row label
-dist_cor <- function(x) as.dist(sqrt(1 - cor(t(x))))
-hmap(Wood, distfun = dist_cor, col = greenred(100),
-  main = "Wood (reordered by corr. between obs.)")
+hmap_dendrogram(Wood, dist_measure = dist_cor, col = greenred(100),
+  main = "Wood")
+
+
+# large matrices: a random sample of the rows is shown (default: 1000)
+hmap_dist(Wood, sample = 10)
+#> Using a random sample of 10 of 136 objects. Use 'sample = NULL' to plot all objects.
+
+
+# a different distance measure for rows and columns
+hmap_dist(Wood, dist_measure = "manhattan")
 
 
 # Heatmap for distances
 d <- dist(Wood)
-hmap(d, main = "Wood (Euclidean distances)")
+hmap_dendrogram(d, main = "Wood")
 
 
 # order-based with dissimilarity matrices
-hmap(Wood, method = "MDS_angle",
-  col = greenred(100), col_dist = greens(100, power = 2),
-  keylab = "norm. Expression", main = "Wood (reordered with distances)")
+hmap_dist(Wood, order = "MDS_angle", col = greenred(100),
+  keylab = "norm. Expression", main = "Wood", 
+  margin_parameter = list(col = greens(100, power = 2)))
 
 
 # Manually create a simple heatmap with pimage.
-o <- seriate(Wood, method = "heatmap",
-   control = list(dist_fun = dist, seriation_method = "OLO_ward"))
+o <- seriate(Wood, method = "Heatmap", seriation_method = "OLO_ward")
 o
 #> object of class ‘ser_permutation’, ‘list’
 #> contains permutation vectors for 2-mode data
@@ -226,6 +305,12 @@ o
 #> 2             6          Heatmap
 
 pimage(Wood, o)
+
+
+# an existing order (the result of seriate()) can also be used with hmap()
+hmap_dist(Wood, order = o)
+
+hmap_dendrogram(Wood, order = o)
 
 
 # Note: method heatmap calculates reordered hclust objects which can be used
@@ -240,13 +325,9 @@ if (require("ggplot2")) {
 
   gghmap(Wood) + labs(title = "Wood", subtitle = "Optimal leaf ordering")
 
-  dist_cor <- function(x) as.dist(sqrt(1 - cor(t(x))))
   gghmap(Wood, distfun = dist_cor) +
     labs(title = "Wood", subtitle = "Reordered by correlation between observations") +
     scale_fill_gradient2(low = "darkgreen", high = "red")
-
-  gghmap(d, prop = TRUE) +
-    labs(title = "Wood", subtitle = "Euclidean distances, reordered")
 }
 #> Scale for fill is already present.
 #> Adding another scale for fill, which will replace the existing scale.

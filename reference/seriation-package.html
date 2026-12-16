@@ -30,7 +30,7 @@ Infrastructure for ordering objects with an implementation of several seriation/
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>About Seriation Methods</h6></li>
     <li><a class="dropdown-item" href="../articles/comparison.html">A Comparison of Seriation Methods</a></li>
-    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Seriation Patterns in Dissimilarity Plots</a></li>
+    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Inspection of Seriation Patterns</a></li>
     <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
@@ -67,18 +67,14 @@ Infrastructure for ordering objects with an implementation of several seriation/
 
 
 <ul><li><p>Seriation: <code><a href="seriate.html">seriate()</a></code>, <code><a href="criterion.html">criterion()</a></code>, <code><a href="get_order.html">get_order()</a></code>, <code><a href="permute.html">permute()</a></code></p></li>
-<li><p>Visualization: <code><a href="pimage.html">pimage()</a></code>, <code><a href="bertinplot.html">bertinplot()</a></code>, <code><a href="hmap.html">hmap()</a></code>, <code><a href="dissplot.html">dissplot()</a></code>, <code><a href="VAT.html">VAT()</a></code></p></li>
-<li><p>Visualizing an order: <code><a href="order_plot.html">order_plot()</a></code> shows the objects in a 2D projection
-connected in the seriation order, and <code><a href="profile_plot.html">profile_plot()</a></code> shows the distance
-of each object to the closest object earlier in the order.</p></li>
+<li><p>Visualization: <code><a href="pimage.html">pimage()</a></code>, <code><a href="bertinplot.html">bertinplot()</a></code>, <code><a href="hmap.html">hmap_dist()</a></code>, <code><a href="hmap.html">hmap_dendrogram()</a></code>, <code><a href="dissplot.html">dissplot()</a></code>, <code><a href="VAT.html">VAT()</a></code>,
+<code><a href="order_plot.html">order_plot()</a></code>, <code><a href="profile_plot.html">profile_plot()</a></code>.</p></li>
 <li><p>Large data sets: the plots use a sample of the objects (argument <code>sample</code>).
 The sampling methods are in <a href="sample_methods.html">sample_methods</a> (<code><a href="sample_methods.html">sample_random()</a></code>,
-<code><a href="sample_methods.html">sample_mmrs()</a></code>, <code><a href="sample_methods.html">sample_kmeans()</a></code>, <code><a href="sample_methods.html">sample_d2()</a></code>, <code><a href="sample_methods.html">sample_leader()</a></code>).
-<code><a href="VAT.html">sVAT()</a></code> and <code><a href="VAT.html">siVAT()</a></code> are VAT for samples.</p></li>
-<li><p>Distance transformations that make clusters easier to see:
+<code><a href="sample_methods.html">sample_mmrs()</a></code>, <code><a href="sample_methods.html">sample_kmeans()</a></code>, <code><a href="sample_methods.html">sample_d2()</a></code>, <code><a href="sample_methods.html">sample_leader()</a></code>).</p></li>
+<li><p>Distance transformations that make structure (clusters) easier to see:
 <code><a href="dist_transform.html">dist_path()</a></code>, <code><a href="dist_transform.html">dist_cophenetic()</a></code>, <code><a href="dist_transform.html">dist_gaussian_kernel()</a></code>,
-<code><a href="dist_transform.html">dist_isolation_kernel()</a></code> and <code><a href="dist_transform.html">dist_snn()</a></code> (see <a href="dist_transform.html">dist_transform</a>). They can
-be used as the argument <code>dist_measure</code> of the plots.</p></li>
+<code><a href="dist_transform.html">dist_isolation_kernel()</a></code> and <code><a href="dist_transform.html">dist_snn()</a></code> (see <a href="dist_transform.html">dist_transform</a>).</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="available-seriation-methods-and-criteria">Available seriation methods and criteria<a class="anchor" aria-label="anchor" href="#available-seriation-methods-and-criteria"></a></h2>
