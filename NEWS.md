@@ -13,12 +13,17 @@
   `ggprofile_plot()` (1D profile of an order); `order_plot()` and `ggorder_plot()`
   (order on projected data). `order_plot()` draws symbol areas and `profile_plot()` bar widths
   proportional to the sample weights (if they differ, e.g., for `sample_kmeans()`).
-* __Dissimilarities:__ New `dist_gaussian_kernel()`, `dist_isolation_kernel()` and
-  `dist_snn()` (for use in `VAT()`/`iVAT()`), documented with `dist_path()` and
+* __VATdt:__ New `VATdt()` and `VATdt_k()` implement diagonal tracing (Hu, 2012) to estimate the
+  number of clusters from the ordered dissimilarity matrix (default: VAT order).
+* __Dissimilarities:__ New `dist_gaussian_kernel()`, `dist_isolation_kernel()`,
+  `dist_snn()` and `dist_cor()` (correlation distance; for use in `VAT()`/`iVAT()`, `hmap_dist()`), documented with `dist_path()` and
   `dist_cophenetic()` on `?dist_transform`. All `dist_*()` functions return a function if `x`
   is missing. The `dist` objects returned by them and by `ser_dist()` have the attribute
   `method` set.
 * New data creation function `create_mixture_data()`.
+* `hmap()` is now  deprecated, use `hmap_dist()` or `hmap_dendrogram()`.
+* `hmap()`, `hmap_dist()`, `hmap_dendrogram()` and `gghmap()`: the argument `method` was renamed to `order`.
+  It can now also be a seriation result (e.g., from `seriate()`). 
 
 ## Changes
 * __Renamed functions:__ Functions that calculate dissimilarities now start with `dist_`:
@@ -30,17 +35,10 @@
   (e.g., from `sample_mmrs()`) or a function of the data, e.g.,
   `sample = \(x) sample_kmeans(x, size = 1000)`.
 * __Sample weights:__ `VAT()`, `iVAT()`, `sVAT()`, `siVAT()`, `dissplot()`, `order_plot()`
-  and `profile_plot()` gained `use_weights` (default `TRUE`) to turn off scaling by the
-  sample weights (replaces the `dissplot()` plot option `weight`). An order returned by a plot
-  function that contains `weight` (and `sample`) can be passed on to `pimage()`,
-  `pimage_grid()`, `order_plot()` and `profile_plot()`, e.g.,
-  `order_plot(x, order = sVAT(x, sample = 50))`. The `weight` returned by `profile_plot()`
-  is now in the original object order.
+  and `profile_plot()` gained `use_sample_weights` (default `500`).
 * __`dist_measure`:__ `VAT()`, `iVAT()`, `sVAT()`, `siVAT()`, `dissplot()`, `ggdissplot()`,
   `copheneticVAT()`, `order_plot()`, `profile_plot()` and `dist_path()` accept data matrices and
-  data.frames instead of distances. It can also be a `dist` object for all objects (sampled
-  afterwards) or a function, e.g., `dist_measure = dist_snn(k = 5)`, which only computes
-  the dissimilarities for the sample.
+  data.frames instead of distances. It can also be a `dist` object.
 * __VAT:__ `VAT()`, `iVAT()`, `ggVAT()` and `ggiVAT()` use `"MST_VAT"`. `iVAT()` orders the
   objects using the path distances.
 * __`dissplot()` and `ggdissplot()`:__ default to the faster `"GW_single"` method. The

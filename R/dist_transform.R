@@ -107,6 +107,19 @@
 #' calculation needs time in \eqn{O(n^2 \log n)} and works with any
 #' [dist] object.
 #'
+#' ## Correlation distance
+#' `dist_cor()` calculates the dissimilarity \eqn{\sqrt{2(1 - r)}} between objects
+#' (rows), where \eqn{r} is the Pearson correlation between the values of two
+#' objects. Objects with similar profiles (the same up-and-down pattern across
+#' the variables, independent of the mean and the scale) have a small
+#' dissimilarity. The dissimilarity is a metric (it is proportional to the
+#' Euclidean distance between the standardized objects). It needs a data set (a
+#' data matrix or a data.frame with numeric values) since correlations cannot be
+#' calculated from distances (`dist_measure` is not used). Objects with
+#' constant values have no correlation and are not allowed. It can be used as
+#' `dist_measure` (e.g., in [hmap_dist()]), where the correlation of the rows and
+#' the columns is used.
+#'
 #' @param x a \code{dist} object or a data set (a data matrix or a data.frame
 #' with objects as rows). For a data set, the distances between objects are
 #' calculated internally using `dist_measure`.
@@ -134,8 +147,8 @@
 #' @returns A [dist] object with the transformed dissimilarities (the minimax
 #' path distances, the cophenetic distances, or the kernel dissimilarities).
 #' The attribute `method` is set to the type of distance (`"path"`,
-#' `"cophenetic"`, `"Gaussian kernel"`, `"Isolation kernel"` or
-#' `"shared nearest neighbor"`).
+#' `"cophenetic"`, `"Gaussian kernel"`, `"Isolation kernel"`,
+#' `"shared nearest neighbor"` or `"correlation distance"`).
 #'
 #' @seealso [VAT()], [iVAT()], [copheneticVAT()], [dissplot()]
 #' @author Michael Hahsler
@@ -211,6 +224,11 @@
 #' ## Isolation kernel dissimilarity (data-dependent, changes the order)
 #' iVAT(x, dist_measure = function(x) dist_isolation_kernel(x, psi = 32),
 #'   main = "iVAT with Isolation kernel")
+#'
+#' ## Correlation distance: rows with similar profiles are close
+#' data("Wood")
+#' pimage(dist_cor(Wood), order = "OLO", main = "Correlation distance")
+#' hmap_dist(Wood, dist_measure = dist_cor)
 #'
 #' ## Shared nearest neighbor dissimilarity (k is about the cluster size)
 #' iVAT(x, dist_measure = function(x) dist_snn(x, k = 30),
@@ -385,5 +403,31 @@ dist_cophenetic <- function(x,
 
   d <- stats::cophenetic(stats::hclust(x, method = hclust_method))
   attr(d, "method") <- "cophenetic"
+  d
+}
+
+## Correlation dissimilarity: sqrt(1 - Pearson correlation between objects)
+
+#' @rdname dist_transform
+#' @export
+dist_cor <- function(x) {
+  if (missing(x))
+    return(function(x) dist_cor(x))
+  if (inherits(x, "dist"))
+    stop("dist_cor() needs a data set (objects as rows) and not a dist object.")
+
+  x <- as.matrix(x)
+  if (!is.numeric(x))
+    stop("The data needs to be numeric.")
+
+  r <- suppressWarnings(stats::cor(t(x)))
+  if (anyNA(r))
+    stop("Correlations cannot be calculated. Objects need to have non-constant ",
+         "values without missing values.")
+
+  r <- 2 * (1 - r)
+  r[r < 0] <- 0 # rounding errors
+  d <- stats::as.dist(sqrt(r))
+  attr(d, "method") <- "correlation distance"
   d
 }

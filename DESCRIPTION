@@ -89,6 +89,7 @@ Collate:
     'SupremeCourt.R'
     'Townships.R'
     'VAT.R'
+    'VATdt.R'
     'Wood.R'
     'Zoo.R'
     'bertinplot.R'

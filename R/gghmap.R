@@ -18,35 +18,23 @@
 
 #' @rdname hmap
 #' @include hmap.R
+#' @order 3
 #' @export
 gghmap <- function(x,
   distfun = stats::dist,
-  method = "OLO_complete",
+  order = "OLO_complete",
   control = NULL,
   scale = c("none", "row", "column"),
   prop = FALSE,
   ...) {
+  if ("method" %in% ...names())
+    return(.hmap_method_deprecated(match.call(), parent.frame()))
   scale <- match.arg(scale)
 
-  if (inherits(x, "dist")) {
-    # scale and distFun are ignored!
-    o <- seriate(x, method = method, control = control)
-  } else {
+  # for dist objects scale and distfun are ignored
+  if (!inherits(x, "dist"))
     x <- as.matrix(x)
-
-    contr <- list(
-      dist_fun = distfun,
-      seriation_method = method,
-      seriation_control = control,
-      scale = scale
-    )
-
-    o <-
-      seriate(x,
-        method = "heatmap",
-        control = contr)
-  }
+  o <- .hmap_order(x, distfun, order, control, scale)
 
   ggpimage(x, o, prop = prop, ...)
-
 }

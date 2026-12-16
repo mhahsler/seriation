@@ -116,7 +116,7 @@
 #' row numbers of the objects in `x` that were used, so `sample[order]` is the
 #' order in terms of the rows of `x`; all rows if no sample is used),
 #' `weight` (the weights of the sampled objects in their original order, `NULL`
-#' if all objects have the same weight or `use_weights = FALSE`),
+#' if all objects have the same weight or `use_sample_weights = FALSE`),
 #' `hclust` (the [stats::hclust] object) and `cophenetic` (the [dist] object with
 #' the cophenetic distances for the used objects in their original order).
 #' `ggcopheneticVAT()` returns a [ggplot2::ggplot()] object.
@@ -159,7 +159,7 @@ copheneticVAT <- function(x,
   sample = 1000,
   dist_measure = "euclidean",
   transform = "stretch",
-  use_weights = TRUE,
+  use_sample_weights = 500,
   col = rev(blues(100)),
   main = "copheneticVAT plot",
   sub = NULL,
@@ -172,13 +172,14 @@ copheneticVAT <- function(x,
 
   # the plotted matrix is a full matrix, so give weights for rows and columns
   wp <- if (is.null(r$weight_plot)) NULL else list(r$weight_plot, r$weight_plot)
-  args <- .weight_dots(list(...), wp, use_weights)
+  use_w <- .use_sample_weights(use_sample_weights, r$weight, nrow(r$matrix))
+  args <- .weight_dots(list(...), wp, use_w)
   if (is.null(args$keylab))
     args$keylab <- .copheneticVAT_keylab(transform)
   do.call(pimage, c(list(r$matrix, col = col, prop = TRUE, main = main, sub = sub), args))
 
   invisible(.plot_order(list(order = r$order, sample = r$sample,
-    weight = if (use_weights) r$weight else NULL,
+    weight = if (use_w) r$weight else NULL,
     hclust = r$hclust, cophenetic = r$cophenetic),
     "copheneticVAT", r, r$dist_measure))
 }

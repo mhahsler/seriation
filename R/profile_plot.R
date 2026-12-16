@@ -60,7 +60,7 @@
 #'   averaged away. VATdt is tied to the VAT order, while the profile
 #'   can be computed for any seriation order. VATdt also includes an
 #'   automatic procedure to find the number of clusters from the curve, which
-#'   is not part of this function.
+#'   is not part of this function. It is available as [VATdt()].
 #'
 #' @family plots
 #'
@@ -115,6 +115,16 @@
 #' OPTICS: Ordering Points To Identify the Clustering Structure.
 #' _ACM SIGMOD Record,_ **28**(2), 49--60.
 #' \doi{10.1145/304181.304187}
+#'
+#' Bezdek, J.C. and Hathaway, R.J. (2002): VAT: a tool for visual
+#' assessment of (cluster) tendency. _Proceedings of the 2002
+#' International Joint Conference on Neural Networks (IJCNN '02),_ Volume: 3,
+#' 2225--2230.
+#'
+#' Hahsler, M. and Hornik, K. (2011): Dissimilarity plots: A visual
+#' exploration tool for partitional clustering. _Journal of Computational
+#' and Graphical Statistics,_ **20**(2), 335--354.
+#' \doi{10.1198/jcgs.2010.09139}
 #'
 #' @examples
 #' set.seed(2)
@@ -173,7 +183,7 @@ profile_plot <- function(x,
   type = c("h", "l"),
   sample = 1000,
   dist_measure = "euclidean",
-  use_weights = TRUE,
+  use_sample_weights = TRUE,
   main = "Seriation profile plot",
   sub = NULL,
   ...) {
@@ -191,7 +201,7 @@ profile_plot <- function(x,
   )
   args <- c(args, defaults[setdiff(names(defaults), names(args))])
   # weights are in the original order of the objects
-  w <- if (use_weights && !is.null(r$weight)) r$weight[as.integer(r$order)] else NULL
+  w <- if (use_sample_weights && !is.null(r$weight)) r$weight[as.integer(r$order)] else NULL
   if (is.null(w)) {
     do.call(graphics::plot, c(list(x = seq_along(p), y = p, type = type), args))
   } else {

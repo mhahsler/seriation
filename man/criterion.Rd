@@ -161,7 +161,7 @@ This is a loss measure (lower is better).
 Optimized by seriation method(s): \code{"DendSer_PL"}, \code{"GW"}, \code{"GW_average"}, \code{"GW_complete"}, \code{"GW_single"}, \code{"GW_ward"}, \code{"OLO"}, \code{"OLO_average"}, \code{"OLO_complete"}, \code{"OLO_single"}, \code{"OLO_ward"}, \code{"TSP"}.
 
 Control parameters: none
-\item \strong{\code{"Lazy_path_length"}}: Lazy path length: A weighted version of the Hamiltonian path criterion where later distances are less important (Earl and Hurley, 2015).
+\item \strong{\code{"Lazy_path_length"}}: Lazy path length: A weighted version of the Hamiltonian path criterion where later distances are less important (Earle and Hurley, 2015).
 
 A weighted version of the Hamiltonian path criterion. This loss function postpones larger distances to later in the order (i.e., a lazy traveling salesperson).
 

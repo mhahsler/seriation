@@ -7,6 +7,7 @@
 \alias{dist_isolation_kernel}
 \alias{dist_snn}
 \alias{dist_cophenetic}
+\alias{dist_cor}
 \title{Distance Transformations for Cluster Tendency Assessment}
 \usage{
 dist_path(x, dist_measure = "euclidean")
@@ -18,6 +19,8 @@ dist_isolation_kernel(x, psi = 16, t = 200, dist_measure = "euclidean")
 dist_snn(x, k, dist_measure = "euclidean")
 
 dist_cophenetic(x, dist_measure = "euclidean", hclust_method = "single")
+
+dist_cor(x)
 }
 \arguments{
 \item{x}{a \code{dist} object or a data set (a data matrix or a data.frame
@@ -54,8 +57,8 @@ method supported by \code{\link[stats:hclust]{stats::hclust()}} can be used. Def
 A \link{dist} object with the transformed dissimilarities (the minimax
 path distances, the cophenetic distances, or the kernel dissimilarities).
 The attribute \code{method} is set to the type of distance (\code{"path"},
-\code{"cophenetic"}, \code{"Gaussian kernel"}, \code{"Isolation kernel"} or
-\code{"shared nearest neighbor"}).
+\code{"cophenetic"}, \code{"Gaussian kernel"}, \code{"Isolation kernel"},
+\code{"shared nearest neighbor"} or \code{"correlation distance"}).
 }
 \description{
 Calculate dissimilarities between objects that make the cluster structure
@@ -153,6 +156,21 @@ found using the given distances. Ties are broken by object id. The
 calculation needs time in \eqn{O(n^2 \log n)} and works with any
 \link{dist} object.
 }
+
+\subsection{Correlation distance}{
+
+\code{dist_cor()} calculates the dissimilarity \eqn{\sqrt{2(1 - r)}} between objects
+(rows), where \eqn{r} is the Pearson correlation between the values of two
+objects. Objects with similar profiles (the same up-and-down pattern across
+the variables, independent of the mean and the scale) have a small
+dissimilarity. The dissimilarity is a metric (it is proportional to the
+Euclidean distance between the standardized objects). It needs a data set (a
+data matrix or a data.frame with numeric values) since correlations cannot be
+calculated from distances (\code{dist_measure} is not used). Objects with
+constant values have no correlation and are not allowed. It can be used as
+\code{dist_measure} (e.g., in \code{\link[=hmap_dist]{hmap_dist()}}), where the correlation of the rows and
+the columns is used.
+}
 }
 \examples{
 set.seed(2)
@@ -184,6 +202,11 @@ iVAT(x, dist_measure = function(x) dist_gaussian_kernel(x, sigma = .3),
 ## Isolation kernel dissimilarity (data-dependent, changes the order)
 iVAT(x, dist_measure = function(x) dist_isolation_kernel(x, psi = 32),
   main = "iVAT with Isolation kernel")
+
+## Correlation distance: rows with similar profiles are close
+data("Wood")
+pimage(dist_cor(Wood), order = "OLO", main = "Correlation distance")
+hmap_dist(Wood, dist_measure = dist_cor)
 
 ## Shared nearest neighbor dissimilarity (k is about the cluster size)
 iVAT(x, dist_measure = function(x) dist_snn(x, k = 30),

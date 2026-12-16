@@ -32,12 +32,11 @@
 #' reverse order).
 #'
 #' **Base graphics plot:** `pimage()` draws with [graphics::image()] using
-#' `useRaster = TRUE`, which is fast for large matrices. It uses only the plot
-#' region and the margins of the current figure (the color key is drawn in the
-#' right margin), so it can be combined with `par(mfrow)`, `par(mfcol)`,
+#' `useRaster = TRUE`, which is fast for large matrices. It 
+#' can be used with 
+#' `par(mfrow)`, `par(mfcol)`,
 #' [graphics::layout()] or [graphics::split.screen()] to put several plots on a
 #' page. The graphics parameters `mar`, `pty` and `xpd` are restored on exit.
-#' With `prop = TRUE` the image is placed in the middle of the figure.
 #'
 #' **Grid-based plot:** `pimage_grid()` has the same interface as `pimage()`
 #' with the additional arguments `newpage`, `pop` and `gp`. The viewports used for
@@ -46,7 +45,8 @@
 #'
 #' @family plots
 #'
-#' @param x a matrix, a data.frame, or an object of class `dist`.
+#' @param x a matrix, a data.frame, a table (e.g., a contingency table created
+#'  with [table()]), or an object of class `dist`.
 #' @param order a logical where `FALSE` means no reordering and `TRUE` applies
 #'  a permutation using the default seriation method for the type of `x`. Alternatively,
 #'  the name of a seriation method, a function that creates the order, or

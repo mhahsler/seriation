@@ -20,8 +20,7 @@ test_that("pimage_grid() shows an optional subtitle", {
   on.exit(dev.off())
 
   # no subtitle by default
-  expect_null(formals(seriation:::pimage_grid.matrix)$sub)
-  expect_null(formals(seriation:::pimage_grid.dist)$sub)
+  expect_null(formals(pimage_grid)$sub)
 
   for (key in c(TRUE, FALSE)) {
     expect_no_error(pimage_grid(x, main = "Title", sub = "Subtitle", key = key))
@@ -48,7 +47,7 @@ test_that("pimage() has the interface of pimage_grid() and returns the order", {
   pdf(NULL); on.exit(dev.off())
 
   expect_equal(names(formals(pimage)),
-    setdiff(names(formals(pimage_grid.matrix)), c("newpage", "pop", "gp")))
+    setdiff(names(formals(pimage_grid)), c("newpage", "pop", "gp")))
 
   expect_invisible(o <- pimage(m, "PCA"))
   expect_equal(get_order(o, 1), get_order(seriate(m, "PCA"), 1))
@@ -135,8 +134,8 @@ test_that("pimage_grid() and pimage() support weights", {
   pdf(NULL); on.exit(dev.off(), add = TRUE)
 
   # default: no weights (same as before)
-  expect_equal(names(formals(pimage)), names(formals(pimage_grid.matrix))[
-    names(formals(pimage_grid.matrix)) %in% names(formals(pimage))])
+  expect_equal(names(formals(pimage)), names(formals(pimage_grid))[
+    names(formals(pimage_grid)) %in% names(formals(pimage))])
   expect_identical(get_order(pimage_grid(m)), get_order(pimage_grid(m, weight = NULL)))
 
   # grid: scale of the image viewport is the total weight

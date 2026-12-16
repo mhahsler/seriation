@@ -29,40 +29,45 @@
 #' @export
 ggpimage <- function(x,
   order = NULL,
-  ...)
-  UseMethod("ggpimage")
-
-
-### Note for matrix large values are dark, for dist large values are light!
-#' @rdname pimage
-#' @export
-ggpimage.matrix <- function(x,
-  order = NULL,
   zlim = NULL,
   upper_tri = TRUE,
   lower_tri = TRUE,
   diag = TRUE,
   row_labels = NULL,
   col_labels = NULL,
-  prop = isSymmetric(x),
+  prop = NULL,
   flip_axes = FALSE,
   reverse_columns = FALSE,
   ...)
 {
   check_installed("ggplot2")
 
-  force(prop)
-  x <- as.matrix(x)
+  is_dist <- inherits(x, "dist")
+
+  if (inherits(x, "table"))
+    x <- table2matrix(x)
+  else if (!is_dist)
+    x <- as.matrix(x)
+
+  if (is.null(prop))
+    prop <- if (is_dist) TRUE else isSymmetric(x)
+
+  # reorder (for dist we have only a single permutation)
+  if (!is.null(order))
+    x <- permute(x, order)
+
+  if (is_dist) {
+    if (flip_axes)
+      warning("flipping axes has no effect for distance matrices.")
+    flip_axes <- FALSE
+    x <- as.matrix(x)
+  }
 
   # check data
   if (all(is.na(x)))
     stop("all data missing in x.")
   if (any(is.infinite(x)))
     stop("x contains infinite entries.")
-
-  # reorder
-  if (!is.null(order))
-    x <- permute(x, order)
 
   # mask triangles
   if (any(!upper_tri ||
@@ -77,7 +82,6 @@ ggpimage.matrix <- function(x,
   if (!diag)
     diag(x) <- NA
 
-
   # reverse order of columns
   if (reverse_columns)
     x <- x[, seq(ncol(x), 1)]
@@ -89,7 +93,6 @@ ggpimage.matrix <- function(x,
     row_labels <- col_labels
     col_labels <- tmp
   }
-
 
   # plot
   g <-
@@ -103,58 +106,13 @@ ggpimage.matrix <- function(x,
     )
 
   g <- g + ggplot2::geom_raster(ggplot2::aes(fill = x))
+
+  # small values are dark for distances (reverse the colors)
+  if (is_dist)
+    suppressMessages(g <- g + .gg_sequential_pal(dist = TRUE, limits = zlim))
+
   g
 }
-
-#' @export
-ggpimage.default <- ggpimage.matrix
-
-## small values are dark
-#' @rdname pimage
-#' @export
-ggpimage.dist <-
-  function(x,
-    order = NULL,
-    zlim = NULL,
-    upper_tri = TRUE,
-    lower_tri = TRUE,
-    diag = TRUE,
-    row_labels = NULL,
-    col_labels = NULL,
-    prop = TRUE,
-    flip_axes = FALSE,
-    reverse_columns = FALSE,
-    ...) {
-    check_installed("ggplot2")
-
-    # reorder specific for dist (we have only a single permutation)
-    if (!is.null(order))
-      x <- permute(x, order)
-
-    if (flip_axes)
-      warning("flipping axes has no effect for distance matrices.")
-
-    g <- ggpimage.matrix(
-      as.matrix(x),
-      order = NULL,
-      zlim = zlim,
-      upper_tri,
-      lower_tri,
-      diag,
-      row_labels,
-      col_labels,
-      prop = prop,
-      flip_axes = FALSE,
-      reverse_columns = reverse_columns,
-      ...
-    )
-
-    # reverse color for dist
-    suppressMessages(g <-
-        g + .gg_sequential_pal(dist = TRUE, limits = zlim))
-
-    g
-  }
 
 ### Note for matrix large values are dark, for dist large values are light!
 .ggpimage_empty <- function(x,

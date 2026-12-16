@@ -151,14 +151,14 @@ test_that("profile_plot uses sample weights for bar width", {
   dev.off()
 })
 
-test_that("use_weights = FALSE turns off weighting", {
+test_that("use_sample_weights = FALSE turns off weighting", {
   set.seed(1)
   x <- create_mixture_data(300, k = 3, sd = .5)
   s <- sample_kmeans(x, 30)
   pdf(NULL)
-  expect_null(profile_plot(x, sample = s, use_weights = FALSE)$weight)
-  expect_null(order_plot(x, sample = s, use_weights = FALSE)$weight)
-  expect_null(VAT(x, sample = s, use_weights = FALSE)$weight)
+  expect_null(profile_plot(x, sample = s, use_sample_weights = FALSE)$weight)
+  expect_null(order_plot(x, sample = s, use_sample_weights = FALSE)$weight)
+  expect_null(VAT(x, sample = s, use_sample_weights = FALSE)$weight)
   expect_length(VAT(x, sample = s)$weight, 30)
   dev.off()
 })

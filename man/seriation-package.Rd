@@ -14,18 +14,14 @@ Infrastructure for ordering objects with an implementation of several seriation/
 
 \itemize{
 \item Seriation: \code{\link[=seriate]{seriate()}}, \code{\link[=criterion]{criterion()}}, \code{\link[=get_order]{get_order()}}, \code{\link[=permute]{permute()}}
-\item Visualization: \code{\link[=pimage]{pimage()}}, \code{\link[=bertinplot]{bertinplot()}}, \code{\link[=hmap]{hmap()}}, \code{\link[=dissplot]{dissplot()}}, \code{\link[=VAT]{VAT()}}
-\item Visualizing an order: \code{\link[=order_plot]{order_plot()}} shows the objects in a 2D projection
-connected in the seriation order, and \code{\link[=profile_plot]{profile_plot()}} shows the distance
-of each object to the closest object earlier in the order.
+\item Visualization: \code{\link[=pimage]{pimage()}}, \code{\link[=bertinplot]{bertinplot()}}, \code{\link[=hmap_dist]{hmap_dist()}}, \code{\link[=hmap_dendrogram]{hmap_dendrogram()}}, \code{\link[=dissplot]{dissplot()}}, \code{\link[=VAT]{VAT()}},
+\code{\link[=order_plot]{order_plot()}}, \code{\link[=profile_plot]{profile_plot()}}.
 \item Large data sets: the plots use a sample of the objects (argument \code{sample}).
 The sampling methods are in \link{sample_methods} (\code{\link[=sample_random]{sample_random()}},
 \code{\link[=sample_mmrs]{sample_mmrs()}}, \code{\link[=sample_kmeans]{sample_kmeans()}}, \code{\link[=sample_d2]{sample_d2()}}, \code{\link[=sample_leader]{sample_leader()}}).
-\code{\link[=sVAT]{sVAT()}} and \code{\link[=siVAT]{siVAT()}} are VAT for samples.
-\item Distance transformations that make clusters easier to see:
+\item Distance transformations that make structure (clusters) easier to see:
 \code{\link[=dist_path]{dist_path()}}, \code{\link[=dist_cophenetic]{dist_cophenetic()}}, \code{\link[=dist_gaussian_kernel]{dist_gaussian_kernel()}},
-\code{\link[=dist_isolation_kernel]{dist_isolation_kernel()}} and \code{\link[=dist_snn]{dist_snn()}} (see \link{dist_transform}). They can
-be used as the argument \code{dist_measure} of the plots.
+\code{\link[=dist_isolation_kernel]{dist_isolation_kernel()}} and \code{\link[=dist_snn]{dist_snn()}} (see \link{dist_transform}).
 }
 }
 

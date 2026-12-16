@@ -30,6 +30,9 @@
 #' with objects as rows). For a data set, the distances between objects are
 #' calculated internally using `dist_measure` (after sampling, see `sample`).
 #' Note that only objects of class [dist] are interpreted as distances.
+#' For data with mixed numeric and categorical columns, calculate a [dist]
+#' object first (e.g., with `cluster::daisy()`; see Foss et al., 2019, for an
+#' overview of distances for mixed-type data).
 #' @param sample `NULL`, a single integer, a vector of object indices or a
 #' function. If `x` contains more than `sample` objects (rows for data), then a
 #' random sample of `sample` objects is drawn using [sample_random()] and used
@@ -43,7 +46,7 @@
 #' methods. If the sample has different weights (attribute `weight` of the
 #' sample, e.g., the sizes of the k-means clusters or the MMRS partitions), then
 #' the sampled objects are drawn with a size proportional to their weight (see
-#' `use_weights`), so the sizes of the clusters in the plot reflect the data.
+#' `use_sample_weights`), so the sizes of the clusters in the plot reflect the data.
 #' @param dist_measure used only if `x` is a data matrix or a data.frame. Either
 #' the name of a distance measure supported by [stats::dist()] (`"euclidean"`,
 #' `"maximum"`, `"manhattan"`, `"canberra"`, `"binary"` or `"minkowski"`; the
@@ -54,11 +57,17 @@
 #' subsetted to the sample. Use a function (e.g.,
 #' `function(x) dist_snn(x, k = 5)`) to calculate the dissimilarities only for the
 #' sample. Default is `"euclidean"`. See [dissplot()] for examples.
-#' @param use_weights logical; if the sample has weights (see [sample_methods]),
+#' @param use_sample_weights if the sample has weights (see [sample_methods]),
 #' draw sampled objects with a size proportional to their weight (the size of the
 #' cells in [VAT()], [dissplot()] and [copheneticVAT()], the symbol area in
-#' [order_plot()] and the bar width in [profile_plot()])? Use `FALSE` for equal
-#' sizes. The ggplot2 versions do not use weights.
+#' [order_plot()] and the bar width in [profile_plot()])? `TRUE`, `FALSE` (equal
+#' sizes) or, for the plots with an image ([VAT()], [dissplot()] and
+#' [copheneticVAT()]), a number (default 500) that is the maximal number of
+#' objects for which weights are used. Drawing cells of different sizes is slow
+#' for many objects and the sizes make little visible difference for large
+#' samples, so above the number the fast image with equal sizes is drawn and a
+#' message is shown. The default for [order_plot()] and [profile_plot()] is
+#' `TRUE`. The ggplot2 versions do not use weights.
 #' @param main title of the plot. The ggplot2 versions have no `main` argument:
 #' add a title with [ggplot2::labs()].
 #' @param sub subtitle of the plot shown below the title. The default `NULL`

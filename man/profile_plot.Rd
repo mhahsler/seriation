@@ -12,7 +12,7 @@ profile_plot(
   type = c("h", "l"),
   sample = 1000,
   dist_measure = "euclidean",
-  use_weights = TRUE,
+  use_sample_weights = TRUE,
   main = "Seriation profile plot",
   sub = NULL,
   ...
@@ -38,7 +38,10 @@ profile_values(
 \item{x}{a \code{dist} object or a data set (a data matrix or a data.frame
 with objects as rows). For a data set, the distances between objects are
 calculated internally using \code{dist_measure} (after sampling, see \code{sample}).
-Note that only objects of class \link{dist} are interpreted as distances.}
+Note that only objects of class \link{dist} are interpreted as distances.
+For data with mixed numeric and categorical columns, calculate a \link{dist}
+object first (e.g., with \code{cluster::daisy()}; see Foss et al., 2019, for an
+overview of distances for mixed-type data).}
 
 \item{order}{the order used for the profile: the name of a
 seriation method for distance matrices (see \code{\link[=list_seriation_methods]{list_seriation_methods()}}),
@@ -63,7 +66,7 @@ vector of at least 2 object indices (a take vector, e.g., the result of
 methods. If the sample has different weights (attribute \code{weight} of the
 sample, e.g., the sizes of the k-means clusters or the MMRS partitions), then
 the sampled objects are drawn with a size proportional to their weight (see
-\code{use_weights}), so the sizes of the clusters in the plot reflect the data.}
+\code{use_sample_weights}), so the sizes of the clusters in the plot reflect the data.}
 
 \item{dist_measure}{used only if \code{x} is a data matrix or a data.frame. Either
 the name of a distance measure supported by \code{\link[stats:dist]{stats::dist()}} (\code{"euclidean"},
@@ -76,11 +79,17 @@ subsetted to the sample. Use a function (e.g.,
 \code{function(x) dist_snn(x, k = 5)}) to calculate the dissimilarities only for the
 sample. Default is \code{"euclidean"}. See \code{\link[=dissplot]{dissplot()}} for examples.}
 
-\item{use_weights}{logical; if the sample has weights (see \link{sample_methods}),
+\item{use_sample_weights}{if the sample has weights (see \link{sample_methods}),
 draw sampled objects with a size proportional to their weight (the size of the
 cells in \code{\link[=VAT]{VAT()}}, \code{\link[=dissplot]{dissplot()}} and \code{\link[=copheneticVAT]{copheneticVAT()}}, the symbol area in
-\code{\link[=order_plot]{order_plot()}} and the bar width in \code{\link[=profile_plot]{profile_plot()}})? Use \code{FALSE} for equal
-sizes. The ggplot2 versions do not use weights.}
+\code{\link[=order_plot]{order_plot()}} and the bar width in \code{\link[=profile_plot]{profile_plot()}})? \code{TRUE}, \code{FALSE} (equal
+sizes) or, for the plots with an image (\code{\link[=VAT]{VAT()}}, \code{\link[=dissplot]{dissplot()}} and
+\code{\link[=copheneticVAT]{copheneticVAT()}}), a number (default 500) that is the maximal number of
+objects for which weights are used. Drawing cells of different sizes is slow
+for many objects and the sizes make little visible difference for large
+samples, so above the number the fast image with equal sizes is drawn and a
+message is shown. The default for \code{\link[=order_plot]{order_plot()}} and \code{\link[=profile_plot]{profile_plot()}} is
+\code{TRUE}. The ggplot2 versions do not use weights.}
 
 \item{main}{title of the plot. The ggplot2 versions have no \code{main} argument:
 add a title with \code{\link[ggplot2:labs]{ggplot2::labs()}}.}
@@ -158,7 +167,7 @@ exact distance to the nearest earlier object, so single peaks are not
 averaged away. VATdt is tied to the VAT order, while the profile
 can be computed for any seriation order. VATdt also includes an
 automatic procedure to find the number of clusters from the curve, which
-is not part of this function.
+is not part of this function. It is available as \code{\link[=VATdt]{VATdt()}}.
 }
 
 Sampling (argument \code{sample}) is only used if \code{order} is created by
@@ -230,14 +239,25 @@ Ankerst, M., Breunig, M. M., Kriegel, H. P., and Sander, J. (1999):
 OPTICS: Ordering Points To Identify the Clustering Structure.
 \emph{ACM SIGMOD Record,} \strong{28}(2), 49--60.
 \doi{10.1145/304181.304187}
+
+Bezdek, J.C. and Hathaway, R.J. (2002): VAT: a tool for visual
+assessment of (cluster) tendency. \emph{Proceedings of the 2002
+International Joint Conference on Neural Networks (IJCNN '02),} Volume: 3,
+2225--2230.
+
+Hahsler, M. and Hornik, K. (2011): Dissimilarity plots: A visual
+exploration tool for partitional clustering. \emph{Journal of Computational
+and Graphical Statistics,} \strong{20}(2), 335--354.
+\doi{10.1198/jcgs.2010.09139}
 }
 \seealso{
 Other plots:
 \code{\link[=VAT]{VAT()}},
+\code{\link[=VATdt]{VATdt()}},
 \code{\link[=bertinplot]{bertinplot()}},
 \code{\link[=copheneticVAT]{copheneticVAT()}},
 \code{\link[=dissplot]{dissplot()}},
-\code{\link[=hmap]{hmap()}},
+\code{\link[=hmap_dist]{hmap_dist()}},
 \code{\link[=order_plot]{order_plot()}},
 \code{\link{palette}},
 \code{\link[=pimage]{pimage()}},

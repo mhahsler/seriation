@@ -18,75 +18,90 @@
 
 #' Plot Heat Map Reordered Using Seriation
 #'
-#' Provides heatmaps reordered using several different seriation methods. This
-#' includes dendrogram based reordering with optimal leaf order and matrix
-#' seriation-based heat maps.
+#' Provides heatmaps reordered using several different seriation methods. 
+#' For general seriation orders, distance matrices are shown in the margins.
+#' For hierarchical clustering-based, dendrograms can be shown. 
 #'
-#' For dendrogram based heat maps, the arguments are passed on to
+#' ## Heatmaps with distance matrices
+#' `hmap_dist()` draws the
+#' heat map with [pimage()] and adds the seriated distance matrices of the rows
+#' (left) and the columns (top) in the margins. This follows the matrix
+#' visualization approach of Legát (2005) and can be used with any seriation method
+#' or manually created orders. 
+#' Additional arguments in `...` (e.g.,
+#' `zlim`, `key`, `keylab`, `sub`) are passed on to [pimage()]. 
+#' The distance matrices options are set with
+#' `margin_parameter`.
+#'
+#' ## Heatmaps with dendrograms
+#' For dendrogram-based heat maps, the arguments are passed on to
 #' [stats::heatmap()] in \pkg{stats}. The following arguments for `heatmap()`
-#' cannot be used: `margins`, `Rowv`, `Colv`, `hclustfun`, `reorderfun`.
+#' cannot be used: `Rowv`, `Colv`, `hclustfun`, `reorderfun`.
 #'
-#' For dendrogram based heat maps, [stats::heatmap()] creates its own layout
-#' (using [graphics::layout()]), so these plots cannot be combined with
-#' `par(mfrow)` or `layout()`.
-#'
-#' Heat maps that show the seriated distance matrices in the margins
-#' (`plot_margins = "distances"`) and heat maps without margins
-#' (`plot_margins = "none"`) are drawn with [pimage()] using base graphics in
-#' a single plot, so they can be combined with `par(mfrow)`, `layout()` and
-#' `split.screen()`. For distance margins, the distances between the rows are
-#' shown left of the image and the distances between the columns above the image.
-#' Both are drawn as squares (of the size of the image's height and width), each with
-#' its own color range and color key: the key for the row distances is above the
-#' row distances and the key for the column distances is right of the column
-#' distances. The row labels and the color key of the image are shown right of
-#' the image (as in [pimage()]). The title is centered over the image and the
-#' row distances.
-#' Further arguments include:
-#' - `prop` a logical indicating whether the height and width of `x` should
-#'   be plotted proportional to its dimensions.
-#' - `showdist` Display seriated dissimilarity matrices? Values are
-#'   `"none"`, `"both"`, `"rows"` or `"columns"`.
-#' - `key` which color keys are shown: `"none"` (or `FALSE`), `"matrix"` (the key
-#'   for the image) or `"both"` (the default, also `TRUE`; the key for the image and
-#'   the keys for the distance matrices shown in the margins).
-#' - `key.lab` Label plotted next to the color key.
-#' - `margins` the margins for the labels below and right of the image
-#'   are calculated automatically or can be specified as a vector of two
-#'   numbers (in lines).
-#' - `zlim` range of values displayed.
-#' - `col`, `col_dist` color palettes used.
-#' - `main` plot title and `keylab` label of the color key.
+#' ## Deprecated: hmap()
+#' `hmap()` is deprecated. It is only kept for compatibility and chooses
+#' between `hmap_dist()` and `hmap_dendrogram()` with `plot_margins`.
+#' Use `hmap_dist()` or `hmap_dendrogram()` instead.
 #'
 #' @family plots
 #'
 #' @inheritParams pimage
 #' @param x a matrix or a dissimilarity matrix of class dist. If a
-#' dissimilarity matrix is used, then the `distfun` is ignored.
+#' dissimilarity matrix is used, then `distfun`/`dist_measure` is ignored.
 #' @param distfun function used to compute the distance (dissimilarity) between
-#' both rows and columns. For `gghmap()`, this
-#' parameter is passed on in `control`.
-#' @param method a character strings indicating the used seriation algorithm
-#' (see [seriate.dist()]).
-#' If the method results in a dendrogram then
-#' [stats::heatmap()] is used to show the dendrograms, otherwise
+#' both rows and columns (`hmap()` and `gghmap()` only; for `gghmap()`, this
+#' parameter is passed on in `control`). `hmap_dist()` and `hmap_dendrogram()`
+#' use `dist_measure`.
+#' @param sample `NULL`, a single integer, a vector of object indices or a
+#' function (see [order_plot()]). If `x` has more than `sample` rows, a random
+#' sample of rows is shown (only used if the order is created by seriation, not
+#' for an existing order). The columns are not sampled. Use `NULL` to always show
+#' all rows.
+#' @param dist_measure used only if `x` is a data matrix or a data.frame. Either
+#' the name of a distance measure supported by [stats::dist()] (`"euclidean"`,
+#' `"maximum"`, `"manhattan"`, `"canberra"`, `"binary"` or `"minkowski"`) or a
+#' function that takes a matrix (objects are rows) and returns a [dist] object.
+#' The measure is used for the rows and the columns (the transposed data).
+#' @param order a character string with the name of the seriation method used
+#' (see [seriate.dist()]) or an existing order: the result of a seriation
+#' function (see [find_order()]) with the permutations for the rows and
+#' columns (for a [dist] object, one permutation).
+#' If the order contains dendrograms (e.g., for `"OLO_complete"`) then
+#' [stats::heatmap()] is used to show them in the margins of `hmap()`, otherwise
 #' reordered distance matrices are shown instead.
+#' The former argument `method` was renamed to `order`. Using `method` is
+#' deprecated and gives a warning.
 #' @param control a list of control options passed on to the seriation
-#' algorithm specified in `method`.
+#' algorithm specified in `order` (only `hmap()`; for the other functions
+#' seriate with [seriate()] and pass the result as `order`).
 #' @param scale character indicating if the values should be centered and
 #' scaled in either the row direction or the column direction, or none. Default
 #' is none.
 #' @param plot_margins character indicating what to show in the margins. Options are:
 #'   `"auto"`, `"dendrogram"`, `"distances"`, or `"none"`.
 #' @param col a list of colors used.
-#' @param col_dist colors used for displaying distances.
-#' @param \dots further arguments passed on to [stats::heatmap()].
+#' @param col_dist colors used for displaying distances. Same as `margin_parameter$col`.
+#' @param sub subtitle of the plot (for `hmap()` pass it in `...`). The default `NULL` shows the
+#'   distance measure and the seriation method (e.g., "Euclidean distance ·
+#'   OLO_complete order"). Use `""` to show no subtitle.
+#' @param showdist which seriated distance matrices to show: `"both"`
+#'   (default), `"row"`, `"column"` or `"none"`.
+#' @param margins number of lines for the labels below and right of the image
+#'   (calculated automatically if `NULL`).
+#' @param margin_parameter a list with options for the two distance matrices in
+#'   the margins: `col` (colors, default `grays(power = 2)`) and
+#'   `key` (logical; show a color key for each distance matrix? default `TRUE`).
+#' @param \dots further arguments. For `hmap_dist()` they are passed on to
+#'   [pimage()]. Otherwise they are passed on to [stats::heatmap()].
 #' @return An invisible list with elements:
 #' \item{rowInd, colInd}{index permutation vectors.}
 #' \item{reorder_method}{name of the method used to reorder the matrix.}
 #'
 #' The list may contain additional elements (dendrograms, colors, etc).
 #'
+#' @references
+#' Legát, D. (2005): Matrix Visualization. _WDS'05 Proceedings of Contributed
+#' Papers, Part I,_ 126--131. Prague: Matfyzpress.
 #' @author Michael Hahsler
 #' @keywords hplot
 #' @examples
@@ -95,30 +110,38 @@
 #' # Default heatmap does Euclidean distance, hierarchical clustering with
 #' # complete-link and optimal leaf ordering. Note that the rows are
 #' # ordered top-down in the seriation order (stats::heatmap orders in reverse)
-#' hmap(Wood, main = "Wood (opt. leaf ordering)")
-#' hmap(Wood, plot_margins = "distances", main = "Wood (opt. leaf ordering)")
+#' hmap_dendrogram(Wood, main = "Wood")
+#' hmap_dist(Wood, main = "Wood")
 #'
-#' # Heatmap with correlation-based distance, green-red color (greenred is
+#' # Heatmap with correlation-based distance (see dist_cor()), green-red color (greenred is
 #' # predefined) and optimal leaf ordering and no row label
-#' dist_cor <- function(x) as.dist(sqrt(1 - cor(t(x))))
-#' hmap(Wood, distfun = dist_cor, col = greenred(100),
-#'   main = "Wood (reordered by corr. between obs.)")
+#' hmap_dendrogram(Wood, dist_measure = dist_cor, col = greenred(100),
+#'   main = "Wood")
+#'
+#' # large matrices: a random sample of the rows is shown (default: 1000)
+#' hmap_dist(Wood, sample = 10)
+#'
+#' # a different distance measure for rows and columns
+#' hmap_dist(Wood, dist_measure = "manhattan")
 #'
 #' # Heatmap for distances
 #' d <- dist(Wood)
-#' hmap(d, main = "Wood (Euclidean distances)")
+#' hmap_dendrogram(d, main = "Wood")
 #'
 #' # order-based with dissimilarity matrices
-#' hmap(Wood, method = "MDS_angle",
-#'   col = greenred(100), col_dist = greens(100, power = 2),
-#'   keylab = "norm. Expression", main = "Wood (reordered with distances)")
+#' hmap_dist(Wood, order = "MDS_angle", col = greenred(100),
+#'   keylab = "norm. Expression", main = "Wood", 
+#'   margin_parameter = list(col = greens(100, power = 2)))
 #'
 #' # Manually create a simple heatmap with pimage.
-#' o <- seriate(Wood, method = "heatmap",
-#'    control = list(dist_fun = dist, seriation_method = "OLO_ward"))
+#' o <- seriate(Wood, method = "Heatmap", seriation_method = "OLO_ward")
 #' o
 #'
 #' pimage(Wood, o)
+#'
+#' # an existing order (the result of seriate()) can also be used with hmap()
+#' hmap_dist(Wood, order = o)
+#' hmap_dendrogram(Wood, order = o)
 #'
 #' # Note: method heatmap calculates reordered hclust objects which can be used
 #' #       for many heatmap implementations like the standard implementation in
@@ -131,18 +154,15 @@
 #'
 #'   gghmap(Wood) + labs(title = "Wood", subtitle = "Optimal leaf ordering")
 #'
-#'   dist_cor <- function(x) as.dist(sqrt(1 - cor(t(x))))
 #'   gghmap(Wood, distfun = dist_cor) +
 #'     labs(title = "Wood", subtitle = "Reordered by correlation between observations") +
 #'     scale_fill_gradient2(low = "darkgreen", high = "red")
-#'
-#'   gghmap(d, prop = TRUE) +
-#'     labs(title = "Wood", subtitle = "Euclidean distances, reordered")
 #' }
+#' @order 4
 #' @export
 hmap <- function(x,
                  distfun = stats::dist,
-                 method = "OLO_complete",
+                 order = "OLO_complete",
                  control = NULL,
                  scale = c("none", "row", "column"),
                  plot_margins = "auto",
@@ -150,286 +170,359 @@ hmap <- function(x,
                  col_dist = grays(power = 2),
                  row_labels = NULL,
                  col_labels = NULL,
+                 margin_parameter = list(),
                  ...) {
+  if ("method" %in% ...names())
+    return(.hmap_method_deprecated(match.call(), parent.frame()))
   scale <- match.arg(scale)
   plot_margins <-
     match.arg(plot_margins, c("auto", "dendrogram", "distances", "none"))
 
-  if (is.null(col)) {
-    if (any(x < 0, na.rm = TRUE))
-      col <- .diverge_pal()
-    else
-      col <- .sequential_pal()
-  }
+  p <- .hmap_prepare(x, distfun, order, control, scale, col)
 
-  # dist or matrix?
-  if (inherits(x, "dist")) {
-    dist_row <- dist_col <- x
-    o <- seriate(x,
-                 method = method, control = control)[[1]]
-    o <- ser_permutation(o, o)
-    x <- as.matrix(x)
+  if (plot_margins == "auto")
+    plot_margins <-
+      if (.hmap_has_dendrograms(p$o)) "dendrogram" else "distances"
 
-    # dist uses reversed colors!
-    col <- rev(col)
-  } else {
-    if (!is.matrix(x))
-      x <- as.matrix(x)
-
-    o <-
-      seriate(
-        x,
-        "Heatmap",
-        seriation_method = method,
-        dist_fun = distfun,
-        seriation_control = control,
-        scale = scale
-      )
-  }
-
-  if (plot_margins == "auto") {
-    if (all(sapply(o, inherits, "hclust")))
-      plot_margins <- "dendrogram"
-    else
-      plot_margins <- "distances"
-  }
-
-  if (plot_margins == "dendrogram" &&
-      !all(sapply(o, inherits, "hclust"))) {
+  if (plot_margins == "dendrogram" && !.hmap_has_dendrograms(p$o)) {
     warning(
       "Dendrogramms not available for all dimensions! Plotting distance matrices instead."
     )
     plot_margins <- "distances"
   }
 
-  if (plot_margins == "dendrogram") {
-    # heatmap by default scales rows: we don't want that!
-    # options are ignored for now: we use ...
-
-    stats::heatmap(
-      x,
-      Rowv = stats::as.dendrogram(rev(o[[1]])),
-      Colv = stats::as.dendrogram(o[[2]]),
-      scale = scale,
-      col = col,
-      labRow = row_labels,
-      labCol = col_labels,
-      ...
-    )
-
-  } else if (plot_margins == "distances") {
-    ### we plot seriated distance matrices
-    #pimage(x, o, col = col, row_labels = row_labels, col_labels = col_labels, ...)
-    .hmap_dist(
-      x,
-      method,
-      dist_row = distfun(x),
-      dist_col = distfun(t(x)),
-      o,
-      col = col,
-      col_dist = col_dist,
-      row_labels = row_labels,
-      col_labels = col_labels,
-      ...
-    )
+  if (plot_margins == "dendrogram")
+    .hmap_dendrogram(p, distfun, scale, row_labels, col_labels, ...)
+  else if (plot_margins == "distances") {
+    if (is.null(margin_parameter$col))
+      margin_parameter$col <- col_dist
+    .hmap_dist(p, distfun, row_labels = row_labels, col_labels = col_labels,
+               margin_parameter = margin_parameter, ...)
   } else
-    pimage(x,
-           o,
-           col = col,
-           row_labels = row_labels,
-           col_labels = col_labels,
-           ...)
+    pimage(p$x, p$o, col = p$col, row_labels = row_labels,
+           col_labels = col_labels, ...)
 
-  ## return permutation indices
-  return(invisible(list(
-    o = o,
-    seriation_method = method
-  )))
-
+  invisible(list(o = p$o, seriation_method = p$method))
 }
 
-## base graphics dissimilarity plot with seriation. The image of x is drawn by
-## pimage() (one plot) and the seriated distance matrices and the color key are
-## added in the margins (left: row distances; top: column distances; top-left
-## corner: color key), so the plot can be used with par(mfrow) and layout().
-.hmap_dist <-
-  function(x,
-           method,
-           dist_row,
-           dist_col,
-           o,
-           ...) {
-    o_row <- o[[1]]
-    o_col <- o[[2]]
+#' @rdname hmap
+#' @order 2
+#' @export
+hmap_dendrogram <- function(x,
+                            order = "OLO_complete",
+                            sample = 1000,
+                            dist_measure = "euclidean",
+                            scale = c("none", "row", "column"),
+                            col = NULL,
+                            row_labels = NULL,
+                            col_labels = NULL,
+                            sub = NULL,
+                            ...) {
+  if ("method" %in% ...names())
+    return(.hmap_method_deprecated(match.call(), parent.frame()))
+  if ("distfun" %in% ...names())
+    stop("The argument 'distfun' was replaced by 'dist_measure'.", call. = FALSE)
+  scale <- match.arg(scale)
+  inp <- .hmap_input(x, order, sample, dist_measure)
+  p <- .hmap_prepare(inp$x, inp$distfun, order, NULL, scale, col, inp$dist_label)
 
-    ## options
-    options <- list(...)
-    options <- .get_parameters(
-      options,
-      list(
-        col       = if (any(x < 0))
-          .diverge_pal()
-        else
-          .sequential_pal(),
-        col_dist  = grays,
-        prop      = FALSE,
-        main      = NULL,
-        key       = "both",
-        keylab   = "",
-        row_labels    = NULL,
-        col_labels    = NULL,
-        showdist  = "both",
-        symm      = FALSE,
-        margins   = NULL,
-        zlim      = if (any(x < 0, na.rm = TRUE))
-          max(abs(range(x, na.rm = TRUE))) * c(-1, 1)
-        else
-          range(x, na.rm = TRUE),
-        newpage   = NULL,
-        gp        = NULL
-      )
-    )
+  if (!.hmap_has_dendrograms(p$o))
+    stop("The order does not contain dendrograms for rows and columns. ",
+         "Use hmap_dist() or hmap() instead.")
 
-    if (!is.null(options$newpage) || !is.null(options$gp))
-      warning("The grid options 'newpage' and 'gp' are not used anymore (use par(mfrow) or layout() to arrange plots).",
-        call. = FALSE)
+  .hmap_dendrogram(p, inp$distfun, scale, row_labels, col_labels, sub = sub, ...)
+  invisible(list(o = p$o, seriation_method = p$method))
+}
 
-    options$col_dist <- rev(options$col_dist)
-    key <- if (isFALSE(options$key)) "none" else if (isTRUE(options$key)) "both" else
-      options$key
-    .key_options <- c("none", "matrix", "both")
-    key <- .key_options[pmatch(key, .key_options)]
-    if (length(key) != 1L || is.na(key))
-      stop("Unknown value for key. Use FALSE or one of: ",
-           paste(dQuote(.key_options), collapse = ", "))
-    .showdist_options <- c("none", "row", "column", "both")
-    options$showdist <- .showdist_options[pmatch(options$showdist,
-                                                 .showdist_options)]
-    if (is.na(options$showdist))
-      stop("Unknown value for showdist. Use one of: ",
-           paste(dQuote(.showdist_options), collapse = ", "))
+#' @rdname hmap
+#' @order 1
+#' @export
+hmap_dist <- function(x,
+                      order = "OLO_complete",
+                      sample = 1000,
+                      dist_measure = "euclidean",
+                      scale = c("none", "row", "column"),
+                      col = NULL,
+                      main = "",
+                      sub = NULL,
+                      prop = FALSE,
+                      zlim = NULL,
+                      showdist = "both",
+                      margins = NULL,
+                      margin_parameter = list(),
+                      ...) {
+  if ("method" %in% ...names())
+    return(.hmap_method_deprecated(match.call(), parent.frame()))
+  if ("distfun" %in% ...names())
+    stop("The argument 'distfun' was replaced by 'dist_measure'.", call. = FALSE)
+  scale <- match.arg(scale)
+  inp <- .hmap_input(x, order, sample, dist_measure)
+  p <- .hmap_prepare(inp$x, inp$distfun, order, NULL, scale, col, inp$dist_label)
 
-    ## if symmetric then we only use o_row and dist_row
-    if (length(o_row) == length(o_col) && options$symm == TRUE) {
-      o_col <- o_row
-      dist_col <- dist_row
-    }
+  .hmap_dist(p, inp$distfun, main = main, sub = sub, prop = prop,
+             zlim = zlim, showdist = showdist, margins = margins,
+             margin_parameter = margin_parameter, ...)
+  invisible(list(o = p$o, seriation_method = p$method))
+}
 
-    x <- permute(x, ser_permutation(o_row, o_col))
-    main <- if (is.null(options$main)) "" else options$main
+## The argument method was renamed to order: call again with method renamed.
+.hmap_method_deprecated <- function(cl, env) {
+  warning("The argument 'method' of hmap functions is deprecated. Use 'order' instead.",
+          call. = FALSE)
+  if ("order" %in% names(cl))
+    stop("Use only 'order' (not 'method').", call. = FALSE)
+  names(cl)[names(cl) == "method"] <- "order"
+  eval(cl, env)
+}
 
-    if (options$showdist == "none") {
-      pimage(
-        x,
-        order = NULL,
-        col = options$col,
-        main = main,
-        zlim = options$zlim,
-        row_labels = options$row_labels,
-        col_labels = options$col_labels,
-        prop = options$prop,
-        key = key != "none"
-      )
-      return(invisible(NULL))
-    }
+## Input of hmap_dist() and hmap_dendrogram() (as in order_plot()): x is sampled
+## (rows of data or objects of a dist object) if the order is created by
+## seriation. The distances for the rows and the columns of the data are
+## calculated with dist_measure (a name or a function), so distfun is a function
+## that returns a dist object for the rows of a matrix.
+.hmap_input <- function(x, order, sample, dist_measure) {
+  if (!(inherits(x, "dist") || is.data.frame(x) || is.matrix(x)))
+    stop("Argument 'x' needs to be a dist object, a data.frame or a matrix.")
+  if (inherits(dist_measure, "dist"))
+    stop("'dist_measure' needs to be the name of a distance measure or a function ",
+         "(distances are needed for the rows and the columns).")
 
-    m_row <- as.matrix(permute(dist_row, o_row))
-    m_col <- as.matrix(permute(dist_col, o_col))
-    nr <- nrow(x)
-    nc <- ncol(x)
-    gap <- .5   # lines between the panels
-    prop <- isTRUE(options$prop)
-    show_row <- options$showdist %in% c("row", "both")
-    show_col <- options$showdist %in% c("column", "both")
+  if (.order_needs_seriation(order))
+    x <- (if (inherits(x, "dist")) .sample_dist(x, NULL, sample) else
+      .sample_data(x, NULL, sample))$x
 
-    ## each distance panel uses its own color range and has its own key: the key
-    ## of the row distances is above the row distances and the key of the column
-    ## distances is right of the column distances.
-    zlim_row <- range(m_row, na.rm = TRUE)
-    zlim_col <- range(m_col, na.rm = TRUE)
-    ticks_col <- .hmap_ticks(zlim_col)
-    # lines right of the labels: gap, bar, tick labels
-    key_lines <- .5 + 1 + .5 + max(strwidth(format(ticks_col), units = "inches",
-      cex = par("cex")) / par("csi")) + .5
-    has_main <- nzchar(main)
+  list(x = x,
+       distfun = function(x) .dist_data(x, dist_measure),
+       dist_label = if (is.character(dist_measure)) dist_measure)
+}
 
-    ## The distance matrices are squares: the row distances are as wide as the
-    ## image is high and the column distances are as high as the image is wide.
-    ## The size of the image depends on the size of the figure, so the extra
-    ## margins (in lines) are calculated by pimage() when the plot is started.
-    ## The image and the panels together are a square that is centered in the
-    ## figure. With prop = TRUE the cells of the image are squares, otherwise
-    ## the image is a square.
-    extra <- function(fin, lh, mar) {
-      w <- max(fin[1] - (mar[2] + mar[4] + gap) * lh, 0)
-      h <- max(fin[2] - (mar[1] + mar[3] + gap) * lh, 0)
-      side <- min(w, h)
-      if (prop) {
-        w_img <- side * nc / (nr + nc)
-        h_img <- side * nr / (nr + nc)
-      } else
-        w_img <- h_img <- side / 2
-      # center the plot in the figure
-      free_w <- (w - side) / lh / 2
-      free_h <- (h - side) / lh / 2
-      # the title (2 lines) is above the column distances
-      c(free_h, h_img / lh + gap + free_w,
-        w_img / lh + gap + free_h + (if (has_main) 2 else 0), free_w)
-    }
+## Shared first step of hmap(), hmap_dendrogram() and hmap_dist(): choose the
+## default colors and get the order. order is the name of a seriation method (x
+## is seriated) or a seriation result (see find_order()) with the permutations
+## for the rows and columns (one for a dist object).
+.hmap_prepare <- function(x, distfun, order, control, scale, col,
+                          dist_label = NULL) {
+  if (is.null(col))
+    col <- if (any(x < 0, na.rm = TRUE)) .diverge_pal() else .sequential_pal()
 
-    add <- function(g) {
-      gx <- gap * g$lh * g$ux
-      gy <- gap * g$lh * g$uy
-      # squares in inches
-      w_row <- diff(g$yl) / g$uy * g$ux
-      h_col <- diff(g$xl) / g$ux * g$uy
+  is_dist <- inherits(x, "dist")
+  if (is_dist)
+    dist_label <- .dist_label(x)
+  o <- .hmap_order(x, distfun, order, control, scale)
 
-      # rows
-      x1 <- g$xl[1] - gx
-      x0 <- x1 - w_row
-      if (show_row)
-        .hmap_panel(m_row, x0, x1, g$yl[1], g$yl[2], options$col_dist, zlim_row)
-      # columns
-      y0 <- g$yl[2] + gy
-      y1 <- y0 + h_col
-      if (show_col)
-        .hmap_panel(m_col, g$xl[1], g$xl[2], y0, y1, options$col_dist, zlim_col)
+  if (is_dist) {
+    if (length(o) == 1L)
+      o <- ser_permutation(o[[1]], o[[1]])
+    x <- as.matrix(x)
+    col <- rev(col) # dist uses reversed colors!
+  } else
+    x <- as.matrix(x)
+  if (length(o) != 2L)
+    stop("'order' needs to contain a permutation for the rows and the columns.")
 
-      # key of the row distances above the row distances
-      if (show_row && key == "both")
-        .hmap_key_h(zlim_row, options$col_dist, x0, x1,
-          g$yl[2] + .6 * g$lh * g$uy, g$lh * g$uy)
-      # key of the column distances right of the column distances
-      if (show_col && key == "both")
-        .hmap_key_v(zlim_col, options$col_dist, g$key_x,
-          g$key_x + g$lh * g$ux, y0, y1)
+  # seriation method: the name, or the method(s) stored in the order
+  method <- if (is.character(order) && length(order) == 1L) order else
+    paste(unique(unlist(lapply(o, get_method))), collapse = "/")
+  if (!nzchar(method)) method <- NULL
 
-      # title centered over the image and the row distances
-      if (has_main)
-        text((x0 + g$xl[2]) / 2, y1 + .8 * g$lh * g$uy, main, font = 2,
-          cex = 1.2, adj = c(.5, 0))
-    }
+  list(x = x, o = o, col = col, dist_label = dist_label, method = method)
+}
 
-    pimage(
-      x,
-      order = NULL,
-      col = options$col,
-      main = "",
-      zlim = options$zlim,
-      key = key != "none",
-      keylab = options$keylab,
-      row_labels = options$row_labels,
-      col_labels = options$col_labels,
-      prop = prop,
-      .add = add,
-      .mar_extra = extra,
-      .row_labels_side = 4L,
-      .mar_labels = if (is.null(options$margins)) NULL else
-        rep_len(options$margins, 2),
-      .key_lines = if (show_col && key == "both") key_lines else NULL
-    )
-    invisible(NULL)
+## The order (a ser_permutation) for hmap(), gghmap() and friends: seriate x
+## with the method given as a name or use an existing order (see find_order()).
+.hmap_order <- function(x, distfun, order, control, scale) {
+  if (!(is.character(order) && length(order) == 1L))
+    find_order(x, order)
+  else if (inherits(x, "dist"))
+    seriate(x, method = order, control = control)
+  else
+    seriate(as.matrix(x), "Heatmap", seriation_method = order,
+            dist_fun = distfun, seriation_control = control, scale = scale)
+}
+
+.hmap_has_dendrograms <- function(o)
+  all(sapply(o, inherits, "hclust"))
+
+## Default subtitle: distance measure and seriation method (as in profile_plot()).
+## The distance measure of distfun is found with the first rows of the data to
+## avoid calculating all distances again.
+.hmap_sub <- function(p, distfun) {
+  label <- p$dist_label
+  if (is.null(label)) {
+    d <- tryCatch(distfun(p$x[seq_len(min(2L, nrow(p$x))), , drop = FALSE]),
+                  error = function(e) NULL)
+    label <- .dist_label(p$x, distfun, d)
   }
+  if (is.null(p$method)) .dist_label_sub(label) else
+    .profile_sub(label, p$method)
+}
+
+## heat map with dendrograms in the margins (stats::heatmap). The subtitle
+## (below the title) is drawn in the outer margin since heatmap() only has a title.
+.hmap_dendrogram <- function(p, distfun, scale, row_labels, col_labels,
+                             sub = NULL, main = NULL, ...) {
+  if (is.null(sub))
+    sub <- .hmap_sub(p, distfun)
+  has_sub <- nzchar(sub)
+  has_main <- !is.null(main) && nzchar(main)
+
+  if (has_sub) {
+    op <- par(oma = par("oma") + c(0, 0, if (has_main) 3.5 else 2, 0))
+    on.exit(par(op))
+  }
+
+  r <- stats::heatmap(
+    p$x,
+    Rowv = stats::as.dendrogram(rev(p$o[[1]])),
+    Colv = stats::as.dendrogram(p$o[[2]]),
+    scale = scale,
+    col = p$col,
+    labRow = row_labels,
+    labCol = col_labels,
+    main = if (has_sub) NULL else main,
+    ...
+  )
+
+  if (has_sub) {
+    if (has_main)
+      mtext(main, side = 3, outer = TRUE, line = 1.9, font = 2, cex = 1.2)
+    mtext(sub, side = 3, outer = TRUE, line = 0.6, cex = 0.85)
+  }
+  invisible(r)
+}
+
+## Heat map drawn by pimage() (one plot) with the seriated distance matrices
+## and color keys added in the margins (left: row distances; top: column
+## distances; top-left corner: color key), so the plot can be used with
+## par(mfrow) and layout(). The distance panels are drawn by .hmap_panel() and
+## the .hmap_key_*() functions in the .add callback of pimage(). All other
+## arguments (...) are passed on to pimage().
+.hmap_dist <- function(p,
+                       distfun,
+                       main = "",
+                       sub = NULL,
+                       prop = FALSE,
+                       zlim = NULL,
+                       showdist = "both",
+                       margins = NULL,
+                       margin_parameter = list(),
+                       ...) {
+  mp <- utils::modifyList(list(col = grays(power = 2), key = TRUE),
+                          as.list(margin_parameter))
+  col_dist <- rev(mp$col)
+  margin_key <- isTRUE(mp$key)
+
+  showdist_options <- c("none", "row", "column", "both")
+  showdist <- showdist_options[pmatch(showdist, showdist_options)]
+  if (length(showdist) != 1L || is.na(showdist))
+    stop("Unknown value for showdist. Use one of: ",
+         paste(dQuote(showdist_options), collapse = ", "))
+
+  o <- p$o
+  x <- permute(p$x, o)
+  # symmetric range for the diverging palette (pimage() does this only without col)
+  if (is.null(zlim) && any(x < 0, na.rm = TRUE))
+    zlim <- max(abs(range(x, na.rm = TRUE))) * c(-1, 1)
+  mar_labels <- if (is.null(margins)) NULL else rep_len(margins, 2)
+
+  if (is.null(sub))
+    sub <- .hmap_sub(p, distfun)
+
+  if (showdist == "none")
+    return(invisible(pimage(x, order = NULL, col = p$col, main = main, sub = sub,
+      prop = prop, zlim = zlim, .mar_labels = mar_labels, ...)))
+
+  dist_row <- distfun(p$x)
+  dist_col <- distfun(t(p$x))
+  has_main <- nzchar(main)
+  has_sub <- nzchar(sub)
+
+  m_row <- as.matrix(permute(dist_row, o[[1]]))
+  m_col <- as.matrix(permute(dist_col, o[[2]]))
+  nr <- nrow(x)
+  nc <- ncol(x)
+  gap <- .5   # lines between the panels
+  show_row <- showdist %in% c("row", "both")
+  show_col <- showdist %in% c("column", "both")
+
+  ## each distance panel uses its own color range and has its own key: the key
+  ## of the row distances is above the row distances and the key of the column
+  ## distances is right of the column distances.
+  zlim_row <- range(m_row, na.rm = TRUE)
+  zlim_col <- range(m_col, na.rm = TRUE)
+  ticks_col <- .hmap_ticks(zlim_col)
+  # lines right of the labels: gap, bar, tick labels
+  key_lines <- .5 + 1 + .5 + max(strwidth(format(ticks_col), units = "inches",
+    cex = par("cex")) / par("csi")) + .5
+
+  ## The distance matrices are squares: the row distances are as wide as the
+  ## image is high and the column distances are as high as the image is wide.
+  ## The size of the image depends on the size of the figure, so the extra
+  ## margins (in lines) are calculated by pimage() when the plot is started.
+  ## The image and the panels together are a square that is centered in the
+  ## figure. With prop = TRUE the cells of the image are squares, otherwise
+  ## the image is a square.
+  extra <- function(fin, lh, mar) {
+    w <- max(fin[1] - (mar[2] + mar[4] + gap) * lh, 0)
+    h <- max(fin[2] - (mar[1] + mar[3] + gap) * lh, 0)
+    side <- min(w, h)
+    if (prop) {
+      w_img <- side * nc / (nr + nc)
+      h_img <- side * nr / (nr + nc)
+    } else
+      w_img <- h_img <- side / 2
+    # center the plot in the figure
+    free_w <- (w - side) / lh / 2
+    free_h <- (h - side) / lh / 2
+    # the title (2 lines) and the subtitle (1 line) are above the column distances
+    c(free_h, h_img / lh + gap + free_w,
+      w_img / lh + gap + free_h + (if (has_main) 2 else 0) + (if (has_sub) 1 else 0),
+      free_w)
+  }
+
+  add <- function(g) {
+    gx <- gap * g$lh * g$ux
+    gy <- gap * g$lh * g$uy
+    # squares in inches
+    w_row <- diff(g$yl) / g$uy * g$ux
+    h_col <- diff(g$xl) / g$ux * g$uy
+
+    # rows
+    x1 <- g$xl[1] - gx
+    x0 <- x1 - w_row
+    if (show_row)
+      .hmap_panel(m_row, x0, x1, g$yl[1], g$yl[2], col_dist, zlim_row)
+    # columns
+    y0 <- g$yl[2] + gy
+    y1 <- y0 + h_col
+    if (show_col)
+      .hmap_panel(m_col, g$xl[1], g$xl[2], y0, y1, col_dist, zlim_col)
+
+    # key of the row distances above the row distances
+    if (show_row && margin_key)
+      .hmap_key_h(zlim_row, col_dist, x0, x1,
+        g$yl[2] + .6 * g$lh * g$uy, g$lh * g$uy)
+    # key of the column distances right of the column distances
+    if (show_col && margin_key)
+      .hmap_key_v(zlim_col, col_dist, g$key_x,
+        g$key_x + g$lh * g$ux, y0, y1)
+
+    # title and subtitle (below the title) centered over the image and the row distances
+    if (has_sub)
+      text((x0 + g$xl[2]) / 2, y1 + .6 * g$lh * g$uy, sub, cex = .85,
+        adj = c(.5, 0))
+    if (has_main)
+      text((x0 + g$xl[2]) / 2, y1 + (if (has_sub) 1.6 else .8) * g$lh * g$uy,
+        main, font = 2, cex = 1.2, adj = c(.5, 0))
+  }
+
+  pimage(x, order = NULL, col = p$col, main = "", prop = prop,
+         zlim = zlim, .add = add, .mar_extra = extra, .row_labels_side = 4L,
+         .mar_labels = mar_labels,
+         .key_lines = if (show_col && margin_key) key_lines else NULL,
+         ...)
+  invisible(NULL)
+}
 
 ## draw a distance matrix as an image in the user coordinates x0 to x1 and
 ## y0 to y1 (rows are plotted top to bottom)

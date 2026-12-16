@@ -28,15 +28,6 @@
 pimage_grid <-
   function(x,
     order = FALSE,
-    ...)
-UseMethod("pimage_grid")
-
-### Note for matrix large values are dark, for dist large values are light!
-#' @rdname pimage
-#' @export
-pimage_grid.matrix <-
-  function(x,
-    order = FALSE,
     col = NULL,
     main = "",
     sub = NULL,
@@ -51,7 +42,7 @@ pimage_grid.matrix <-
     diag = TRUE,
     row_labels = NULL,
     col_labels = NULL,
-    prop = isSymmetric(x),
+    prop = NULL,
     flip_axes = FALSE,
     reverse_columns = FALSE,
     weight = NULL,
@@ -59,9 +50,42 @@ pimage_grid.matrix <-
     newpage = TRUE,
     pop = TRUE,
     gp = NULL) {
-    force(prop)
+    is_dist <- inherits(x, "dist")
 
-    x <- as.matrix(x)
+    if (inherits(x, "table"))
+      x <- table2matrix(x)
+    else if (!is_dist)
+      x <- as.matrix(x)
+
+    if (is.null(prop))
+      prop <- if (is_dist) TRUE else isSymmetric(x)
+
+    # weights (reordered with x), also from an order that is a plot result
+    if (is.null(weight))
+      weight <- .order_weight(order, if (is_dist) attr(x, "Size") else nrow(x))
+    w <- if (is_dist)
+      .weight_vectors(weight, TRUE, attr(x, "Size"), attr(x, "Size"))
+    else
+      .weight_vectors(weight, FALSE, nrow(x), ncol(x))
+
+    # reorder
+    if (is.null(order))
+      order <- seriate(x, method = "identity")
+    else {
+      order <- if (is_dist)
+        find_order(x, order, ...)
+      else
+        find_order(x, order, margin = seq(ndim(x)), ...)
+      x <- permute(x, order)
+      w <- .weight_permute(w, order)
+    }
+
+    if (is_dist) {
+      if (flip_axes)
+        warning("flip_axes has no effect for distance matrices.")
+      flip_axes <- FALSE
+      x <- as.matrix(x)
+    }
 
     # check data
     if (all(is.na(x)))
@@ -74,7 +98,10 @@ pimage_grid.matrix <-
     if (is.logical(x))
       key <- FALSE
 
-    if (is.null(col)) {
+    if (is_dist) {
+      # small values are dark
+      col <- rev(if (is.null(col)) .sequential_pal(100) else col)
+    } else if (is.null(col)) {
       if (is.logical(x))
         col <- c("white", "black")
       else {
@@ -93,29 +120,12 @@ pimage_grid.matrix <-
       }
     }
 
-    if (is.null(prop))
-      prop <- FALSE
-
     if (is.null(gp))
       gp <- gpar()
 
     if (is.null(zlim))
       zlim <- range(x, na.rm = TRUE)
 
-
-    # weights (reordered with x), also from an order that is a plot result
-    if (is.null(weight))
-      weight <- .order_weight(order, nrow(x))
-    w <- .weight_vectors(weight, FALSE, nrow(x), ncol(x))
-
-    # reorder
-    if (is.null(order))
-      order <- seriate(x, method = "identity")
-    else {
-      order <- find_order(x, order, margin = seq(ndim(x)), ...)
-      x <- permute(x, order)
-      w <- .weight_permute(w, order)
-    }
 
     # mask triangles
     if (any(!upper_tri ||
@@ -280,7 +290,7 @@ pimage_grid.matrix <-
     #, gp=gp)
     if (ylab != "")
       grid.text(ylab,
-        x = ,-1 * left_mar + unit(1, "lines"),
+        x = -1 * left_mar + unit(1, "lines"),
         rot = 90) #, gp=gp)
 
     # it is always 2 up from main
@@ -295,100 +305,7 @@ pimage_grid.matrix <-
     invisible(order)
   }
 
-#' @export
-pimage_grid.default <- pimage_grid.matrix
-
 # as.matrix does not work for table!
 table2matrix <- function(M)
   matrix(M, ncol = ncol(M), dimnames = dimnames(M))
 
-#' @rdname pimage
-#' @export
-pimage_grid.table <- function(x, order = NULL, ...)
-  pimage_grid.matrix(table2matrix(x), order = order, ...)
-
-#' @rdname pimage
-#' @export
-pimage_grid.data.frame <- function(x, order = NULL, ...)
-  pimage_grid.matrix(as.matrix(x), order = order, ...)
-
-
-## small values are dark
-#' @rdname pimage
-#' @export
-pimage_grid.dist <-
-  function(x,
-    order = NULL,
-    col = NULL,
-    main = "",
-    sub = NULL,
-    xlab = "",
-    ylab = "",
-    zlim = NULL,
-    key = TRUE,
-    keylab = "",
-    symkey = TRUE,
-    upper_tri = TRUE,
-    lower_tri = TRUE,
-    diag = TRUE,
-    row_labels = NULL,
-    col_labels = NULL,
-    prop = TRUE,
-    flip_axes = FALSE,
-    reverse_columns = FALSE,
-    weight = NULL,
-    ...,
-    newpage = TRUE,
-    pop = TRUE,
-    gp = NULL) {
-    if (is.null(weight))
-      weight <- .order_weight(order, attr(x, "Size"))
-    w <- .weight_vectors(weight, TRUE, attr(x, "Size"), attr(x, "Size"))
-
-    if (is.null(col))
-      col <- rev(.sequential_pal(100))
-    else
-      col <- rev(col)
-
-    if (is.null(prop))
-      prop <- TRUE
-
-    if (is.null(order))
-      order <- seriate(x, method = "identity")
-    else {
-      order <- find_order(x, order, ...)
-      x <- permute(x, order)
-      w <- .weight_permute(w, order)
-    }
-
-    if (flip_axes) warning("flip_axes has no effect for distance matrices.")
-
-    pimage_grid.matrix(
-      x,
-      order = NULL,  # already reordered
-      main = main,
-      sub = sub,
-      xlab = xlab,
-      ylab = ylab,
-      col = col,
-      zlim = zlim,
-      key = key,
-      keylab = keylab,
-      symkey = symkey,
-      upper_tri = upper_tri,
-      lower_tri = lower_tri,
-      diag = diag,
-      row_labels = row_labels,
-      col_labels = col_labels,
-      prop = prop,
-      flip_axes = FALSE,
-      reverse_columns = reverse_columns,
-      weight = w,
-      ...,
-      newpage = newpage,
-      pop = pop,
-      gp = gp
-    )
-
-    invisible(order)
-  }

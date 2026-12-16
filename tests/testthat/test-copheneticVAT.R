@@ -161,7 +161,7 @@ test_that("copheneticVAT() uses sample weights", {
   r <- copheneticVAT(x, sample = take)
   expect_equal(r$weight, w)
   # weights are used for drawing only
-  r0 <- copheneticVAT(x, sample = take, use_weights = FALSE)
+  r0 <- copheneticVAT(x, sample = take, use_sample_weights = FALSE)
   expect_null(r0$weight)
   expect_equal(r$order, r0$order)
 

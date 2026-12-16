@@ -51,10 +51,11 @@ order_plot(x, order = o)
 \seealso{
 Other plots:
 \code{\link[=VAT]{VAT()}},
+\code{\link[=VATdt]{VATdt()}},
 \code{\link[=bertinplot]{bertinplot()}},
 \code{\link[=copheneticVAT]{copheneticVAT()}},
 \code{\link[=dissplot]{dissplot()}},
-\code{\link[=hmap]{hmap()}},
+\code{\link[=hmap_dist]{hmap_dist()}},
 \code{\link[=order_plot]{order_plot()}},
 \code{\link{palette}},
 \code{\link[=pimage]{pimage()}},

@@ -3,13 +3,7 @@
 \name{pimage}
 \alias{pimage}
 \alias{ggpimage}
-\alias{ggpimage.matrix}
-\alias{ggpimage.dist}
 \alias{pimage_grid}
-\alias{pimage_grid.matrix}
-\alias{pimage_grid.table}
-\alias{pimage_grid.data.frame}
-\alias{pimage_grid.dist}
 \title{Permutation Image Plot}
 \usage{
 pimage(
@@ -36,9 +30,7 @@ pimage(
   ...
 )
 
-ggpimage(x, order = NULL, ...)
-
-\method{ggpimage}{matrix}(
+ggpimage(
   x,
   order = NULL,
   zlim = NULL,
@@ -47,30 +39,13 @@ ggpimage(x, order = NULL, ...)
   diag = TRUE,
   row_labels = NULL,
   col_labels = NULL,
-  prop = isSymmetric(x),
+  prop = NULL,
   flip_axes = FALSE,
   reverse_columns = FALSE,
   ...
 )
 
-\method{ggpimage}{dist}(
-  x,
-  order = NULL,
-  zlim = NULL,
-  upper_tri = TRUE,
-  lower_tri = TRUE,
-  diag = TRUE,
-  row_labels = NULL,
-  col_labels = NULL,
-  prop = TRUE,
-  flip_axes = FALSE,
-  reverse_columns = FALSE,
-  ...
-)
-
-pimage_grid(x, order = FALSE, ...)
-
-\method{pimage_grid}{matrix}(
+pimage_grid(
   x,
   order = FALSE,
   col = NULL,
@@ -87,38 +62,7 @@ pimage_grid(x, order = FALSE, ...)
   diag = TRUE,
   row_labels = NULL,
   col_labels = NULL,
-  prop = isSymmetric(x),
-  flip_axes = FALSE,
-  reverse_columns = FALSE,
-  weight = NULL,
-  ...,
-  newpage = TRUE,
-  pop = TRUE,
-  gp = NULL
-)
-
-\method{pimage_grid}{table}(x, order = NULL, ...)
-
-\method{pimage_grid}{data.frame}(x, order = NULL, ...)
-
-\method{pimage_grid}{dist}(
-  x,
-  order = NULL,
-  col = NULL,
-  main = "",
-  sub = NULL,
-  xlab = "",
-  ylab = "",
-  zlim = NULL,
-  key = TRUE,
-  keylab = "",
-  symkey = TRUE,
-  upper_tri = TRUE,
-  lower_tri = TRUE,
-  diag = TRUE,
-  row_labels = NULL,
-  col_labels = NULL,
-  prop = TRUE,
+  prop = NULL,
   flip_axes = FALSE,
   reverse_columns = FALSE,
   weight = NULL,
@@ -129,7 +73,8 @@ pimage_grid(x, order = FALSE, ...)
 )
 }
 \arguments{
-\item{x}{a matrix, a data.frame, or an object of class \code{dist}.}
+\item{x}{a matrix, a data.frame, a table (e.g., a contingency table created
+with \code{\link[=table]{table()}}), or an object of class \code{dist}.}
 
 \item{order}{a logical where \code{FALSE} means no reordering and \code{TRUE} applies
 a permutation using the default seriation method for the type of \code{x}. Alternatively,
@@ -218,12 +163,11 @@ plot the columns become the x-coordinates and the rows the y-coordinates (in
 reverse order).
 
 \strong{Base graphics plot:} \code{pimage()} draws with \code{\link[graphics:image]{graphics::image()}} using
-\code{useRaster = TRUE}, which is fast for large matrices. It uses only the plot
-region and the margins of the current figure (the color key is drawn in the
-right margin), so it can be combined with \code{par(mfrow)}, \code{par(mfcol)},
+\code{useRaster = TRUE}, which is fast for large matrices. It
+can be used with
+\code{par(mfrow)}, \code{par(mfcol)},
 \code{\link[graphics:layout]{graphics::layout()}} or \code{\link[graphics:split.screen]{graphics::split.screen()}} to put several plots on a
 page. The graphics parameters \code{mar}, \code{pty} and \code{xpd} are restored on exit.
-With \code{prop = TRUE} the image is placed in the middle of the figure.
 
 \strong{Grid-based plot:} \code{pimage_grid()} has the same interface as \code{pimage()}
 with the additional arguments \code{newpage}, \code{pop} and \code{gp}. The viewports used for
@@ -403,10 +347,11 @@ ggpimage(d, order = seriate(d), upper_tri = FALSE) +
 \seealso{
 Other plots:
 \code{\link[=VAT]{VAT()}},
+\code{\link[=VATdt]{VATdt()}},
 \code{\link[=bertinplot]{bertinplot()}},
 \code{\link[=copheneticVAT]{copheneticVAT()}},
 \code{\link[=dissplot]{dissplot()}},
-\code{\link[=hmap]{hmap()}},
+\code{\link[=hmap_dist]{hmap_dist()}},
 \code{\link[=order_plot]{order_plot()}},
 \code{\link{palette}},
 \code{\link{plot_order}},

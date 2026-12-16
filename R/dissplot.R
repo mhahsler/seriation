@@ -185,10 +185,12 @@
 #'   using the function `plot` which takes as the second argument a list of
 #'   plotting options (see `options` below).
 #' - `silhouettes` removed (a warning is shown if `TRUE`).
-#' - `use_weights` a logical (default `TRUE`) indicating whether to draw the
-#'   objects with a size proportional to the weights of the sampled objects
-#'   (see `sample`). Use `FALSE` for equal sizes (faster for large samples).
-#'   For `dissplot()` this is also available as the argument `use_weights`.
+#' - `use_sample_weights` `TRUE`, `FALSE` or a number (default 500) indicating whether
+#'   to draw the objects with a size proportional to the weights of the sampled
+#'   objects (see `sample`). A number is the maximal number of objects for which
+#'   weights are used. Above it, the fast image with equal sizes is drawn and a
+#'   message is shown. Use `FALSE` for equal sizes.
+#'   For `dissplot()` this is also available as the argument `use_sample_weights`.
 #' - `threshold` a numeric. If used, only plot distances
 #'   below the threshold are displayed. Consider also using `zlim` for this
 #'   purpose.
@@ -233,6 +235,10 @@
 #'
 #' @author Michael Hahsler
 #' @references
+#' Foss, A.H., M. Markatou and B. Ray (2019): Distance Metrics and Clustering
+#' Methods for Mixed-type Data. _International Statistical Review,_
+#' **87**(1), 80--109. \doi{10.1111/insr.12274}
+#'
 #' Hahsler, M. and Hornik, K. (2011): Dissimilarity plots: A visual
 #' exploration tool for partitional clustering. \emph{Journal of Computational
 #' and Graphical Statistics,} \bold{10}(2):335--354.
@@ -391,7 +397,7 @@ dissplot <- function(x,
   cluster_labels = TRUE,
   cluster_lines = TRUE,
   reverse_columns = FALSE,
-  use_weights = TRUE,
+  use_sample_weights = 500,
   options = NULL,
   ...) {
   outliers <- match.arg(outliers)
@@ -403,7 +409,7 @@ dissplot <- function(x,
   options$cluster_labels <- cluster_labels
   options$cluster_lines <- cluster_lines
   options$reverse_columns <- reverse_columns
-  options$use_weights <- use_weights
+  options$use_sample_weights <- use_sample_weights
 
   ## make x a (sampled) dist object
   x_in <- x
@@ -534,8 +540,9 @@ dissplot <- function(x,
 ## distance measure for subtitles: first letter capitalized (e.g., "Euclidean distance")
 .dist_label_sub <- function(label) {
   label <- as.character(label)
-  paste(paste0(toupper(substr(label, 1L, 1L)), substr(label, 2L, nchar(label))),
-    "distance")
+  label <- paste0(toupper(substr(label, 1L, 1L)), substr(label, 2L, nchar(label)))
+  # labels like "correlation distance" already name the distance
+  if (grepl("distance$", label)) label else paste(label, "distance")
 }
 
 ## TRUE if dist_measure is a dist object calculated for all rows of the data x
@@ -1092,7 +1099,7 @@ plot.reordered_cluster_dissimilarity_matrix <-
         cluster_lines  = TRUE,
         reverse_columns	= FALSE,
         silhouettes    = FALSE,
-        use_weights    = TRUE,
+        use_sample_weights    = 500,
         col            = NULL,
         threshold      = NULL,
         zlim           = NULL,
@@ -1136,7 +1143,7 @@ plot.reordered_cluster_dissimilarity_matrix <-
       m <- m[, ncol(m):1]
 
     ## weights of the objects (cell size is proportional to the weight)
-    wt <- if (isTRUE(options$use_weights)) x$weight else NULL
+    wt <- if (.use_sample_weights(options$use_sample_weights, x$weight, nrow(m))) x$weight else NULL
     if (!is.null(wt) && length(wt) != nrow(m))
       wt <- NULL
     wt_x <- if (options$reverse_columns) rev(wt) else wt

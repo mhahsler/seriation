@@ -480,7 +480,7 @@ test_that("VAT and dissplot use the weights of the sample", {
   # plotting with weights (reverse columns, axes, no weights)
   cl4 <- ifelse(cl == 0, 4L, cl)
   for (opt in list(list(), list(reverse_columns = TRUE),
-    list(use_weights = FALSE), list(axes = "y"), list(axes = "both")))
+    list(use_sample_weights = FALSE), list(axes = "y"), list(axes = "both")))
     expect_no_error(suppressMessages(dissplot(x, cluster = cl4, sample = 50, options = opt)))
 
   # the plot area has the total weight as scale and weights follow the order
@@ -488,7 +488,7 @@ test_that("VAT and dissplot use the weights of the sample", {
     options = list(key = FALSE))))
   expect_equal(usr[1:2], c(0, 500))
   usr <- image_usr(suppressMessages(dissplot(x, cluster = cl4, sample = 50,
-    use_weights = FALSE, options = list(key = FALSE))))
+    use_sample_weights = FALSE, options = list(key = FALSE))))
   expect_equal(usr[1:2], c(.5, 50.5))
   w_take <- attr(sample_random(x, 50, cluster = cl4), "weight")
   expect_equal(sort(a$weight), sort(w_take))
@@ -602,4 +602,52 @@ test_that("sampling more objects than available gives a warning", {
     expect_no_warning(f(x, 30))
   }
   expect_warning(sample_random(x, 50, cluster = rep(1:3, 10)), "larger than")
+})
+
+test_that("weights are only used for images with up to use_sample_weights objects", {
+  set.seed(1)
+  x <- create_mixture_data(1500, k = 3, size = c(10, 10, 1), outliers = 10)
+  pdf(NULL); on.exit(dev.off())
+
+  # evaluate expr and return its value and the messages about the weights
+  run <- function(expr) {
+    msg <- character()
+    r <- withCallingHandlers(expr, message = function(m) {
+      if (grepl("Sample weights are not used", conditionMessage(m)))
+        msg <<- c(msg, conditionMessage(m))
+      invokeRestart("muffleMessage")
+    })
+    list(r = r, msg = msg)
+  }
+
+  # up to 500 objects: weighted (no message)
+  o <- run(VAT(x, sample = \(x) sample_mmrs(x, 100)))
+  expect_length(o$msg, 0)
+  expect_false(is.null(o$r$weight))
+
+  # more than 500: unweighted with a message
+  o <- run(VAT(x, sample = \(x) sample_mmrs(x, 600)))
+  expect_length(o$msg, 1)
+  expect_null(o$r$weight)
+
+  # TRUE always uses weights, a larger number moves the limit
+  o <- run(VAT(x, sample = \(x) sample_mmrs(x, 600), use_sample_weights = TRUE))
+  expect_length(o$msg, 0)
+  expect_false(is.null(o$r$weight))
+  o <- run(VAT(x, sample = \(x) sample_mmrs(x, 600), use_sample_weights = 1000))
+  expect_length(o$msg, 0)
+  expect_false(is.null(o$r$weight))
+  o <- run(VAT(x, sample = \(x) sample_mmrs(x, 100), use_sample_weights = FALSE))
+  expect_length(o$msg, 0)
+  expect_null(o$r$weight)
+
+  # no weights (all objects) gives no message
+  expect_length(run(VAT(x[1:200, ], sample = NULL))$msg, 0)
+
+  expect_error(VAT(x, use_sample_weights = "yes"), "use_sample_weights")
+
+  # iVAT(), copheneticVAT() and dissplot() use the same rule
+  expect_length(run(iVAT(x, sample = \(x) sample_mmrs(x, 600)))$msg, 1)
+  expect_length(run(copheneticVAT(x, sample = \(x) sample_mmrs(x, 600)))$msg, 1)
+  expect_length(run(dissplot(x, sample = \(x) sample_mmrs(x, 600)))$msg, 1)
 })

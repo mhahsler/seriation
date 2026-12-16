@@ -1,10 +1,10 @@
 ---
-title: "Visual Seriation Patterns in Dissimilarity Plots"
+title: "Visual Inspection of Seriation Patterns"
 author: "Michael Hahsler"
 output:
   rmarkdown::html_vignette
 vignette: >
-    %\VignetteIndexEntry{Visual Seriation Patterns in Dissimilarity Plots}
+    %\VignetteIndexEntry{Visual Inspection of Seriation Patterns}
     %\VignetteEngine{knitr::rmarkdown}
     %\VignetteEncoding{UTF-8}
 ---

@@ -120,12 +120,12 @@ order_plot <- function(x,
   dist_measure = "euclidean",
   line_args = NULL,
   show_direction = TRUE,
-  use_weights = TRUE,
+  use_sample_weights = TRUE,
   main = "Order plot",
   sub = NULL,
   ...) {
   r <- .order_plot_data(x, order, sample, dist_measure)
-  if (!use_weights)
+  if (!use_sample_weights)
     r$weight <- NULL
   coords <- r$coordinates
   o <- r$order

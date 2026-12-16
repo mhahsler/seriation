@@ -143,8 +143,20 @@ and outliers are very likely represented in the sample, while random
 sampling alone may miss them. As a consequence, the sample
 over-represents sparse regions: the density of objects and the size of
 clusters in the sample do not reflect the data. The proportional
-allocation in step 3 and the default value for \code{k} are choices of this
-implementation. The exact rules in the original paper were not consulted.
+allocation and the default value for \code{k} are choices of this
+implementation that differ in some details from the algorithm in the
+original paper (Hathaway et al., 2006): the paper starts with the first
+object and this implementation with a random object; the paper draws
+\eqn{\lceil n |S_t| / N \rceil} objects at random from each partition \eqn{S_t}
+(the distinguished object is not necessarily included), so the sample
+size is only approximately \code{size}, while this implementation always
+includes the distinguished objects and distributes the remaining objects
+with the largest remainder method, so the sample has exactly \code{size}
+objects; and \code{k} is chosen by the user in the paper (the examples use 5).
+MMRS is also used by clusiVAT (Kumar et al., 2013) to find clusters in
+big data: it shows a VAT image of the sample to estimate the number of
+clusters and then extends the labels to all objects using the nearest
+prototype (not implemented here).
 \item \code{sample_kmeans()} clusters the data into
 \code{size} clusters using k-means (\code{\link[stats:kmeans]{stats::kmeans()}}) and uses the object
 closest to each cluster center as the representative of the cluster.
@@ -259,12 +271,20 @@ set.seed(1234)
 # two large clusters, a small cluster and 10 outliers
 x <- create_mixture_data(2000, k = 3, size = c(50, 20, 1), outliers = 10)
 
+# helper to show a sample (red) in a scatter plot of the data (gray). The
+# symbol area is proportional to the weights if they differ.
+plot_sample <- function(x, take, main = NULL, ...) {
+  w <- attr(take, "weight")
+  cex <- if (length(unique(w)) > 1L) 0.5 + 2 * sqrt(w / max(w)) else 1
+  plot(x[, 1:2], pch = 19, col = "gray", main = main, ...)
+  points(x[take, 1:2], col = "red", pch = 19, cex = cex)
+}
+
 # compare the samples (red) with the data (gray)
-op <- par(mfrow = c(2, 3))
+op <- par(mfrow = c(3, 2))
 for (m in c("random", "mmrs", "kmeans", "d2", "leader")) {
   take <- get(paste0("sample_", m))(x, 50)
-  plot(x, pch = 19, col = "gray", main = m)
-  points(x[take, ], col = "red", pch = 19)
+  plot_sample(x, take, main = m)
 }
 par(op)
 
@@ -272,25 +292,21 @@ par(op)
 cl <- attr(x, "id")
 take <- sample_random(x, 50, cluster = cl)
 table(cl[take])
-plot(x, pch = 19, col = "gray", main = "Stratified Sampling")
-points(x[take, ], col = "red", pch = 19)
+plot_sample(x, take, main = "Stratified Sampling")
 
 # keep all outliers in the sample
 take <- sample_random(x, 50, cluster = cl, outliers = "keep")
 table(cl[take])
-plot(x, pch = 19, col = "gray", main = "Stratified Sampling (keep outliers)")
-points(x[take, ], col = "red", pch = 19)
+plot_sample(x, take, main = "Stratified Sampling (keep outliers)")
 
 # remove outliers and clusters with less than 100 members before sampling
 take <- sample_random(x, 50, cluster = cl, outliers = "remove")
 table(cl[take])
-plot(x, pch = 19, col = "gray", main = "Stratified Sampling (remove outliers)")
-points(x[take, ], col = "red", pch = 19)
+plot_sample(x, take, main = "Stratified Sampling (remove outliers)")
 
 take <- sample_random(x, 50, cluster = cl, remove_small_clusters = 100)
 table(cl[take])
-plot(x, pch = 19, col = "gray", main = "Stratified Sampling (remove small clusters)")
-points(x[take, ], col = "red", pch = 19)
+plot_sample(x, take, main = "Stratified Sampling (remove small clusters)")
 
 # all but sample_kmeans() also work for dist objects
 sample_random(dist(x), 50)
@@ -317,7 +333,12 @@ iVAT(x, sample = \(x) sample_mmrs(x, size = 50))
 \references{
 Hathaway, R.J., Bezdek, J.C., and Huband, J.M. (2006): Scalable visual
 assessment of cluster tendency for large data sets. \emph{Pattern Recognition,}
-2006. \url{https://doi.org/10.1016/j.patcog.2006.02.011}
+\strong{39}(7), 1315--1324. \url{https://doi.org/10.1016/j.patcog.2006.02.011}
+
+Kumar, D., M. Palaniswami, S. Rajasegarar, C. Leckie, J.C. Bezdek and
+T.C. Havens (2013): clusiVAT: A Mixed Visual/Numerical Clustering Algorithm
+for Big Data. \emph{Proceedings of the 2013 IEEE International Conference on Big
+Data,} 112--117.
 
 Hartigan, J.A. (1975): \emph{Clustering Algorithms.} John Wiley & Sons.
 

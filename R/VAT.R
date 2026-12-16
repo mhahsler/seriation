@@ -36,6 +36,10 @@
 #' together and clusters appear as dark square blocks along the main diagonal
 #' when the reordered distance matrix is plotted.
 #' 
+#' The patterns in VAT images can be interpreted like those in
+#' dissimilarity plots (see the vignette
+#' [Visual Inspection of Seriation Patterns](https://michael.hahsler.net/seriation/articles/visual_patterns.html)).
+#' 
 #' The order used by VAT is available as the seriation method `"MST_VAT"`
 #' (`seriate(d, method = "MST_VAT")`, alias `"VAT"`, see [seriate()]). 
 #' The method `"MST_OPTICS"` is the same algorithm with the starting object and 
@@ -83,27 +87,18 @@
 #' applied to a sample of the objects that is drawn using maximin random
 #' sampling (MMRS, see [sample_mmrs()]). In contrast to a simple random sample,
 #' MMRS keeps objects from small clusters and outliers in the sample, so
-#' that the number of clusters in the plot is not underestimated. The sample
-#' over-represents sparse regions, but the sampled objects are drawn with a size
-#' proportional to the number of objects they represent (see `sample`), so the
-#' sizes of the dark blocks reflect the sizes of the clusters (the ggplot2
-#' versions do not use weights). `sVAT()` is `VAT()` with
-#' `sample = function(x) sample_mmrs(x, size)` and `siVAT()` is `iVAT()` with the
-#' same sample (`ggsVAT()` and `ggsiVAT()` are the ggplot2 versions), where `size` is the argument `sample`. For data matrices, the distance measures
-#' `"euclidean"`, `"manhattan"`, `"maximum"` and `"minkowski"` are supported
-#' since the distances to the sampled objects are calculated directly without
-#' creating the full distance matrix. Use the argument `sample` of `VAT()` or
-#' `iVAT()` for other sampling methods (see [sample_methods]).
-#' 
-#' ## Sampling
-#' Calculating path distances for `iVAT()` and `ggiVAT()` needs time that grows
-#' with the cube of the number of objects, so sampling (argument `sample`) is
-#' especially important for them.
+#' that the number of clusters in the plot is not underestimated. 
 #'
-#' A related visualization of clustering tendency is available as 
-#' [`dissplot()`]. The patterns in VAT images can be interpreted like those in
-#' dissimilarity plots (see the vignette
-#' [Visual Patterns in Dissimilarity Plots](https://michael.hahsler.net/seriation/articles/visual_patterns.html)).
+#' ## Sampling and proportional cell size  
+#' Some sampling can over-represents sparse regions (e.g., [sample_mmrs()], 
+#' [sample_leader()], etc.). This implementation 
+#' implements an additional feature which drawn cells with a size
+#' proportional to the number of objects they represent. The
+#' sizes of the dark blocks now faithfully reflect the sizes of the clusters (the ggplot2
+#' versions do not use weights). Drawing cells of different sizes is slow for
+#' many objects, so weights are only used for samples with up to 500 objects
+#' (see argument `use_sample_weights`). For larger samples, the fast image with equal
+#' sizes is drawn and a message is shown. 
 #' 
 #' @family plots
 #'
@@ -137,6 +132,10 @@
 #' Hathaway, R.J., Bezdek, J.C., and Huband, J.M. (2006): Scalable visual
 #' assessment of cluster tendency for large data sets. *Pattern Recognition,*
 #' 39(7), 1315--1324. <https://doi.org/10.1016/j.patcog.2006.02.011>
+#'
+#' Foss, A.H., M. Markatou and B. Ray (2019): Distance Metrics and Clustering
+#' Methods for Mixed-type Data. _International Statistical Review,_
+#' **87**(1), 80--109. \doi{10.1111/insr.12274}
 #'
 #' Wang L., U.T.V. Nguyen, J.C. Bezdek, C.A. Leckie and K. Ramamohanarao
 #' (2010): iVAT and aVAT: Enhanced Visual Analysis for Cluster Tendency
@@ -186,11 +185,11 @@
 #' x <- create_mixture_data(10000, k = 3, size = c(10, 10, 1), outliers = 10)
 #' plot(x)
 #' 
-#' sVAT(x, sample = 50, use_weight= FALSE)
+#' sVAT(x, sample = 50, use_sample_weights = FALSE)
 #' 
 #' # this implementation can size the points so the clusters are represented 
 #' # proportional.
-#' o <- sVAT(x, sample = 50, use_weight= TRUE)
+#' o <- sVAT(x, sample = 50, use_sample_weights = TRUE)
 #' 
 #' # the resulting order can be visualized
 #' order_plot(x, order = o)
@@ -202,7 +201,7 @@ VAT <- function(x,
   lower_tri = TRUE,
   sample = 1000,
   dist_measure = "euclidean",
-  use_weights = TRUE,
+  use_sample_weights = 500,
   main = "VAT plot",
   ...) {
   # make x a (sampled) dist object
@@ -210,7 +209,8 @@ VAT <- function(x,
   d <- s$x
   o <- seriate(d, "MST_VAT")
 
-  dots <- .weight_dots(list(...), s$weight, use_weights)
+  use_w <- .use_sample_weights(use_sample_weights, s$weight, attr(d, "Size"))
+  dots <- .weight_dots(list(...), s$weight, use_w)
   do.call(pimage, c(list(d,
     o,
     upper_tri = upper_tri,
@@ -220,7 +220,7 @@ VAT <- function(x,
   invisible(.plot_order(list(
     order = .order_vector(o, attr(d, "Labels")),
     sample = .sample_index(s$take, attr(d, "Size")),
-    weight = if (use_weights) s$weight else NULL,
+    weight = if (use_w) s$weight else NULL,
     dist = d), "VAT", s, .dist_label(x, dist_measure, d)))
 }
 
@@ -231,7 +231,7 @@ iVAT <- function(x,
   lower_tri = TRUE,
   sample = 1000,
   dist_measure = "euclidean",
-  use_weights = TRUE,
+  use_sample_weights = 500,
   main = "iVAT plot",
   ...) {
   # make x a (sampled) dist object
@@ -239,7 +239,8 @@ iVAT <- function(x,
   pd <- dist_path(s$x)
   o <- seriate(pd, "MST_VAT")
 
-  dots <- .weight_dots(list(...), s$weight, use_weights)
+  use_w <- .use_sample_weights(use_sample_weights, s$weight, attr(pd, "Size"))
+  dots <- .weight_dots(list(...), s$weight, use_w)
   do.call(pimage, c(list(pd,
     o,
     upper_tri = upper_tri,
@@ -249,7 +250,7 @@ iVAT <- function(x,
   invisible(.plot_order(list(
     order = .order_vector(o, attr(pd, "Labels")),
     sample = .sample_index(s$take, attr(pd, "Size")),
-    weight = if (use_weights) s$weight else NULL,
+    weight = if (use_w) s$weight else NULL,
     dist_path = pd), "iVAT", s, .dist_label(x, dist_measure, s$x)))
 }
 
@@ -260,7 +261,7 @@ sVAT <- function(x,
   lower_tri = TRUE,
   sample = 1000,
   dist_measure = "euclidean",
-  use_weights = TRUE,
+  use_sample_weights = 500,
   main = "sVAT plot",
   ...) {
   sample <- .mmrs_sample(sample, dist_measure)
@@ -269,7 +270,7 @@ sVAT <- function(x,
     lower_tri = lower_tri,
     sample = sample,
     dist_measure = dist_measure,
-    use_weights = use_weights,
+    use_sample_weights = use_sample_weights,
     main = main,
     ...)
   attr(r, "plot") <- "sVAT"
@@ -283,7 +284,7 @@ siVAT <- function(x,
   lower_tri = TRUE,
   sample = 1000,
   dist_measure = "euclidean",
-  use_weights = TRUE,
+  use_sample_weights = 500,
   main = "siVAT plot",
   ...) {
   sample <- .mmrs_sample(sample, dist_measure)
@@ -292,7 +293,7 @@ siVAT <- function(x,
     lower_tri = lower_tri,
     sample = sample,
     dist_measure = dist_measure,
-    use_weights = use_weights,
+    use_sample_weights = use_sample_weights,
     main = main,
     ...)
   attr(r, "plot") <- "siVAT"
@@ -307,10 +308,31 @@ siVAT <- function(x,
   sample
 }
 
+## Should the weights of the sampled objects be used for an image with n
+## objects? use_sample_weights is TRUE, FALSE, or the maximal number of objects for
+## which weights are used. Weighted images need rectangles for every cell and
+## are slow for many objects, so above the number the fast unweighted image is
+## used and a message is shown.
+.use_sample_weights <- function(use_sample_weights, weight, n) {
+  if (length(use_sample_weights) != 1L || is.na(use_sample_weights) ||
+      !(is.logical(use_sample_weights) || is.numeric(use_sample_weights)))
+    stop("'use_sample_weights' needs to be TRUE, FALSE or a single number.")
+  if (is.null(weight))
+    return(FALSE)
+  if (is.logical(use_sample_weights))
+    return(use_sample_weights)
+  if (n > use_sample_weights) {
+    message("Sample weights are not used to speed up plotting. ",
+      "Use 'use_sample_weights = TRUE' to use proportional cell sizes.")
+    return(FALSE)
+  }
+  TRUE
+}
+
 ## Use the weights of the sampled objects for pimage() unless the user
-## specified the argument weight.
-.weight_dots <- function(dots, weight, use_weights = TRUE) {
-  if (!use_weights)
+## specified the argument weight. use_sample_weights is a logical (see .use_sample_weights()).
+.weight_dots <- function(dots, weight, use_sample_weights = TRUE) {
+  if (!use_sample_weights)
     weight <- NULL
   if (!"weight" %in% names(dots))
     dots["weight"] <- list(weight)

@@ -385,7 +385,7 @@ If `order` is not unique or there are non-finite distance values `NA` is returne
 set_criterion_method("dist",
   "Lazy_path_length",
   criterion_lazy_path_length,
-  "Lazy path length: A weighted version of the Hamiltonian path criterion where later distances are less important (Earl and Hurley, 2015).",
+  "Lazy path length: A weighted version of the Hamiltonian path criterion where later distances are less important (Earle and Hurley, 2015).",
   FALSE,
   details = r"-(A weighted version of the Hamiltonian path criterion. This loss function postpones larger distances to later in the order (i.e., a lazy traveling salesperson).
 

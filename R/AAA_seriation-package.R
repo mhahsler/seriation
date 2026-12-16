@@ -2,7 +2,7 @@
 #'
 #' @section Key functions:
 #' - Seriation: [seriate()], [criterion()], [get_order()], [permute()]
-#' - Visualization: [pimage()], [bertinplot()], [hmap()], [dissplot()], [VAT()], 
+#' - Visualization: [pimage()], [bertinplot()], [hmap_dist()], [hmap_dendrogram()], [dissplot()], [VAT()], 
 #'   [order_plot()], [profile_plot()].
 #' - Large data sets: the plots use a sample of the objects (argument `sample`).
 #'   The sampling methods are in [sample_methods] ([sample_random()],
