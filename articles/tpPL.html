@@ -10,8 +10,13 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="icon" sizes="any" href="../favicon.ico">
 <link rel="manifest" href="../site.webmanifest">
-<!-- katex math --><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script><script src="../katex-auto.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<!-- mathjax math --><script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script><script>
+  window.MathJax = {
+    chtml: {
+      fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
+    }
+  };
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
@@ -40,20 +45,11 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Implemented Methods</h6></li>
-    <li><a class="dropdown-item" href="../articles/seriation_methods.html">Seriation Methods implemented in the R package seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/seriation_criteria.html">Seriation Criteria implemented in the R package seriation</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>About Seriation Methods</h6></li>
-    <li><a class="dropdown-item" href="../articles/comparison.html">A Comparison of Seriation Methods</a></li>
-    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Inspection of Seriation Patterns</a></li>
-    <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
-    <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
     <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/sampling.html">How to Visualize Clusters in Large Data Sets Using Sampling</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="../articles/index.html">More articles...</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -89,23 +85,19 @@ Hahsler</h4>
 <div class="section level2">
 <h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
-<p>The tree-penalized path length criterion was introduced in</p>
-<blockquote>
-<p>Denis A. Aliyev, Craig L. Zirbel, <a href="https://doi.org/10.1016/j.ejor.2022.06.026" class="external-link">Seriation using
-tree-penalized path length</a>, European Journal of Operational
-Research, Volume 305, Issue 2, 2023, Pages 617-629</p>
-</blockquote>
+<p>The tree-penalized path length criterion was introduced by <span class="citation">Aliyev and Zirbel (<a href="#ref-seriation:Aliyev+Zirbel:2023">2023</a>)</span>.</p>
 <p>This short vignette shows how to use the tree-penalized path length
-criterion seriation with the R package <code>seriation</code>.</p>
+criterion seriation with the R package <strong>seriation</strong> <span class="citation">(<a href="#ref-seriation:Hahsler+Hornik:2008">Hahsler
+et al. 2008</a>)</span>.</p>
 <p>The idea of the tree-penalized path length criterion is to apply
 TSP-based seriation to a modified distance matrix that incorporates
 clustering structure into the distance information. This is achieved by
 using the modified distance matrix:</p>
-<p><span class="math display">T = D * \beta P</span> where <span class="math inline">P</span> contains the cophenetic distances for a
-hierarchical clustering. By adjusting <span class="math inline">\beta</span>, the seriation can move seamlessly from
-a TSP based only on distances (<span class="math inline">\beta =
-0</span>) to a seriation order that represents purely the clustering
-structure (<span class="math inline">\beta = \infty</span>).</p>
+<p><span class="math display">\[T = D * \beta P\]</span> where <span class="math inline">\(P\)</span> contains the cophenetic distances for a
+hierarchical clustering. By adjusting <span class="math inline">\(\beta\)</span>, the seriation can move seamlessly
+from a TSP based only on distances (<span class="math inline">\(\beta =
+0\)</span>) to a seriation order that represents purely the clustering
+structure (<span class="math inline">\(\beta = \infty\)</span>).</p>
 </div>
 <div class="section level2">
 <h2 id="numeric-example">Numeric Example<a class="anchor" aria-label="anchor" href="#numeric-example"></a>
@@ -133,7 +125,7 @@ dendrogram.</p>
 <p>Next, we calculate the penalized distance matrix, perform seriation
 and calculate the tree-penalized path length seriation criterion. The
 seriation criterion can be calculated using the path length criterion on
-the modified distance matrix <span class="math inline">F</span>.</p>
+the modified distance matrix <span class="math inline">\(F\)</span>.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">beta</span> <span class="op">&lt;-</span> <span class="fl">1</span></span>
 <span><span class="cn">F</span> <span class="op">&lt;-</span> <span class="va">D</span> <span class="op">+</span> <span class="va">beta</span> <span class="op">*</span> <span class="va">P</span></span>
@@ -142,7 +134,7 @@ the modified distance matrix <span class="math inline">F</span>.</p>
 <span><span class="fu"><a href="../reference/criterion.html">criterion</a></span><span class="op">(</span><span class="cn">F</span>, <span class="va">o</span>, method <span class="op">=</span> <span class="st">"Path_length"</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## Path_length </span></span>
 <span><span class="co">##    28689.18</span></span></code></pre>
-<p>Finally, we perform TSP seriation using different values for <span class="math inline">\beta</span> to see how the clustering structure
+<p>Finally, we perform TSP seriation using different values for <span class="math inline">\(\beta\)</span> to see how the clustering structure
 emerges more and more in the seriation result.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">betas</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">.25</span>, <span class="fl">.5</span>, <span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">10</span><span class="op">)</span></span>
@@ -152,15 +144,26 @@ emerges more and more in the seriation result.</p>
 <span>  <span class="fu"><a href="../reference/pimage.html">pimage</a></span><span class="op">(</span><span class="cn">F</span>, order <span class="op">=</span> <span class="st">"TSP"</span>, main <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"beta ="</span>, <span class="va">beta</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>
 <p><img src="tpPL_files/figure-html/unnamed-chunk-4-1.png" class="r-plt" alt="" width="700"><img src="tpPL_files/figure-html/unnamed-chunk-4-2.png" class="r-plt" alt="" width="700"><img src="tpPL_files/figure-html/unnamed-chunk-4-3.png" class="r-plt" alt="" width="700"><img src="tpPL_files/figure-html/unnamed-chunk-4-4.png" class="r-plt" alt="" width="700"><img src="tpPL_files/figure-html/unnamed-chunk-4-5.png" class="r-plt" alt="" width="700"><img src="tpPL_files/figure-html/unnamed-chunk-4-6.png" class="r-plt" alt="" width="700"></p>
-<p>We see that as <span class="math inline">\beta</span> is increased
-the seriation follows more and more the clustering. For <span class="math inline">\beta</span> approaching <span class="math inline">\infty</span>, the seriation order approaches
+<p>We see that as <span class="math inline">\(\beta\)</span> is
+increased the seriation follows more and more the clustering. For <span class="math inline">\(\beta\)</span> approaching <span class="math inline">\(\infty\)</span>, the seriation order approaches
 optimal leaf ordering (OLO).</p>
 </div>
-<div class="section level2">
-<h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+<div class="section level2 unnumbered">
+<h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
-<p>Hahsler M, Buchta C, Hornik K (2026): <em>seriation: Infrastructure
-for Ordering Objects Using Seriation</em>. R package version 1.6.1. <a href="https://doi.org/10.32614/CRAN.package.seriation" class="external-link uri">https://doi.org/10.32614/CRAN.package.seriation</a></p>
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-seriation:Aliyev+Zirbel:2023" class="csl-entry">
+Aliyev, Denis A., and Craig L. Zirbel. 2023. <span>“Seriation Using
+Tree-Penalized Path Length.”</span> <em>European Journal of Operational
+Research</em> 305 (2): 617–29. <a href="https://doi.org/10.1016/j.ejor.2022.06.026" class="external-link">https://doi.org/10.1016/j.ejor.2022.06.026</a>.
+</div>
+<div id="ref-seriation:Hahsler+Hornik:2008" class="csl-entry">
+Hahsler, Michael, Kurt Hornik, and Christian Buchta. 2008.
+<span>“Getting Things in Order: An Introduction to the <span>R</span>
+Package Seriation.”</span> <em>Journal of Statistical Software</em> 25
+(3): 1–34. <a href="https://doi.org/10.18637/jss.v025.i03" class="external-link">https://doi.org/10.18637/jss.v025.i03</a>.
+</div>
+</div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

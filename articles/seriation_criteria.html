@@ -10,8 +10,13 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="icon" sizes="any" href="../favicon.ico">
 <link rel="manifest" href="../site.webmanifest">
-<!-- katex math --><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script><script src="../katex-auto.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<!-- mathjax math --><script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script><script>
+  window.MathJax = {
+    chtml: {
+      fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
+    }
+  };
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
@@ -40,20 +45,11 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Implemented Methods</h6></li>
-    <li><a class="dropdown-item" href="../articles/seriation_methods.html">Seriation Methods implemented in the R package seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/seriation_criteria.html">Seriation Criteria implemented in the R package seriation</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>About Seriation Methods</h6></li>
-    <li><a class="dropdown-item" href="../articles/comparison.html">A Comparison of Seriation Methods</a></li>
-    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Inspection of Seriation Patterns</a></li>
-    <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
-    <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
     <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/sampling.html">How to Visualize Clusters in Large Data Sets Using Sampling</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="../articles/index.html">More articles...</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -88,7 +84,8 @@ Hahsler</h4>
     
 <p>This document contains the seriation criteria for judging the quality
 of permutations given data implemented in the R package
-<code>seriation</code>.</p>
+<strong>seriation</strong> <span class="citation">(<a href="#ref-seriation:Hahsler+Hornik:2008">Hahsler et al.
+2008</a>)</span>.</p>
 <p>This list was created for the following version of seriation:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st"><a href="https://github.com/mhahsler/seriation" class="external-link">"seriation"</a></span><span class="op">)</span></span>
@@ -123,15 +120,15 @@ columns only increase when moving away from the main diagonal is called
 a perfect <em>anti-Robinson matrix</em> (Robinson 1951). A suitable
 merit measure which quantifies the divergence of a matrix from the
 anti-Robinson form is</p>
-<p><span class="math display">M(D) = \sum_{i=1}^n \sum_{i&lt;k&lt;j}
-f(d_{ij}, d_{ik}) + \sum_{i&lt;k&lt;j} f(d_{ij}, d_{kj})</span></p>
-<p>where <span class="math inline">f(.,.)</span> is a function which
+<p><span class="math display">\[M(D) = \sum_{i=1}^n \sum_{i&lt;k&lt;j}
+f(d_{ij}, d_{ik}) + \sum_{i&lt;k&lt;j} f(d_{ij}, d_{kj})\]</span></p>
+<p>where <span class="math inline">\(f(.,.)\)</span> is a function which
 defines how a violation or satisfaction of a gradient condition for an
-object triple (<span class="math inline">O_i, O_k, O_j</span>) is
+object triple (<span class="math inline">\(O_i, O_k, O_j\)</span>) is
 counted. Hubert et al (2001). <code>"Gradient_raw"</code> uses:</p>
-<p><span class="math display">f(z,y) = sign(y-z) = +1 \ \text{if}\ z
+<p><span class="math display">\[f(z,y) = sign(y-z) = +1 \ \text{if}\ z
 &lt; y;\ 0\ \text{if}\ z = y; \ \text{and}\ -1 \ \text{if}\ z &gt;
-y.</span></p>
+y.\]</span></p>
 <p>It results in the raw number of triples satisfying the gradient
 constraints minus triples which violate the constraints.</p>
 <p><strong>Properties</strong></p>
@@ -156,13 +153,14 @@ columns only increase when moving away from the main diagonal is called
 a perfect <em>anti-Robinson matrix</em> (Robinson 1951). A suitable
 merit measure which quantifies the divergence of a matrix from the
 anti-Robinson form is</p>
-<p><span class="math display">M(D) = \sum_{i=1}^n \sum_{i&lt;k&lt;j}
-f(d_{ij}, d_{ik}) + \sum_{i&lt;k&lt;j} f(d_{ij}, d_{kj})</span></p>
-<p>where <span class="math inline">f(.,.)</span> is a function which
+<p><span class="math display">\[M(D) = \sum_{i=1}^n \sum_{i&lt;k&lt;j}
+f(d_{ij}, d_{ik}) + \sum_{i&lt;k&lt;j} f(d_{ij}, d_{kj})\]</span></p>
+<p>where <span class="math inline">\(f(.,.)\)</span> is a function which
 defines how a violation or satisfaction of a gradient condition for an
-object triple (<span class="math inline">O_i, O_k, O_j</span>) is
+object triple (<span class="math inline">\(O_i, O_k, O_j\)</span>) is
 counted. Hubert et al (2001). <code>"Gradient_weighted"</code> uses:</p>
-<p><span class="math display">f(z,y) = |y-z| sign(y-z) = y-z</span></p>
+<p><span class="math display">\[f(z,y) = |y-z| sign(y-z) =
+y-z\]</span></p>
 <p>It weights each satisfaction or violation by its magnitude given by
 the absolute difference between the values.</p>
 <p><strong>Properties</strong></p>
@@ -182,12 +180,12 @@ the absolute difference between the values.</p>
 form (Chen, 2002).</p>
 <p><strong>Details</strong></p>
 <p><code>"AR_events"</code> counts the number of violations of the
-anti-Robinson form called <em>anti-Robinson events</em>. <span class="math display">L(D) = \sum_{i=1}^n \sum_{i&lt;k&lt;j} f(d_{ik},
-d_{ij}) + \sum_{i&lt;k&lt;j} f(d_{kj}, d_{ij})</span></p>
-<p>with <span class="math display">f(z, y) = I(z, y) = 1 \ \text{if}\  z
-&lt; y\ \text{and}\ 0 \ \text{otherwise,}</span></p>
-<p>where <span class="math inline">I(.)</span> is an indicator function
-returning 1 only for violations.</p>
+anti-Robinson form called <em>anti-Robinson events</em>. <span class="math display">\[L(D) = \sum_{i=1}^n \sum_{i&lt;k&lt;j} f(d_{ik},
+d_{ij}) + \sum_{i&lt;k&lt;j} f(d_{kj}, d_{ij})\]</span></p>
+<p>with <span class="math display">\[f(z, y) = I(z, y) = 1 \
+\text{if}\  z &lt; y\ \text{and}\ 0 \ \text{otherwise,}\]</span></p>
+<p>where <span class="math inline">\(I(.)\)</span> is an indicator
+function returning 1 only for violations.</p>
 <p><strong>Properties</strong></p>
 <ul>
 <li>merit: FALSE</li>
@@ -205,11 +203,13 @@ anti-Robinson form weighted by the deviation (Chen, 2002).</p>
 <p><strong>Details</strong></p>
 <p><code>"AR_deviations"</code> is a weighted version of AR-events to
 evaluate the number and magnitude of violations of the anti-Robinson
-form. <span class="math display">L(D) = \sum_{i=1}^n \sum_{i&lt;k&lt;j}
-f(d_{ik}, d_{ij}) + \sum_{i&lt;k&lt;j} f(d_{kj}, d_{ij})</span></p>
-<p>with <span class="math display">f(z, y) = |y-z|I(z, y),</span></p>
-<p>where <span class="math inline">I(.)</span> is an indicator function
-returning 1 only for violations.</p>
+form. <span class="math display">\[L(D) = \sum_{i=1}^n
+\sum_{i&lt;k&lt;j} f(d_{ik}, d_{ij}) + \sum_{i&lt;k&lt;j} f(d_{kj},
+d_{ij})\]</span></p>
+<p>with <span class="math display">\[f(z, y) = |y-z|I(z,
+y),\]</span></p>
+<p>where <span class="math inline">\(I(.)\)</span> is an indicator
+function returning 1 only for violations.</p>
 <p><strong>Properties</strong></p>
 <ul>
 <li>merit: FALSE</li>
@@ -227,18 +227,19 @@ events in a variable band of size w around the main diagonal and
 normalizes by the maximum of possible events (Tien et al, 2008).</p>
 <p><strong>Details</strong></p>
 <p>Counts Anti-Robinson events in a variable band (window specified by
-<code>w</code> defaults to the maximum of <span class="math inline">n-1</span>) around the main diagonal and normalizes
-by the maximum of possible events (Tien et al, 2008).</p>
-<p><span class="math display">L(D) = 1/m \sum_{i=1}^n \sum_{(i-w)\le
+<code>w</code> defaults to the maximum of <span class="math inline">\(n-1\)</span>) around the main diagonal and
+normalizes by the maximum of possible events (Tien et al, 2008).</p>
+<p><span class="math display">\[L(D) = 1/m \sum_{i=1}^n \sum_{(i-w)\le
 j&lt;k&lt;i} I(d_{ij} &lt; d_{ik}) + \sum_{i&lt;j&lt;k\le(i+w))}
-I(d_{ij} &gt; d_{ik})</span></p>
-<p>where <span class="math inline">m=(2/3-n)w + nw^2 - 2/3 w^3</span>,
-the maximal number of possible anti-Robinson events in the window. The
-window size <span class="math inline">w</span> represents the number of
-neighboring objects (number of entries from the diagonal of the distance
-matrix) that are considered. The window size is <span class="math inline">2 \le w &lt; n</span>, where smaller values result
-in focusing on the local structure while larger values look at the
-global structure.</p>
+I(d_{ij} &gt; d_{ik})\]</span></p>
+<p>where <span class="math inline">\(m=(2/3-n)w + nw^2 - 2/3
+w^3\)</span>, the maximal number of possible anti-Robinson events in the
+window. The window size <span class="math inline">\(w\)</span>
+represents the number of neighboring objects (number of entries from the
+diagonal of the distance matrix) that are considered. The window size is
+<span class="math inline">\(2 \le w &lt; n\)</span>, where smaller
+values result in focusing on the local structure while larger values
+look at the global structure.</p>
 <p><strong>Properties</strong></p>
 <ul>
 <li>merit: FALSE</li>
@@ -284,13 +285,13 @@ of AR events in the window.</td>
 anti-Robinson form in a band of size b (Earle and Hurley, 2015).</p>
 <p><strong>Details</strong></p>
 <p>Simplified measure for closeness to the anti-Robinson form in a band
-of size <span class="math inline">b</span> with <span class="math inline">1 &lt;= b &lt; n</span> around the diagonal (Earle
-and Hurley, 2015).</p>
-<p><span class="math display">L(D) = \sum_{|i-j|&lt;=b} (b+1-|i-j|)
-d_{ij}</span></p>
-<p>For <span class="math inline">b = 1</span> the measure reduces to the
-Hamiltonian path length. For <span class="math inline">b = n-1</span>
-the measure is equivalent to ARc (see
+of size <span class="math inline">\(b\)</span> with <span class="math inline">\(1 &lt;= b &lt; n\)</span> around the diagonal
+(Earle and Hurley, 2015).</p>
+<p><span class="math display">\[L(D) = \sum_{|i-j|&lt;=b} (b+1-|i-j|)
+d_{ij}\]</span></p>
+<p>For <span class="math inline">\(b = 1\)</span> the measure reduces to
+the Hamiltonian path length. For <span class="math inline">\(b =
+n-1\)</span> the measure is equivalent to ARc (see
 <code><a href="../reference/register_DendSer.html">register_DendSer()</a></code>).</p>
 <p><strong>Properties</strong></p>
 <ul>
@@ -325,8 +326,8 @@ path through a graph where each node represents an object and is visited
 exactly once, i.e., a Hamilton path. The length of the path is defined
 as the sum of the edge weights, i.e., dissimilarities (Caraux and
 Pinloche, 2005).</p>
-<p><span class="math display">L(D) = \sum_{i=1}^{n-1}
-d_{i,i+1}</span></p>
+<p><span class="math display">\[L(D) = \sum_{i=1}^{n-1}
+d_{i,i+1}\]</span></p>
 <p>The length of the Hamiltonian path is equal to the value of the
 minimal span loss function (as used by Chen 2002). Both notions are
 related to the <em>traveling salesperson problem (TSP).</em></p>
@@ -352,8 +353,8 @@ criterion where later distances are less important (Earle and Hurley,
 <p>A weighted version of the Hamiltonian path criterion. This loss
 function postpones larger distances to later in the order (i.e., a lazy
 traveling salesperson).</p>
-<p><span class="math display">L(D) = \sum_{i=1}^{n-1} (n-i)
-d_{i,i+1}</span></p>
+<p><span class="math display">\[L(D) = \sum_{i=1}^{n-1} (n-i)
+d_{i,i+1}\]</span></p>
 <p>Earle and Hurley (2015) proposed this criterion for reordering in
 visualizations to concentrate on closer objects first.</p>
 <p><strong>Properties</strong></p>
@@ -375,13 +376,12 @@ and Pinloche, 2005).</p>
 <p><strong>Details</strong></p>
 <p>Measures the moment of the inertia of dissimilarity values around the
 diagonal as</p>
-<p><span class="math display">M(D) = \sum_{i=1}^n \sum_{j=1}^n
-d(i,j)|i-j|^2</span></p>
-<p><span class="math inline">|i-j|</span> is used as a measure for the
-distance to the diagonal and <span class="math inline">d(i,j)</span>
-gives the weight (Caraux and Pinloche, 2005). This criterion gives
-higher weight to values farther away from the diagonal. It increases
-with quality.</p>
+<p><span class="math display">\[M(D) = \sum_{i=1}^n \sum_{j=1}^n
+d(i,j)|i-j|^2\]</span></p>
+<p><span class="math inline">\(|i-j|\)</span> is used as a measure for
+the distance to the diagonal and <span class="math inline">\(d(i,j)\)</span> gives the weight (Caraux and
+Pinloche, 2005). This criterion gives higher weight to values farther
+away from the diagonal. It increases with quality.</p>
 <p><strong>Properties</strong></p>
 <ul>
 <li>merit: TRUE</li>
@@ -399,14 +399,14 @@ with quality.</p>
 distances and the rank differences (Caraux and Pinloche, 2005).</p>
 <p><strong>Details</strong></p>
 <p>The sum of squared differences between distances and the rank
-differences (Caraux and Pinloche, 2005): <span class="math display">L(D)
-= \sum_{i=1}^n \sum_{j=1}^n (d(i,j) - |i-j|)^2,</span> where <span class="math inline">d(i,j)</span> is an element of the dissimilarity
-matrix <span class="math inline">D</span> and <span class="math inline">|i-j|</span> is the rank difference between the
+differences (Caraux and Pinloche, 2005): <span class="math display">\[L(D) = \sum_{i=1}^n \sum_{j=1}^n (d(i,j) -
+|i-j|)^2,\]</span> where <span class="math inline">\(d(i,j)\)</span> is
+an element of the dissimilarity matrix <span class="math inline">\(D\)</span> and <span class="math inline">\(|i-j|\)</span> is the rank difference between the
 objects.</p>
-<p>Note that if Euclidean distance is used to calculate <span class="math inline">D</span> from a data matrix <span class="math inline">X</span>, the order of the elements in <span class="math inline">X</span> by projecting them on the first principal
-component of <span class="math inline">X</span> minimizes this
-criterion. The least squares criterion is related to <em>unidimensional
-scaling.</em></p>
+<p>Note that if Euclidean distance is used to calculate <span class="math inline">\(D\)</span> from a data matrix <span class="math inline">\(X\)</span>, the order of the elements in <span class="math inline">\(X\)</span> by projecting them on the first
+principal component of <span class="math inline">\(X\)</span> minimizes
+this criterion. The least squares criterion is related to
+<em>unidimensional scaling.</em></p>
 <p><strong>Properties</strong></p>
 <ul>
 <li>merit: FALSE</li>
@@ -424,8 +424,8 @@ rank differences (Hubert and Schultz, 1976).</p>
 <p><strong>Details</strong></p>
 <p>Weights the distances with the absolute rank differences (Hubert and
 Schultz, 1976).</p>
-<p><span class="math display">L(D) = \sum_{i,j=1}^n d(i,j)
-|i-j|</span></p>
+<p><span class="math display">\[L(D) = \sum_{i,j=1}^n d(i,j)
+|i-j|\]</span></p>
 <p><strong>Properties</strong></p>
 <ul>
 <li>merit: TRUE</li>
@@ -445,10 +445,10 @@ Simon, 1993).</p>
 <p><strong>Details</strong></p>
 <p>The 2-Sum loss criterion multiplies the similarity between objects
 with the squared rank differences (Barnard, Pothen and Simon, 1993).</p>
-<p><span class="math display">L(D) = \sum_{i,j=1}^n 1/(1+d(i,j))
-(i-j)^2,</span></p>
-<p>where <span class="math inline">s(i,j) = 1/(1+d(i,j))</span>
-represents the similarity between objects <span class="math inline">i</span> and <span class="math inline">j</span>.</p>
+<p><span class="math display">\[L(D) = \sum_{i,j=1}^n 1/(1+d(i,j))
+(i-j)^2,\]</span></p>
+<p>where <span class="math inline">\(s(i,j) = 1/(1+d(i,j))\)</span>
+represents the similarity between objects <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>.</p>
 <p><strong>Properties</strong></p>
 <ul>
 <li>merit: FALSE</li>
@@ -486,7 +486,7 @@ value is taken because a reverse order is equivalent.</p>
 <p>The Measure of effectiveness is defined on matrices and evaluates if
 entries with large values are placed close to each other. The
 dissimilarity matrix is converted into a similarity matrix using</p>
-<p><span class="math display">S = 1/(1+D).</span></p>
+<p><span class="math display">\[S = 1/(1+D).\]</span></p>
 <p><strong>Properties</strong></p>
 <ul>
 <li>merit: TRUE</li>
@@ -505,7 +505,7 @@ similarity matrix (Niermann, 2005).</p>
 <p><strong>Details</strong></p>
 <p>Matrix measures are defined on general matrices. The dissimilarity
 matrix is converted into a similarity matrix using</p>
-<p><span class="math display">S = 1/(1+D).</span></p>
+<p><span class="math display">\[S = 1/(1+D).\]</span></p>
 <p><strong>Note:</strong> Similarities are not necessary, but the
 converion reduces the dominance if large distances (e.g., outliers) in
 the raw distances and therefore focuses more on local order.</p>
@@ -526,7 +526,7 @@ similarity matrix (Niermann, 2005).</p>
 <p><strong>Details</strong></p>
 <p>Matrix measures are defined on general matrices. The dissimilarity
 matrix is converted into a similarity matrix using</p>
-<p><span class="math display">S = 1/(1+D).</span></p>
+<p><span class="math display">\[S = 1/(1+D).\]</span></p>
 <p><strong>Note:</strong> Similarities are not necessary, but the
 converion reduces the dominance if large distances (e.g., outliers) in
 the raw distances and therefore focuses more on local order.</p>
@@ -645,11 +645,11 @@ their size.</p>
 </h4>
 <p>Measure of effectiveness (McCormick, 1972).</p>
 <p><strong>Details</strong></p>
-<p>The measure of effectiveness (ME) for matrix <span class="math inline">X</span> (McCormick, 1972) is defined as</p>
-<p><span class="math display">M(X) = 1/2 \sum_{i=1}^{n} \sum_{j=1}^{m}
-x_{i,j}(x_{i,j-1}+x_{i,j+1}+x_{i-1,j}+x_{i+1,j})</span></p>
+<p>The measure of effectiveness (ME) for matrix <span class="math inline">\(X\)</span> (McCormick, 1972) is defined as</p>
+<p><span class="math display">\[M(X) = 1/2 \sum_{i=1}^{n} \sum_{j=1}^{m}
+x_{i,j}(x_{i,j-1}+x_{i,j+1}+x_{i-1,j}+x_{i+1,j})\]</span></p>
 <p>with, by convention</p>
-<p><span class="math display">x_{0,j}=x_{m+1,j}=x_{i,0}=x_{i,n+1}=0.</span></p>
+<p><span class="math display">\[x_{0,j}=x_{m+1,j}=x_{i,0}=x_{i,n+1}=0.\]</span></p>
 <p>ME is a merit measure, i.e. a higher ME indicates a better
 arrangement.</p>
 <p><strong>Note:</strong> ME rewards large values that are next to each
@@ -676,10 +676,10 @@ normalized between -1 and 1 (Deutsch and Martin, 1971).</p>
 <p><strong>Details</strong></p>
 <p>Developed as the Measure of Effectiveness for the Moment Ordering
 Algorithm (Deutsch and Martin, 1971). R is a merit measure normalized so
-that its value always lies in <span class="math inline">[-1,1]</span>.
-For the special case of a square matrix <span class="math inline">R=1</span> corresponds to only the main diagonal
-being filled, <span class="math inline">R=0</span> to a random
-distribution of value throughout the array, and <span class="math inline">R=-1</span> to the opposite diagonal only being
+that its value always lies in <span class="math inline">\([-1,1]\)</span>. For the special case of a square
+matrix <span class="math inline">\(R=1\)</span> corresponds to only the
+main diagonal being filled, <span class="math inline">\(R=0\)</span> to
+a random distribution of value throughout the array, and <span class="math inline">\(R=-1\)</span> to the opposite diagonal only being
 filled.</p>
 <p><strong>Note:</strong> Cor_R rewards large values that lie along the
 main diagonal. Since the values are used as weights, large entries away
@@ -705,12 +705,12 @@ and can be seen as a purity function which compares the values in a
 matrix/table with its neighbors. The stress measure used here is
 computed as the sum of squared distances of each matrix entry from its
 adjacent entries (Niermann, 2005).</p>
-<p><span class="math display">L(X) = \sum_{i=1}^n \sum_{j=1}^m
-\sigma_{ij}</span></p>
+<p><span class="math display">\[L(X) = \sum_{i=1}^n \sum_{j=1}^m
+\sigma_{ij}\]</span></p>
 <p>The Moore neighborhood (<code>"Moore_stress"</code>) comprises the
-eight adjacent entries. <span class="math display">\sigma_{ij} =
+eight adjacent entries. <span class="math display">\[\sigma_{ij} =
 \sum_{k=\max(1,i-1)}^{\min(n,i+1)} \sum_{l=\max(1,j-1)}^{\min(m,j+1)}
-(x_{ij} - x_{kl})^2</span></p>
+(x_{ij} - x_{kl})^2\]</span></p>
 <p><strong>Note:</strong> <code>"Moore_stress"</code> rewards
 smoothness: entries should have values similar to their eight neighbors,
 whatever their size. A block of small values has as little stress as a
@@ -736,11 +736,11 @@ and can be seen as a purity function which compares the values in a
 matrix/table with its neighbors. The stress measure used here is
 computed as the sum of squared distances of each matrix entry from its
 adjacent entries (Niermann, 2005).</p>
-<p><span class="math display">L(X) = \sum_{i=1}^n \sum_{j=1}^m
-\sigma_{ij}</span></p>
-<p>The Neumann neighborhood comprises the four adjacent entries. <span class="math display">\sigma_{ij} = \sum_{k=\max(1,i-1)}^{\min(n,i+1)}
+<p><span class="math display">\[L(X) = \sum_{i=1}^n \sum_{j=1}^m
+\sigma_{ij}\]</span></p>
+<p>The Neumann neighborhood comprises the four adjacent entries. <span class="math display">\[\sigma_{ij} = \sum_{k=\max(1,i-1)}^{\min(n,i+1)}
 (x_{ij} - x_{kj})^2 + \sum_{l=\max(1,j-1)}^{\min(m,j+1)} (x_{ij} -
-x_{il})^2</span></p>
+x_{il})^2\]</span></p>
 <p>Note that for the Neumann neighborhood (in comparison to the Moore
 Neighborhood) the contribution of row and column permutations to stress
 are independent and thus can be optimized independently.</p>
@@ -760,49 +760,79 @@ block of large values. This differs from <code>"ME"</code> and
 </div>
 </div>
 <div class="section level2">
-<h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+<h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
-<p>Barnard, S.T., A. Pothen, and H. D. Simon (1993): A Spectral
-Algorithm for Envelope Reduction of Sparse Matrices. <em>In Proceedings
-of the 1993 ACM/IEEE Conference on Supercomputing,</em> 493–502.
-Supercomputing ’93. New York, NY, USA: ACM.</p>
-<p>Caraux, G. and S. Pinloche (2005): Permutmatrix: A Graphical
-Environment to Arrange Gene Expression Profiles in Optimal Linear Order,
-<em>Bioinformatics,</em> <strong>21</strong>(7), 1280–1281.</p>
-<p>Chen, C.-H. (2002): Generalized association plots: Information
-visualization via iteratively generated correlation matrices,
-<em>Statistica Sinica,</em> <strong>12</strong>(1), 7–29.</p>
-<p>Deutsch, S.B. and J.J. Martin (1971): An ordering algorithm for
-analysis of data arrays. <em>Operational Research,</em>
-<strong>19</strong>(6), 1350–1362. <a href="https://doi.org/10.1287/opre.19.6.1350" class="external-link uri">https://doi.org/10.1287/opre.19.6.1350</a></p>
-<p>Earle, D. and C.B. Hurley (2015): Advances in Dendrogram Seriation
-for Application to Visualization. <em>Journal of Computational and
-Graphical Statistics,</em> <strong>24</strong>(1), 1–25. <a href="https://doi.org/10.1080/10618600.2013.874295" class="external-link uri">https://doi.org/10.1080/10618600.2013.874295</a></p>
-<p>Hahsler, M. (2017): An experimental comparison of seriation methods
-for one-mode two-way data. <em>European Journal of Operational
-Research,</em> <strong>257</strong>, 133–143. <a href="https://doi.org/10.1016/j.ejor.2016.08.066" class="external-link uri">https://doi.org/10.1016/j.ejor.2016.08.066</a></p>
-<p>Hahsler M, Buchta C, Hornik K (2026): <em>seriation: Infrastructure
-for Ordering Objects Using Seriation</em>. R package version 1.6.1. <a href="https://doi.org/10.32614/CRAN.package.seriation" class="external-link uri">https://doi.org/10.32614/CRAN.package.seriation</a></p>
-<p>Hubert, L. and J. Schultz (1976): Quadratic Assignment as a General
-Data Analysis Strategy. <em>British Journal of Mathematical and
-Statistical Psychology,</em> <strong>29</strong>(2). Blackwell
-Publishing Ltd. 190–241. <a href="https://doi.org/10.1111/j.2044-8317.1976.tb00714.x" class="external-link uri">https://doi.org/10.1111/j.2044-8317.1976.tb00714.x</a></p>
-<p>Hubert, L., P. Arabie, and J. Meulman (2001): <em>Combinatorial Data
-Analysis: Optimization by Dynamic Programming.</em> Society for
-Industrial Mathematics. <a href="https://doi.org/10.1137/1.9780898718553" class="external-link uri">https://doi.org/10.1137/1.9780898718553</a></p>
-<p>Niermann, S. (2005): Optimizing the Ordering of Tables With
-Evolutionary Computation, <em>The American Statistician,</em>
-<strong>59</strong>(1), 41–46. <a href="https://doi.org/10.1198/000313005X22770" class="external-link uri">https://doi.org/10.1198/000313005X22770</a></p>
-<p>McCormick, W.T., P.J. Schweitzer and T.W. White (1972): Problem
-decomposition and data reorganization by a clustering technique,
-<em>Operations Research,</em> <strong>20</strong>(5), 993-1009. <a href="https://doi.org/10.1287/opre.20.5.993" class="external-link uri">https://doi.org/10.1287/opre.20.5.993</a></p>
-<p>Robinson, W.S. (1951): A method for chronologically ordering
-archaeological deposits, <em>American Antiquity,</em>
-<strong>16</strong>, 293–301. <a href="https://doi.org/10.2307/276978" class="external-link uri">https://doi.org/10.2307/276978</a></p>
-<p>Tien, Y-J., Yun-Shien Lee, Han-Ming Wu and Chun-Houh Chen (2008):
-Methods for simultaneously identifying coherent local clusters with
-smooth global patterns in gene expression profiles, <em>BMC
-Bioinformatics,</em> <strong>9</strong>(155), 1–16. <a href="https://doi.org/10.1186/1471-2105-9-155" class="external-link uri">https://doi.org/10.1186/1471-2105-9-155</a></p>
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-seriation:Barnard:1993" class="csl-entry">
+Barnard, S. T., A. Pothen, and H. D. Simon. 1993. <span>“A Spectral
+Algorithm for Envelope Reduction of Sparse Matrices.”</span>
+<em>Proceedings of the 1993 ACM/IEEE Conference on Supercomputing</em>
+(New York, NY, USA), Supercomputing ’93, 493–502. <a href="https://doi.org/10.1145/169627.169790" class="external-link">https://doi.org/10.1145/169627.169790</a>.
+</div>
+<div id="ref-seriation:Caraux:2005" class="csl-entry">
+Caraux, G., and S. Pinloche. 2005. <span>“Permutmatrix: A Graphical
+Environment to Arrange Gene Expression Profiles in Optimal Linear
+Order.”</span> <em>Bioinformatics</em> 21 (7): 1280–81. <a href="https://doi.org/10.1093/bioinformatics/bti141" class="external-link">https://doi.org/10.1093/bioinformatics/bti141</a>.
+</div>
+<div id="ref-seriation:Chen:2002" class="csl-entry">
+Chen, Chun-Houh. 2002. <span>“Generalized Association Plots: Information
+Visualization via Iteratively Generated Correlation Matrices.”</span>
+<em>Statistica Sinica</em> 12 (1): 7–29.
+</div>
+<div id="ref-seriation:Deutsch:1971" class="csl-entry">
+Deutsch, Stephen B., and John J. Martin. 1971. <span>“An Ordering
+Algorithm for Analysis of Data Arrays.”</span> <em>Operations
+Research</em> 19 (6): 1350–62. <a href="https://doi.org/10.1287/opre.19.6.1350" class="external-link">https://doi.org/10.1287/opre.19.6.1350</a>.
+</div>
+<div id="ref-seriation:Earle:2015" class="csl-entry">
+Earle, Denise, and Catherine B. Hurley. 2015. <span>“Advances in
+Dendrogram Seriation for Application to Visualization.”</span>
+<em>Journal of Computational and Graphical Statistics</em> 24 (1): 1–25.
+<a href="https://doi.org/10.1080/10618600.2013.874295" class="external-link">https://doi.org/10.1080/10618600.2013.874295</a>.
+</div>
+<div id="ref-hahsler:Hahsler2016d" class="csl-entry">
+Hahsler, Michael. 2017. <span>“An Experimental Comparison of Seriation
+Methods for One-Mode Two-Way Data.”</span> <em>European Journal of
+Operational Research</em> 257: 133–43. <a href="https://doi.org/10.1016/j.ejor.2016.08.066" class="external-link">https://doi.org/10.1016/j.ejor.2016.08.066</a>.
+</div>
+<div id="ref-seriation:Hahsler+Hornik:2008" class="csl-entry">
+Hahsler, Michael, Kurt Hornik, and Christian Buchta. 2008.
+<span>“Getting Things in Order: An Introduction to the <span>R</span>
+Package Seriation.”</span> <em>Journal of Statistical Software</em> 25
+(3): 1–34. <a href="https://doi.org/10.18637/jss.v025.i03" class="external-link">https://doi.org/10.18637/jss.v025.i03</a>.
+</div>
+<div id="ref-seriation:Hubert:2001" class="csl-entry">
+Hubert, Lawrence, Phipps Arabie, and Jacqueline Meulman. 2001.
+<em>Combinatorial Data Analysis: Optimization by Dynamic
+Programming</em>. Society for Industrial Mathematics. <a href="https://doi.org/10.1137/1.9780898718553" class="external-link">https://doi.org/10.1137/1.9780898718553</a>.
+</div>
+<div id="ref-seriation:Hubert:1976" class="csl-entry">
+Hubert, Lawrence, and James Schultz. 1976. <span>“Quadratic Assignment
+as a General Data Analysis Strategy.”</span> <em>British Journal of
+Mathematical and Statistical Psychology</em> 29 (2): 190–241. <a href="https://doi.org/10.1111/j.2044-8317.1976.tb00714.x" class="external-link">https://doi.org/10.1111/j.2044-8317.1976.tb00714.x</a>.
+</div>
+<div id="ref-seriation:McCormick:1972" class="csl-entry">
+McCormick, William T., Paul J. Schweitzer, and Thomas W. White. 1972.
+<span>“Problem Decomposition and Data Reorganization by a Clustering
+Technique.”</span> <em>Operations Research</em> 20 (5): 993–1009. <a href="https://doi.org/10.1287/opre.20.5.993" class="external-link">https://doi.org/10.1287/opre.20.5.993</a>.
+</div>
+<div id="ref-seriation:Niermann:2005" class="csl-entry">
+Niermann, Stefan. 2005. <span>“Optimizing the Ordering of Tables with
+Evolutionary Computation.”</span> <em>The American Statistician</em> 59
+(1): 41–46. <a href="https://doi.org/10.1198/000313005X22770" class="external-link">https://doi.org/10.1198/000313005X22770</a>.
+</div>
+<div id="ref-seriation:Robinson:1951" class="csl-entry">
+Robinson, W. S. 1951. <span>“A Method for Chronologically Ordering
+Archaeological Deposits.”</span> <em>American Antiquity</em> 16:
+293–301. <a href="https://doi.org/10.2307/276978" class="external-link">https://doi.org/10.2307/276978</a>.
+</div>
+<div id="ref-seriation:Tien:2008" class="csl-entry">
+Tien, Yin-Jing, Yun-Shien Lee, Han-Ming Wu, and Chun-Houh Chen. 2008.
+<span>“Methods for Simultaneously Identifying Coherent Local Clusters
+with Smooth Global Patterns in Gene Expression Profiles.”</span> <em>BMC
+Bioinformatics</em> 9: 155. <a href="https://doi.org/10.1186/1471-2105-9-155" class="external-link">https://doi.org/10.1186/1471-2105-9-155</a>.
+</div>
+</div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

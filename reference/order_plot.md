@@ -90,13 +90,14 @@ ggorder_plot(
   the data needs to be numeric) or a function that takes the (sampled)
   data (matrix or data.frame, objects are rows) and returns a
   [dist](https://rdrr.io/r/stats/dist.html) object, or a
-  [dist](https://rdrr.io/r/stats/dist.html) object for all rows of `x`
-  (e.g., `dist_snn(x, k = 5)`). The sample is always taken from the data
-  first (see `sample`) and a given
-  [dist](https://rdrr.io/r/stats/dist.html) object is subsetted to the
-  sample. Use a function (e.g., `function(x) dist_snn(x, k = 5)`) to
-  calculate the dissimilarities only for the sample. Default is
-  `"euclidean"`. See
+  [dist](https://rdrr.io/r/stats/dist.html) object for all rows of `x`.
+  The sample is always taken from the data first (see `sample`) and a
+  given [dist](https://rdrr.io/r/stats/dist.html) object is subsetted to
+  the sample. Use a function to calculate the dissimilarities only for
+  the sample. Distance transformations that make clusters easier to see
+  (e.g., `VAT::dist_snn(k = 5)`, `VAT::dist_path()` or the kernel
+  dissimilarities in `VAT::dist_transform`) from package VAT can be used
+  here. Default is `"euclidean"`. See
   [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
   for examples.
 
@@ -121,25 +122,19 @@ ggorder_plot(
   if the sample has weights (see
   [sample_methods](https://michael.hahsler.net/seriation/reference/sample_methods.md)),
   draw sampled objects with a size proportional to their weight (the
-  size of the cells in
-  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  size of the cells in `VAT::VAT()`,
   [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
-  and
-  [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
-  the symbol area in `order_plot()` and the bar width in
-  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md))?
-  `TRUE`, `FALSE` (equal sizes) or, for the plots with an image
-  ([`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  and `VAT::copheneticVAT()`, the symbol area in `order_plot()` and the
+  bar width in `VAT::profile_plot()`)? `TRUE`, `FALSE` (equal sizes) or,
+  for the plots with an image (`VAT::VAT()`,
   [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
-  and
-  [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md)),
-  a number (default 500) that is the maximal number of objects for which
-  weights are used. Drawing cells of different sizes is slow for many
-  objects and the sizes make little visible difference for large
-  samples, so above the number the fast image with equal sizes is drawn
-  and a message is shown. The default for `order_plot()` and
-  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
-  is `TRUE`. The ggplot2 versions do not use weights.
+  and `VAT::copheneticVAT()`), a number (default 500) that is the
+  maximal number of objects for which weights are used. Drawing cells of
+  different sizes is slow for many objects and the sizes make little
+  visible difference for large samples, so above the number the fast
+  image with equal sizes is drawn and a message is shown. The default
+  for `order_plot()` and `VAT::profile_plot()` is `TRUE`. The ggplot2
+  versions do not use weights.
 
 - main:
 
@@ -226,15 +221,12 @@ is multiplied by this factor).
 
 Other plots:
 [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
-[`VATdt()`](https://michael.hahsler.net/seriation/reference/VATdt.md),
 [`bertinplot()`](https://michael.hahsler.net/seriation/reference/bertinplot.md),
-[`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
 [`hmap_dist()`](https://michael.hahsler.net/seriation/reference/hmap.md),
 [`palette`](https://michael.hahsler.net/seriation/reference/palette.md),
 [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
-[`plot_order`](https://michael.hahsler.net/seriation/reference/plot_order.md),
-[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+[`plot_order`](https://michael.hahsler.net/seriation/reference/plot_order.md)
 
 ## Author
 
@@ -246,41 +238,33 @@ Michael Hahsler
 set.seed(1234)
 # three clusters in random order
 x <- create_mixture_data(150, k = 3, sd = .5, outliers = 10)
+#> Error in create_mixture_data(150, k = 3, sd = 0.5, outliers = 10): could not find function "create_mixture_data"
 
 # Original randomized order
 order_plot(x, order = "Identity")
-
+#> Error: object 'x' not found
 
 # Data are plotted as they are (2 columns); the path visits one cluster
 # after the other. The plot invisibly returns the found order.
 o <- order_plot(x, order = "TSP")
-
+#> Error: object 'x' not found
 str(o)
-#> List of 5
-#>  $ order       : 'ser_permutation_vector' Named int [1:150] 27 60 120 96 107 82 35 116 73 84 ...
-#>   ..- attr(*, "names")= chr [1:150] "27" "60" "120" "96" ...
-#>   ..- attr(*, "method")= chr "TSP"
-#>  $ coordinates : num [1:150, 1:2] -5.39 9.65 -4.18 -5.01 -5.6 ...
-#>  $ sample      : int [1:150] 1 2 3 4 5 6 7 8 9 10 ...
-#>  $ explained   : num NA
-#>  $ dist_measure: chr "euclidean"
-#>  - attr(*, "plot")= chr "order_plot"
-#>  - attr(*, "n")= int 150
-#>  - attr(*, "dist_measure")= chr "euclidean"
-#>  - attr(*, "class")= chr "plot_order"
+#> Error: object 'o' not found
 
 # Distance matrix: the projection uses MDS
 d <- dist(x)
+#> Error: object 'x' not found
 order_plot(d, order = "OLO")
-
+#> Error: object 'd' not found
 
 # Use an existing order and change the line
 o <- seriate(d, "GW")
+#> Error: object 'd' not found
 order_plot(d, order = o, 
            line_args = list(col = "blue", lwd = 2, lty = 2))
-
+#> Error: object 'd' not found
 
 # With sampling. Points are resized depending on the sampled points represent
 order_plot(x, sample = \(x) sample_mmrs(x, size = 15))
-#> Using a maximin random (MMRS) sample of 15 of 150 objects. Use 'sample = NULL' to plot all objects.
+#> Error: object 'x' not found
 ```

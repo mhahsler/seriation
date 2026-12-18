@@ -5,8 +5,9 @@
 A correlation matrix is a square, symmetric matrix that shows the
 pairwise correlation coefficients between variables. Reordering the
 variables and plotting the matrix can help reveal hidden patterns among
-them. The package `seriation` implements a large number of reordering
-methods (see: the [list with all implemented seriation
+them. The package **seriation** ([Hahsler et al.
+2008](#ref-seriation:Hahsler+Hornik:2008)) implements a large number of
+reordering methods (see: the [list with all implemented seriation
 methods](https://michael.hahsler.net/seriation/articles/seriation_methods.html)).
 `seriation` also provides a set of functions to display reordered
 matrices:
@@ -14,12 +15,8 @@ matrices:
 - [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
 - [`ggpimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
 
-How to cite the `seriation` package:
-
-> Hahsler M, Hornik K, Buchta C (2008). “Getting things in order: An
-> introduction to the R package seriation.” *Journal of Statistical
-> Software*, *25*(3), 1-34. ISSN 1548-7660, <doi:10.18637/jss.v025.i03>
-> <https://doi.org/10.18637/jss.v025.i03>.
+To cite the **seriation** package, please use Hahsler et al.
+([2008](#ref-seriation:Hahsler+Hornik:2008)).
 
 ### Prepare the data
 
@@ -65,7 +62,8 @@ round(m, 2)
 
 We first visualize the matrix without reordering and then use the order
 method `"AOE"`. AOE stands for angle of eigenvectors and was proposed
-for correlation matrices by Friendly (2002).
+for correlation matrices by Friendly
+([2002](#ref-seriation:Friendly:2002)).
 
 ``` r
 
@@ -126,7 +124,7 @@ ggpimage(m, order = "AOE") + scale_fill_gradient2(low = "red", high = "darkgreen
 
 We can apply any seriation method for distances to create an order.
 First, we convert the correlation matrix into a distance matrix using
-d\_{ij} = \sqrt{1 - m\_{ij}}. Then we can use the distances for
+\\d\_{ij} = \sqrt{1 - m\_{ij}}\\. Then we can use the distances for
 seriation and use the resulting order to rearrange the rows and columns
 of the correlation matrix.
 
@@ -253,12 +251,11 @@ corrplot(m_R2E , order = "original")
 
 ### References
 
-- Michael Hahsler, Kurt Hornik and Christian Buchta, [Getting Things in
-  Order: An Introduction to the R Package
-  seriation,](http://dx.doi.org/10.18637/jss.v025.i03) *Journal of
-  Statistical Software,* 25(3), 2008. DOI: 10.18637/jss.v025.i03
-- Friendly, M. (2002): Corrgrams: Exploratory Displays for Correlation
-  Matrices. , (4), 316–324. DOI: 10.1198/000313002533
-- Hahsler M, Buchta C, Hornik K (2026): *seriation: Infrastructure for
-  Ordering Objects Using Seriation*. R package version 1.6.1.
-  <https://doi.org/10.32614/CRAN.package.seriation>
+Friendly, Michael. 2002. “Corrgrams: Exploratory Displays for
+Correlation Matrices.” *The American Statistician* 56 (4): 316–24.
+<https://doi.org/10.1198/000313002533>.
+
+Hahsler, Michael, Kurt Hornik, and Christian Buchta. 2008. “Getting
+Things in Order: An Introduction to the R Package Seriation.” *Journal
+of Statistical Software* 25 (3): 1–34.
+<https://doi.org/10.18637/jss.v025.i03>.

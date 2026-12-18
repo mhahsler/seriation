@@ -2,7 +2,7 @@
 
 Functions to draw a sample of objects from a large data set or a
 distance matrix. The sample is used by the plotting functions (e.g.,
-[`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+`VAT::VAT()`,
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
 [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md))
 via their argument `sample` to reduce the number of objects. All
@@ -230,8 +230,7 @@ to show the sample in proportion to the data.
 
 ## Using the sampling methods in plots
 
-The plotting functions (e.g.,
-[`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+The plotting functions (e.g., `VAT::VAT()`,
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md))
 have the argument `sample`. A single number (default 1000) draws a
 random sample with `sample_random()`. Other sampling methods are used by
@@ -248,13 +247,10 @@ sampling happens before the dissimilarities are calculated.
 
 The attribute `"sample_method"` of the result is used in the message
 that is shown when a sample is used. The attribute `"weight"` is used by
-[`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md) and
+`VAT::VAT()` and
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
 to draw the sampled objects with a size proportional to the number of
-objects they represent.
-[`sVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md) and
-[`siVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md) use
-MMRS.
+objects they represent. `VAT::sVAT()` and `VAT::siVAT()` use MMRS.
 
 ## Choosing a method
 
@@ -262,13 +258,11 @@ Random sampling is fast and keeps the density of the data, but small
 clusters and outliers are likely to be missing from the sample, which
 can hide cluster structure. It is the default of the plotting functions.
 When small clusters or outliers matter (e.g., for cluster tendency
-assessment with
-[`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md) or
+assessment with `VAT::VAT()` or
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)),
 we recommend MMRS. It works for `dist` objects and data, and is fast.
 Note that MMRS over-represents sparse regions, so the sizes of clusters
-in a sample do not reflect the data.
-[`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+in a sample do not reflect the data. `VAT::VAT()`,
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
 and
 [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
@@ -331,7 +325,11 @@ Michael Hahsler
 ``` r
 set.seed(1234)
 # two large clusters, a small cluster and 10 outliers
-x <- create_mixture_data(2000, k = 3, size = c(50, 20, 1), outliers = 10)
+id <- rep(c(1, 2, 3, 0), times = c(1400, 590, 10, 10))
+centers <- rbind(c(0, 0), c(10, 0), c(5, 9))
+x <- data.frame(centers[pmax(id, 1), ] + matrix(rnorm(4020), ncol = 2))
+x[id == 0, ] <- matrix(runif(20, -10, 20), ncol = 2)
+attr(x, "id") <- id
 
 # helper to show a sample (red) in a scatter plot of the data (gray). The
 # symbol area is proportional to the weights if they differ.
@@ -357,7 +355,7 @@ take <- sample_random(x, 50, cluster = cl)
 table(cl[take])
 #> 
 #>  0  1  2  3 
-#>  1 34 14  1 
+#>  1 33 15  1 
 plot_sample(x, take, main = "Stratified Sampling")
 
 
@@ -366,7 +364,7 @@ take <- sample_random(x, 50, cluster = cl, outliers = "keep")
 table(cl[take])
 #> 
 #>  0  1  2  3 
-#> 10 28 11  1 
+#> 10 27 12  1 
 plot_sample(x, take, main = "Stratified Sampling (keep outliers)")
 
 
@@ -375,7 +373,7 @@ take <- sample_random(x, 50, cluster = cl, outliers = "remove")
 table(cl[take])
 #> 
 #>  1  2  3 
-#> 35 14  1 
+#> 34 15  1 
 plot_sample(x, take, main = "Stratified Sampling (remove outliers)")
 
 
@@ -383,53 +381,39 @@ take <- sample_random(x, 50, cluster = cl, remove_small_clusters = 100)
 table(cl[take])
 #> 
 #>  1  2 
-#> 36 14 
+#> 35 15 
 plot_sample(x, take, main = "Stratified Sampling (remove small clusters)")
 
 
 # all but sample_kmeans() also work for dist objects
 sample_random(dist(x), 50)
-#>  [1]   27   40   54  161  167  185  258  313  382  394  406  416  457  462  510
-#> [16]  599  638  699  740  764  798  920  958  998 1016 1047 1066 1267 1356 1361
-#> [31] 1433 1438 1473 1503 1507 1516 1608 1611 1639 1666 1684 1719 1739 1758 1825
-#> [46] 1835 1836 1962 1984 1991
+#>  [1]    8   22   63  106  123  170  214  255  292  304  317  365  414  440  468
+#> [16]  484  538  553  611  648  664  696  870  934  948 1003 1005 1052 1066 1219
+#> [31] 1271 1405 1473 1489 1499 1524 1527 1681 1688 1702 1730 1745 1746 1752 1763
+#> [46] 1796 1803 1872 1943 1977
 #> attr(,"sample_method")
 #> [1] "random"
 #> attr(,"weight")
-#>  [1] 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40
-#> [26] 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40
+#>  [1] 40.2 40.2 40.2 40.2 40.2 40.2 40.2 40.2 40.2 40.2 40.2 40.2 40.2 40.2 40.2
+#> [16] 40.2 40.2 40.2 40.2 40.2 40.2 40.2 40.2 40.2 40.2 40.2 40.2 40.2 40.2 40.2
+#> [31] 40.2 40.2 40.2 40.2 40.2 40.2 40.2 40.2 40.2 40.2 40.2 40.2 40.2 40.2 40.2
+#> [46] 40.2 40.2 40.2 40.2 40.2
 
 # use the sampling methods in the plots with a function that creates the
 # sample (the sampling is done by the plotting function)
-VAT(x, sample = \(x) sample_mmrs(x, size = 50))
-#> Using a maximin random (MMRS) sample of 50 of 2000 objects. Use 'sample = NULL' to plot all objects.
+dissplot(x, sample = \(x) sample_mmrs(x, size = 50))
+#> Using a maximin random (MMRS) sample of 50 of 2010 objects. Use 'sample = NULL' to plot all objects.
 
-profile_plot(x, sample = \(x) sample_random(x, size = 50))
-#> Using a random sample of 50 of 2000 objects. Use 'sample = NULL' to plot all objects.
-
-order_plot(x, sample = \(x) sample_kmeans(x, size = 50))
-#> Using a k-means representative sample of 50 of 2000 objects. Use 'sample = NULL' to plot all objects.
-
-order_plot(x, sample = \(x) sample_kmeans(x, size = 50, remove_small_clusters = 5))
-#> Using a k-means representative sample of 45 of 2000 objects. Use 'sample = NULL' to plot all objects.
+dissplot(x, sample = \(x) sample_kmeans(x, size = 50))
+#> Using a k-means representative sample of 50 of 2010 objects. Use 'sample = NULL' to plot all objects.
 
 
 # the take vector can also be calculated first
-VAT(x, sample = sample_mmrs(x, 50))
-#> Using a maximin random (MMRS) sample of 50 of 2000 objects. Use 'sample = NULL' to plot all objects.
+dissplot(x, sample = sample_mmrs(x, 50))
+#> Using a maximin random (MMRS) sample of 50 of 2010 objects. Use 'sample = NULL' to plot all objects.
 
 
 # a number is a stratified random sample if dissplot() has a clustering
 dissplot(x, cluster = cl, sample = 50)
-#> Using a random sample of 50 of 2000 objects. Use 'sample = NULL' to plot all objects.
-
-
-# siVAT is sVAT with MMRS sampling
-set.seed(1)
-siVAT(x, sample = 50)
-#> Using a maximin random (MMRS) sample of 50 of 2000 objects. Use 'sample = NULL' to plot all objects.
-
-set.seed(1)
-iVAT(x, sample = \(x) sample_mmrs(x, size = 50))
-#> Using a maximin random (MMRS) sample of 50 of 2000 objects. Use 'sample = NULL' to plot all objects.
+#> Using a random sample of 50 of 2010 objects. Use 'sample = NULL' to plot all objects.
 ```

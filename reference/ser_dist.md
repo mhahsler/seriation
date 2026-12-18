@@ -154,7 +154,7 @@ rownames(x) <- 1:50
 d <- dist(x)
 
 ## Create a list of different seriations
-methods <- c("HC_complete", "OLO", "GW", "MST_VAT",
+methods <- c("HC_complete", "OLO", "GW", "MST",
   "TSP", "Spectral", "MDS", "Identity", "Random")
 
 os <- sapply(methods, function(m) {
@@ -165,12 +165,12 @@ os <- sapply(methods, function(m) {
 })
 #> Doing HC_complete ... took 0.002 s.
 #> Doing OLO ... took 0.002 s.
-#> Doing GW ... took 0.002 s.
-#> Doing MST_VAT ... took 0.002 s.
-#> Doing TSP ... took 0.003 s.
-#> Doing Spectral ... took 0.003 s.
-#> Doing MDS ... took 0.001 s.
-#> Doing Identity ... took 0.002 s.
+#> Doing GW ... took 0.001 s.
+#> Doing MST ... took 0.001 s.
+#> Doing TSP ... took 0.002 s.
+#> Doing Spectral ... took 0.002 s.
+#> Doing MDS ... took 0.002 s.
+#> Doing Identity ... took 0.001 s.
 #> Doing Random ... took 0.001 s.
 
 ## Compare the methods using distances. Default is based on

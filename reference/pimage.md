@@ -229,15 +229,12 @@ functions (`labs`, `scale_fill_continuous`, `labs`, etc.).
 
 Other plots:
 [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
-[`VATdt()`](https://michael.hahsler.net/seriation/reference/VATdt.md),
 [`bertinplot()`](https://michael.hahsler.net/seriation/reference/bertinplot.md),
-[`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
 [`hmap_dist()`](https://michael.hahsler.net/seriation/reference/hmap.md),
 [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
 [`palette`](https://michael.hahsler.net/seriation/reference/palette.md),
-[`plot_order`](https://michael.hahsler.net/seriation/reference/plot_order.md),
-[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+[`plot_order`](https://michael.hahsler.net/seriation/reference/plot_order.md)
 
 ## Author
 
@@ -323,7 +320,7 @@ pimage_grid(x, order = TRUE, pop = FALSE)
 
 # available viewports are: "main", "colorkey", "plot", "image"
 current.vpTree()
-#> viewport[ROOT]->(viewport[GRID.VP.130]->(viewport[main], viewport[GRID.VP.131]->(viewport[GRID.VP.132]->(viewport[colorkey]->(viewport[colorkey]), viewport[plot]->(viewport[image]))))) 
+#> viewport[ROOT]->(viewport[GRID.VP.133]->(viewport[main], viewport[GRID.VP.134]->(viewport[GRID.VP.135]->(viewport[colorkey]->(viewport[colorkey]), viewport[plot]->(viewport[image]))))) 
 
 # Highlight cell 2/2 with a red arrow
 # Note: columns are x and rows are y.
@@ -342,10 +339,11 @@ popViewport(0)
 
 ## weighted images: the size of a cell is proportional to the number of
 ## objects it represents (here, the size of the k-means clusters)
-x_large <- create_mixture_data(2000, k = 3, size = c(10, 10, 1), outliers = 10)
+x_large <- rbind(matrix(rnorm(1000), ncol = 2), matrix(rnorm(1000, 8), ncol = 2),
+  matrix(rnorm(20, 4), ncol = 2))
 take <- sample_kmeans(x_large, 60)
 d_sample <- dist(x_large[take, ])
-o <- seriate(d_sample, "MST_VAT")
+o <- seriate(d_sample, "MST")
 pimage(d_sample, o, main = "Equal cell sizes")
 
 pimage(d_sample, o, weight = attr(take, "weight"), main = "Weighted by cluster size")

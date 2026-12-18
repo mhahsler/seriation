@@ -10,8 +10,13 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="icon" sizes="any" href="../favicon.ico">
 <link rel="manifest" href="../site.webmanifest">
-<!-- katex math --><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script><script src="../katex-auto.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<!-- mathjax math --><script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script><script>
+  window.MathJax = {
+    chtml: {
+      fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
+    }
+  };
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
@@ -40,20 +45,11 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Implemented Methods</h6></li>
-    <li><a class="dropdown-item" href="../articles/seriation_methods.html">Seriation Methods implemented in the R package seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/seriation_criteria.html">Seriation Criteria implemented in the R package seriation</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>About Seriation Methods</h6></li>
-    <li><a class="dropdown-item" href="../articles/comparison.html">A Comparison of Seriation Methods</a></li>
-    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Inspection of Seriation Patterns</a></li>
-    <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
-    <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
     <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/sampling.html">How to Visualize Clusters in Large Data Sets Using Sampling</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="../articles/index.html">More articles...</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -91,14 +87,15 @@ are close to one another. Reordering does not change the data; it
 changes only how rows, columns, or objects are presented. A useful order
 can expose clusters, gradients, and other structure that is difficult to
 see in the original ordering.</p>
-<p>Package <code>seriation</code> provides a common interface to many
-seriation methods and tools for applying, assessing, and visualizing the
-resulting orders. This vignette introduces how to use seriation for
-distance and data matrices, and how to assess the quality of an
-resulting order. Finally, some guidance for choosing an appropriate
-method are given. Surveys of seriation and matrix reordering are given
-by Liiv (2010) and, with a focus on visualization, by Behrisch et
-al. (2016).</p>
+<p>Package <strong>seriation</strong> <span class="citation">(<a href="#ref-seriation:Hahsler+Hornik:2008">Hahsler et al.
+2008</a>)</span> provides a common interface to many seriation methods
+and tools for applying, assessing, and visualizing the resulting orders.
+This vignette introduces how to use seriation for distance and data
+matrices, and how to assess the quality of an resulting order. Finally,
+some guidance for choosing an appropriate method are given. Surveys of
+seriation and matrix reordering are given by <span class="citation">Liiv
+(<a href="#ref-seriation:Liiv:2010">2010</a>)</span> and, with a focus
+on visualization, by <span class="citation">Behrisch et al. (<a href="#ref-seriation:Behrisch:2016">2016</a>)</span>.</p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
@@ -194,60 +191,37 @@ better.</p>
 performs well for one goal need not be best for another. Use
 <code><a href="../reference/criterion.html">criterion()</a></code> to compare orders using measures that match the
 purpose of the analysis.</p>
-<p>An order can also be inspected visually. <code><a href="../reference/order_plot.html">order_plot()</a></code>
-projects the objects into 2D (using MDS for a <code>dist</code> object)
-and connects them in the order of the permutation, and
-<code><a href="../reference/profile_plot.html">profile_plot()</a></code> shows for each object the distance to the
-closest object that comes earlier in the order.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/order_plot.html">order_plot</a></span><span class="op">(</span><span class="va">d</span>, <span class="va">o</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/profile_plot.html">profile_plot</a></span><span class="op">(</span><span class="va">d</span>, <span class="va">o</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="seriation_files/figure-html/plot-order-1.png" class="r-plt" alt="" width="864" style="display: block; margin: auto;"></p>
+<p>An order can also be inspected visually with <code><a href="../reference/pimage.html">pimage()</a></code>
+and <code><a href="../reference/dissplot.html">dissplot()</a></code>. Package <strong>VAT</strong> adds order
+plots and profile plots that show the order in 1D and 2D, and additional
+plots for the visual assessment of clustering tendency.</p>
 </div>
 <div class="section level2">
 <h2 id="visualize-large-data-sets-and-different-notions-of-distance">Visualize large data sets and different notions of distance<a class="anchor" aria-label="anchor" href="#visualize-large-data-sets-and-different-notions-of-distance"></a>
 </h2>
-<p>The plots <code><a href="../reference/VAT.html">VAT()</a></code>, <code><a href="../reference/order_plot.html">order_plot()</a></code>,
-<code><a href="../reference/profile_plot.html">profile_plot()</a></code> and <code><a href="../reference/dissplot.html">dissplot()</a></code> need all
-pairwise distances, so their cost grows with the square of the number of
-objects. For large data sets, the argument <code>sample</code> draws a
-sample of the objects first. The default is a simple random sample,
-which can miss small clusters and outliers. Other samplers
-(<code><a href="../reference/sample_methods.html">sample_mmrs()</a></code>, <code><a href="../reference/sample_methods.html">sample_kmeans()</a></code>,
-<code><a href="../reference/sample_methods.html">sample_d2()</a></code> and <code><a href="../reference/sample_methods.html">sample_leader()</a></code>, see
-<code><a href="../reference/sample_methods.html">?sample_methods</a></code>) can be used with
-<code>sample = \(x) sample_mmrs(x, 500)</code>, and the sampled objects
-are drawn with a size that reflects how many objects they represent (see
-the vignette <a href="sampling.html">How to visualize clusters in large
-data sets using sampling</a>).</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/create_lines_data.html">create_mixture_data</a></span><span class="op">(</span><span class="fl">5000</span>, k <span class="op">=</span> <span class="fl">3</span>, size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">10</span>, <span class="fl">1</span><span class="op">)</span>, outliers <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
+<p>The plot <code><a href="../reference/dissplot.html">dissplot()</a></code> needs all pairwise distances, so its
+cost grows with the square of the number of objects. For large data
+sets, the argument <code>sample</code> draws a sample of the objects
+first. The default is a simple random sample, which can miss small
+clusters and outliers. Other samplers (<code><a href="../reference/sample_methods.html">sample_mmrs()</a></code>,
+<code><a href="../reference/sample_methods.html">sample_kmeans()</a></code>, <code><a href="../reference/sample_methods.html">sample_d2()</a></code> and
+<code><a href="../reference/sample_methods.html">sample_leader()</a></code>, see <code><a href="../reference/sample_methods.html">?sample_methods</a></code>) can be
+used with <code>sample = \(x) sample_mmrs(x, 500)</code>, and the
+sampled objects are drawn with a size that reflects how many objects
+they represent.</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">4000</span><span class="op">)</span>, ncol <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">4000</span>, <span class="fl">8</span><span class="op">)</span>, ncol <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">4</span><span class="op">)</span>, ncol <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/VAT.html">VAT</a></span><span class="op">(</span><span class="va">x</span>, sample <span class="op">=</span> \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="../reference/sample_methods.html">sample_mmrs</a></span><span class="op">(</span><span class="va">x</span>, <span class="fl">500</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Using a maximin random (MMRS) sample of 500 of 5000 objects. Use 'sample = NULL' to plot all objects.</span></span>
-<span><span class="fu"><a href="../reference/profile_plot.html">profile_plot</a></span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="st">"MST_VAT"</span>, sample <span class="op">=</span> \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="../reference/sample_methods.html">sample_mmrs</a></span><span class="op">(</span><span class="va">x</span>, <span class="fl">500</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Using a maximin random (MMRS) sample of 500 of 5000 objects. Use 'sample = NULL' to plot all objects.</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="seriation_files/figure-html/sampling-1.png" class="r-plt" alt="" width="864" style="display: block; margin: auto;"></p>
-<p>The distance transformations <code><a href="../reference/dist_transform.html">dist_path()</a></code>,
-<code><a href="../reference/dist_transform.html">dist_cophenetic()</a></code>, <code><a href="../reference/dist_transform.html">dist_gaussian_kernel()</a></code>,
-<code><a href="../reference/dist_transform.html">dist_isolation_kernel()</a></code> and <code><a href="../reference/dist_transform.html">dist_snn()</a></code> (see
-<code><a href="../reference/dist_transform.html">?dist_transform</a></code>) accept a <code>dist</code> object or a
-data set and return a <code>dist</code> object. They can also be used
-through the argument <code>dist_measure</code> of the plots to emphasize
-cluster structure. For example, the minimax path distance used by
-<code><a href="../reference/VAT.html">iVAT()</a></code> makes elongated clusters stand out.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/create_lines_data.html">create_lines_data</a></span><span class="op">(</span><span class="fl">250</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/VAT.html">VAT</a></span><span class="op">(</span><span class="va">x</span>, main <span class="op">=</span> <span class="st">"VAT"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/VAT.html">VAT</a></span><span class="op">(</span><span class="va">x</span>, dist_measure <span class="op">=</span> <span class="va">dist_path</span>, main <span class="op">=</span> <span class="st">"VAT with the minimax path distance"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="seriation_files/figure-html/dist-transform-1.png" class="r-plt" alt="" width="864" style="display: block; margin: auto;"></p>
+<span><span class="fu"><a href="../reference/dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">x</span>, sample <span class="op">=</span> \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="../reference/sample_methods.html">sample_mmrs</a></span><span class="op">(</span><span class="va">x</span>, <span class="fl">500</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Using a maximin random (MMRS) sample of 500 of 4010 objects. Use 'sample = NULL' to plot all objects.</span></span>
+<span><span class="co">#&gt; Registered S3 method overwritten by 'gclus':</span></span>
+<span><span class="co">#&gt;   method         from     </span></span>
+<span><span class="co">#&gt;   reorder.hclust seriation</span></span></code></pre></div>
+<p><img src="seriation_files/figure-html/sampling-1.png" class="r-plt" alt="" width="480" style="display: block; margin: auto;"></p>
+<p>Package <strong>VAT</strong> provides versions of these plots for
+large data sets that use sampling and weights, and allow distance
+transformations via the argument <code>dist_measure</code>.</p>
 </div>
 <div class="section level2">
 <h2 id="seriate-a-data-matrix">Seriate a data matrix<a class="anchor" aria-label="anchor" href="#seriate-a-data-matrix"></a>
@@ -255,7 +229,7 @@ cluster structure. For example, the minimax path distance used by
 <p>For a rectangular matrix, rows and columns can be seriated
 separately. The <code>Wood</code> data contains expression measurements
 for 136 genes at six locations.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"Wood"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">Wood</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 136   6</span></span>
@@ -265,12 +239,12 @@ for 136 genes at six locations.</p>
 <span><span class="co">#&gt; object of class 'ser_permutation', 'list'</span></span>
 <span><span class="co">#&gt; contains permutation vectors for 2-mode data</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;   vector length seriation method</span></span>
-<span><span class="co">#&gt; 1           136          Heatmap</span></span>
-<span><span class="co">#&gt; 2             6          Heatmap</span></span></code></pre></div>
+<span><span class="co">#&gt;   vector length       seriation method</span></span>
+<span><span class="co">#&gt; 1           136 OLO_complete (Heatmap)</span></span>
+<span><span class="co">#&gt; 2             6 OLO_complete (Heatmap)</span></span></code></pre></div>
 <p>This order contains one permutation for each matrix dimension. Use
 <code>dim = 1</code> for rows and <code>dim = 2</code> for columns.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/get_order.html">get_order</a></span><span class="op">(</span><span class="va">o_matrix</span>, dim <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; AI165492 AI166057 AI162004 AI164970 AI163151 AI166086 </span></span>
 <span><span class="co">#&gt;      106      128       15       88       44      130</span></span>
@@ -280,14 +254,14 @@ for 136 genes at six locations.</p>
 <p>The same object can reorder both dimensions with
 <code><a href="../reference/permute.html">permute()</a></code> or can be passed directly to
 <code><a href="../reference/pimage.html">pimage()</a></code>.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/pimage.html">pimage</a></span><span class="op">(</span><span class="va">Wood</span>, main <span class="op">=</span> <span class="st">"Original order"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/pimage.html">pimage</a></span><span class="op">(</span><span class="va">Wood</span>, order <span class="op">=</span> <span class="va">o_matrix</span>, main <span class="op">=</span> <span class="st">"Seriated rows and columns"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="seriation_files/figure-html/matrix-images-1.png" class="r-plt" alt="" width="49%" style="display: block; margin: auto;"><img src="seriation_files/figure-html/matrix-images-2.png" class="r-plt" alt="" width="49%" style="display: block; margin: auto;"></p>
 <p>To order only one dimension, use the <code>margin</code> argument.
 For example, this orders rows using the first principal component and
 leaves columns unchanged:</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">o_rows</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/seriate.html">seriate</a></span><span class="op">(</span><span class="va">Wood</span>, method <span class="op">=</span> <span class="st">"PCA"</span>, margin <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/get_order.html">get_order</a></span><span class="op">(</span><span class="va">o_rows</span>, dim <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; AI162940 AI163580 AI162710 AI162318 AI165903 AI164979 </span></span>
@@ -299,19 +273,18 @@ leaves columns unchanged:</p>
 <p>Available methods depend on the input type. Use
 <code><a href="../reference/registry_for_seriation_methods.html">list_seriation_methods()</a></code> to discover valid method
 names.</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/registry_for_seriation_methods.html">list_seriation_methods</a></span><span class="op">(</span><span class="st">"dist"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  [1] "ARSA"           "BBURCG"         "BBWRCG"         "Enumerate"     </span></span>
 <span><span class="co">#&gt;  [5] "GSA"            "GW"             "GW_average"     "GW_complete"   </span></span>
 <span><span class="co">#&gt;  [9] "GW_single"      "GW_ward"        "HC"             "HC_average"    </span></span>
 <span><span class="co">#&gt; [13] "HC_complete"    "HC_single"      "HC_ward"        "Identity"      </span></span>
-<span><span class="co">#&gt; [17] "isoMDS"         "MDS"            "MDS_angle"      "MST_OPTICS"    </span></span>
-<span><span class="co">#&gt; [21] "MST_VAT"        "OLO"            "OLO_average"    "OLO_complete"  </span></span>
-<span><span class="co">#&gt; [25] "OLO_single"     "OLO_ward"       "QAP_2SUM"       "QAP_BAR"       </span></span>
-<span><span class="co">#&gt; [29] "QAP_Inertia"    "QAP_LS"         "R2E"            "Random"        </span></span>
-<span><span class="co">#&gt; [33] "Reverse"        "Sammon_mapping" "SGD"            "SGLS"          </span></span>
-<span><span class="co">#&gt; [37] "Spectral"       "Spectral_norm"  "SPIN_NH"        "SPIN_STS"      </span></span>
-<span><span class="co">#&gt; [41] "TSP"</span></span>
+<span><span class="co">#&gt; [17] "isoMDS"         "MDS"            "MDS_angle"      "MST"           </span></span>
+<span><span class="co">#&gt; [21] "OLO"            "OLO_average"    "OLO_complete"   "OLO_single"    </span></span>
+<span><span class="co">#&gt; [25] "OLO_ward"       "QAP_2SUM"       "QAP_BAR"        "QAP_Inertia"   </span></span>
+<span><span class="co">#&gt; [29] "QAP_LS"         "R2E"            "Random"         "Reverse"       </span></span>
+<span><span class="co">#&gt; [33] "Sammon_mapping" "SGD"            "SGLS"           "Spectral"      </span></span>
+<span><span class="co">#&gt; [37] "Spectral_norm"  "SPIN_NH"        "SPIN_STS"       "TSP"</span></span>
 <span><span class="fu"><a href="../reference/registry_for_seriation_methods.html">list_seriation_methods</a></span><span class="op">(</span><span class="st">"matrix"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  [1] "AOE"              "BEA"              "BEA_TSP"          "BK_unconstrained"</span></span>
 <span><span class="co">#&gt;  [5] "CA"               "Heatmap"          "Identity"         "LLE"             </span></span>
@@ -337,7 +310,7 @@ matrix using separate dissimilarities.</li>
 <p>Detailed method descriptions, what measure is optimized, and a list
 with available control parameters can be obtained with
 <code><a href="../reference/registry_for_seriation_methods.html">get_seriation_method()</a></code>.</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/registry_for_seriation_methods.html">get_seriation_method</a></span><span class="op">(</span><span class="st">"dist"</span>, <span class="st">"Spectral"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; name:        Spectral</span></span>
 <span><span class="co">#&gt; kind:        dist</span></span>
@@ -373,34 +346,33 @@ measures for evaluating an order.</li>
 <li>
 <a href="correlation_matrix.html">Correlation matrices</a> shows
 methods designed for correlations.</li>
-<li>
-<a href="clustering.html">Seriation and clustering</a> demonstrates
-reordered dissimilarity plots, profile plots, and cluster
-visualization.</li>
-<li>
-<a href="sampling.html">Sampling</a> shows how to visualize clusters
-in large data sets with <code>sample_*()</code> methods and weighted
-plots.</li>
-<li>
-<a href="visual_patterns.html">Visual patterns in dissimilarity
-plots</a> shows how clusters, chains, and outliers look in
-dissimilarity, profile, and order plots.</li>
 </ul>
 <p>The help pages <code><a href="../reference/seriate.html">?seriate</a></code>, <code><a href="../reference/permute.html">?permute</a></code>,
 <code><a href="../reference/criterion.html">?criterion</a></code>, and <code><a href="../reference/pimage.html">?pimage</a></code> provide the complete
 function reference.</p>
 </div>
-<div class="section level2">
-<h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+<div class="section level2 unnumbered">
+<h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
-<p>Behrisch, M., B. Bach, N. Henry Riche, T. Schreck and J.-D. Fekete
-(2016): Matrix reordering methods for table and network visualization.
-<em>Computer Graphics Forum,</em> <strong>35</strong>(3), 693–716. <a href="https://doi.org/10.1111/cgf.12935" class="external-link uri">https://doi.org/10.1111/cgf.12935</a></p>
-<p>Liiv, I. (2010): Seriation and matrix reordering methods: An
-historical overview. <em>Statistical Analysis and Data Mining,</em>
-<strong>3</strong>(2), 70–91. <a href="https://doi.org/10.1002/sam.10071" class="external-link uri">https://doi.org/10.1002/sam.10071</a></p>
-<p>Hahsler M, Buchta C, Hornik K (2026): <em>seriation: Infrastructure
-for Ordering Objects Using Seriation</em>. R package version 1.6.1. <a href="https://doi.org/10.32614/CRAN.package.seriation" class="external-link uri">https://doi.org/10.32614/CRAN.package.seriation</a></p>
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-seriation:Behrisch:2016" class="csl-entry">
+Behrisch, Michael, Benjamin Bach, Nathalie Henry Riche, Tobias Schreck,
+and Jean-Daniel Fekete. 2016. <span>“Matrix Reordering Methods for Table
+and Network Visualization.”</span> <em>Computer Graphics Forum</em> 35
+(3): 693–716. <a href="https://doi.org/10.1111/cgf.12935" class="external-link">https://doi.org/10.1111/cgf.12935</a>.
+</div>
+<div id="ref-seriation:Hahsler+Hornik:2008" class="csl-entry">
+Hahsler, Michael, Kurt Hornik, and Christian Buchta. 2008.
+<span>“Getting Things in Order: An Introduction to the <span>R</span>
+Package Seriation.”</span> <em>Journal of Statistical Software</em> 25
+(3): 1–34. <a href="https://doi.org/10.18637/jss.v025.i03" class="external-link">https://doi.org/10.18637/jss.v025.i03</a>.
+</div>
+<div id="ref-seriation:Liiv:2010" class="csl-entry">
+Liiv, Innar. 2010. <span>“Seriation and Matrix Reordering Methods: An
+Historical Overview.”</span> <em>Statistical Analysis and Data
+Mining</em> 3 (2): 70–91. <a href="https://doi.org/10.1002/sam.10071" class="external-link">https://doi.org/10.1002/sam.10071</a>.
+</div>
+</div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

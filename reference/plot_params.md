@@ -1,14 +1,11 @@
 # Shared Arguments of the Plotting Functions
 
 Arguments that are used by several plotting functions (e.g.,
-[`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+`VAT::VAT()`,
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
 [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
-[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
-and
-[`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md)).
-They are documented here once and are inherited by the help pages of
-these functions.
+`VAT::profile_plot()` and `VAT::copheneticVAT()`). They are documented
+here once and are inherited by the help pages of these functions.
 
 ## Arguments
 
@@ -56,13 +53,14 @@ these functions.
   the data needs to be numeric) or a function that takes the (sampled)
   data (matrix or data.frame, objects are rows) and returns a
   [dist](https://rdrr.io/r/stats/dist.html) object, or a
-  [dist](https://rdrr.io/r/stats/dist.html) object for all rows of `x`
-  (e.g., `dist_snn(x, k = 5)`). The sample is always taken from the data
-  first (see `sample`) and a given
-  [dist](https://rdrr.io/r/stats/dist.html) object is subsetted to the
-  sample. Use a function (e.g., `function(x) dist_snn(x, k = 5)`) to
-  calculate the dissimilarities only for the sample. Default is
-  `"euclidean"`. See
+  [dist](https://rdrr.io/r/stats/dist.html) object for all rows of `x`.
+  The sample is always taken from the data first (see `sample`) and a
+  given [dist](https://rdrr.io/r/stats/dist.html) object is subsetted to
+  the sample. Use a function to calculate the dissimilarities only for
+  the sample. Distance transformations that make clusters easier to see
+  (e.g., `VAT::dist_snn(k = 5)`, `VAT::dist_path()` or the kernel
+  dissimilarities in `VAT::dist_transform`) from package VAT can be used
+  here. Default is `"euclidean"`. See
   [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
   for examples.
 
@@ -71,29 +69,22 @@ these functions.
   if the sample has weights (see
   [sample_methods](https://michael.hahsler.net/seriation/reference/sample_methods.md)),
   draw sampled objects with a size proportional to their weight (the
-  size of the cells in
-  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  size of the cells in `VAT::VAT()`,
   [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
-  and
-  [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
-  the symbol area in
+  and `VAT::copheneticVAT()`, the symbol area in
   [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
-  and the bar width in
-  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md))?
-  `TRUE`, `FALSE` (equal sizes) or, for the plots with an image
-  ([`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  and the bar width in `VAT::profile_plot()`)? `TRUE`, `FALSE` (equal
+  sizes) or, for the plots with an image (`VAT::VAT()`,
   [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
-  and
-  [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md)),
-  a number (default 500) that is the maximal number of objects for which
-  weights are used. Drawing cells of different sizes is slow for many
-  objects and the sizes make little visible difference for large
-  samples, so above the number the fast image with equal sizes is drawn
-  and a message is shown. The default for
+  and `VAT::copheneticVAT()`), a number (default 500) that is the
+  maximal number of objects for which weights are used. Drawing cells of
+  different sizes is slow for many objects and the sizes make little
+  visible difference for large samples, so above the number the fast
+  image with equal sizes is drawn and a message is shown. The default
+  for
   [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
-  and
-  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
-  is `TRUE`. The ggplot2 versions do not use weights.
+  and `VAT::profile_plot()` is `TRUE`. The ggplot2 versions do not use
+  weights.
 
 - main:
 

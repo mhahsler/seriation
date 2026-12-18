@@ -6,16 +6,17 @@ Seriation is a combinatorial optimization problem which leads to methods
 that are typically quite expensive and slow. The methods vary
 significantly in terms of runtime and quality of the resulting order. A
 detailed comparison of several popular methods can be found in Hahsler
-(2017).
+([2017](#ref-hahsler:Hahsler2016d)).
 
 This document compares the seriation methods available in the package
-`seriation` using the 150 flowers from the Iris data set that contains
-three different subspecies of iris flowers. We first shuffle the flowers
-which are originally in the order of subspecies. A limitation of the
-presentation here is that to make this vignette run fast, only a single
-dataset and a single run is used for the comparison. However, the
-results will give some general idea about how the methods compare in
-practice.
+**seriation** ([Hahsler et al.
+2008](#ref-seriation:Hahsler+Hornik:2008)) using the 150 flowers from
+the Iris data set that contains three different subspecies of iris
+flowers. We first shuffle the flowers which are originally in the order
+of subspecies. A limitation of the presentation here is that to make
+this vignette run fast, only a single dataset and a single run is used
+for the comparison. However, the results will give some general idea
+about how the methods compare in practice.
 
 ``` r
 
@@ -58,11 +59,11 @@ methods
     ##  [5] "DendSer_PL"     "GW_average"     "GW_complete"    "GW_single"     
     ##  [9] "GW_ward"        "HC_average"     "HC_complete"    "HC_single"     
     ## [13] "HC_ward"        "Identity"       "isoMDS"         "MDS"           
-    ## [17] "MDS_angle"      "MDS_smacof"     "MST_OPTICS"     "MST_VAT"       
-    ## [21] "OLO_average"    "OLO_complete"   "OLO_single"     "OLO_ward"      
-    ## [25] "optics"         "QAP_2SUM"       "QAP_BAR"        "QAP_Inertia"   
-    ## [29] "QAP_LS"         "R2E"            "Random"         "Reverse"       
-    ## [33] "Sammon_mapping" "Spectral"       "Spectral_norm"  "TSP"
+    ## [17] "MDS_angle"      "MDS_smacof"     "MST"            "OLO_average"   
+    ## [21] "OLO_complete"   "OLO_single"     "OLO_ward"       "optics"        
+    ## [25] "QAP_2SUM"       "QAP_BAR"        "QAP_Inertia"    "QAP_LS"        
+    ## [29] "R2E"            "Random"         "Reverse"        "Sammon_mapping"
+    ## [33] "Spectral"       "Spectral_norm"  "TSP"
 
 Details about the method can be found in the [manual page for
 `seriate()`](https://mhahsler.r-universe.dev/seriation/doc/manual.html#seriate).
@@ -84,42 +85,41 @@ for (m in methods) {
 }
 ```
 
-    ## ARSA took 0.776 sec.
-    ## DendSer_ARc took 0.955 sec.
-    ## DendSer_BAR took 1.218 sec.
-    ## DendSer_LPL took 1.131 sec.
-    ## DendSer_PL took 1.151 sec.
+    ## ARSA took 0.451 sec.
+    ## DendSer_ARc took 0.629 sec.
+    ## DendSer_BAR took 0.771 sec.
+    ## DendSer_LPL took 0.671 sec.
+    ## DendSer_PL took 0.714 sec.
     ## GW_average took 0.003 sec.
-    ## GW_complete took 0.003 sec.
+    ## GW_complete took 0.002 sec.
     ## GW_single took 0.002 sec.
-    ## GW_ward took 0.003 sec.
-    ## HC_average took 0.002 sec.
-    ## HC_complete took 0.003 sec.
+    ## GW_ward took 0.002 sec.
+    ## HC_average took 0.001 sec.
+    ## HC_complete took 0.001 sec.
     ## HC_single took 0.002 sec.
     ## HC_ward took 0.002 sec.
-    ## Identity took 0.002 sec.
-    ## isoMDS took 0.253 sec.
-    ## MDS took 0.009 sec.
-    ## MDS_angle took 0.011 sec.
-    ## MDS_smacof took 0.067 sec.
-    ## MST_OPTICS took 0.002 sec.
-    ## MST_VAT took 0.002 sec.
+    ## Identity took 0.001 sec.
+    ## isoMDS took 0.023 sec.
+    ## MDS took 0.005 sec.
+    ## MDS_angle took 0.006 sec.
+    ## MDS_smacof took 0.047 sec.
+    ## MST took 0.001 sec.
     ## OLO_average took 0.003 sec.
-    ## OLO_complete took 0.003 sec.
+    ## OLO_complete took 0.002 sec.
     ## OLO_single took 0.002 sec.
-    ## OLO_ward took 0.003 sec.
-    ## optics took 0.011 sec.
-    ## QAP_2SUM took 0.038 sec.
-    ## QAP_BAR took 0.058 sec.
-    ## QAP_Inertia took 0.041 sec.
-    ## QAP_LS took 0.041 sec.
-    ## R2E took 0.033 sec.
+    ## OLO_ward took 0.002 sec.
+    ## optics took 0.015 sec.
+    ## QAP_2SUM took 0.022 sec.
+    ## QAP_BAR took 0.034 sec.
+    ## QAP_Inertia took 0.024 sec.
+    ## QAP_LS took 0.024 sec.
+    ## R2E took 0.017 sec.
     ## Random took 0.001 sec.
-    ## Reverse took 0.002 sec.
-    ## Sammon_mapping took 0.055 sec.
-    ## Spectral took 0.015 sec.
-    ## Spectral_norm took 0.021 sec.
-    ## TSP took 0.007 sec.
+    ## Reverse took 0.001 sec.
+    ## Sammon_mapping took 0.023 sec.
+    ## Spectral took 0.007 sec.
+    ## Spectral_norm took 0.013 sec.
+    ## TSP took 0.006 sec.
 
 ``` r
 
@@ -208,12 +208,6 @@ The reason is that an order 1, 2, 3 and 3, 2, 1 are equivalent and just
 an artifact of the algorithm. Aligning will reverse some orders so they
 are better aligned.
 
-The orders can also be shown as a path through a 2D projection of the
-data (the objects are placed using MDS on the distances) using
-[`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md).
-A good order keeps the line short and visits neighboring objects
-consecutively. A poor order (e.g., `"Random"`) jumps back and forth.
-
 ``` r
 
 orders_plot <- orders[order(criterion$AR_deviations)]
@@ -221,11 +215,10 @@ orders_plot <- ser_align(orders_plot)
 
 for (n in names(orders_plot)) {
   pimage(d, orders_plot[[n]], main = n , key = FALSE)
-  order_plot(d, orders_plot[[n]], main = n)
 }
 ```
 
-![](comparison_files/figure-html/unnamed-chunk-7-1.png)![](comparison_files/figure-html/unnamed-chunk-7-2.png)![](comparison_files/figure-html/unnamed-chunk-7-3.png)![](comparison_files/figure-html/unnamed-chunk-7-4.png)![](comparison_files/figure-html/unnamed-chunk-7-5.png)![](comparison_files/figure-html/unnamed-chunk-7-6.png)![](comparison_files/figure-html/unnamed-chunk-7-7.png)![](comparison_files/figure-html/unnamed-chunk-7-8.png)![](comparison_files/figure-html/unnamed-chunk-7-9.png)![](comparison_files/figure-html/unnamed-chunk-7-10.png)![](comparison_files/figure-html/unnamed-chunk-7-11.png)![](comparison_files/figure-html/unnamed-chunk-7-12.png)![](comparison_files/figure-html/unnamed-chunk-7-13.png)![](comparison_files/figure-html/unnamed-chunk-7-14.png)![](comparison_files/figure-html/unnamed-chunk-7-15.png)![](comparison_files/figure-html/unnamed-chunk-7-16.png)![](comparison_files/figure-html/unnamed-chunk-7-17.png)![](comparison_files/figure-html/unnamed-chunk-7-18.png)![](comparison_files/figure-html/unnamed-chunk-7-19.png)![](comparison_files/figure-html/unnamed-chunk-7-20.png)![](comparison_files/figure-html/unnamed-chunk-7-21.png)![](comparison_files/figure-html/unnamed-chunk-7-22.png)![](comparison_files/figure-html/unnamed-chunk-7-23.png)![](comparison_files/figure-html/unnamed-chunk-7-24.png)![](comparison_files/figure-html/unnamed-chunk-7-25.png)![](comparison_files/figure-html/unnamed-chunk-7-26.png)![](comparison_files/figure-html/unnamed-chunk-7-27.png)![](comparison_files/figure-html/unnamed-chunk-7-28.png)![](comparison_files/figure-html/unnamed-chunk-7-29.png)![](comparison_files/figure-html/unnamed-chunk-7-30.png)![](comparison_files/figure-html/unnamed-chunk-7-31.png)![](comparison_files/figure-html/unnamed-chunk-7-32.png)![](comparison_files/figure-html/unnamed-chunk-7-33.png)![](comparison_files/figure-html/unnamed-chunk-7-34.png)![](comparison_files/figure-html/unnamed-chunk-7-35.png)![](comparison_files/figure-html/unnamed-chunk-7-36.png)![](comparison_files/figure-html/unnamed-chunk-7-37.png)![](comparison_files/figure-html/unnamed-chunk-7-38.png)![](comparison_files/figure-html/unnamed-chunk-7-39.png)![](comparison_files/figure-html/unnamed-chunk-7-40.png)![](comparison_files/figure-html/unnamed-chunk-7-41.png)![](comparison_files/figure-html/unnamed-chunk-7-42.png)![](comparison_files/figure-html/unnamed-chunk-7-43.png)![](comparison_files/figure-html/unnamed-chunk-7-44.png)![](comparison_files/figure-html/unnamed-chunk-7-45.png)![](comparison_files/figure-html/unnamed-chunk-7-46.png)![](comparison_files/figure-html/unnamed-chunk-7-47.png)![](comparison_files/figure-html/unnamed-chunk-7-48.png)![](comparison_files/figure-html/unnamed-chunk-7-49.png)![](comparison_files/figure-html/unnamed-chunk-7-50.png)![](comparison_files/figure-html/unnamed-chunk-7-51.png)![](comparison_files/figure-html/unnamed-chunk-7-52.png)![](comparison_files/figure-html/unnamed-chunk-7-53.png)![](comparison_files/figure-html/unnamed-chunk-7-54.png)![](comparison_files/figure-html/unnamed-chunk-7-55.png)![](comparison_files/figure-html/unnamed-chunk-7-56.png)![](comparison_files/figure-html/unnamed-chunk-7-57.png)![](comparison_files/figure-html/unnamed-chunk-7-58.png)![](comparison_files/figure-html/unnamed-chunk-7-59.png)![](comparison_files/figure-html/unnamed-chunk-7-60.png)![](comparison_files/figure-html/unnamed-chunk-7-61.png)![](comparison_files/figure-html/unnamed-chunk-7-62.png)![](comparison_files/figure-html/unnamed-chunk-7-63.png)![](comparison_files/figure-html/unnamed-chunk-7-64.png)![](comparison_files/figure-html/unnamed-chunk-7-65.png)![](comparison_files/figure-html/unnamed-chunk-7-66.png)![](comparison_files/figure-html/unnamed-chunk-7-67.png)![](comparison_files/figure-html/unnamed-chunk-7-68.png)![](comparison_files/figure-html/unnamed-chunk-7-69.png)![](comparison_files/figure-html/unnamed-chunk-7-70.png)![](comparison_files/figure-html/unnamed-chunk-7-71.png)![](comparison_files/figure-html/unnamed-chunk-7-72.png)
+![](comparison_files/figure-html/unnamed-chunk-7-1.png)![](comparison_files/figure-html/unnamed-chunk-7-2.png)![](comparison_files/figure-html/unnamed-chunk-7-3.png)![](comparison_files/figure-html/unnamed-chunk-7-4.png)![](comparison_files/figure-html/unnamed-chunk-7-5.png)![](comparison_files/figure-html/unnamed-chunk-7-6.png)![](comparison_files/figure-html/unnamed-chunk-7-7.png)![](comparison_files/figure-html/unnamed-chunk-7-8.png)![](comparison_files/figure-html/unnamed-chunk-7-9.png)![](comparison_files/figure-html/unnamed-chunk-7-10.png)![](comparison_files/figure-html/unnamed-chunk-7-11.png)![](comparison_files/figure-html/unnamed-chunk-7-12.png)![](comparison_files/figure-html/unnamed-chunk-7-13.png)![](comparison_files/figure-html/unnamed-chunk-7-14.png)![](comparison_files/figure-html/unnamed-chunk-7-15.png)![](comparison_files/figure-html/unnamed-chunk-7-16.png)![](comparison_files/figure-html/unnamed-chunk-7-17.png)![](comparison_files/figure-html/unnamed-chunk-7-18.png)![](comparison_files/figure-html/unnamed-chunk-7-19.png)![](comparison_files/figure-html/unnamed-chunk-7-20.png)![](comparison_files/figure-html/unnamed-chunk-7-21.png)![](comparison_files/figure-html/unnamed-chunk-7-22.png)![](comparison_files/figure-html/unnamed-chunk-7-23.png)![](comparison_files/figure-html/unnamed-chunk-7-24.png)![](comparison_files/figure-html/unnamed-chunk-7-25.png)![](comparison_files/figure-html/unnamed-chunk-7-26.png)![](comparison_files/figure-html/unnamed-chunk-7-27.png)![](comparison_files/figure-html/unnamed-chunk-7-28.png)![](comparison_files/figure-html/unnamed-chunk-7-29.png)![](comparison_files/figure-html/unnamed-chunk-7-30.png)![](comparison_files/figure-html/unnamed-chunk-7-31.png)![](comparison_files/figure-html/unnamed-chunk-7-32.png)![](comparison_files/figure-html/unnamed-chunk-7-33.png)![](comparison_files/figure-html/unnamed-chunk-7-34.png)![](comparison_files/figure-html/unnamed-chunk-7-35.png)
 
 ## Matrix seriation
 
@@ -259,18 +252,18 @@ for (m in methods) {
 }
 ```
 
-    ## BEA took 0.032 sec.
-    ## BEA_TSP took 0.011 sec.
-    ## BK_unconstrained took 0.005 sec.
-    ## CA took 0.004 sec.
-    ## Heatmap took 0.006 sec.
-    ## Identity took 0.002 sec.
-    ## LLE took 0.063 sec.
-    ## Mean took 0.003 sec.
-    ## PCA took 0.003 sec.
-    ## PCA_angle took 0.003 sec.
+    ## BEA took 0.02 sec.
+    ## BEA_TSP took 0.007 sec.
+    ## BK_unconstrained took 0.003 sec.
+    ## CA took 0.003 sec.
+    ## Heatmap took 0.004 sec.
+    ## Identity took 0.001 sec.
+    ## LLE took 0.042 sec.
+    ## Mean took 0.002 sec.
+    ## PCA took 0.002 sec.
+    ## PCA_angle took 0.002 sec.
     ## Random took 0.002 sec.
-    ## Reverse took 0.002 sec.
+    ## Reverse took 0.001 sec.
 
 ``` r
 
@@ -307,10 +300,11 @@ for (n in names(orders))
 
 ## References
 
-Hahsler, M. (2017): An experimental comparison of seriation methods for
-one-mode two-way data. *European Journal of Operational Research,*
-**257**, 133–143. <https://doi.org/10.1016/j.ejor.2016.08.066>
+Hahsler, Michael. 2017. “An Experimental Comparison of Seriation Methods
+for One-Mode Two-Way Data.” *European Journal of Operational Research*
+257: 133–43. <https://doi.org/10.1016/j.ejor.2016.08.066>.
 
-Hahsler M, Buchta C, Hornik K (2026): *seriation: Infrastructure for
-Ordering Objects Using Seriation*. R package version 1.6.1.
-<https://doi.org/10.32614/CRAN.package.seriation>
+Hahsler, Michael, Kurt Hornik, and Christian Buchta. 2008. “Getting
+Things in Order: An Introduction to the R Package Seriation.” *Journal
+of Statistical Software* 25 (3): 1–34.
+<https://doi.org/10.18637/jss.v025.i03>.

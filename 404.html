@@ -10,8 +10,13 @@
 <link rel="apple-touch-icon" sizes="180x180" href="https://michael.hahsler.net/seriation/apple-touch-icon.png">
 <link rel="icon" sizes="any" href="https://michael.hahsler.net/seriation/favicon.ico">
 <link rel="manifest" href="https://michael.hahsler.net/seriation/site.webmanifest">
-<!-- katex math --><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script><script src="https://michael.hahsler.net/seriation/katex-auto.js"></script><script src="https://michael.hahsler.net/seriation/deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<!-- mathjax math --><script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script><script src="https://michael.hahsler.net/seriation/NA">
+  window.MathJax = {
+    chtml: {
+      fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
+    }
+  };
+</script><script src="https://michael.hahsler.net/seriation/deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="https://michael.hahsler.net/seriation/deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="https://michael.hahsler.net/seriation/deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="https://michael.hahsler.net/seriation/deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="https://michael.hahsler.net/seriation/deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
@@ -41,20 +46,11 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Implemented Methods</h6></li>
-    <li><a class="dropdown-item" href="https://michael.hahsler.net/seriation/articles/seriation_methods.html">Seriation Methods implemented in the R package seriation</a></li>
-    <li><a class="dropdown-item" href="https://michael.hahsler.net/seriation/articles/seriation_criteria.html">Seriation Criteria implemented in the R package seriation</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>About Seriation Methods</h6></li>
-    <li><a class="dropdown-item" href="https://michael.hahsler.net/seriation/articles/comparison.html">A Comparison of Seriation Methods</a></li>
-    <li><a class="dropdown-item" href="https://michael.hahsler.net/seriation/articles/visual_patterns.html">Visual Inspection of Seriation Patterns</a></li>
-    <li><a class="dropdown-item" href="https://michael.hahsler.net/seriation/articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
-    <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
     <li><a class="dropdown-item" href="https://michael.hahsler.net/seriation/articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="https://michael.hahsler.net/seriation/articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
-    <li><a class="dropdown-item" href="https://michael.hahsler.net/seriation/articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
-    <li><a class="dropdown-item" href="https://michael.hahsler.net/seriation/articles/sampling.html">How to Visualize Clusters in Large Data Sets Using Sampling</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="https://michael.hahsler.net/seriation/articles/index.html">More articles...</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="https://michael.hahsler.net/seriation/news/index.html">Changelog</a></li>

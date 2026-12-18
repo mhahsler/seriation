@@ -2,24 +2,23 @@
 
 ## Introduction
 
-The tree-penalized path length criterion was introduced in
-
-> Denis A. Aliyev, Craig L. Zirbel, [Seriation using tree-penalized path
-> length](https://doi.org/10.1016/j.ejor.2022.06.026), European Journal
-> of Operational Research, Volume 305, Issue 2, 2023, Pages 617-629
+The tree-penalized path length criterion was introduced by Aliyev and
+Zirbel ([2023](#ref-seriation:Aliyev+Zirbel:2023)).
 
 This short vignette shows how to use the tree-penalized path length
-criterion seriation with the R package `seriation`.
+criterion seriation with the R package **seriation** ([Hahsler et al.
+2008](#ref-seriation:Hahsler+Hornik:2008)).
 
 The idea of the tree-penalized path length criterion is to apply
 TSP-based seriation to a modified distance matrix that incorporates
 clustering structure into the distance information. This is achieved by
 using the modified distance matrix:
 
-T = D \* \beta P where P contains the cophenetic distances for a
-hierarchical clustering. By adjusting \beta, the seriation can move
-seamlessly from a TSP based only on distances (\beta = 0) to a seriation
-order that represents purely the clustering structure (\beta = \infty).
+\\T = D \* \beta P\\ where \\P\\ contains the cophenetic distances for a
+hierarchical clustering. By adjusting \\\beta\\, the seriation can move
+seamlessly from a TSP based only on distances (\\\beta = 0\\) to a
+seriation order that represents purely the clustering structure (\\\beta
+= \infty\\).
 
 ## Numeric Example
 
@@ -59,7 +58,7 @@ P <- cophenetic(hc)
 Next, we calculate the penalized distance matrix, perform seriation and
 calculate the tree-penalized path length seriation criterion. The
 seriation criterion can be calculated using the path length criterion on
-the modified distance matrix F.
+the modified distance matrix \\F\\.
 
 ``` r
 
@@ -73,9 +72,9 @@ criterion(F, o, method = "Path_length")
     ## Path_length 
     ##    28689.18
 
-Finally, we perform TSP seriation using different values for \beta to
-see how the clustering structure emerges more and more in the seriation
-result.
+Finally, we perform TSP seriation using different values for \\\beta\\
+to see how the clustering structure emerges more and more in the
+seriation result.
 
 ``` r
 
@@ -89,12 +88,17 @@ for (beta in betas) {
 
 ![](tpPL_files/figure-html/unnamed-chunk-4-1.png)![](tpPL_files/figure-html/unnamed-chunk-4-2.png)![](tpPL_files/figure-html/unnamed-chunk-4-3.png)![](tpPL_files/figure-html/unnamed-chunk-4-4.png)![](tpPL_files/figure-html/unnamed-chunk-4-5.png)![](tpPL_files/figure-html/unnamed-chunk-4-6.png)
 
-We see that as \beta is increased the seriation follows more and more
-the clustering. For \beta approaching \infty, the seriation order
-approaches optimal leaf ordering (OLO).
+We see that as \\\beta\\ is increased the seriation follows more and
+more the clustering. For \\\beta\\ approaching \\\infty\\, the seriation
+order approaches optimal leaf ordering (OLO).
 
 ## References
 
-Hahsler M, Buchta C, Hornik K (2026): *seriation: Infrastructure for
-Ordering Objects Using Seriation*. R package version 1.6.1.
-<https://doi.org/10.32614/CRAN.package.seriation>
+Aliyev, Denis A., and Craig L. Zirbel. 2023. “Seriation Using
+Tree-Penalized Path Length.” *European Journal of Operational Research*
+305 (2): 617–29. <https://doi.org/10.1016/j.ejor.2022.06.026>.
+
+Hahsler, Michael, Kurt Hornik, and Christian Buchta. 2008. “Getting
+Things in Order: An Introduction to the R Package Seriation.” *Journal
+of Statistical Software* 25 (3): 1–34.
+<https://doi.org/10.18637/jss.v025.i03>.

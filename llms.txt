@@ -142,10 +142,8 @@ using a heuristic approach.
 ### Other Methods
 
 - **Identity** permutation
-- **MST_VAT** - Order in which Prim’s algorithm adds the objects to a
+- **MST** - Order in which Prim’s algorithm adds the objects to a
   minimum spanning tree (the order used by VAT)
-- **MST_OPTICS** - The same minimum spanning tree order with the
-  starting point and tie-breaking of OPTICS
 - **OPTICS** - Order of ordering points to identify the clustering
   structure
 - **R2E** - Rank-two ellipse seriation
@@ -488,17 +486,10 @@ Visualize seriated data to discover patterns.
   Plot Heat Map Reordered Using Seriation
 - [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
   [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
-  [`sVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
-  [`siVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
+  [`path_dist()`](https://michael.hahsler.net/seriation/reference/VAT.md)
   [`ggVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
-  [`ggiVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
-  [`ggsVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
-  [`ggsiVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
-  : Visual Analysis for Cluster Tendency Assessment
-  (VAT/iVAT/sVAT/siVAT)
-- [`VATdt()`](https://michael.hahsler.net/seriation/reference/VATdt.md)
-  [`VATdt_k()`](https://michael.hahsler.net/seriation/reference/VATdt.md)
-  : VATdt: Estimating the Number of Clusters by Diagonal Tracing
+  [`ggiVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md) :
+  Visual Analysis for Cluster Tendency Assessment (VAT/iVAT)
 - [`bertinplot()`](https://michael.hahsler.net/seriation/reference/bertinplot.md)
   [`panel.bars()`](https://michael.hahsler.net/seriation/reference/bertinplot.md)
   [`panel.circles()`](https://michael.hahsler.net/seriation/reference/bertinplot.md)
@@ -510,10 +501,6 @@ Visualize seriated data to discover patterns.
   [`bertin_cut_line()`](https://michael.hahsler.net/seriation/reference/bertinplot.md)
   [`ggbertinplot()`](https://michael.hahsler.net/seriation/reference/bertinplot.md)
   : Plot a Bertin Matrix
-- [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md)
-  [`ggcopheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md)
-  : Cophenetic Visual Analysis for Cluster Tendency Assessment
-  (copheneticVAT)
 - [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
   [`ggorder_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
   : Order Plot: Show a Seriation Order in a 2D Projection of the Data
@@ -527,11 +514,6 @@ Visualize seriated data to discover patterns.
   : Different Useful Color Palettes
 - [`print(`*`<plot_order>`*`)`](https://michael.hahsler.net/seriation/reference/plot_order.md)
   : Results of Plots that Order Objects
-- [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
-  [`ggprofile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
-  [`profile_values()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
-  : Profile Plot: A 1D View of the Cluster Structure in a Seriation
-  Order
 
 ## Sampling
 
@@ -543,18 +525,6 @@ Reduce the number of objects for large data sets.
   [`sample_d2()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
   [`sample_leader()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
   : Sampling Methods to Reduce the Number of Objects
-
-## Distance Transformations
-
-Dissimilarities that make cluster structure easier to see.
-
-- [`dist_path()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
-  [`dist_gaussian_kernel()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
-  [`dist_isolation_kernel()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
-  [`dist_snn()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
-  [`dist_cophenetic()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
-  [`dist_cor()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
-  : Distance Transformations for Cluster Tendency Assessment
 
 ## Data Sets
 
@@ -581,7 +551,6 @@ Dissimilarities that make cluster structure easier to see.
   Data Set
 - [`create_lines_data()`](https://michael.hahsler.net/seriation/reference/create_lines_data.md)
   [`create_ordered_data()`](https://michael.hahsler.net/seriation/reference/create_lines_data.md)
-  [`create_mixture_data()`](https://michael.hahsler.net/seriation/reference/create_lines_data.md)
   : Create Simulated Data for Seriation Evaluation
 - [`is.robinson()`](https://michael.hahsler.net/seriation/reference/is.robinson.md)
   [`random.robinson()`](https://michael.hahsler.net/seriation/reference/is.robinson.md)
@@ -615,8 +584,6 @@ Dissimilarities that make cluster structure easier to see.
 
 - [A Comparison of Seriation
   Methods](https://michael.hahsler.net/seriation/articles/comparison.md):
-- [Visual Inspection of Seriation
-  Patterns](https://michael.hahsler.net/seriation/articles/visual_patterns.md):
 - [How to use Tree-Penalized Path Length Criterion with Package
   seriation](https://michael.hahsler.net/seriation/articles/tpPL.md):
 
@@ -626,7 +593,3 @@ Dissimilarities that make cluster structure easier to see.
   Seriation](https://michael.hahsler.net/seriation/articles/heatmaps.md):
 - [Correlation Matrix Visualization with Package
   Seriation](https://michael.hahsler.net/seriation/articles/correlation_matrix.md):
-- [How to Assess Cluster Quality Using Dissimilarity
-  Plots](https://michael.hahsler.net/seriation/articles/clustering.md):
-- [How to Visualize Clusters in Large Data Sets Using
-  Sampling](https://michael.hahsler.net/seriation/articles/sampling.md):

@@ -22,9 +22,10 @@ dissimilarity plots, and visual assessment of cluster tendency plots
   [`hmap_dist()`](https://michael.hahsler.net/seriation/reference/hmap.md),
   [`hmap_dendrogram()`](https://michael.hahsler.net/seriation/reference/hmap.md),
   [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
-  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
-  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
-  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md).
+  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md).
+  More tools for the visual assessment of clustering tendency (sVAT,
+  siVAT, VAT with diagonal tracing, cophenetic VAT, order plots and
+  profile plots) are in package VAT.
 
 - Large data sets: the plots use a sample of the objects (argument
   `sample`). The sampling methods are in
@@ -34,16 +35,6 @@ dissimilarity plots, and visual assessment of cluster tendency plots
   [`sample_kmeans()`](https://michael.hahsler.net/seriation/reference/sample_methods.md),
   [`sample_d2()`](https://michael.hahsler.net/seriation/reference/sample_methods.md),
   [`sample_leader()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)).
-
-- Distance transformations that make structure (clusters) easier to see:
-  [`dist_path()`](https://michael.hahsler.net/seriation/reference/dist_transform.md),
-  [`dist_cophenetic()`](https://michael.hahsler.net/seriation/reference/dist_transform.md),
-  [`dist_gaussian_kernel()`](https://michael.hahsler.net/seriation/reference/dist_transform.md),
-  [`dist_isolation_kernel()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
-  and
-  [`dist_snn()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
-  (see
-  [dist_transform](https://michael.hahsler.net/seriation/reference/dist_transform.md)).
 
 ## Available seriation methods and criteria
 
@@ -65,13 +56,8 @@ dissimilarity plots, and visual assessment of cluster tendency plots
   matrices](https://michael.hahsler.net/seriation/articles/correlation_matrix.html)
 
 - [How to evaluate clusters using dissimilarity
-  plots](https://michael.hahsler.net/seriation/articles/clustering.html)
-
-- [How to interpret visual patterns in dissimilarity
-  plots](https://michael.hahsler.net/seriation/articles/visual_patterns.html)
-
-- [How to visualize clusters in large data sets using
-  sampling](https://michael.hahsler.net/seriation/articles/sampling.html)
+  plots](https://michael.hahsler.net/VAT/articles/clustering.html)
+  (vignette in package VAT)
 
 ## References
 

@@ -6,13 +6,16 @@ only how rows, columns, or objects are presented. A useful order can
 expose clusters, gradients, and other structure that is difficult to see
 in the original ordering.
 
-Package `seriation` provides a common interface to many seriation
-methods and tools for applying, assessing, and visualizing the resulting
-orders. This vignette introduces how to use seriation for distance and
-data matrices, and how to assess the quality of an resulting order.
-Finally, some guidance for choosing an appropriate method are given.
-Surveys of seriation and matrix reordering are given by Liiv (2010) and,
-with a focus on visualization, by Behrisch et al. (2016).
+Package **seriation** ([Hahsler et al.
+2008](#ref-seriation:Hahsler+Hornik:2008)) provides a common interface
+to many seriation methods and tools for applying, assessing, and
+visualizing the resulting orders. This vignette introduces how to use
+seriation for distance and data matrices, and how to assess the quality
+of an resulting order. Finally, some guidance for choosing an
+appropriate method are given. Surveys of seriation and matrix reordering
+are given by Liiv ([2010](#ref-seriation:Liiv:2010)) and, with a focus
+on visualization, by Behrisch et al.
+([2016](#ref-seriation:Behrisch:2016)).
 
 ## Installation
 
@@ -145,33 +148,19 @@ performs well for one goal need not be best for another. Use
 [`criterion()`](https://michael.hahsler.net/seriation/reference/criterion.md)
 to compare orders using measures that match the purpose of the analysis.
 
-An order can also be inspected visually.
-[`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
-projects the objects into 2D (using MDS for a `dist` object) and
-connects them in the order of the permutation, and
-[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
-shows for each object the distance to the closest object that comes
-earlier in the order.
-
-``` r
-
-par(mfrow = c(1, 2))
-order_plot(d, o)
-profile_plot(d, o)
-par(mfrow = c(1, 1))
-```
-
-![](seriation_files/figure-html/plot-order-1.png)
+An order can also be inspected visually with
+[`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
+and
+[`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md).
+Package **VAT** adds order plots and profile plots that show the order
+in 1D and 2D, and additional plots for the visual assessment of
+clustering tendency.
 
 ## Visualize large data sets and different notions of distance
 
-The plots
-[`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
-[`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
-[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
-and
+The plot
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
-need all pairwise distances, so their cost grows with the square of the
+needs all pairwise distances, so its cost grows with the square of the
 number of objects. For large data sets, the argument `sample` draws a
 sample of the objects first. The default is a simple random sample,
 which can miss small clusters and outliers. Other samplers
@@ -184,50 +173,25 @@ see
 [`?sample_methods`](https://michael.hahsler.net/seriation/reference/sample_methods.md))
 can be used with `sample = \(x) sample_mmrs(x, 500)`, and the sampled
 objects are drawn with a size that reflects how many objects they
-represent (see the vignette [How to visualize clusters in large data
-sets using
-sampling](https://michael.hahsler.net/seriation/articles/sampling.md)).
+represent.
 
 ``` r
 
-x <- create_mixture_data(5000, k = 3, size = c(10, 10, 1), outliers = 10)
+x <- rbind(matrix(rnorm(4000), ncol = 2), matrix(rnorm(4000, 8), ncol = 2),
+  matrix(rnorm(20, 4), ncol = 2))
 
-par(mfrow = c(1, 2))
-VAT(x, sample = \(x) sample_mmrs(x, 500))
-#> Using a maximin random (MMRS) sample of 500 of 5000 objects. Use 'sample = NULL' to plot all objects.
-profile_plot(x, order = "MST_VAT", sample = \(x) sample_mmrs(x, 500))
-#> Using a maximin random (MMRS) sample of 500 of 5000 objects. Use 'sample = NULL' to plot all objects.
-par(mfrow = c(1, 1))
+dissplot(x, sample = \(x) sample_mmrs(x, 500))
+#> Using a maximin random (MMRS) sample of 500 of 4010 objects. Use 'sample = NULL' to plot all objects.
+#> Registered S3 method overwritten by 'gclus':
+#>   method         from     
+#>   reorder.hclust seriation
 ```
 
 ![](seriation_files/figure-html/sampling-1.png)
 
-The distance transformations
-[`dist_path()`](https://michael.hahsler.net/seriation/reference/dist_transform.md),
-[`dist_cophenetic()`](https://michael.hahsler.net/seriation/reference/dist_transform.md),
-[`dist_gaussian_kernel()`](https://michael.hahsler.net/seriation/reference/dist_transform.md),
-[`dist_isolation_kernel()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
-and
-[`dist_snn()`](https://michael.hahsler.net/seriation/reference/dist_transform.md)
-(see
-[`?dist_transform`](https://michael.hahsler.net/seriation/reference/dist_transform.md))
-accept a `dist` object or a data set and return a `dist` object. They
-can also be used through the argument `dist_measure` of the plots to
-emphasize cluster structure. For example, the minimax path distance used
-by [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md)
-makes elongated clusters stand out.
-
-``` r
-
-x <- create_lines_data(250)
-
-par(mfrow = c(1, 2))
-VAT(x, main = "VAT")
-VAT(x, dist_measure = dist_path, main = "VAT with the minimax path distance")
-par(mfrow = c(1, 1))
-```
-
-![](seriation_files/figure-html/dist-transform-1.png)
+Package **VAT** provides versions of these plots for large data sets
+that use sampling and weights, and allow distance transformations via
+the argument `dist_measure`.
 
 ## Seriate a data matrix
 
@@ -246,9 +210,9 @@ o_matrix
 #> object of class 'ser_permutation', 'list'
 #> contains permutation vectors for 2-mode data
 #> 
-#>   vector length seriation method
-#> 1           136          Heatmap
-#> 2             6          Heatmap
+#>   vector length       seriation method
+#> 1           136 OLO_complete (Heatmap)
+#> 2             6 OLO_complete (Heatmap)
 ```
 
 This order contains one permutation for each matrix dimension. Use
@@ -302,13 +266,12 @@ list_seriation_methods("dist")
 #>  [5] "GSA"            "GW"             "GW_average"     "GW_complete"   
 #>  [9] "GW_single"      "GW_ward"        "HC"             "HC_average"    
 #> [13] "HC_complete"    "HC_single"      "HC_ward"        "Identity"      
-#> [17] "isoMDS"         "MDS"            "MDS_angle"      "MST_OPTICS"    
-#> [21] "MST_VAT"        "OLO"            "OLO_average"    "OLO_complete"  
-#> [25] "OLO_single"     "OLO_ward"       "QAP_2SUM"       "QAP_BAR"       
-#> [29] "QAP_Inertia"    "QAP_LS"         "R2E"            "Random"        
-#> [33] "Reverse"        "Sammon_mapping" "SGD"            "SGLS"          
-#> [37] "Spectral"       "Spectral_norm"  "SPIN_NH"        "SPIN_STS"      
-#> [41] "TSP"
+#> [17] "isoMDS"         "MDS"            "MDS_angle"      "MST"           
+#> [21] "OLO"            "OLO_average"    "OLO_complete"   "OLO_single"    
+#> [25] "OLO_ward"       "QAP_2SUM"       "QAP_BAR"        "QAP_Inertia"   
+#> [29] "QAP_LS"         "R2E"            "Random"         "Reverse"       
+#> [33] "Sammon_mapping" "SGD"            "SGLS"           "Spectral"      
+#> [37] "Spectral_norm"  "SPIN_NH"        "SPIN_STS"       "TSP"
 list_seriation_methods("matrix")
 #>  [1] "AOE"              "BEA"              "BEA_TSP"          "BK_unconstrained"
 #>  [5] "CA"               "Heatmap"          "Identity"         "LLE"             
@@ -374,17 +337,6 @@ The package includes more focused guides:
 - [Correlation
   matrices](https://michael.hahsler.net/seriation/articles/correlation_matrix.md)
   shows methods designed for correlations.
-- [Seriation and
-  clustering](https://michael.hahsler.net/seriation/articles/clustering.md)
-  demonstrates reordered dissimilarity plots, profile plots, and cluster
-  visualization.
-- [Sampling](https://michael.hahsler.net/seriation/articles/sampling.md)
-  shows how to visualize clusters in large data sets with `sample_*()`
-  methods and weighted plots.
-- [Visual patterns in dissimilarity
-  plots](https://michael.hahsler.net/seriation/articles/visual_patterns.md)
-  shows how clusters, chains, and outliers look in dissimilarity,
-  profile, and order plots.
 
 The help pages
 [`?seriate`](https://michael.hahsler.net/seriation/reference/seriate.md),
@@ -396,15 +348,16 @@ provide the complete function reference.
 
 ## References
 
-Behrisch, M., B. Bach, N. Henry Riche, T. Schreck and J.-D. Fekete
-(2016): Matrix reordering methods for table and network visualization.
-*Computer Graphics Forum,* **35**(3), 693–716.
-<https://doi.org/10.1111/cgf.12935>
+Behrisch, Michael, Benjamin Bach, Nathalie Henry Riche, Tobias Schreck,
+and Jean-Daniel Fekete. 2016. “Matrix Reordering Methods for Table and
+Network Visualization.” *Computer Graphics Forum* 35 (3): 693–716.
+<https://doi.org/10.1111/cgf.12935>.
 
-Liiv, I. (2010): Seriation and matrix reordering methods: An historical
-overview. *Statistical Analysis and Data Mining,* **3**(2), 70–91.
-<https://doi.org/10.1002/sam.10071>
+Hahsler, Michael, Kurt Hornik, and Christian Buchta. 2008. “Getting
+Things in Order: An Introduction to the R Package Seriation.” *Journal
+of Statistical Software* 25 (3): 1–34.
+<https://doi.org/10.18637/jss.v025.i03>.
 
-Hahsler M, Buchta C, Hornik K (2026): *seriation: Infrastructure for
-Ordering Objects Using Seriation*. R package version 1.6.1.
-<https://doi.org/10.32614/CRAN.package.seriation>
+Liiv, Innar. 2010. “Seriation and Matrix Reordering Methods: An
+Historical Overview.” *Statistical Analysis and Data Mining* 3 (2):
+70–91. <https://doi.org/10.1002/sam.10071>.

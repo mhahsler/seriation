@@ -73,8 +73,10 @@ hmap(
 - order:
 
   a character string with the name of the seriation method used (see
-  [`seriate.dist()`](https://michael.hahsler.net/seriation/reference/seriate.md))
-  or an existing order: the result of a seriation function (see
+  [`seriate.dist()`](https://michael.hahsler.net/seriation/reference/seriate.md)),
+  a character vector with two names (the methods used for the rows and
+  for the columns; not for [dist](https://rdrr.io/r/stats/dist.html)
+  objects) or an existing order: the result of a seriation function (see
   [`find_order()`](https://michael.hahsler.net/seriation/reference/find_order.md))
   with the permutations for the rows and columns (for a
   [dist](https://rdrr.io/r/stats/dist.html) object, one permutation). If
@@ -102,7 +104,9 @@ hmap(
   `"maximum"`, `"manhattan"`, `"canberra"`, `"binary"` or `"minkowski"`)
   or a function that takes a matrix (objects are rows) and returns a
   [dist](https://rdrr.io/r/stats/dist.html) object. The measure is used
-  for the rows and the columns (the transposed data).
+  for the rows and the columns (the transposed data). Transformations
+  from package VAT (e.g., `VAT::dist_cor`, see `VAT::dist_transform`)
+  can be used.
 
 - scale:
 
@@ -241,15 +245,12 @@ Contributed Papers, Part I,* 126–131. Prague: Matfyzpress.
 
 Other plots:
 [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
-[`VATdt()`](https://michael.hahsler.net/seriation/reference/VATdt.md),
 [`bertinplot()`](https://michael.hahsler.net/seriation/reference/bertinplot.md),
-[`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
 [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
 [`palette`](https://michael.hahsler.net/seriation/reference/palette.md),
 [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
-[`plot_order`](https://michael.hahsler.net/seriation/reference/plot_order.md),
-[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+[`plot_order`](https://michael.hahsler.net/seriation/reference/plot_order.md)
 
 ## Author
 
@@ -268,8 +269,9 @@ hmap_dendrogram(Wood, main = "Wood")
 hmap_dist(Wood, main = "Wood")
 
 
-# Heatmap with correlation-based distance (see dist_cor()), green-red color (greenred is
+# Heatmap with correlation-based distance, green-red color (greenred is
 # predefined) and optimal leaf ordering and no row label
+dist_cor <- function(x) as.dist(sqrt(2 * (1 - cor(t(x)))))
 hmap_dendrogram(Wood, dist_measure = dist_cor, col = greenred(100),
   main = "Wood")
 
@@ -294,15 +296,19 @@ hmap_dist(Wood, order = "MDS_angle", col = greenred(100),
   margin_parameter = list(col = greens(100, power = 2)))
 
 
+# use different seriation methods for the rows and the columns
+hmap_dist(Wood, order = c("OLO_complete", "Identity"))
+
+
 # Manually create a simple heatmap with pimage.
 o <- seriate(Wood, method = "Heatmap", seriation_method = "OLO_ward")
 o
 #> object of class ‘ser_permutation’, ‘list’
 #> contains permutation vectors for 2-mode data
 #> 
-#>   vector length seriation method
-#> 1           136          Heatmap
-#> 2             6          Heatmap
+#>   vector length   seriation method
+#> 1           136 OLO_ward (Heatmap)
+#> 2             6 OLO_ward (Heatmap)
 
 pimage(Wood, o)
 

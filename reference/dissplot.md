@@ -149,13 +149,14 @@ ggdissplot(
   the data needs to be numeric) or a function that takes the (sampled)
   data (matrix or data.frame, objects are rows) and returns a
   [dist](https://rdrr.io/r/stats/dist.html) object, or a
-  [dist](https://rdrr.io/r/stats/dist.html) object for all rows of `x`
-  (e.g., `dist_snn(x, k = 5)`). The sample is always taken from the data
-  first (see `sample`) and a given
-  [dist](https://rdrr.io/r/stats/dist.html) object is subsetted to the
-  sample. Use a function (e.g., `function(x) dist_snn(x, k = 5)`) to
-  calculate the dissimilarities only for the sample. Default is
-  `"euclidean"`. See `dissplot()` for examples.
+  [dist](https://rdrr.io/r/stats/dist.html) object for all rows of `x`.
+  The sample is always taken from the data first (see `sample`) and a
+  given [dist](https://rdrr.io/r/stats/dist.html) object is subsetted to
+  the sample. Use a function to calculate the dissimilarities only for
+  the sample. Distance transformations that make clusters easier to see
+  (e.g., `VAT::dist_snn(k = 5)`, `VAT::dist_path()` or the kernel
+  dissimilarities in `VAT::dist_transform`) from package VAT can be used
+  here. Default is `"euclidean"`. See `dissplot()` for examples.
 
 - outliers:
 
@@ -198,27 +199,20 @@ ggdissplot(
   if the sample has weights (see
   [sample_methods](https://michael.hahsler.net/seriation/reference/sample_methods.md)),
   draw sampled objects with a size proportional to their weight (the
-  size of the cells in
-  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
-  `dissplot()` and
-  [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
-  the symbol area in
+  size of the cells in `VAT::VAT()`, `dissplot()` and
+  `VAT::copheneticVAT()`, the symbol area in
   [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
-  and the bar width in
-  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md))?
-  `TRUE`, `FALSE` (equal sizes) or, for the plots with an image
-  ([`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
-  `dissplot()` and
-  [`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md)),
-  a number (default 500) that is the maximal number of objects for which
-  weights are used. Drawing cells of different sizes is slow for many
-  objects and the sizes make little visible difference for large
-  samples, so above the number the fast image with equal sizes is drawn
-  and a message is shown. The default for
+  and the bar width in `VAT::profile_plot()`)? `TRUE`, `FALSE` (equal
+  sizes) or, for the plots with an image (`VAT::VAT()`, `dissplot()` and
+  `VAT::copheneticVAT()`), a number (default 500) that is the maximal
+  number of objects for which weights are used. Drawing cells of
+  different sizes is slow for many objects and the sizes make little
+  visible difference for large samples, so above the number the fast
+  image with equal sizes is drawn and a message is shown. The default
+  for
   [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
-  and
-  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
-  is `TRUE`. The ggplot2 versions do not use weights.
+  and `VAT::profile_plot()` is `TRUE`. The ggplot2 versions do not use
+  weights.
 
 - options:
 
@@ -354,8 +348,7 @@ relative cluster sizes. Some patterns are less clear-cut:
   cluster structure, or the chosen dissimilarity measure or ordering
   method may not suit it.
 
-The vignette [Visual Patterns in Dissimilarity
-Plots](https://michael.hahsler.net/seriation/articles/visual_patterns.html)
+The vignette "Visual Patterns in Dissimilarity Plots" in package VAT
 shows examples of these patterns.
 
 ### Assessing clustering tendency
@@ -440,8 +433,7 @@ translated to base graphics.
 A `ggplot` version is available as `ggdissplot()`.
 
 A 1D view of the seriation order is available with
-[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md),
-and
+`VAT::profile_plot()`, and
 [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
 shows the order as a path through a 2D projection of the data.
 
@@ -475,15 +467,12 @@ Computing,* **15**(2), 208–230.
 
 Other plots:
 [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
-[`VATdt()`](https://michael.hahsler.net/seriation/reference/VATdt.md),
 [`bertinplot()`](https://michael.hahsler.net/seriation/reference/bertinplot.md),
-[`copheneticVAT()`](https://michael.hahsler.net/seriation/reference/copheneticVAT.md),
 [`hmap_dist()`](https://michael.hahsler.net/seriation/reference/hmap.md),
 [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
 [`palette`](https://michael.hahsler.net/seriation/reference/palette.md),
 [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
-[`plot_order`](https://michael.hahsler.net/seriation/reference/plot_order.md),
-[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+[`plot_order`](https://michael.hahsler.net/seriation/reference/plot_order.md)
 
 ## Author
 
@@ -515,14 +504,6 @@ dissplot(d)
 dissplot(x_iris, 
   dist_measure = function(x) as.dist(1 - cor(t(x))),
   main = "Data (correlation distance)")
-
-  
-# Cophenetic distance: the height at which two objects are first merged 
-# in the dendrogram. This is equivalent to VAT's dist_path() and makes
-# clusters more visible.
-dissplot(x_iris, 
-  dist_measure = dist_cophenetic,
-  main = "Data (cophenetic distance)")
 
 
 # Assess the a k-means clustering and 3 clusters (which does not work well!)

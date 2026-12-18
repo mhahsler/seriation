@@ -4,8 +4,7 @@ Converts the `order` argument used by plotting and permutation functions
 (e.g.,
 [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
 [`permute()`](https://michael.hahsler.net/seriation/reference/permute.md),
-[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
-and
+`VAT::profile_plot()` and
 [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md))
 into a
 [ser_permutation](https://michael.hahsler.net/seriation/reference/ser_permutation.md)
@@ -63,18 +62,16 @@ An object of class
   [ser_permutation_vector](https://michael.hahsler.net/seriation/reference/ser_permutation_vector.md)
   or an integer vector. This is a convenient way to use a seriation
   method with parameters, e.g.,
-  `function(d) seriate(d, "MST_VAT", control = list(start = "largest_distance_lower_id"))`
+  `function(d) seriate(d, "MST", control = list(start = "largest_distance_lower_id"))`
   or
-  `\(d) seriate(d, "MST_VAT", control = list(start = "largest_distance_lower_id"))`.
+  `\(d) seriate(d, "MST", control = list(start = "largest_distance_lower_id"))`.
 
 - An existing order: an object of class
   [ser_permutation](https://michael.hahsler.net/seriation/reference/ser_permutation.md),
   [ser_permutation_vector](https://michael.hahsler.net/seriation/reference/ser_permutation_vector.md),
   or any data that can be coerced to these classes (e.g., an integer
   vector). A list with an element `order` (e.g., the value returned by
-  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
-  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
-  or
+  `VAT::VAT()`, `VAT::profile_plot()` or
   [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md))
   is also accepted and its `order` element is used. If the list also has
   an element `weight` (the weights of the sampled objects, see
@@ -82,25 +79,17 @@ An object of class
   then the plotting functions that support weights
   ([`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
   [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
-  and
-  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md))
-  use them to draw the objects with a size proportional to their weight
-  (for
+  and `VAT::profile_plot()`) use them to draw the objects with a size
+  proportional to their weight (for
   [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
   the objects need to be the sampled objects, e.g., the `dist` object
-  returned by
-  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md) in
-  `dist`). If the list also has an element `sample` (the objects used,
-  e.g., from
-  [`sVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md) or
-  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md) with
-  sampling) and `x` contains all objects, then
+  returned by `VAT::VAT()` in `dist`). If the list also has an element
+  `sample` (the objects used, e.g., from `VAT::sVAT()` or `VAT::VAT()`
+  with sampling) and `x` contains all objects, then
   [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
-  and
-  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
-  use this sample, so `order_plot(x, order = sVAT(x, sample = 50))`
-  shows the sampled objects. `find_order()` itself only returns the
-  order.
+  and `VAT::profile_plot()` use this sample, so
+  `order_plot(x, order = VAT::sVAT(x, sample = 50))` shows the sampled
+  objects. `find_order()` itself only returns the order.
 
 ## See also
 
@@ -144,21 +133,21 @@ find_order(d, "OLO")
 #> 1            20              OLO
 
 # a method with parameters passed on to seriate()
-find_order(d, "MST_VAT", control = list(start = 1))
+find_order(d, "MST", control = list(start = 1))
 #> object of class ‘ser_permutation’, ‘list’
 #> contains permutation vectors for 1-mode data
 #> 
 #>   vector length seriation method
-#> 1            20          MST_VAT
+#> 1            20              MST
 
 # a function
-find_order(d, \(d) seriate(d, "MST_VAT", 
+find_order(d, \(d) seriate(d, "MST", 
                      control = list(start = "largest_distance_lower_id")))
 #> object of class ‘ser_permutation’, ‘list’
 #> contains permutation vectors for 1-mode data
 #> 
 #>   vector length seriation method
-#> 1            20          MST_VAT
+#> 1            20              MST
 
 # an existing order
 find_order(d, sample(20))

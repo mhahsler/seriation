@@ -10,8 +10,13 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="icon" sizes="any" href="../favicon.ico">
 <link rel="manifest" href="../site.webmanifest">
-<!-- katex math --><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script><script src="../katex-auto.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<!-- mathjax math --><script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script><script>
+  window.MathJax = {
+    chtml: {
+      fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
+    }
+  };
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
@@ -40,20 +45,11 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Implemented Methods</h6></li>
-    <li><a class="dropdown-item" href="../articles/seriation_methods.html">Seriation Methods implemented in the R package seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/seriation_criteria.html">Seriation Criteria implemented in the R package seriation</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>About Seriation Methods</h6></li>
-    <li><a class="dropdown-item" href="../articles/comparison.html">A Comparison of Seriation Methods</a></li>
-    <li><a class="dropdown-item" href="../articles/visual_patterns.html">Visual Inspection of Seriation Patterns</a></li>
-    <li><a class="dropdown-item" href="../articles/tpPL.html">How to use Tree-Penalized Path Length Criterion with Package seriation</a></li>
-    <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
     <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
     <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/clustering.html">How to Assess Cluster Quality Using Dissimilarity Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/sampling.html">How to Visualize Clusters in Large Data Sets Using Sampling</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="../articles/index.html">More articles...</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -85,8 +81,9 @@
     
     
 <p>This document contains the seriation methods currently implemented in
-the R package <code>seriation</code>. The methods are organized by
-methods for distance matrices and data matrices.</p>
+the R package <strong>seriation</strong> <span class="citation">(<a href="#ref-seriation:Hahsler+Hornik:2008">Hahsler et al.
+2008</a>)</span>. The methods are organized by methods for distance
+matrices and data matrices.</p>
 <p>This list was created for the following version of seriation:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st"><a href="https://github.com/mhahsler/seriation" class="external-link">"seriation"</a></span><span class="op">)</span></span>
@@ -112,9 +109,9 @@ return the best permutation.</p>
 <p>Available control parameters can be passed on as a list using the
 <code>control</code> argument.</p>
 <p>The worst-case time complexity of each method is given in big O
-notation for the default settings. Here, <span class="math inline">n</span> is the number of objects (for matrices, the
-larger of the number of rows and the number of columns). Other symbols
-are names of control parameters or are explained in the method
+notation for the default settings. Here, <span class="math inline">\(n\)</span> is the number of objects (for matrices,
+the larger of the number of rows and the number of columns). Other
+symbols are names of control parameters or are explained in the method
 description.</p>
 <div class="section level3">
 <h3 id="methods-for-dissimilarity-data-dist">Methods for dissimilarity data (dist)<a class="anchor" aria-label="anchor" href="#methods-for-dissimilarity-data-dist"></a>
@@ -434,7 +431,7 @@ As the <code>"linkage"</code> element in the <code>control</code> list,
 a clustering method (default <code>"average"</code>) can be specified.
 Alternatively, an <code>hclust</code> object can be supplied using an
 element named <code>"hclust"</code>.</p>
-<p>A dendrogram (binary tree) has <span class="math inline">2^{n-1}</span> internal nodes (subtrees) and the
+<p>A dendrogram (binary tree) has <span class="math inline">\(2^{n-1}\)</span> internal nodes (subtrees) and the
 same number of leaf orderings. That is, at each internal node, the left
 and right subtree (or leaves) can be swapped or, in terms of a
 dendrogram, be flipped. The leaf-node reordering heuristic tries to
@@ -661,8 +658,8 @@ hierarchical clustering and reordered with optimal leaf ordering
 <code>"OLO_ward"</code> start with a dendrogram and produce an optimal
 leaf ordering that minimizes the sum of the distances along the
 (Hamiltonian) path connecting the leaves in the given order (Bar-Joseph
-et al., 2001). The algorithm’s time complexity is <span class="math inline">O(n^3)</span>. Note that non-finite distance values
-are not allowed.</p>
+et al., 2001). The algorithm’s time complexity is <span class="math inline">\(O(n^3)\)</span>. Note that non-finite distance
+values are not allowed.</p>
 <p><strong>Properties</strong></p>
 <ul>
 <li>optimizes: <a href="seriation_criteria.html#path_length">Path_length</a> (restricted
@@ -1539,8 +1536,8 @@ seriation criterion)</li>
 <p><strong>Details</strong></p>
 <p>Finds the optimal permutation given a seriation criterion by complete
 enumeration of all permutations.</p>
-<p>Note: The number of permutations for <span class="math inline">n</span> objects is <span class="math inline">n!</span>. Complete enumeration is only possible for
-tiny problems (&lt; 10 objects) and is limited on most systems to a
+<p>Note: The number of permutations for <span class="math inline">\(n\)</span> objects is <span class="math inline">\(n!\)</span>. Complete enumeration is only possible
+for tiny problems (&lt; 10 objects) and is limited on most systems to a
 problem size of up to 12 objects.</p>
 <p><strong>Properties</strong></p>
 <ul>
@@ -2151,7 +2148,7 @@ best cutting point (it lies between the most distant cities).</p>
 <hr>
 </div>
 <div class="section level5">
-<h5 id="mst_vat">MST_VAT<a class="anchor" aria-label="anchor" href="#mst_vat"></a>
+<h5 id="mst">MST<a class="anchor" aria-label="anchor" href="#mst"></a>
 </h5>
 <p>Order in which the objects are added to a minimum spanning tree (MST)
 by Prim’s algorithm as done by VAT (visual assessment of clustering
@@ -2166,7 +2163,7 @@ tree. When the tree enters a tight group of objects, the closest
 remaining objects are the other members of that group. All objects of a
 compact cluster are therefore added one after the other before the tree
 needs to make a long jump to the next cluster.</p>
-<p><code>"MST_VAT"</code> is the order used by the visual assessment of
+<p><code>"MST"</code> is the order used by the visual assessment of
 (clustering) tendency (VAT) of Bezdek and Hathaway (2002). To prevent
 zigzagging, it starts with one of the two objects that have the largest
 pair-wise distance. Ties are broken by prefering the object clostest to
@@ -2182,6 +2179,12 @@ first one in the distance matrix is used). For replicable results use
 one of the last two or set the random number seed with
 <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed()</a></code>. <code>start</code> can also be the id of an
 object.</p>
+<p>The order used by OPTICS (Ankerst et al, 1999) with
+<code>minPts = 2</code> and an unrestricted neighborhood
+(<code>eps = Inf</code>) can be created with
+<code>control = list(start = 1L, ties = "lower_id")</code>. It starts
+with the first object and breaks ties by preferring the object with the
+lower id (i.e., earlier in the data set).</p>
 <p><strong>Properties</strong></p>
 <ul>
 <li>optimizes: N/A</li>
@@ -2213,65 +2216,6 @@ for the first object as in OPTICS)</td>
 <tr class="even">
 <td align="left">ties</td>
 <td align="left">“closest_to_last”</td>
-<td align="left">tie-breaking: “lower_id” (smallest id/index, alias
-“optics”) or “closest_to_last” (prefer objects closest to the most
-recently added object, alias “VAT”)</td>
-</tr>
-</tbody>
-</table>
-<hr>
-</div>
-<div class="section level5">
-<h5 id="mst_optics">MST_OPTICS<a class="anchor" aria-label="anchor" href="#mst_optics"></a>
-</h5>
-<p>Order in which the objects are added to a minimum spanning tree (MST)
-by Prim’s algorithm as done by OPTICS with minPts = 2 and unrestricted
-eps (Ankerst et al, 1999): start with the first object and break ties by
-the smallest index.</p>
-<p><strong>Details</strong></p>
-<p>Computes the order in which the objects are added to a minimum
-spanning tree (MST) by Prim’s algorithm: It starts with an object and
-repeatedly adds the object that is closest to any object already in the
-tree. When the tree enters a tight group of objects, the closest
-remaining objects are the other members of that group. All objects of a
-compact cluster are therefore added one after the other before the tree
-needs to make a long jump to the next cluster.</p>
-<p><code>"MST_OPTICS"</code> is the order of OPTICS (Ankerst et al,
-1999) for <code>minPts = 2</code> and an unrestricted neighborhood
-(<code>eps = Inf</code>). This version always starts with the first
-object in the data and breaks ties by prefering objects with lower id,
-i.e., that are earlier in the original data set.</p>
-<p><strong>Properties</strong></p>
-<ul>
-<li>optimizes: N/A</li>
-<li>randomized: FALSE</li>
-<li>time complexity: <code>O(n^2)</code>
-</li>
-</ul>
-<p><strong>Control parameters</strong></p>
-<table class="table">
-<colgroup>
-<col width="2%">
-<col width="4%">
-<col width="92%">
-</colgroup>
-<thead><tr class="header">
-<th align="left"></th>
-<th align="left">default</th>
-<th align="left">help</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td align="left">start</td>
-<td align="left">1L</td>
-<td align="left">start object: an object of the longest edge
-(“largest_distance_random_id”, “largest_distance_lower_id” or
-“largest_distance_higher_id”) or the id (index) of an object (e.g., 1
-for the first object as in OPTICS)</td>
-</tr>
-<tr class="even">
-<td align="left">ties</td>
-<td align="left">“lower_id”</td>
 <td align="left">tie-breaking: “lower_id” (smallest id/index, alias
 “optics”) or “closest_to_last” (prefer objects closest to the most
 recently added object, alias “VAT”)</td>
@@ -2330,22 +2274,22 @@ spanning tree (MST) based on the mutual-reachability distance.</p>
 <p>Rank-two ellipse seriation (Chen 2002)</p>
 <p><strong>Details</strong></p>
 <p>Rank-two ellipse seriation (Chen, 2002) starts with generating a
-sequence of correlation matrices <span class="math inline">R^1, R^2,
-\ldots</span>. <span class="math inline">R^1</span> is the correlation
-matrix of the original distance matrix <span class="math inline">D</span> (supplied to the function as
-<code>x</code>), and <span class="math display">R^{n+1} = \phi
-R^n,</span> where <span class="math inline">\phi</span> calculates the
-correlation matrix.</p>
-<p>The rank of the matrix <span class="math inline">R^n</span> falls
-with increasing <span class="math inline">n</span>. The first <span class="math inline">R^n</span> in the sequence, which has a rank of 2,
-is found. Projecting all points in this matrix on the first two
+sequence of correlation matrices <span class="math inline">\(R^1, R^2,
+\ldots\)</span>. <span class="math inline">\(R^1\)</span> is the
+correlation matrix of the original distance matrix <span class="math inline">\(D\)</span> (supplied to the function as
+<code>x</code>), and <span class="math display">\[R^{n+1} = \phi
+R^n,\]</span> where <span class="math inline">\(\phi\)</span> calculates
+the correlation matrix.</p>
+<p>The rank of the matrix <span class="math inline">\(R^n\)</span> falls
+with increasing <span class="math inline">\(n\)</span>. The first <span class="math inline">\(R^n\)</span> in the sequence, which has a rank of
+2, is found. Projecting all points in this matrix on the first two
 eigenvectors, all points fall on an ellipse. The order of the points on
 this ellipse is the resulting order.</p>
 <p>The ellipse can be cut at the two interception points (top or bottom)
 of the vertical axis with the ellipse. In this implementation, the
 topmost cutting point is used.</p>
-<p>The time complexity is given in terms of <span class="math inline">k</span>, the number of correlation matrices that
-need to be calculated until the rank is 2.</p>
+<p>The time complexity is given in terms of <span class="math inline">\(k\)</span>, the number of correlation matrices
+that need to be calculated until the rank is 2.</p>
 <p><strong>Properties</strong></p>
 <ul>
 <li>optimizes: N/A</li>
@@ -2396,20 +2340,20 @@ algorithm to concentrate low distance values around the diagonal.</p>
 <p>Sorting points into neighborhoods (SPIN; Tsafrir et al., 2005).
 <code>"SPIN_NH"</code> implements the neighborhood algorithm
 (concentrate low distance values around the diagonal) with a Gaussian
-weight matrix <span class="math inline">W_{ij} =
-exp(-(i-j)^2/n\sigma)</span>, where <span class="math inline">n</span>
-is the size of the dissimilarity matrix and <span class="math inline">\sigma</span> is the variance around the diagonal
-that controls the influence of global (large <span class="math inline">\sigma</span>) or local (small <span class="math inline">\sigma</span>) structure.</p>
+weight matrix <span class="math inline">\(W_{ij} =
+exp(-(i-j)^2/n\sigma)\)</span>, where <span class="math inline">\(n\)</span> is the size of the dissimilarity matrix
+and <span class="math inline">\(\sigma\)</span> is the variance around
+the diagonal that controls the influence of global (large <span class="math inline">\(\sigma\)</span>) or local (small <span class="math inline">\(\sigma\)</span>) structure.</p>
 <p>We use the heuristic suggested in the paper for the linear assignment
 problem. We do not terminate as indicated in the algorithm but run all
 the iterations since the heuristic does not guarantee that the energy is
 strictly decreasing. We also implement the heuristic “annealing” scheme
-where <span class="math inline">\sigma</span> is successively reduced.
-The parameters in <code>control</code> are <code>sigma</code>, which can
-be a single value or a decreasing sequence (default: 20 to 1 in 10
-steps), and <code>step</code>, which defines how many update steps are
-performed for each value of <code>alpha</code>. Via
-<code>W_function</code> a custom function to create <span class="math inline">W</span> with the function signature
+where <span class="math inline">\(\sigma\)</span> is successively
+reduced. The parameters in <code>control</code> are <code>sigma</code>,
+which can be a single value or a decreasing sequence (default: 20 to 1
+in 10 steps), and <code>step</code>, which defines how many update steps
+are performed for each value of <code>alpha</code>. Via
+<code>W_function</code> a custom function to create <span class="math inline">\(W\)</span> with the function signature
 <code>function(n, sigma, verbose)</code> can be specified.</p>
 <p><strong>Properties</strong></p>
 <ul>
@@ -2463,15 +2407,13 @@ structure.</td>
 algorithm which tries to push out large distance values.</p>
 <p><strong>Details</strong></p>
 <p>Sorting points into neighborhoods (SPIN; Tsafrir et al., 2005). Given
-a weight matrix <span class="math inline">W</span>, the SPIN algorithms
-try to minimize the energy for a permutation (matrix <span class="math inline">P</span>) given by <span class="math display">F(P) =
-tr(PDP^TW),</span> where <span class="math inline">tr</span> denotes the
-matrix trace.</p>
+a weight matrix <span class="math inline">\(W\)</span>, the SPIN
+algorithms try to minimize the energy for a permutation (matrix <span class="math inline">\(P\)</span>) given by <span class="math display">\[F(P) = tr(PDP^TW),\]</span> where <span class="math inline">\(tr\)</span> denotes the matrix trace.</p>
 <p><code>"SPIN_STS"</code> implements the Side-to-Side algorithm, which
 tries to push out large distance values. The default weight matrix
-suggested in the paper with <span class="math inline">W=XX^T</span> and
-<span class="math inline">X_i=i-(n+1)/2</span> is used. We run the
-algorithm for <code>step</code> (25) iterations and restart the
+suggested in the paper with <span class="math inline">\(W=XX^T\)</span>
+and <span class="math inline">\(X_i=i-(n+1)/2\)</span> is used. We run
+the algorithm for <code>step</code> (25) iterations and restart the
 algorithm <code>nstart</code> (10) times with random initial
 permutations (default values in parentheses).</p>
 <p><strong>Properties</strong></p>
@@ -2576,9 +2518,9 @@ effectiveness)</li>
 <p><strong>Details</strong></p>
 <p>Since BEA is equivalent to a simple TSP heuristic, we can use better
 TSP solvers to get better results (Lenstra, 1974). Distances between
-rows are calculated for a <span class="math inline">M \times N</span>
-data matrix as <span class="math display">d_{jk} = - \sum_{i=1}^{i=M}
-x_{ij}x_{ik}\ (j,k=0,1,...,N).</span></p>
+rows are calculated for a <span class="math inline">\(M \times
+N\)</span> data matrix as <span class="math display">\[d_{jk} = -
+\sum_{i=1}^{i=M} x_{ij}x_{ik}\ (j,k=0,1,...,N).\]</span></p>
 <p>Distances between columns are calculated the same way from the
 transposed data matrix.</p>
 <p>Solving the two TSPs using these distances optimizes the measure of
@@ -2632,7 +2574,7 @@ presences (1s).</p>
 reorders 0-1 matrices to create a block structure along the diagonal. It
 iteratively reorders by the mean row indices of 1s and mean column
 indices of 1s until the orders become stable. The time complexity is
-given in terms of <span class="math inline">T</span>, the number of
+given in terms of <span class="math inline">\(T\)</span>, the number of
 reordering passes needed until the orders are stable.</p>
 <p><code>control</code> parameter: None</p>
 <p><strong>Properties</strong></p>
@@ -3219,91 +3161,149 @@ of the data to create an order (McInnes and Healy, 2018)</p>
 </div>
 </div>
 <div class="section level2">
-<h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+<h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
-<p>Arabie, P. and L.J. Hubert (1990): The bond energy algorithm
-revisited, <em>IEEE Transactions on Systems, Man, and Cybernetics,</em>
-<strong>20</strong>(1), 268–274. <a href="https://doi.org/10.1109/21.47829" class="external-link uri">https://doi.org/10.1109/21.47829</a></p>
-<p>Bar-Joseph, Z., E. D. Demaine, D. K. Gifford, and T. Jaakkola.
-(2001): Fast Optimal Leaf Ordering for Hierarchical Clustering.
-<em>Bioinformatics,</em> <strong>17</strong>(1), 22–29. <a href="https://doi.org/10.1093/bioinformatics/17.suppl_1.S22" class="external-link uri">https://doi.org/10.1093/bioinformatics/17.suppl_1.S22</a></p>
-<p>Barnard, S. T., A. Pothen, and H. D. Simon (1993): A Spectral
-Algorithm for Envelope Reduction of Sparse Matrices. <em>In Proceedings
-of the 1993 ACM/IEEE Conference on Supercomputing,</em> 493–502.
-Supercomputing ’93. New York, NY, USA: ACM. <a href="https://doi.org/10.1145/169627.169790" class="external-link uri">https://doi.org/10.1145/169627.169790</a></p>
-<p>Bezdek, J.C. and Hathaway, R.J. (2002): VAT: a tool for visual
-assessment of (cluster) tendency. <em>Proceedings of the 2002
-International Joint Conference on Neural Networks (IJCNN ’02),</em>
-Volume: 3, 2225–2230. <a href="https://doi.org/10.1109/IJCNN.2002.1007487" class="external-link uri">https://doi.org/10.1109/IJCNN.2002.1007487</a></p>
-<p>Brower, J.C. and Kile, K.M. (1988): Seriation of an original data
-matrix as applied to paleoecology. <em>Lethaia,</em>
-<strong>21</strong>, 79–93. <a href="https://doi.org/10.1111/j.1502-3931.1988.tb01756.x" class="external-link uri">https://doi.org/10.1111/j.1502-3931.1988.tb01756.x</a></p>
-<p>Brusco, M., Koehn, H.F., and Stahl, S. (2008): Heuristic
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-seriation:Arabie:1990" class="csl-entry">
+Arabie, P., and L. J. Hubert. 1990. <span>“The Bond Energy Algorithm
+Revisited.”</span> <em><span>IEEE</span> Transactions on Systems, Man,
+and Cybernetics</em> 20 (1): 268–74. <a href="https://doi.org/10.1109/21.47829" class="external-link">https://doi.org/10.1109/21.47829</a>.
+</div>
+<div id="ref-seriation:Bar-Joseph:2001" class="csl-entry">
+Bar-Joseph, Z., E. D. Demaine, D. K. Gifford, and T. Jaakkola. 2001.
+<span>“Fast Optimal Leaf Ordering for Hierarchical Clustering.”</span>
+<em>Bioinformatics</em> 17 (1): 22–29. <a href="https://doi.org/10.1093/bioinformatics/17.suppl_1.S22" class="external-link">https://doi.org/10.1093/bioinformatics/17.suppl_1.S22</a>.
+</div>
+<div id="ref-seriation:Barnard:1993" class="csl-entry">
+Barnard, S. T., A. Pothen, and H. D. Simon. 1993. <span>“A Spectral
+Algorithm for Envelope Reduction of Sparse Matrices.”</span>
+<em>Proceedings of the 1993 ACM/IEEE Conference on Supercomputing</em>
+(New York, NY, USA), Supercomputing ’93, 493–502. <a href="https://doi.org/10.1145/169627.169790" class="external-link">https://doi.org/10.1145/169627.169790</a>.
+</div>
+<div id="ref-seriation:Bezdek:2002" class="csl-entry">
+Bezdek, James C., and Richard J. Hathaway. 2002.
+<span>“<span>VAT</span>: A Tool for Visual Assessment of (Cluster)
+Tendency.”</span> <em>Proceedings of the 2002 International Joint
+Conference on Neural Networks (IJCNN ’02)</em> 3: 2225–30. <a href="https://doi.org/10.1109/IJCNN.2002.1007487" class="external-link">https://doi.org/10.1109/IJCNN.2002.1007487</a>.
+</div>
+<div id="ref-seriation:Brower:1988" class="csl-entry">
+Brower, James C., and Kenneth M. Kile. 1988. <span>“Seriation of an
+Original Data Matrix as Applied to Paleoecology.”</span>
+<em>Lethaia</em> 21 (1): 79–93. <a href="https://doi.org/10.1111/j.1502-3931.1988.tb01756.x" class="external-link">https://doi.org/10.1111/j.1502-3931.1988.tb01756.x</a>.
+</div>
+<div id="ref-seriation:Brusco:2005" class="csl-entry">
+Brusco, Michael, and Stephanie Stahl. 2005. <em>Branch-and-Bound
+Applications in Combinatorial Data Analysis</em>. Springer. <a href="https://doi.org/10.1007/0-387-28810-4" class="external-link">https://doi.org/10.1007/0-387-28810-4</a>.
+</div>
+<div id="ref-seriation:Brusco:2007" class="csl-entry">
+Brusco, M., H. F. Köhn, and S. Stahl. 2008. <span>“Heuristic
 Implementation of Dynamic Programming for Matrix Permutation Problems in
-Combinatorial Data Analysis. <em>Psychometrika,</em>
-<strong>73</strong>(3), 503–522. <a href="https://doi.org/10.1007/s11336-007-9049-5" class="external-link uri">https://doi.org/10.1007/s11336-007-9049-5</a></p>
-<p>Brusco, M., and Stahl, S. (2005): <em>Branch-and-Bound Applications
-in Combinatorial Data Analysis.</em> New York: Springer. <a href="https://doi.org/10.1007/0-387-28810-4" class="external-link uri">https://doi.org/10.1007/0-387-28810-4</a></p>
-<p>Chen, C. H. (2002): Generalized Association Plots: Information
-Visualization via Iteratively Generated Correlation Matrices.
-<em>Statistica Sinica,</em> <strong>12</strong>(1), 7–29.</p>
-<p>Ding, C. and Xiaofeng He (2004): Linearized cluster assignment via
-spectral ordering. <em>Proceedings of the Twenty-first International
-Conference on Machine learning (ICML ’04)</em>. <a href="https://doi.org/10.1145/1015330.1015407" class="external-link uri">https://doi.org/10.1145/1015330.1015407</a></p>
-<p>Climer, S. and Xiongnu Zhang (2006): Rearrangement Clustering:
-Pitfalls, Remedies, and Applications, <em>Journal of Machine Learning
-Research,</em> <strong>7</strong>(Jun), 919–943.</p>
-<p>D. Earle, C. B. Hurley (2015): Advances in dendrogram seriation for
-application to visualization. <em>Journal of Computational and Graphical
-Statistics,</em> <strong>24</strong>(1), 1–25.</p>
-<p>Friendly, M. (2002): Corrgrams: Exploratory Displays for Correlation
-Matrices. <em>The American Statistician,</em> <strong>56</strong>(4),
-316–324. <a href="https://doi.org/10.1198/000313002533" class="external-link uri">https://doi.org/10.1198/000313002533</a></p>
-<p>Friendly, M. (2023). <em>vcdExtra: ‘vcd’ Extensions and
-Additions</em>. R package version 0.8-5, <a href="https://CRAN.R-project.org/package=vcdExtra" class="external-link uri">https://CRAN.R-project.org/package=vcdExtra</a>.</p>
-<p>Gruvaeus, G. and Wainer, H. (1972): Two Additions to Hierarchical
-Cluster Analysis, <em>British Journal of Mathematical and Statistical
-Psychology,</em> <strong>25</strong>, 200–206. <a href="https://doi.org/10.1111/j.2044-8317.1972.tb00491.x" class="external-link uri">https://doi.org/10.1111/j.2044-8317.1972.tb00491.x</a></p>
-<p>Hahsler, M. (2017): An experimental comparison of seriation methods
-for one-mode two-way data. <em>European Journal of Operational
-Research,</em> <strong>257</strong>, 133–143. <a href="https://doi.org/10.1016/j.ejor.2016.08.066" class="external-link uri">https://doi.org/10.1016/j.ejor.2016.08.066</a></p>
-<p>Hahsler M, Buchta C, Hornik K (2026): <em>seriation: Infrastructure
-for Ordering Objects Using Seriation</em>. R package version 1.6.1. <a href="https://doi.org/10.32614/CRAN.package.seriation" class="external-link uri">https://doi.org/10.32614/CRAN.package.seriation</a></p>
-<p>Hahsler, M., Hornik, K., and Buchta, C. (2008): Getting things in
-order: An introduction to the R package seriation. <em>Journal of
-Statistical Software,</em> <strong>25</strong>(3), 1–34. <a href="https://doi.org/10.18637/jss.v025.i03" class="external-link uri">https://doi.org/10.18637/jss.v025.i03</a></p>
-<p>Hubert, Lawrence, and James Schultz (1976): Quadratic Assignment as a
-General Data Analysis Strategy. <em>British Journal of Mathematical and
-Statistical Psychology,</em> <strong>29</strong>(2). Blackwell
-Publishing Ltd. 190–241. <a href="https://doi.org/10.1111/j.2044-8317.1976.tb00714.x" class="external-link uri">https://doi.org/10.1111/j.2044-8317.1976.tb00714.x</a></p>
-<p>Hurley, Catherine B. (2004): Clustering Visualizations of
-Multidimensional Data. <em>Journal of Computational and Graphical
-Statistics,</em> <strong>13</strong>(4), 788–806. <a href="https://doi.org/10.1198/106186004X12425" class="external-link uri">https://doi.org/10.1198/106186004X12425</a></p>
-<p>Kruskal, J.B. (1964). Nonmetric multidimensional scaling: a numerical
-method. <em>Psychometrika,</em> <strong>29</strong>, 115–129.</p>
-<p>Lenstra, J.K (1974): Clustering a Data Array and the
-Traveling-Salesman Problem, <em>Operations Research,</em>
-<strong>22</strong>(2) 413–414. <a href="https://doi.org/10.1287/opre.22.2.413" class="external-link uri">https://doi.org/10.1287/opre.22.2.413</a></p>
-<p>Mair P., De Leeuw J. (2015). Unidimensional scaling. In <em>Wiley
-StatsRef: Statistics Reference Online,</em> Wiley, New York. <a href="https://doi.org/10.1002/9781118445112.stat06462.pub2" class="external-link uri">https://doi.org/10.1002/9781118445112.stat06462.pub2</a></p>
-<p>McCormick, W.T., P.J. Schweitzer and T.W. White (1972): Problem
-decomposition and data reorganization by a clustering technique,
-<em>Operations Research,</em> <strong>20</strong>(5), 993–1009. <a href="https://doi.org/10.1287/opre.20.5.993" class="external-link uri">https://doi.org/10.1287/opre.20.5.993</a></p>
-<p>McInnes, L and Healy, J, UMAP: Uniform Manifold Approximation and
-Projection for Dimension Reduction, ArXiv e-prints 1802.03426, 2018.</p>
-<p>Sammon, J. W. (1969) A non-linear mapping for data structure
-analysis. <em>IEEE Trans. Comput.</em>, <strong>C-18</strong>
-401–409.</p>
-<p>Tenenbaum, J.B., de Silva, V. &amp; Langford, J.C. (2000) A global
-network framework for nonlinear dimensionality reduction.
-<em>Science</em> <strong>290</strong>, 2319-2323.</p>
-<p>Tsafrir, D., Tsafrir, I., Ein-Dor, L., Zuk, O., Notterman, D.A. and
-Domany, E. (2005): Sorting points into neighborhoods (SPIN): data
-analysis and visualization by ordering distance matrices,
-<em>Bioinformatics,</em> <strong>21</strong>(10) 2301–8. <a href="https://doi.org/10.1093/bioinformatics/bti329" class="external-link uri">https://doi.org/10.1093/bioinformatics/bti329</a></p>
-<p>van der Maaten, L.J.P.; Hinton, G.E. (Nov 2008). Visualizing Data
-Using t-SNE. <em>Journal of Machine Learning Research</em>.
-<strong>9</strong>: 2579–2605.</p>
+Combinatorial Data Analysis.”</span> <em>Psychometrika</em> 73 (3):
+503–22. <a href="https://doi.org/10.1007/s11336-007-9049-5" class="external-link">https://doi.org/10.1007/s11336-007-9049-5</a>.
+</div>
+<div id="ref-seriation:Chen:2002" class="csl-entry">
+Chen, Chun-Houh. 2002. <span>“Generalized Association Plots: Information
+Visualization via Iteratively Generated Correlation Matrices.”</span>
+<em>Statistica Sinica</em> 12 (1): 7–29.
+</div>
+<div id="ref-seriation:Climer:2006" class="csl-entry">
+Climer, Sharlee, and Weixiong Zhang. 2006. <span>“Rearrangement
+Clustering: Pitfalls, Remedies, and Applications.”</span> <em>Journal of
+Machine Learning Research</em> 7: 919–43.
+</div>
+<div id="ref-seriation:Ding:2004" class="csl-entry">
+Ding, Chris, and Xiaofeng He. 2004. <span>“Linearized Cluster Assignment
+via Spectral Ordering.”</span> <em>Proceedings of the Twenty-First
+International Conference on Machine Learning (ICML ’04)</em>, 30. <a href="https://doi.org/10.1145/1015330.1015407" class="external-link">https://doi.org/10.1145/1015330.1015407</a>.
+</div>
+<div id="ref-seriation:Earle:2015" class="csl-entry">
+Earle, Denise, and Catherine B. Hurley. 2015. <span>“Advances in
+Dendrogram Seriation for Application to Visualization.”</span>
+<em>Journal of Computational and Graphical Statistics</em> 24 (1): 1–25.
+<a href="https://doi.org/10.1080/10618600.2013.874295" class="external-link">https://doi.org/10.1080/10618600.2013.874295</a>.
+</div>
+<div id="ref-seriation:Friendly:2002" class="csl-entry">
+Friendly, Michael. 2002. <span>“Corrgrams: Exploratory Displays for
+Correlation Matrices.”</span> <em>The American Statistician</em> 56 (4):
+316–24. <a href="https://doi.org/10.1198/000313002533" class="external-link">https://doi.org/10.1198/000313002533</a>.
+</div>
+<div id="ref-seriation:Friendly:2023" class="csl-entry">
+Friendly, Michael. 2023. <em><span class="nocase">vcdExtra</span>: ’Vcd’
+Extensions and Additions</em>. <a href="https://doi.org/10.32614/CRAN.package.vcdExtra" class="external-link">https://doi.org/10.32614/CRAN.package.vcdExtra</a>.
+</div>
+<div id="ref-seriation:Gruvaeus:1972" class="csl-entry">
+Gruvaeus, G., and H. Wainer. 1972. <span>“Two Additions to Hierarchical
+Cluster Analysis.”</span> <em>British Journal of Mathematical and
+Statistical Psychology</em> 25: 200–206. <a href="https://doi.org/10.1111/j.2044-8317.1972.tb00491.x" class="external-link">https://doi.org/10.1111/j.2044-8317.1972.tb00491.x</a>.
+</div>
+<div id="ref-hahsler:Hahsler2016d" class="csl-entry">
+Hahsler, Michael. 2017. <span>“An Experimental Comparison of Seriation
+Methods for One-Mode Two-Way Data.”</span> <em>European Journal of
+Operational Research</em> 257: 133–43. <a href="https://doi.org/10.1016/j.ejor.2016.08.066" class="external-link">https://doi.org/10.1016/j.ejor.2016.08.066</a>.
+</div>
+<div id="ref-seriation:Hahsler+Hornik:2008" class="csl-entry">
+Hahsler, Michael, Kurt Hornik, and Christian Buchta. 2008.
+<span>“Getting Things in Order: An Introduction to the <span>R</span>
+Package Seriation.”</span> <em>Journal of Statistical Software</em> 25
+(3): 1–34. <a href="https://doi.org/10.18637/jss.v025.i03" class="external-link">https://doi.org/10.18637/jss.v025.i03</a>.
+</div>
+<div id="ref-seriation:Hubert:1976" class="csl-entry">
+Hubert, Lawrence, and James Schultz. 1976. <span>“Quadratic Assignment
+as a General Data Analysis Strategy.”</span> <em>British Journal of
+Mathematical and Statistical Psychology</em> 29 (2): 190–241. <a href="https://doi.org/10.1111/j.2044-8317.1976.tb00714.x" class="external-link">https://doi.org/10.1111/j.2044-8317.1976.tb00714.x</a>.
+</div>
+<div id="ref-seriation:Hurley:2004" class="csl-entry">
+Hurley, Catherine B. 2004. <span>“Clustering Visualizations of
+Multidimensional Data.”</span> <em>Journal of Computational and
+Graphical Statistics</em> 13 (4): 788–806. <a href="https://doi.org/10.1198/106186004X12425" class="external-link">https://doi.org/10.1198/106186004X12425</a>.
+</div>
+<div id="ref-seriation:Kruskal:1964" class="csl-entry">
+Kruskal, Joseph B. 1964. <span>“Nonmetric Multidimensional Scaling: A
+Numerical Method.”</span> <em>Psychometrika</em> 29 (2): 115–29. <a href="https://doi.org/10.1007/BF02289694" class="external-link">https://doi.org/10.1007/BF02289694</a>.
+</div>
+<div id="ref-seriation:Lenstra:1974" class="csl-entry">
+Lenstra, J. K. 1974. <span>“Clustering a Data Array and the
+Traveling-Salesman Problem.”</span> <em>Operations Research</em> 22 (2):
+413–14. <a href="https://doi.org/10.1287/opre.22.2.413" class="external-link">https://doi.org/10.1287/opre.22.2.413</a>.
+</div>
+<div id="ref-seriation:Mair:2015" class="csl-entry">
+<span class="nocase">Mair, Patrick, and Jan de Leeuw</span>. 2015.
+<span>“Unidimensional Scaling.”</span> In <em>Wiley StatsRef: Statistics
+Reference Online</em>. Wiley. <a href="https://doi.org/10.1002/9781118445112.stat06462.pub2" class="external-link">https://doi.org/10.1002/9781118445112.stat06462.pub2</a>.
+</div>
+<div id="ref-seriation:McCormick:1972" class="csl-entry">
+McCormick, William T., Paul J. Schweitzer, and Thomas W. White. 1972.
+<span>“Problem Decomposition and Data Reorganization by a Clustering
+Technique.”</span> <em>Operations Research</em> 20 (5): 993–1009. <a href="https://doi.org/10.1287/opre.20.5.993" class="external-link">https://doi.org/10.1287/opre.20.5.993</a>.
+</div>
+<div id="ref-seriation:McInnes:2018" class="csl-entry">
+McInnes, Leland, John Healy, and James Melville. 2018.
+<em><span>UMAP</span>: Uniform Manifold Approximation and Projection for
+Dimension Reduction</em>. <a href="https://doi.org/10.48550/arXiv.1802.03426" class="external-link">https://doi.org/10.48550/arXiv.1802.03426</a>.
+</div>
+<div id="ref-seriation:Sammon:1969" class="csl-entry">
+Sammon, John W. 1969. <span>“A Nonlinear Mapping for Data Structure
+Analysis.”</span> <em>IEEE Transactions on Computers</em> C-18 (5):
+401–9. <a href="https://doi.org/10.1109/T-C.1969.222678" class="external-link">https://doi.org/10.1109/T-C.1969.222678</a>.
+</div>
+<div id="ref-seriation:Tenenbaum:2000" class="csl-entry">
+<span class="nocase">Tenenbaum, Joshua B., Vin de Silva, and John C.
+Langford</span>. 2000. <span>“A Global Geometric Framework for Nonlinear
+Dimensionality Reduction.”</span> <em>Science</em> 290 (5500): 2319–23.
+<a href="https://doi.org/10.1126/science.290.5500.2319" class="external-link">https://doi.org/10.1126/science.290.5500.2319</a>.
+</div>
+<div id="ref-seriation:Tsafrir:2005" class="csl-entry">
+Tsafrir, Dima, Ilan Tsafrir, Liat Ein-Dor, Or Zuk, Daniel A. Notterman,
+and Eytan Domany. 2005. <span>“Sorting Points into Neighborhoods
+(<span>SPIN</span>): Data Analysis and Visualization by Ordering
+Distance Matrices.”</span> <em>Bioinformatics</em> 21 (10): 2301–8. <a href="https://doi.org/10.1093/bioinformatics/bti329" class="external-link">https://doi.org/10.1093/bioinformatics/bti329</a>.
+</div>
+<div id="ref-seriation:vanderMaaten:2008" class="csl-entry">
+<span class="nocase">van der Maaten, Laurens, and Geoffrey
+Hinton</span>. 2008. <span>“Visualizing Data Using <span class="nocase">t-SNE</span>.”</span> <em>Journal of Machine Learning
+Research</em> 9: 2579–605.
+</div>
+</div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

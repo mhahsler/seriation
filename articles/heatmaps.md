@@ -6,13 +6,13 @@ A [Heatmap](https://en.wikipedia.org/wiki/Heat_map) uses colored tiles
 to represent the values in a data matrix. Patterns can be easily seen if
 the rows and columns are appropriately reordered. There are many ways to
 reorder a matrix, and the order has a significant impact on the
-visualization’s usefulness. The package `seriation` ([Hahsler et al.,
-2026](#references)) implements a large number of reordering methods
-(see: the [list with all implemented seriation
+visualization’s usefulness. The package **seriation** ([Hahsler et al.
+2008](#ref-seriation:Hahsler+Hornik:2008)) implements a large number of
+reordering methods (see: the [list with all implemented seriation
 methods](https://michael.hahsler.net/seriation/articles/seriation_methods.html)).
-Reordering methods for matrix visualization are surveyed by [Behrisch et
-al. (2016)](#references). `seriation` also provides a set of functions
-to display reordered heatmaps:
+Reordering methods for matrix visualization are surveyed by Behrisch et
+al. ([2016](#ref-seriation:Behrisch:2016)). `seriation` also provides a
+set of functions to display reordered heatmaps:
 
 - [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
 - [`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md),
@@ -20,13 +20,6 @@ to display reordered heatmaps:
   and
   [`hmap_dist()`](https://michael.hahsler.net/seriation/reference/hmap.md)
 - [`gghmap()`](https://michael.hahsler.net/seriation/reference/hmap.md)
-
-How to cite the `seriation` package:
-
-> Hahsler M, Hornik K, Buchta C (2008). “Getting things in order: An
-> introduction to the R package seriation.” *Journal of Statistical
-> Software*, *25*(3), 1-34. ISSN 1548-7660, <doi:10.18637/jss.v025.i03>
-> <https://doi.org/10.18637/jss.v025.i03>.
 
 ### Prepare the data
 
@@ -67,7 +60,7 @@ describes the methods available in package `seriation`. For
 visualization purposes it is important to distinguish between ordering
 based on hierarchical clustering which generate dendrograms and other
 methods that do not. Also, since heatmaps are created for data matrices,
-we need to simultaneously oder rows and columns.
+we need to simultaneously orde rows and columns.
 
 We will first cover dendrogram-based methods and then look at methods
 that do not create dendrograms.
@@ -105,9 +98,9 @@ o
     ## object of class 'ser_permutation', 'list'
     ## contains permutation vectors for 2-mode data
     ## 
-    ##   vector length seriation method
-    ## 1           136          Heatmap
-    ## 2             6          Heatmap
+    ##   vector length      seriation method
+    ## 1           136 HC_complete (Heatmap)
+    ## 2             6 HC_complete (Heatmap)
 
 The method `heatmap` automatically performs hierarchical clustering and
 then applies the seriation method for reordering of dendrogram leaves.
@@ -163,9 +156,9 @@ hmap_dendrogram(Wood, order = "DendSer_BAR", main = "Wood (Banded anti-Robinson)
 
 Instead of dendrograms, also reordered distance matrices can be
 displayed in the margins. This follows the matrix visualization approach
-of [Legát (2005)](#references), which shows the data matrix together
-with the proximity matrices of the rows and the columns, all permuted by
-the same seriation orders.
+of Legát ([2005](#ref-seriation:Legat:2005)), which shows the data
+matrix together with the proximity matrices of the rows and the columns,
+all permuted by the same seriation orders.
 
 ``` r
 
@@ -291,14 +284,15 @@ heatmaply(Wood, Rowv = o[[1]], Colv = o[[2]], main = "OLO (Ward)")
 
 ### References
 
-Behrisch, M., B. Bach, N. Henry Riche, T. Schreck and J.-D. Fekete
-(2016): Matrix reordering methods for table and network visualization.
-*Computer Graphics Forum,* **35**(3), 693–716.
-<https://doi.org/10.1111/cgf.12935>
+Behrisch, Michael, Benjamin Bach, Nathalie Henry Riche, Tobias Schreck,
+and Jean-Daniel Fekete. 2016. “Matrix Reordering Methods for Table and
+Network Visualization.” *Computer Graphics Forum* 35 (3): 693–716.
+<https://doi.org/10.1111/cgf.12935>.
 
-Legát, D. (2005): Matrix visualization. *WDS’05 Proceedings of
-Contributed Papers, Part I,* 126–131. Prague: Matfyzpress.
+Hahsler, Michael, Kurt Hornik, and Christian Buchta. 2008. “Getting
+Things in Order: An Introduction to the R Package Seriation.” *Journal
+of Statistical Software* 25 (3): 1–34.
+<https://doi.org/10.18637/jss.v025.i03>.
 
-Hahsler M, Buchta C, Hornik K (2026): *seriation: Infrastructure for
-Ordering Objects Using Seriation*. R package version 1.6.1.
-<https://doi.org/10.32614/CRAN.package.seriation>
+Legát, David. 2005. “Matrix Visualization.” *WDS’05 Proceedings of
+Contributed Papers, Part i* (Prague), 126–31.

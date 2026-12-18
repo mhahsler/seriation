@@ -57,8 +57,10 @@ seriate(x, method = "CA", control = NULL, margin = c(1L, 2L), ...)
   varies by data type). For matrices, the name of a seriation method for
   distance matrices (e.g., `"OLO"`) can also be given. In this case, the
   `"Heatmap"` method is used with this method to seriate rows and
-  columns. Unrecognized `control` options are passed on to the distance
-  seriation method.
+  columns. A character vector with two methods (e.g., `c("OLO", "GW")`)
+  also uses the `"Heatmap"` method with the first method for the rows
+  and the second method for the columns. Unrecognized `control` options
+  are passed on to the distance seriation methods.
 
 - control:
 
@@ -114,8 +116,7 @@ manual page.
 A seriation order can be visualized with
 [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
-[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md),
-and
+`VAT::profile_plot()`, and
 [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md).
 
 The available methods are described in the sections below. Methods for
@@ -1338,7 +1339,7 @@ using a heuristic approach.
 
   Control parameters: none
 
-- **`"MST_VAT"`**: Order in which the objects are added to a minimum
+- **`"MST"`**: Order in which the objects are added to a minimum
   spanning tree (MST) by Prim's algorithm as done by VAT (visual
   assessment of clustering tendency; Bezdek and Hathaway, 2002): start
   with an object of the largest distance and break ties by preferring
@@ -1352,7 +1353,7 @@ using a heuristic approach.
   a compact cluster are therefore added one after the other before the
   tree needs to make a long jump to the next cluster.
 
-  `"MST_VAT"` is the order used by the visual assessment of (clustering)
+  `"MST"` is the order used by the visual assessment of (clustering)
   tendency (VAT) of Bezdek and Hathaway (2002). To prevent zigzagging,
   it starts with one of the two objects that have the largest pair-wise
   distance. Ties are broken by prefering the object clostest to the most
@@ -1368,6 +1369,12 @@ using a heuristic approach.
   last two or set the random number seed with
   [`set.seed()`](https://rdrr.io/r/base/Random.html). `start` can also
   be the id of an object.
+
+  The order used by OPTICS (Ankerst et al, 1999) with `minPts = 2` and
+  an unrestricted neighborhood (`eps = Inf`) can be created with
+  `control = list(start = 1L, ties = "lower_id")`. It starts with the
+  first object and breaks ties by preferring the object with the lower
+  id (i.e., earlier in the data set).
 
   Properties:
 
@@ -1387,44 +1394,6 @@ using a heuristic approach.
   - `ties` (default: `"closest_to_last"`): tie-breaking: "lower_id"
     (smallest id/index, alias "optics") or "closest_to_last" (prefer
     objects closest to the most recently added object, alias "VAT")
-
-- **`"MST_OPTICS"`**: Order in which the objects are added to a minimum
-  spanning tree (MST) by Prim's algorithm as done by OPTICS with minPts
-  = 2 and unrestricted eps (Ankerst et al, 1999): start with the first
-  object and break ties by the smallest index.
-
-  Computes the order in which the objects are added to a minimum
-  spanning tree (MST) by Prim's algorithm: It starts with an object and
-  repeatedly adds the object that is closest to any object already in
-  the tree. When the tree enters a tight group of objects, the closest
-  remaining objects are the other members of that group. All objects of
-  a compact cluster are therefore added one after the other before the
-  tree needs to make a long jump to the next cluster.
-
-  `"MST_OPTICS"` is the order of OPTICS (Ankerst et al, 1999) for
-  `minPts = 2` and an unrestricted neighborhood (`eps = Inf`). This
-  version always starts with the first object in the data and breaks
-  ties by prefering objects with lower id, i.e., that are earlier in the
-  original data set.
-
-  Properties:
-
-  - optimizes: N/A
-
-  - randomized: FALSE
-
-  - time complexity: \\O(n^2)\\
-
-  Control parameters:
-
-  - `start` (default: `1L`): start object: an object of the longest edge
-    ("largest_distance_random_id", "largest_distance_lower_id" or
-    "largest_distance_higher_id") or the id (index) of an object (e.g.,
-    1 for the first object as in OPTICS)
-
-  - `ties` (default: `"lower_id"`): tie-breaking: "lower_id" (smallest
-    id/index, alias "optics") or "closest_to_last" (prefer objects
-    closest to the most recently added object, alias "VAT")
 
 - **`"optics"`**: Use ordering points to identify the clustering
   structure (OPTICS) to create an order
@@ -2182,13 +2151,12 @@ list_seriation_methods()
 #>  [5] "GSA"            "GW"             "GW_average"     "GW_complete"   
 #>  [9] "GW_single"      "GW_ward"        "HC"             "HC_average"    
 #> [13] "HC_complete"    "HC_single"      "HC_ward"        "Identity"      
-#> [17] "MDS"            "MDS_angle"      "MST_OPTICS"     "MST_VAT"       
-#> [21] "OLO"            "OLO_average"    "OLO_complete"   "OLO_single"    
-#> [25] "OLO_ward"       "QAP_2SUM"       "QAP_BAR"        "QAP_Inertia"   
-#> [29] "QAP_LS"         "R2E"            "Random"         "Reverse"       
-#> [33] "SGD"            "SGLS"           "SPIN_NH"        "SPIN_STS"      
-#> [37] "Sammon_mapping" "Spectral"       "Spectral_norm"  "TSP"           
-#> [41] "isoMDS"        
+#> [17] "MDS"            "MDS_angle"      "MST"            "OLO"           
+#> [21] "OLO_average"    "OLO_complete"   "OLO_single"     "OLO_ward"      
+#> [25] "QAP_2SUM"       "QAP_BAR"        "QAP_Inertia"    "QAP_LS"        
+#> [29] "R2E"            "Random"         "Reverse"        "SGD"           
+#> [33] "SGLS"           "SPIN_NH"        "SPIN_STS"       "Sammon_mapping"
+#> [37] "Spectral"       "Spectral_norm"  "TSP"            "isoMDS"        
 #> 
 #> $matrix
 #>  [1] "AOE"              "BEA"              "BEA_TSP"          "BK_unconstrained"
@@ -2286,6 +2254,16 @@ pimage(x, order, main = "First principal component", prop = FALSE)
 criterion(x, order)
 #>          Cor_R        DiagSum             ME   Moore_stress Neumann_stress 
 #>     -0.2838146      6.2348981    330.2424475     65.4999866     25.5094953 
+
+# Two methods: Heatmap seriation using OLO for the rows and GW for the columns
+order <- seriate(x, method = c("OLO", "GW"))
+order
+#> object of class ‘ser_permutation’, ‘list’
+#> contains permutation vectors for 2-mode data
+#> 
+#>   vector length seriation method
+#> 1            50    OLO (Heatmap)
+#> 2             4     GW (Heatmap)
 
 order <- seriate(x, method = "heatmap")
 pimage(x, order, main = "Heatmap seriation", prop = FALSE)
