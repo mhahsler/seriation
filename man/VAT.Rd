@@ -3,322 +3,84 @@
 \name{VAT}
 \alias{VAT}
 \alias{iVAT}
-\alias{sVAT}
-\alias{siVAT}
+\alias{path_dist}
 \alias{ggVAT}
 \alias{ggiVAT}
-\alias{ggsVAT}
-\alias{ggsiVAT}
-\title{Visual Analysis for Cluster Tendency Assessment (VAT/iVAT/sVAT/siVAT)}
+\title{Visual Analysis for Cluster Tendency Assessment (VAT/iVAT)}
 \usage{
-VAT(
-  x,
-  upper_tri = TRUE,
-  lower_tri = TRUE,
-  sample = 1000,
-  dist_measure = "euclidean",
-  use_sample_weights = 500,
-  main = "VAT plot",
-  ...
-)
+VAT(x, upper_tri = TRUE, lower_tri = TRUE, ...)
 
-iVAT(
-  x,
-  upper_tri = TRUE,
-  lower_tri = TRUE,
-  sample = 1000,
-  dist_measure = "euclidean",
-  use_sample_weights = 500,
-  main = "iVAT plot",
-  ...
-)
+iVAT(x, upper_tri = TRUE, lower_tri = TRUE, ...)
 
-sVAT(
-  x,
-  upper_tri = TRUE,
-  lower_tri = TRUE,
-  sample = 1000,
-  dist_measure = "euclidean",
-  use_sample_weights = 500,
-  main = "sVAT plot",
-  ...
-)
+path_dist(x)
 
-siVAT(
-  x,
-  upper_tri = TRUE,
-  lower_tri = TRUE,
-  sample = 1000,
-  dist_measure = "euclidean",
-  use_sample_weights = 500,
-  main = "siVAT plot",
-  ...
-)
+ggVAT(x, upper_tri = TRUE, lower_tri = TRUE, ...)
 
-ggVAT(
-  x,
-  upper_tri = TRUE,
-  lower_tri = TRUE,
-  sample = 1000,
-  dist_measure = "euclidean",
-  ...
-)
-
-ggiVAT(
-  x,
-  upper_tri = TRUE,
-  lower_tri = TRUE,
-  sample = 1000,
-  dist_measure = "euclidean",
-  ...
-)
-
-ggsVAT(
-  x,
-  upper_tri = TRUE,
-  lower_tri = TRUE,
-  sample = 1000,
-  dist_measure = "euclidean",
-  ...
-)
-
-ggsiVAT(
-  x,
-  upper_tri = TRUE,
-  lower_tri = TRUE,
-  sample = 1000,
-  dist_measure = "euclidean",
-  ...
-)
+ggiVAT(x, upper_tri = TRUE, lower_tri = TRUE, ...)
 }
 \arguments{
-\item{x}{a \code{dist} object or a data set (a data matrix or a data.frame
-with objects as rows). For a data set, the distances between objects are
-calculated internally using \code{dist_measure} (after sampling, see \code{sample}).
-Note that only objects of class \link{dist} are interpreted as distances.
-For data with mixed numeric and categorical columns, calculate a \link{dist}
-object first (e.g., with \code{cluster::daisy()}; see Foss et al., 2019, for an
-overview of distances for mixed-type data).}
+\item{x}{a \code{dist} object.}
 
 \item{upper_tri, lower_tri}{a logical indicating whether to show the upper or
 lower triangle of the VAT matrix.}
 
-\item{sample}{\code{NULL}, a single integer, a vector of object indices or a
-function. If \code{x} contains more than \code{sample} objects (rows for data), then a
-random sample of \code{sample} objects is drawn using \code{\link[=sample_random]{sample_random()}} and used
-instead of all objects. This keeps the runtime and the size of the plot
-manageable for large data sets. A message is shown when a sample is used.
-Use \code{\link[=set.seed]{set.seed()}} for reproducible samples or \code{NULL} to always use all
-objects. For other sampling methods, use a function that is called with \code{x}
-and returns a take vector, e.g., \verb{\\(x) sample_kmeans(x, size = 1000)}, or a
-vector of at least 2 object indices (a take vector, e.g., the result of
-\code{sample_mmrs(x, 500)}). See \link{sample_methods} for the available sampling
-methods. If the sample has different weights (attribute \code{weight} of the
-sample, e.g., the sizes of the k-means clusters or the MMRS partitions), then
-the sampled objects are drawn with a size proportional to their weight (see
-\code{use_sample_weights}), so the sizes of the clusters in the plot reflect the data.}
-
-\item{dist_measure}{used only if \code{x} is a data matrix or a data.frame. Either
-the name of a distance measure supported by \code{\link[stats:dist]{stats::dist()}} (\code{"euclidean"},
-\code{"maximum"}, \code{"manhattan"}, \code{"canberra"}, \code{"binary"} or \code{"minkowski"}; the
-data needs to be numeric) or a function that takes the (sampled) data
-(matrix or data.frame, objects are rows) and returns a \link{dist} object, or
-a \link{dist} object for all rows of \code{x} (e.g., \code{dist_snn(x, k = 5)}). The sample is
-always taken from the data first (see \code{sample}) and a given \link{dist} object is
-subsetted to the sample. Use a function (e.g.,
-\code{function(x) dist_snn(x, k = 5)}) to calculate the dissimilarities only for the
-sample. Default is \code{"euclidean"}. See \code{\link[=dissplot]{dissplot()}} for examples.}
-
-\item{use_sample_weights}{if the sample has weights (see \link{sample_methods}),
-draw sampled objects with a size proportional to their weight (the size of the
-cells in \code{\link[=VAT]{VAT()}}, \code{\link[=dissplot]{dissplot()}} and \code{\link[=copheneticVAT]{copheneticVAT()}}, the symbol area in
-\code{\link[=order_plot]{order_plot()}} and the bar width in \code{\link[=profile_plot]{profile_plot()}})? \code{TRUE}, \code{FALSE} (equal
-sizes) or, for the plots with an image (\code{\link[=VAT]{VAT()}}, \code{\link[=dissplot]{dissplot()}} and
-\code{\link[=copheneticVAT]{copheneticVAT()}}), a number (default 500) that is the maximal number of
-objects for which weights are used. Drawing cells of different sizes is slow
-for many objects and the sizes make little visible difference for large
-samples, so above the number the fast image with equal sizes is drawn and a
-message is shown. The default for \code{\link[=order_plot]{order_plot()}} and \code{\link[=profile_plot]{profile_plot()}} is
-\code{TRUE}. The ggplot2 versions do not use weights.}
-
-\item{main}{title of the plot. The ggplot2 versions have no \code{main} argument:
-add a title with \code{\link[ggplot2:labs]{ggplot2::labs()}}.}
-
 \item{...}{further arguments are passed on to \code{\link{pimage}} for the
-regular plots and \code{\link{ggpimage}} for the ggplot2 plots. The regular
-plots use base graphics and can be combined with \code{par(mfrow)} and \code{layout()}.}
+regular plots and \code{\link{ggpimage}} for the ggplot2 plots.}
 }
 \value{
-\code{VAT()}, \code{iVAT()}, \code{sVAT()} and \code{siVAT()} return invisibly a list with the elements
-\code{order} (the order shown as indices of the used objects, a \link{ser_permutation_vector} (the object labels are its names and \code{get_method()} gives the seriation method)), \code{sample} (the
-row numbers of the objects in \code{x} that were used, so \code{sample[order]} is the
-order in terms of the rows of \code{x}; all rows if no sample is used), \code{weight}
-(the weights of the sampled objects, \code{NULL} if all objects have the same
-weight, see below), and
-\code{dist} (the \link{dist} object of the used objects in their original order;
-for \code{iVAT()} and \code{siVAT()} this element is called \code{dist_path} and contains the minimax path
-distances). \code{ggVAT()}, \code{ggiVAT()}, \code{ggsVAT()} and \code{ggsiVAT()} return a \code{\link[ggplot2:ggplot]{ggplot2::ggplot()}} object.
+Nothing.
 }
 \description{
 Implements Visual Analysis for Cluster Tendency Assessment (VAT; Bezdek and
-Hathaway, 2002), Improved Visual Analysis for Cluster Tendency Assessment
-(iVAT; Wang et al, 2010) and their scalable versions sVAT and siVAT
-(Hathaway et al, 2006) for large data sets.
+Hathaway, 2002) and Improved Visual Analysis for Cluster Tendency Assessment
+(iVAT; Wang et al, 2010).
 }
 \details{
-\subsection{VAT}{
+\code{path_dist()} redefines the distance between two objects as the minimum
+over the largest distances in all possible paths between the objects as used
+for iVAT.
+}
+\section{Deprecated}{
 
-VAT sorts a dissimilarity matrix using a Prim’s minimum spanning tree (MST)
-algorithm and reorders points (rows and columns) using the
-order in which data points are added to the tree.
-This order keeps closely clustered points together, since
-once the tree enters a tight group of points, the shortest remaining
-distances are all to other members of that same group.
-Prim’s algorithm exhausts every point inside that cluster before it is
-forced to take a large jump across empty space to reach the next cluster.
-Therefore, VAT groups nearby points
-together and clusters appear as dark square blocks along the main diagonal
-when the reordered distance matrix is plotted.
-
-The order used by VAT is available as the seriation method \code{"MST_VAT"}
-(\code{seriate(d, method = "MST_VAT")}, alias \code{"VAT"}, see \code{\link[=seriate]{seriate()}}).
-The method \code{"MST_OPTICS"} is the same algorithm with the starting object and
-tie-breaking of OPTICS. The methods are named after the
-minimum spanning tree that creates the order, while \code{VAT()} is the plot
-that shows the reordered dissimilarity matrix.
-
-The MST order can also be visualized in 1D with \code{\link[=profile_plot]{profile_plot()}}. The profile
-shows the weights of the MST edges in the order they are added by Prim's
-algorithm, so cluster borders appear as spikes. \code{\link[=order_plot]{order_plot()}} shows the order
-as a path through a 2D projection of the data.
+These functions were moved to package \pkg{VAT} (\code{VAT::VAT()}, \code{VAT::iVAT()},
+\code{VAT::ggVAT()}, \code{VAT::ggiVAT()} and \code{VAT::dist_path()} for \code{path_dist()}), which
+provides extended versions (e.g., sampling for large data sets). They are
+deprecated here and will be removed from seriation.
 }
 
-\subsection{iVAT}{
-
-iVAT uses \code{\link[=dist_path]{dist_path()}} to redefine the distance between two objects
-by the minimax path distance (Havens and Bezdek, 2012).
-Two points in the same chain-like cluster get a small distance, because
-every hop along the chain is small. See \code{\link[=dist_path]{dist_path()}} for details and for
-the relationship to single-linkage clustering. Other distance transformations
-(e.g., kernels) can be used with the argument \code{dist_measure}, see
-\code{\link[=dist_gaussian_kernel]{dist_gaussian_kernel()}} and \code{\link[=dist_isolation_kernel]{dist_isolation_kernel()}}.
-
-\code{iVAT()} orders the objects with the VAT order (see above) of the transformed
-distances \code{dist_path(d)}, so the order can differ from the order used by \code{VAT()}
-for the original distances. The reason is ties: all objects
-that are connected through the same largest MST edge get exactly the same
-path distance, so the transformed distances contain many equal values
-(for single-linkage, they form an ultrametric). Prim's algorithm has to
-break these ties, by default using the smallest object index, instead of
-using the differences between the original distances.
-This changes the order of objects within a cluster and may change the sequence in which
-clusters are shown.
-The overall visible structure of the image stays the same:
-The clusters (single-linkage clusters at every level) are still shown as
-contiguous dark blocks along the diagonal with the same
-sizes and the same distances between them, because Prim's algorithm
-always finishes a group of objects before it leaves it, whatever the tie-breaking.
-The transformation just makes the block structure more visible.
-The transformation chains points in a cluster of any shape together and makes the
-separation of clusters more pronounced. An issue is that overlapping clusters
-and noise points can be adversely affected by chaining.
-}
-
-\subsection{sVAT and siVAT}{
-
-sVAT (scalable VAT; Hathaway et al, 2006) is VAT for large data sets. Since
-the full dissimilarity matrix is too large to calculate and to show, VAT is
-applied to a sample of the objects that is drawn using maximin random
-sampling (MMRS, see \code{\link[=sample_mmrs]{sample_mmrs()}}). In contrast to a simple random sample,
-MMRS keeps objects from small clusters and outliers in the sample, so
-that the number of clusters in the plot is not underestimated. The sample
-over-represents sparse regions, but the sampled objects are drawn with a size
-proportional to the number of objects they represent (see \code{sample}), so the
-sizes of the dark blocks reflect the sizes of the clusters (the ggplot2
-versions do not use weights). Drawing cells of different sizes is slow for
-many objects, so weights are only used for samples with up to 500 objects
-(see argument \code{use_sample_weights}). For larger samples, the fast image with equal
-sizes is drawn and a message is shown. \code{sVAT()} is \code{VAT()} with
-\code{sample = function(x) sample_mmrs(x, size)} and \code{siVAT()} is \code{iVAT()} with the
-same sample (\code{ggsVAT()} and \code{ggsiVAT()} are the ggplot2 versions), where \code{size} is the argument \code{sample}. For data matrices, the distance measures
-\code{"euclidean"}, \code{"manhattan"}, \code{"maximum"} and \code{"minkowski"} are supported
-since the distances to the sampled objects are calculated directly without
-creating the full distance matrix. Use the argument \code{sample} of \code{VAT()} or
-\code{iVAT()} for other sampling methods (see \link{sample_methods}). Sampling is not
-the only way to deal with large data: Deshpande and Kumar (2024) calculate the
-VAT order and the iVAT image of big Euclidean data without the full
-distance matrix by using a k-d tree to find the minimum spanning tree (not
-implemented here). clusiVAT (Kumar et al., 2013) uses the sVAT sample to
-estimate the number of clusters and then extends the clusters to all
-objects.
-}
-
-\subsection{Sampling}{
-
-Calculating path distances for \code{iVAT()} and \code{ggiVAT()} needs time that grows
-with the cube of the number of objects, so sampling (argument \code{sample}) is
-especially important for them.
-
-A related visualization of clustering tendency is available as
-\code{\link[=dissplot]{dissplot()}}. The patterns in VAT images can be interpreted like those in
-dissimilarity plots (see the vignette
-\href{https://michael.hahsler.net/seriation/articles/visual_patterns.html}{Visual Patterns in Dissimilarity Plots}).
-}
-}
 \examples{
-set.seed(2)
-
 ## lines data set from Havens and Bezdek (2011)
 x <- create_lines_data(250)
 plot(x, xlim=c(-5,5), ylim=c(-3,3), cex=.2)
 d <- dist(x)
 
 ## create regular VAT
-VAT(x, main = "VAT for Lines")
-# same plot
-pimage(d, seriate(d, "MST_VAT"))
-
-## VAT returns the order 
-o <- VAT(x, main = "VAT for Lines")
-o
-
-order_plot(x, order = o)
+VAT(d, main = "VAT for Lines")
+## same as: pimage(d, seriate(d, "VAT"))
 
 ## ggplot2 version
 if (require("ggplot2")) {
   ggVAT(d) + labs(title = "VAT")
 }
 
-## create iVAT which shows strong blocks for the three lines
-iVAT(x, main = "iVAT for Lines")
+## create iVAT which shows visually the three lines
+iVAT(d, main = "iVAT for Lines")
+## same as:
+## d_path <- path_dist(d)
+## pimage(d_path, order = "VAT", main = "VAT for Lines")
 
-## same plot is created by
-VAT(x, dist_measure = dist_path())
-pimage(dist_path(x), order = "MST_VAT")
+## ggplot2 version
+if (require("ggplot2")) {
+  ggiVAT(d) + labs(title = "iVAT for Lines")
+}
 
-## other distance transformations (e.g., kernels) are available, see ? dist_path
-iVAT(x, dist_measure = function(x) dist_isolation_kernel(x, psi = 16),
-  main = "iVAT with Isolation kernel")
+## compare with dissplot (shows banded structures and relationship between
+## center line and the two outer lines)
+dissplot(d, method = "OLO_single", main = "Dissplot for Lines", col = bluered(100, bias = .5))
 
-## large data sets can be used directly. Larger data sets are sampled.
-x <- create_lines_data(10000)
-VAT(x, main = "VAT for Lines (data)")
-
-## sVAT and siVAT use maximin random sampling which keeps small clusters
-## and outliers in the sample
-x <- create_mixture_data(10000, k = 3, size = c(10, 10, 1), outliers = 10)
-plot(x)
-
-sVAT(x, sample = 50, use_sample_weights = FALSE)
-
-# this implementation can size the points so the clusters are represented 
-# proportional.
-o <- sVAT(x, sample = 50, use_sample_weights = TRUE)
-
-# the resulting order can be visualized
-order_plot(x, order = o)
-
-siVAT(x)
+## compare with optimally reordered heatmap
+hmap_dist(d, order = "OLO_single", main = "Heatmap for Lines (opt. leaf ordering)",
+  col = bluered(100, bias = .5))
 }
 \references{
 Bezdek, J.C. and Hathaway, R.J. (2002): VAT: a tool for visual
@@ -330,39 +92,19 @@ Havens, T.C. and Bezdek, J.C. (2012): An Efficient Formulation of the
 Improved Visual Assessment of Cluster Tendency (iVAT) Algorithm, \emph{IEEE
 Transactions on Knowledge and Data Engineering,} \bold{24}(5), 813--822.
 
-Hathaway, R.J., Bezdek, J.C., and Huband, J.M. (2006): Scalable visual
-assessment of cluster tendency for large data sets. \emph{Pattern Recognition,}
-39(7), 1315--1324. \url{https://doi.org/10.1016/j.patcog.2006.02.011}
-
-Deshpande, K.V. and D. Kumar (2024): Time and Memory Scalable Algorithms for
-Clustering Tendency Assessment of Big Data. \emph{Information Sciences,}
-\strong{664}, 120324. \doi{10.1016/j.ins.2024.120324}
-
-Foss, A.H., M. Markatou and B. Ray (2019): Distance Metrics and Clustering
-Methods for Mixed-type Data. \emph{International Statistical Review,}
-\strong{87}(1), 80--109. \doi{10.1111/insr.12274}
-
-Kumar, D., M. Palaniswami, S. Rajasegarar, C. Leckie, J.C. Bezdek and
-T.C. Havens (2013): clusiVAT: A Mixed Visual/Numerical Clustering Algorithm
-for Big Data. \emph{Proceedings of the 2013 IEEE International Conference on Big
-Data,} 112--117.
-
 Wang L., U.T.V. Nguyen, J.C. Bezdek, C.A. Leckie and K. Ramamohanarao
 (2010): iVAT and aVAT: Enhanced Visual Analysis for Cluster Tendency
 Assessment, \emph{Proceedings of the PAKDD 2010, Part I, LNAI 6118,} 16--27.
 }
 \seealso{
 Other plots:
-\code{\link[=VATdt]{VATdt()}},
 \code{\link[=bertinplot]{bertinplot()}},
-\code{\link[=copheneticVAT]{copheneticVAT()}},
 \code{\link[=dissplot]{dissplot()}},
 \code{\link[=hmap_dist]{hmap_dist()}},
 \code{\link[=order_plot]{order_plot()}},
 \code{\link{palette}},
 \code{\link[=pimage]{pimage()}},
-\code{\link{plot_order}},
-\code{\link[=profile_plot]{profile_plot()}}
+\code{\link{plot_order}}
 }
 \author{
 Michael Hahsler

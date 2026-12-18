@@ -28,8 +28,9 @@ seriate.matrix <- function(x,
   if (rep > 1L)
     return(seriate_rep(x, method, control, rep = rep, margin = margin, ...))
 
-  # a seriation method for distances: use the Heatmap method
-  if (.is_dist_only_method(method)) {
+  # two methods (rows, columns) or a seriation method for distances:
+  # use the Heatmap method
+  if (.is_method_pair(method) || .is_dist_only_method(method)) {
     hm <- .dist_to_heatmap(method, control, list(...))
     return(.seriate_array_helper(x,
       "Heatmap",
@@ -45,6 +46,10 @@ seriate.matrix <- function(x,
     datatype = "matrix",
     ...)
   }
+
+# TRUE if method is a character vector with two methods (rows and columns).
+.is_method_pair <- function(method)
+  is.character(method) && length(method) == 2L && !anyNA(method)
 
 # TRUE if method names a seriation method for distances but not for matrices.
 .is_dist_only_method <- function(method) {
@@ -63,8 +68,10 @@ seriate.matrix <- function(x,
   is_hm <- names(control) %in% hm_names
   hm <- control[is_hm]
   sc <- control[!is_hm]
-  hm$seriation_method <- method
+  # a vector with two methods: the first is used for rows and the second for columns
+  hm$seriation_method <- if (length(method) == 2L)
+    list(row = method[[1L]], col = method[[2L]]) else method
   if (length(sc) && is.null(hm$seriation_control))
-    hm$seriation_control <- sc
+    hm$seriation_control <- list(row = sc, col = sc)
   hm
 }

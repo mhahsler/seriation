@@ -8,6 +8,8 @@ vignette: >
   %\VignetteIndexEntry{Getting started with seriation}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
+bibliography: seriation.bib
+link-citations: yes
 ---
 
 ```{r setup, include=FALSE}
@@ -26,13 +28,13 @@ columns, or objects are presented. A useful order can expose clusters,
 gradients, and other structure that is difficult to see in the original
 ordering.
 
-Package `seriation` provides a common interface to many seriation methods and
+Package **seriation** [@seriation:Hahsler+Hornik:2008] provides a common interface to many seriation methods and
 tools for applying, assessing, and visualizing the resulting orders. This
 vignette introduces how to use seriation for distance and data matrices,
 and how to assess the quality of an resulting order. Finally, some guidance for
 choosing an appropriate method are given. Surveys of seriation and matrix
-reordering are given by Liiv (2010) and, with a focus on visualization, by
-Behrisch et al. (2016).
+reordering are given by @seriation:Liiv:2010 and, with a focus on visualization, by
+@seriation:Behrisch:2016.
 
 ## Installation
 
@@ -119,63 +121,32 @@ Different methods optimize different criteria, and a method that performs
 well for one goal need not be best for another. Use `criterion()` to compare
 orders using measures that match the purpose of the analysis.
 
-An order can also be inspected visually. `order_plot()` projects the objects
-into 2D (using MDS for a `dist` object) and connects them in the order of the
-permutation, and `profile_plot()` shows for each object the distance
-to the closest object that comes earlier in the order.
-
-```{r plot-order}
-#| fig-width: 9
-#| fig-height: 4
-#| fig-show: hold
-par(mfrow = c(1, 2))
-order_plot(d, o)
-profile_plot(d, o)
-par(mfrow = c(1, 1))
-```
+An order can also be inspected visually with `pimage()` and `dissplot()`.
+Package **VAT** adds order plots and profile plots that show the order in 1D and
+2D, and additional plots for the visual assessment of clustering tendency.
 
 ## Visualize large data sets and different notions of distance
 
-The plots `VAT()`, `order_plot()`, `profile_plot()` and `dissplot()` need all
-pairwise distances, so their cost grows with the square of the number of
+The plot `dissplot()` needs all
+pairwise distances, so its cost grows with the square of the number of
 objects. For large data sets, the argument `sample` draws a sample of the
 objects first. The default is a simple random sample, which can miss small
 clusters and outliers. Other samplers (`sample_mmrs()`, `sample_kmeans()`,
 `sample_d2()` and `sample_leader()`, see `?sample_methods`) can be used with
 `sample = \(x) sample_mmrs(x, 500)`, and the sampled objects are drawn with a
-size that reflects how many objects they represent (see the vignette
-[How to visualize clusters in large data sets using sampling](sampling.html)).
+size that reflects how many objects they represent. 
 
 ```{r sampling}
-#| fig-width: 9
-#| fig-height: 4
-#| fig-show: hold
-x <- create_mixture_data(5000, k = 3, size = c(10, 10, 1), outliers = 10)
+#| fig-width: 5
+#| fig-height: 5
+x <- rbind(matrix(rnorm(4000), ncol = 2), matrix(rnorm(4000, 8), ncol = 2),
+  matrix(rnorm(20, 4), ncol = 2))
 
-par(mfrow = c(1, 2))
-VAT(x, sample = \(x) sample_mmrs(x, 500))
-profile_plot(x, order = "MST_VAT", sample = \(x) sample_mmrs(x, 500))
-par(mfrow = c(1, 1))
+dissplot(x, sample = \(x) sample_mmrs(x, 500))
 ```
 
-The distance transformations `dist_path()`, `dist_cophenetic()`,
-`dist_gaussian_kernel()`, `dist_isolation_kernel()` and `dist_snn()` (see
-`?dist_transform`) accept a `dist` object or a data set and return a `dist`
-object. They can also be used through the argument `dist_measure` of the plots
-to emphasize cluster structure. For example, the minimax path distance
-used by `iVAT()` makes elongated clusters stand out.
-
-```{r dist-transform}
-#| fig-width: 9
-#| fig-height: 4
-#| fig-show: hold
-x <- create_lines_data(250)
-
-par(mfrow = c(1, 2))
-VAT(x, main = "VAT")
-VAT(x, dist_measure = dist_path, main = "VAT with the minimax path distance")
-par(mfrow = c(1, 1))
-```
+Package **VAT** provides versions of these plots for large data sets that use sampling
+and weights, and allow distance transformations via the argument `dist_measure`.
 
 ## Seriate a data matrix
 
@@ -261,20 +232,9 @@ The package includes more focused guides:
 - [Heatmaps](heatmaps.html) covers `pimage()`, `hmap()`, and `gghmap()`.
 - [Correlation matrices](correlation_matrix.html) shows methods designed for
   correlations.
-- [Seriation and clustering](clustering.html) demonstrates reordered
-  dissimilarity plots, profile plots, and cluster visualization.
-- [Sampling](sampling.html) shows how to visualize clusters in large data sets
-  with `sample_*()` methods and weighted plots.
-- [Visual patterns in dissimilarity plots](visual_patterns.html) shows how
-  clusters, chains, and outliers look in dissimilarity, profile, and order plots.
+
 
 The help pages `?seriate`, `?permute`, `?criterion`, and `?pimage` provide the
 complete function reference.
 
 ## References
-
-Behrisch, M., B. Bach, N. Henry Riche, T. Schreck and J.-D. Fekete (2016): Matrix reordering methods for table and network visualization. *Computer Graphics Forum,* **35**(3), 693--716. <https://doi.org/10.1111/cgf.12935>
-
-Liiv, I. (2010): Seriation and matrix reordering methods: An historical overview. *Statistical Analysis and Data Mining,* **3**(2), 70--91. <https://doi.org/10.1002/sam.10071>
-
-Hahsler M, Buchta C, Hornik K (2026): *seriation: Infrastructure for Ordering Objects Using Seriation*. R package version `r packageVersion("seriation")`. <https://doi.org/10.32614/CRAN.package.seriation>

@@ -7,6 +7,8 @@ vignette: >
     %\VignetteIndexEntry{A Comparison of Seriation Methods}
     %\VignetteEngine{knitr::rmarkdown}
     %\VignetteEncoding{UTF-8}  
+bibliography: seriation.bib
+link-citations: yes
 ---
 
 # Introduction
@@ -14,10 +16,10 @@ vignette: >
 Seriation is a combinatorial optimization problem which leads to methods that 
 are typically quite expensive and slow. The methods vary significantly in 
 terms of runtime and quality of the resulting order. A detailed comparison of 
-several popular methods can be found in Hahsler (2017).
+several popular methods can be found in @hahsler:Hahsler2016d.
 
 This document compares the seriation methods available in the package 
-`seriation` using the 150 flowers from the Iris data set that contains three
+**seriation** [@seriation:Hahsler+Hornik:2008] using the 150 flowers from the Iris data set that contains three
 different subspecies of iris flowers. We first shuffle the flowers which are
 originally in the order of subspecies. A limitation of the presentation here
 is that to make this vignette run fast, 
@@ -143,11 +145,6 @@ Plot the reordered dissimilarity matrices. Dark blocks along the main diagonal m
 
 To better compare them visually, we first align the seriation orders. The reason is that an order 1, 2, 3 and 3, 2, 1 are equivalent and just an artifact of the algorithm. Aligning will reverse some orders so they are better aligned.
 
-The orders can also be shown as a path through a 2D projection of the data
-(the objects are placed using MDS on the distances) using `order_plot()`.
-A good order keeps the line short and visits neighboring objects 
-consecutively. A poor order (e.g., `"Random"`) jumps back and forth.
-
 ```{r}
 #| fig-asp: 1
 #| fig-show: hold
@@ -159,7 +156,6 @@ orders_plot <- ser_align(orders_plot)
 
 for (n in names(orders_plot)) {
   pimage(d, orders_plot[[n]], main = n , key = FALSE)
-  order_plot(d, orders_plot[[n]], main = n)
 }
 ```
 
@@ -220,7 +216,3 @@ for (n in names(orders))
 ```
 
 # References
-
-Hahsler, M. (2017): An experimental comparison of seriation methods for one-mode two-way data. *European Journal of Operational Research,* **257**, 133--143. <https://doi.org/10.1016/j.ejor.2016.08.066>
-
-Hahsler M, Buchta C, Hornik K (2026): *seriation: Infrastructure for Ordering Objects Using Seriation*. R package version `r packageVersion("seriation")`. <https://doi.org/10.32614/CRAN.package.seriation>

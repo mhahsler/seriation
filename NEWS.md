@@ -1,58 +1,41 @@
 # seriation 1.6.1 (unreleased)
 
 ## New Features
-* __Seriation methods:__ New methods `"MST_VAT"` and `"MST_OPTICS"`. Methods have a new
-  field `complexity` with the worst-case time complexity.
-* __Scalable VAT:__ New `sVAT()`, `siVAT()`, `ggsVAT()` and `ggsiVAT()` for large data sets.
-  They use maximin random sampling (`sample_mmrs()`), which keeps small clusters and outliers.
+* __Seriation methods:__ New method `"MST"` (the order used by VAT; the order of OPTICS with
+  `minPts = 2` is available with `control = list(start = 1L, ties = "lower_id")`). `"optics"`
+  returns the complete hierarchy as an `hclust` object. Methods have a new field `complexity`
+  with the worst-case time complexity.
+* __Heatmap seriation:__ `seriate()` for matrices and the argument `order` of `hmap()`,
+  `hmap_dendrogram()`, `hmap_dist()` and `gghmap()` accept a vector with two methods (rows,
+  columns). The result reports the methods used, e.g., `"OLO_complete (Heatmap)"`.
 * __Sampling:__ New `sample_random()` (supports stratification by a clustering, `outliers`
   and `remove_small_clusters`), `sample_mmrs()`, `sample_kmeans()`, `sample_d2()` and
   `sample_leader()` (see `?sample_methods`). The result has the attribute `sample_method`.
   A warning is given if `size` is larger than the number of objects.
-* __New plots:__ `copheneticVAT()` and `ggcopheneticVAT()`; `profile_plot()` and
-  `ggprofile_plot()` (1D profile of an order); `order_plot()` and `ggorder_plot()`
-  (order on projected data). `order_plot()` draws symbol areas and `profile_plot()` bar widths
-  proportional to the sample weights (if they differ, e.g., for `sample_kmeans()`).
-* __VATdt:__ New `VATdt()` and `VATdt_k()` implement diagonal tracing (Hu, 2012) to estimate the
-  number of clusters from the ordered dissimilarity matrix (default: VAT order).
-* __Dissimilarities:__ New `dist_gaussian_kernel()`, `dist_isolation_kernel()`,
-  `dist_snn()` and `dist_cor()` (correlation distance; for use in `VAT()`/`iVAT()`, `hmap_dist()`), documented with `dist_path()` and
-  `dist_cophenetic()` on `?dist_transform`. All `dist_*()` functions return a function if `x`
-  is missing. The `dist` objects returned by them and by `ser_dist()` have the attribute
-  `method` set.
-* New data creation function `create_mixture_data()`.
+* __Order plot:__ New `order_plot()` and `ggorder_plot()` show an order on the data projected
+  to 2D (symbol areas are proportional to the sample weights). The plot functions return the
+  order as a `plot_order` object with a `print()` method.
+* __Deprecated functions:__ `VAT()`, `iVAT()`, `ggVAT()`, `ggiVAT()`, `path_dist()` and
+  `create_lines_data()` moved to the new package __VAT__ and give a deprecation warning.
+  __VAT__ also provides extended versions (e.g., sampling for large data sets) and further
+  tools for assessing clustering tendency.
 * `hmap()` is now  deprecated, use `hmap_dist()` or `hmap_dendrogram()`.
 * `hmap()`, `hmap_dist()`, `hmap_dendrogram()` and `gghmap()`: the argument `method` was renamed to `order`.
   It can now also be a seriation result (e.g., from `seriate()`). 
 
 ## Changes
-* __Renamed functions:__ Functions that calculate dissimilarities now start with `dist_`:
-  `dist_path()` (was `path_dist()`, old name removed), `dist_cophenetic()` (was
-  `cophenetic_dist()`), and the new `dist_*()` functions above. `ser_dist()` keeps its name.
-* __Sampling:__ `dissplot()`, `ggdissplot()`, `VAT()`, `iVAT()`, `ggVAT()`, `ggiVAT()`,
-  `copheneticVAT()`, `order_plot()` and `profile_plot()` gained the argument `sample`
-  (default 1000 for larger inputs). It can be a sample size, a vector of object indices
-  (e.g., from `sample_mmrs()`) or a function of the data, e.g.,
-  `sample = \(x) sample_kmeans(x, size = 1000)`.
-* __Sample weights:__ `VAT()`, `iVAT()`, `sVAT()`, `siVAT()`, `dissplot()`, `order_plot()`
-  and `profile_plot()` gained `use_sample_weights` (default `500`).
-* __`dist_measure`:__ `VAT()`, `iVAT()`, `sVAT()`, `siVAT()`, `dissplot()`, `ggdissplot()`,
-  `copheneticVAT()`, `order_plot()`, `profile_plot()` and `dist_path()` accept data matrices and
-  data.frames instead of distances. It can also be a `dist` object.
-* __VAT:__ `VAT()`, `iVAT()`, `ggVAT()` and `ggiVAT()` use `"MST_VAT"`. `iVAT()` orders the
-  objects using the path distances.
+* __Sampling:__ `dissplot()` and `ggdissplot()` gained the argument `sample` (default 1000
+  for larger inputs): a sample size, a vector of object indices (e.g., from `sample_mmrs()`)
+  or a function of the data. They also accept data matrices and data.frames via `dist_measure`.
 * __`dissplot()` and `ggdissplot()`:__ default to the faster `"GW_single"` method. The
   argument `labels` was renamed to `cluster` (`labels` is deprecated). Random sampling is
   stratified by `cluster`; new arguments `outliers` and `remove_small_clusters` control the
   handling of outliers (cluster 0) and small clusters.
-* __Return values:__ `VAT()`, `iVAT()`, `sVAT()`, `siVAT()`, `copheneticVAT()`,
-  `order_plot()`, `profile_plot()` and `dissplot()` return the order as a
-  `ser_permutation_vector` with labels and method, and the `dist_measure`. Except for
-  `dissplot()`, the result has the class `plot_order` with a `print()` method.
+* __Return values:__ `dissplot()` returns the order as a `ser_permutation_vector`;
   `pimage()` invisibly returns the order (a `ser_permutation`) used to arrange the image.
 * __Plot appearance:__ `pimage()`, `dissplot()`, the VAT plots and `hmap()` now draw with
   base R instead of grid (`pimage_grid()` is the grid version) and use faster color
-  mapping. `pimage()`, `dissplot()`, `copheneticVAT()`, `profile_plot()` and `order_plot()`
+  mapping. `pimage()` and `dissplot()`
   have a subtitle (argument `sub`) that shows the distance measure and seriation method.
 * __Speed:__ `seriate()` is faster (no garbage collection for timing), as are `"SPIN_NH"` and
   `"SPIN_STS"`.
@@ -61,14 +44,11 @@
 
 ## Documentation
 * The seriation and criterion man pages and vignettes are built from the registry.
-* New vignettes "Visual Patterns in Dissimilarity Plots" and "How to Visualize Clusters in
-  Large Data Sets Using Sampling".
 
 ## Bug Fixes
 * `dissplot()`: The space on the right adapts to the width of the row labels
   (`axes = "y"`), so long labels are no longer cut off.
 * `pimage()` leaves enough space right of the color key for the key label.
-* `dist_path()` keeps the object labels.
 * `seriate()` with method `"GSA"` no longer warns for very small problems.
 * stress.c: Use `R_xlen_t` to prevent integer overflows in large distance matrices.
 

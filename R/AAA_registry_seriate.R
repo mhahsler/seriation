@@ -197,9 +197,9 @@ get_seriation_method <- function(kind, name) {
     warning("seriation method 'MDS_nonmetric' is now deprecated and will be removed in future releases. Using `isoMDS`")
   }
 
-  ## "VAT" is an alias for "MST_VAT"
+  ## "VAT" is an alias for "MST"
   if (identical(name, "VAT"))
-    name <- "MST_VAT"
+    name <- "MST"
 
   if (tolower(name) == "mds_metric") {
     name <- "MDS"

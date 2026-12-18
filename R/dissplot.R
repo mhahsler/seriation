@@ -51,7 +51,7 @@
 #'   structure, or the chosen dissimilarity measure or ordering method 
 #'   may not suit it. 
 #' 
-#' The vignette [Visual Patterns in Dissimilarity Plots](https://michael.hahsler.net/seriation/articles/visual_patterns.html)
+#' The vignette "Visual Patterns in Dissimilarity Plots" in package \pkg{VAT}
 #' shows examples of these patterns.
 #' 
 #' 
@@ -130,7 +130,7 @@
 #'
 #' A `ggplot` version is available as `ggdissplot()`.
 #'
-#' A 1D view of the seriation order is available with [profile_plot()], and
+#' A 1D view of the seriation order is available with `VAT::profile_plot()`, and
 #' [order_plot()] shows the order as a path through a 2D projection of the data.
 #'
 #' @family plots
@@ -280,13 +280,6 @@
 #' dissplot(x_iris, 
 #'   dist_measure = function(x) as.dist(1 - cor(t(x))),
 #'   main = "Data (correlation distance)")
-#'   
-#' # Cophenetic distance: the height at which two objects are first merged 
-#' # in the dendrogram. This is equivalent to VAT's dist_path() and makes
-#' # clusters more visible.
-#' dissplot(x_iris, 
-#'   dist_measure = dist_cophenetic,
-#'   main = "Data (cophenetic distance)")
 #'
 #' # Assess the a k-means clustering and 3 clusters (which does not work well!)
 #' l <- kmeans(x_iris, centers = 3)$cluster
@@ -1344,3 +1337,24 @@ print.reordered_cluster_dissimilarity_matrix <-
 .hausdorff <- function(block, na.rm = TRUE)
   max(apply(block, MARGIN = 1, min, na.rm = na.rm),
     apply(block, MARGIN = 2, min, na.rm = na.rm))
+
+## Should the weights of the sampled objects be used for an image with n
+## objects? use_sample_weights is TRUE, FALSE, or the maximal number of objects for
+## which weights are used. Weighted images need rectangles for every cell and
+## are slow for many objects, so above the number the fast unweighted image is
+## used and a message is shown.
+.use_sample_weights <- function(use_sample_weights, weight, n) {
+  if (length(use_sample_weights) != 1L || is.na(use_sample_weights) ||
+      !(is.logical(use_sample_weights) || is.numeric(use_sample_weights)))
+    stop("'use_sample_weights' needs to be TRUE, FALSE or a single number.")
+  if (is.null(weight))
+    return(FALSE)
+  if (is.logical(use_sample_weights))
+    return(use_sample_weights)
+  if (n > use_sample_weights) {
+    message("Sample weights are not used to speed up plotting. ",
+      "Use 'use_sample_weights = TRUE' to use proportional cell sizes.")
+    return(FALSE)
+  }
+  TRUE
+}

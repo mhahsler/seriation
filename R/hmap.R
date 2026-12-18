@@ -62,8 +62,11 @@
 #' `"maximum"`, `"manhattan"`, `"canberra"`, `"binary"` or `"minkowski"`) or a
 #' function that takes a matrix (objects are rows) and returns a [dist] object.
 #' The measure is used for the rows and the columns (the transposed data).
+#' Transformations from package \pkg{VAT} (e.g., `VAT::dist_cor`, see
+#' `VAT::dist_transform`) can be used.
 #' @param order a character string with the name of the seriation method used
-#' (see [seriate.dist()]) or an existing order: the result of a seriation
+#' (see [seriate.dist()]), a character vector with two names (the methods used for the rows and for
+#' the columns; not for [dist] objects) or an existing order: the result of a seriation
 #' function (see [find_order()]) with the permutations for the rows and
 #' columns (for a [dist] object, one permutation).
 #' If the order contains dendrograms (e.g., for `"OLO_complete"`) then
@@ -113,8 +116,9 @@
 #' hmap_dendrogram(Wood, main = "Wood")
 #' hmap_dist(Wood, main = "Wood")
 #'
-#' # Heatmap with correlation-based distance (see dist_cor()), green-red color (greenred is
+#' # Heatmap with correlation-based distance, green-red color (greenred is
 #' # predefined) and optimal leaf ordering and no row label
+#' dist_cor <- function(x) as.dist(sqrt(2 * (1 - cor(t(x)))))
 #' hmap_dendrogram(Wood, dist_measure = dist_cor, col = greenred(100),
 #'   main = "Wood")
 #'
@@ -132,6 +136,9 @@
 #' hmap_dist(Wood, order = "MDS_angle", col = greenred(100),
 #'   keylab = "norm. Expression", main = "Wood", 
 #'   margin_parameter = list(col = greens(100, power = 2)))
+#'
+#' # use different seriation methods for the rows and the columns
+#' hmap_dist(Wood, order = c("OLO_complete", "Identity"))
 #'
 #' # Manually create a simple heatmap with pimage.
 #' o <- seriate(Wood, method = "Heatmap", seriation_method = "OLO_ward")
@@ -321,7 +328,8 @@ hmap_dist <- function(x,
     stop("'order' needs to contain a permutation for the rows and the columns.")
 
   # seriation method: the name, or the method(s) stored in the order
-  method <- if (is.character(order) && length(order) == 1L) order else
+  method <- if (.is_method_names(order))
+    paste(unique(order), collapse = "/") else
     paste(unique(unlist(lapply(o, get_method))), collapse = "/")
   if (!nzchar(method)) method <- NULL
 
@@ -331,14 +339,24 @@ hmap_dist <- function(x,
 ## The order (a ser_permutation) for hmap(), gghmap() and friends: seriate x
 ## with the method given as a name or use an existing order (see find_order()).
 .hmap_order <- function(x, distfun, order, control, scale) {
-  if (!(is.character(order) && length(order) == 1L))
+  if (!.is_method_names(order))
     find_order(x, order)
-  else if (inherits(x, "dist"))
+  else if (inherits(x, "dist")) {
+    if (length(order) != 1L)
+      stop("'order' needs to be a single seriation method for a dist object.")
     seriate(x, method = order, control = control)
-  else
+  } else {
+    # one method name or two names (rows, columns)
+    if (length(order) == 2L)
+      order <- list(row = order[[1L]], col = order[[2L]])
     seriate(as.matrix(x), "Heatmap", seriation_method = order,
             dist_fun = distfun, seriation_control = control, scale = scale)
+  }
 }
+
+## TRUE for the name of a seriation method or a vector with two names (rows, columns)
+.is_method_names <- function(order)
+  is.character(order) && length(order) %in% 1:2 && !anyNA(order)
 
 .hmap_has_dendrograms <- function(o)
   all(sapply(o, inherits, "hclust"))
@@ -570,4 +588,12 @@ hmap_dist <- function(x,
   ticks <- .hmap_ticks(zlim)
   axis(4, at = y0 + (ticks - zlim[1]) / diff(zlim) * (y1 - y0),
     labels = format(ticks), las = 1, pos = x1, lwd = 0, lwd.ticks = 1, line = 0)
+}
+
+## Subtitle with the distance measure and the seriation method (separated by a
+## middle dot).
+.profile_sub <- function(dist_measure, method = NULL) {
+  paste(.dist_label_sub(dist_measure),
+    if (is.null(method)) "given order" else paste(method, "order"),
+    sep = " \u00b7 ")
 }

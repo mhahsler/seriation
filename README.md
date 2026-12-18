@@ -144,10 +144,8 @@ using a heuristic approach.
 ### Other Methods
 
 - **Identity** permutation
-- **MST_VAT** - Order in which Prim’s algorithm adds the objects to a
+- **MST** - Order in which Prim’s algorithm adds the objects to a
   minimum spanning tree (the order used by VAT)
-- **MST_OPTICS** - The same minimum spanning tree order with the
-  starting point and tie-breaking of OPTICS
 - **OPTICS** - Order of ordering points to identify the clustering
   structure
 - **R2E** - Rank-two ellipse seriation

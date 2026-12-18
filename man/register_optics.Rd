@@ -9,7 +9,7 @@
 register_optics()
 }
 \value{
-Nothing.
+Nothing. (The registered method returns an \link{hclust} object when \code{\link[=seriate]{seriate()}} is used.)
 }
 \description{
 Use ordering points to identify the clustering structure (OPTICS) for \code{\link[=seriate]{seriate()}}.
@@ -18,9 +18,21 @@ Use ordering points to identify the clustering structure (OPTICS) for \code{\lin
 Registers the method \code{"optics"} for \code{\link[=seriate]{seriate()}}. This method applies
 the OPTICS ordering algorithm implemented in \code{\link[dbscan:optics]{dbscan::optics()}} to create an ordering.
 
+The method returns the complete hierarchy represented by the OPTICS reachability
+plot as an \link{hclust} object (the leaf order of the hierarchy is the OPTICS order),
+not only the order. The \link{hclust} object is stored in the
+seriation result like for the hierarchical clustering methods (e.g., \code{"HC"})
+and can be used to plot a dendrogram or to cut the tree. For a result \code{o}
+of \code{seriate()}, the object is available as \code{o[[1]]} (see \link{ser_permutation_vector}) and
+\code{get_order(o)} returns the order.
+
+If the OPTICS reachability order cannot be converted to an
+\link{hclust} object (e.g., because of infinite reachability distances for a finite \code{eps}),
+only the order is returned.
+
 The distance of each object to the closest earlier object in the order can be
-shown with \code{\link[=profile_plot]{profile_plot()}}. For the \code{"MST_OPTICS"} order it is the same as the
-OPTICS reachability plot with \code{minPts = 2}.
+shown with \code{VAT::profile_plot()}. For the \code{"MST"} order with \code{control = list(start = 1L, ties = "lower_id")}
+it is the same as the OPTICS reachability plot with \code{minPts = 2}.
 
 \strong{Note:} Package \pkg{dbscan} needs to be installed.
 }
@@ -30,12 +42,23 @@ OPTICS reachability plot with \code{minPts = 2}.
 register_optics()
 get_seriation_method("dist", "optics")
 
-d <- dist(random.robinson(50, pre=TRUE, noise=.1))
+data(Wood)
 
-o <- seriate(d, method = "optics")
+d <- dist(Wood)
+o <- seriate(d, method = "optics", minPts = 10)
 pimage(d, o)
-}
 
+# plot the order's dendrogram 
+plot(o[[1]])
+
+# construct a optics order manually fast without calculating a 
+# distance matrix and using a k-d tree and use it to reorder rows
+
+o <- dbscan::optics(Wood)
+o
+
+pimage(permute(Wood, order = o, margin = 1))
+}
 }
 \references{
 Mihael Ankerst, Markus M. Breunig, Hans-Peter Kriegel, Joerg

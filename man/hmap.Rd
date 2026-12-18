@@ -67,7 +67,8 @@ hmap(
 dissimilarity matrix is used, then \code{distfun}/\code{dist_measure} is ignored.}
 
 \item{order}{a character string with the name of the seriation method used
-(see \code{\link[=seriate.dist]{seriate.dist()}}) or an existing order: the result of a seriation
+(see \code{\link[=seriate.dist]{seriate.dist()}}), a character vector with two names (the methods used for the rows and for
+the columns; not for \link{dist} objects) or an existing order: the result of a seriation
 function (see \code{\link[=find_order]{find_order()}}) with the permutations for the rows and
 columns (for a \link{dist} object, one permutation).
 If the order contains dendrograms (e.g., for \code{"OLO_complete"}) then
@@ -86,7 +87,9 @@ all rows.}
 the name of a distance measure supported by \code{\link[stats:dist]{stats::dist()}} (\code{"euclidean"},
 \code{"maximum"}, \code{"manhattan"}, \code{"canberra"}, \code{"binary"} or \code{"minkowski"}) or a
 function that takes a matrix (objects are rows) and returns a \link{dist} object.
-The measure is used for the rows and the columns (the transposed data).}
+The measure is used for the rows and the columns (the transposed data).
+Transformations from package \pkg{VAT} (e.g., \code{VAT::dist_cor}, see
+\code{VAT::dist_transform}) can be used.}
 
 \item{scale}{character indicating if the values should be centered and
 scaled in either the row direction or the column direction, or none. Default
@@ -188,8 +191,9 @@ data("Wood")
 hmap_dendrogram(Wood, main = "Wood")
 hmap_dist(Wood, main = "Wood")
 
-# Heatmap with correlation-based distance (see dist_cor()), green-red color (greenred is
+# Heatmap with correlation-based distance, green-red color (greenred is
 # predefined) and optimal leaf ordering and no row label
+dist_cor <- function(x) as.dist(sqrt(2 * (1 - cor(t(x)))))
 hmap_dendrogram(Wood, dist_measure = dist_cor, col = greenred(100),
   main = "Wood")
 
@@ -207,6 +211,9 @@ hmap_dendrogram(d, main = "Wood")
 hmap_dist(Wood, order = "MDS_angle", col = greenred(100),
   keylab = "norm. Expression", main = "Wood", 
   margin_parameter = list(col = greens(100, power = 2)))
+
+# use different seriation methods for the rows and the columns
+hmap_dist(Wood, order = c("OLO_complete", "Identity"))
 
 # Manually create a simple heatmap with pimage.
 o <- seriate(Wood, method = "Heatmap", seriation_method = "OLO_ward")
@@ -241,15 +248,12 @@ Papers, Part I,} 126--131. Prague: Matfyzpress.
 \seealso{
 Other plots:
 \code{\link[=VAT]{VAT()}},
-\code{\link[=VATdt]{VATdt()}},
 \code{\link[=bertinplot]{bertinplot()}},
-\code{\link[=copheneticVAT]{copheneticVAT()}},
 \code{\link[=dissplot]{dissplot()}},
 \code{\link[=order_plot]{order_plot()}},
 \code{\link{palette}},
 \code{\link[=pimage]{pimage()}},
-\code{\link{plot_order}},
-\code{\link[=profile_plot]{profile_plot()}}
+\code{\link{plot_order}}
 }
 \author{
 Michael Hahsler

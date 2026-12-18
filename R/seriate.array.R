@@ -53,10 +53,19 @@
     if (!is.null(dimnames(x)[[i]]) &&
         is.integer(order[[i]]))
       names(order[[i]]) <- dimnames(x)[[i]][order[[i]]]
+  # The Heatmap method uses other seriation methods for the margins. Report the
+  # method actually used with "(Heatmap)", e.g., "OLO (Heatmap)".
+  vec_method <- function(o) {
+    used <- get_method(o)
+    if (identical(method$name, "Heatmap") && !is.null(used) &&
+        !identical(used, "Heatmap"))
+      paste0(used, " (Heatmap)")
+    else
+      method$name
+  }
   perm <- do.call("ser_permutation",
-    unname(lapply(
-      order, "ser_permutation_vector", method$name
-    )))
+    unname(lapply(order, function(o)
+      ser_permutation_vector(o, vec_method(o)))))
 
   ### make non-seriated margins identity permutations
   rem <- which(!seq(ndim(x)) %in% margin)

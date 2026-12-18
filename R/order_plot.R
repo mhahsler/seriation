@@ -218,7 +218,7 @@ ggorder_plot <- function(x,
   take <- NULL
   weight <- NULL
   sample_method <- NULL
-  # an order that is the result of a plot of a sample (e.g., sVAT()) also gives
+  # an order that is the result of a plot of a sample (e.g., VAT::sVAT()) also gives
   # the sample (and the weights)
   n <- if (is_dist) attr(x, "Size") else nrow(x)
   order_sample <- if (.order_needs_seriation(order)) NULL else
@@ -236,7 +236,7 @@ ggorder_plot <- function(x,
   d <- if (is_dist) x else if (given)
     (if (is.null(take)) dist_measure else .rearrange_dist(dist_measure, take)) else
     .dist_data(x, dist_measure)
-  # weights of an existing order that is the result of a plot (e.g., VAT())
+  # weights of an existing order that is the result of a plot (e.g., VAT::VAT())
   if (!.order_needs_seriation(order) && is.null(order_sample))
     weight <- .order_weight(order, attr(d, "Size"))
   o <- .find_order_vector(order, d)

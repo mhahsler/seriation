@@ -117,8 +117,7 @@ test_that("test if seriate.dist returns expected results", {
       "SPIN_NH",
       "SPIN_STS",
       "TSP",
-      "MST_VAT",
-      "MST_OPTICS",
+      "MST",
       extra_integer
     )
   )
@@ -178,8 +177,7 @@ test_that("test if seriate.dist returns expected results", {
     #"R2E",
     "Spectral",
     "Spectral_norm",
-    "MST_VAT",
-    "MST_OPTICS"
+    "MST"
   )
 
   # recreate with dput(lapply(os[deterMethods], get_order))
@@ -275,8 +273,7 @@ test_that("test if seriate.dist returns expected results", {
        ),
        Spectral_norm = c(c = 3L, d = 4L,
                          b = 2L, a = 1L),
-      MST_VAT = c(c = 3L, d = 4L, b = 2L, a = 1L),
-      MST_OPTICS = c(c = 3L, d = 4L, b = 2L, a = 1L))
+      MST = c(c = 3L, d = 4L, b = 2L, a = 1L))
 
   # Notes:
   # * some systems may produce the reverse order for some methods!
@@ -463,7 +460,7 @@ test_that("test if optimizes in registry is a valid criterion", {
   })
 })
 
-test_that("MST_VAT and MST_OPTICS match the straightforward Prim implementation", {
+test_that("MST matches the straightforward Prim implementation", {
   # start: largest distance (VAT) or the id of an object (1 for OPTICS).
   # ties: smallest id (OPTICS) or, if closest_to_last = TRUE, prefer the object
   # closest to the most recently added object (Bezdek and Hathaway, 2002)
@@ -502,20 +499,21 @@ test_that("MST_VAT and MST_OPTICS match the straightforward Prim implementation"
         ctrl <- list(
           start = start,
           ties = if (last) "closest_to_last" else "lower_id")
-        for (m in c("MST_VAT", "MST_OPTICS"))
-          expect_identical(get_order(seriate(d, m, control = ctrl)),
-            prim_ref(d, if (is.character(start))
-              if (grepl("higher", start)) "higher" else "lower" else start, last))
+        expect_identical(get_order(seriate(d, "MST", control = ctrl)),
+          prim_ref(d, if (is.character(start))
+            if (grepl("higher", start)) "higher" else "lower" else start, last))
       }
     # defaults of VAT: random object of the largest distance, ties closest to last
     set.seed(1)
-    o <- get_order(seriate(d, "MST_VAT"))
+    o <- get_order(seriate(d, "MST"))
     expect_true(identical(o, prim_ref(d, "lower", TRUE)) ||
         identical(o, prim_ref(d, "higher", TRUE)))
     set.seed(1)
-    expect_identical(get_order(seriate(d, "MST_VAT")), o)
-    # defaults of OPTICS: start with the first object, ties by lower id
-    expect_identical(get_order(seriate(d, "MST_OPTICS")), prim_ref(d, 1, FALSE))
+    expect_identical(get_order(seriate(d, "MST")), o)
+    # OPTICS order: start with the first object, ties by lower id
+    expect_identical(
+      get_order(seriate(d, "MST", control = list(start = 1L, ties = "lower_id"))),
+      prim_ref(d, 1, FALSE))
   }
 
   set.seed(1234)
@@ -531,17 +529,17 @@ test_that("MST_VAT and MST_OPTICS match the straightforward Prim implementation"
   check(dist(matrix(c(0, 1), ncol = 1)))
 })
 
-test_that("MST_VAT control parameters accept aliases", {
+test_that("MST control parameters accept aliases", {
   set.seed(1234)
   d <- dist(matrix(sample(1:4, 60, replace = TRUE), ncol = 2))
   # fixed start so that only the tested parameter varies
-  o <- function(...) get_order(seriate(d, "MST_VAT",
+  o <- function(...) get_order(seriate(d, "MST",
     control = modifyList(list(start = "largest_distance_lower_id"), list(...))))
 
   set.seed(1); a <- o(start = "VAT")
   set.seed(1); expect_identical(o(start = "largest_distance"), a)
   set.seed(1); expect_identical(o(start = "largest distance random id"), a)
-  set.seed(1); expect_identical(get_order(seriate(d, "MST_VAT")), a)  # default
+  set.seed(1); expect_identical(get_order(seriate(d, "MST")), a)  # default
   expect_identical(o(start = "largest distance lower id"),
     o(start = "largest_distance_lower_id"))
   expect_error(o(start = "largest"), "largest_distance_random_id")
@@ -561,20 +559,20 @@ test_that("MST_VAT control parameters accept aliases", {
   expect_error(o(ties = "x"), "ties")
 })
 
-test_that("MST_OPTICS is the order of dbscan::optics()", {
+test_that("MST with start = 1L and ties = \"lower_id\" is the order of dbscan::optics()", {
   skip_if_not_installed("dbscan")
   set.seed(1234)
   x <- matrix(rnorm(200), ncol = 2)
   op <- dbscan::optics(x, minPts = 2)
-  expect_equal(as.integer(get_order(seriate(dist(x), "MST_OPTICS"))),
-    as.integer(op$order))
+  expect_equal(as.integer(get_order(seriate(dist(x), "MST",
+    control = list(start = 1L, ties = "lower_id")))), as.integer(op$order))
 })
 
 test_that("SPIN_NH and SPIN_STS give the same results as the matrix-product implementation", {
   # expected orders were created with the original implementation
   # (full matrix products for energy and permutation matrices) using the same seeds.
   set.seed(1)
-  d <- dist(create_lines_data(30))
+  d <- dist(suppressWarnings(create_lines_data(30)))
 
   set.seed(42)
   expect_identical(
@@ -757,66 +755,17 @@ test_that("dissplot and ggdissplot accept data sets", {
   expect_error(dissplot(data.frame(a = letters[1:5], b = 1:5)), "needs to be numeric")
 })
 
-test_that("VAT, iVAT, ggVAT and ggiVAT accept data sets and sample", {
-  set.seed(1)
-  x <- matrix(rnorm(200), ncol = 2)
-  d <- dist(x)
-
-  grDevices::pdf(NULL)
-  on.exit(grDevices::dev.off())
-
-  # dist objects, data matrix and data.frame
-  expect_no_error(VAT(d))
-  expect_no_error(VAT(x))
-  expect_no_error(VAT(as.data.frame(x), dist_measure = "manhattan"))
-  expect_no_error(iVAT(x, dist_measure = function(x) dist(x, method = "maximum")))
-
-  # no message if nothing is sampled
-  expect_no_message(VAT(x, sample = 100))
-  expect_no_message(VAT(x, sample = NULL))
-
-  # sampling
-  expect_message(VAT(x, sample = 30), "random sample of 30 of 100")
-  expect_message(iVAT(x, sample = 30), "random sample of 30 of 100")
-  expect_message(VAT(d, sample = 30), "random sample of 30 of 100")
-
-  # errors
-  expect_error(VAT(d, sample = 1), "'sample'")
-  expect_error(VAT(letters), "dist object, a data.frame or a matrix")
-  expect_error(iVAT(x, dist_measure = "foo"), "should be one of")
-
-  # ggplot versions
-  skip_if_not_installed("ggplot2")
-  g <- ggVAT(x)
-  expect_s3_class(g, "ggplot")
-  expect_equal(nlevels(g$data$row), 100L)
-
-  expect_message(g <- ggVAT(x, sample = 30), "random sample of 30 of 100")
-  expect_equal(nlevels(g$data$row), 30L)
-
-  expect_message(g <- ggiVAT(d, sample = 25), "random sample of 25 of 100")
-  expect_equal(nlevels(g$data$row), 25L)
-
-  # same result as VAT/iVAT of the distance matrix
-  set.seed(3)
-  suppressMessages(g1 <- ggVAT(x, sample = 40))
-  set.seed(3)
-  take <- sort(sample.int(100, 40))
-  expect_equal(g1$data$x, ggVAT(dist(x[take, ]), sample = NULL)$data$x)
-  expect_equal(nlevels(g1$data$row), 40L)
-})
-
-
-test_that("the seriation method VAT is an alias for MST_VAT", {
+test_that("the seriation method VAT is an alias for MST", {
   set.seed(1234)
   d <- dist(matrix(rnorm(60), ncol = 2))
-  expect_true(all(c("MST_VAT", "MST_OPTICS") %in% list_seriation_methods("dist")))
-  expect_false(any(c("MST", "VAT") %in% list_seriation_methods("dist")))
+  expect_true("MST" %in% list_seriation_methods("dist"))
+  expect_false("MST_OPTICS" %in% list_seriation_methods("dist"))
+  expect_false("VAT" %in% list_seriation_methods("dist"))
 
   set.seed(1)
   expect_no_warning(o <- seriate(d, "VAT"))
   set.seed(1)
-  expect_identical(get_order(o), get_order(seriate(d, "MST_VAT")))
+  expect_identical(get_order(o), get_order(seriate(d, "MST")))
 })
 
 test_that("seriate.matrix uses Heatmap for distance methods", {
@@ -833,25 +782,18 @@ test_that("seriate.matrix uses Heatmap for distance methods", {
 })
 
 
-test_that("MST_VAT and MST_OPTICS differ only in the default start and tie-breaking", {
+test_that("MST with start = 1L and ties = \"lower_id\" is the order of OPTICS with minPts = 2", {
+  skip_if_not_installed("dbscan")
   set.seed(1234)
   # ties
   d <- dist(matrix(sample(1:4, 60, replace = TRUE), ncol = 2))
-  o <- function(m, ...) get_order(seriate(d, m, ...))
+  expect_identical(
+    get_order(seriate(d, "MST", control = list(start = 1, ties = "optics"))),
+    get_order(seriate(d, "MST", control = list(start = 1L, ties = "lower_id"))))
 
-  expect_identical(o("MST_VAT"),
-    o("MST_OPTICS", control = list(start = "VAT", ties = "VAT")))
-  expect_identical(o("MST_OPTICS"),
-    o("MST_VAT", control = list(start = 1, ties = "optics")))
-
-  # same tree: the sets of objects are the same permutations
-  expect_equal(sort(as.integer(o("MST_VAT"))), 1:30)
-  expect_equal(sort(as.integer(o("MST_OPTICS"))), 1:30)
-
-  # MST_OPTICS is the order of OPTICS with minPts = 2
-  skip_if_not_installed("dbscan")
   x <- matrix(rnorm(200), ncol = 2)
-  expect_equal(as.integer(get_order(seriate(dist(x), "MST_OPTICS"))),
+  expect_equal(as.integer(get_order(seriate(dist(x), "MST",
+    control = list(start = 1L, ties = "lower_id")))),
     as.integer(dbscan::optics(x, minPts = 2)$order))
 })
 
@@ -861,4 +803,80 @@ test_that("GSA works for very small problems without warnings", {
     byrow = TRUE, ncol = 5))
   expect_no_warning(o <- seriate(d, "GSA"))
   expect_setequal(as.integer(get_order(o)), 1:4)
+})
+
+test_that("optics returns the complete hierarchy as an hclust object", {
+  skip_if_not_installed("dbscan")
+  register_optics()
+  set.seed(1234)
+  x <- matrix(rnorm(100), ncol = 2)
+  d <- dist(x)
+
+  o <- seriate(d, "optics", control = list(minPts = 2))
+  expect_s3_class(o[[1]], "hclust")
+  hc <- as.hclust(o[[1]])
+  expect_length(hc$height, nrow(x) - 1L)
+  expect_equal(length(cutree(hc, k = 3)), nrow(x))
+  # the leaf order of the hierarchy is the OPTICS order
+  expect_equal(as.integer(get_order(o)),
+    as.integer(dbscan::optics(d, eps = Inf, minPts = 2)$order))
+
+  # finite eps with undefined reachability: only the order is returned
+  suppressWarnings(o2 <- seriate(d, "optics", control = list(minPts = 5, eps = 0.5)))
+  expect_length(get_order(o2), nrow(x))
+})
+
+test_that("Heatmap seriation reports the method actually used", {
+  set.seed(1234)
+  m <- matrix(rnorm(60), 12, 5)
+
+  o <- seriate(m, "Heatmap", control = list(seriation_method = "OLO"))
+  expect_identical(get_method(o[[1]]), "OLO (Heatmap)")
+  expect_identical(get_method(o[[2]]), "OLO (Heatmap)")
+
+  o <- seriate(m, "Heatmap",
+    control = list(seriation_method = list(row = "TSP", col = "GW")))
+  expect_identical(get_method(o[[1]]), "TSP (Heatmap)")
+  expect_identical(get_method(o[[2]]), "GW (Heatmap)")
+
+  o <- seriate(m, "Heatmap", control = list(seriation_method = "HC_Mean"))
+  expect_identical(get_method(o[[1]]), "HC_Mean (Heatmap)")
+
+  # non-seriated margins are identity permutations
+  o <- seriate(m, "Heatmap", margin = 1)
+  expect_identical(get_method(o[[1]]), "OLO_complete (Heatmap)")
+  expect_identical(get_method(o[[2]]), "Identity")
+
+  # other methods are unchanged
+  expect_identical(get_method(seriate(m, "PCA")[[1]]), "PCA")
+})
+
+test_that("a vector with two methods creates a Heatmap seriation", {
+  set.seed(1234)
+  m <- matrix(rnorm(60), 12, 5)
+
+  o <- seriate(m, c("OLO", "GW"))
+  expect_identical(get_method(o[[1]]), "OLO (Heatmap)")
+  expect_identical(get_method(o[[2]]), "GW (Heatmap)")
+  o2 <- seriate(m, "Heatmap",
+    control = list(seriation_method = list(row = "OLO", col = "GW")))
+  expect_equal(get_order(o, 1), get_order(o2, 1))
+  expect_equal(get_order(o, 2), get_order(o2, 2))
+
+  # data frames
+  o3 <- seriate(as.data.frame(m), c("OLO", "GW"))
+  expect_equal(as.integer(get_order(o3, 1)), as.integer(get_order(o, 1)))
+  expect_equal(as.integer(get_order(o3, 2)), as.integer(get_order(o, 2)))
+
+  # one margin only
+  o4 <- seriate(m, c("OLO", "GW"), margin = 2)
+  expect_identical(get_method(o4[[1]]), "Identity")
+  expect_identical(get_method(o4[[2]]), "GW (Heatmap)")
+
+  # control options are passed on to both methods
+  o5 <- seriate(m, c("MST", "MST"), control = list(start = 1L))
+  expect_identical(get_method(o5[[1]]), "MST (Heatmap)")
+  expect_equal(get_order(o5, 1)[1], 1L, ignore_attr = TRUE)
+
+  expect_error(seriate(m, c("OLO", "nonexistent_method")))
 })

@@ -18,8 +18,8 @@
 
 #' Shared Arguments of the Plotting Functions
 #'
-#' Arguments that are used by several plotting functions (e.g., [VAT()],
-#' [dissplot()], [order_plot()], [profile_plot()] and [copheneticVAT()]). They
+#' Arguments that are used by several plotting functions (e.g., `VAT::VAT()`,
+#' [dissplot()], [order_plot()], `VAT::profile_plot()` and `VAT::copheneticVAT()`). They
 #' are documented here once and are inherited by the help pages of these
 #' functions.
 #'
@@ -52,21 +52,23 @@
 #' `"maximum"`, `"manhattan"`, `"canberra"`, `"binary"` or `"minkowski"`; the
 #' data needs to be numeric) or a function that takes the (sampled) data
 #' (matrix or data.frame, objects are rows) and returns a [dist] object, or
-#' a [dist] object for all rows of `x` (e.g., `dist_snn(x, k = 5)`). The sample is
+#' a [dist] object for all rows of `x`. The sample is
 #' always taken from the data first (see `sample`) and a given [dist] object is
-#' subsetted to the sample. Use a function (e.g.,
-#' `function(x) dist_snn(x, k = 5)`) to calculate the dissimilarities only for the
-#' sample. Default is `"euclidean"`. See [dissplot()] for examples.
+#' subsetted to the sample. Use a function to calculate the dissimilarities only
+#' for the sample. Distance transformations that make clusters easier to see
+#' (e.g., `VAT::dist_snn(k = 5)`, `VAT::dist_path()` or the kernel dissimilarities
+#' in `VAT::dist_transform`) from package \pkg{VAT} can be used here.
+#' Default is `"euclidean"`. See [dissplot()] for examples.
 #' @param use_sample_weights if the sample has weights (see [sample_methods]),
 #' draw sampled objects with a size proportional to their weight (the size of the
-#' cells in [VAT()], [dissplot()] and [copheneticVAT()], the symbol area in
-#' [order_plot()] and the bar width in [profile_plot()])? `TRUE`, `FALSE` (equal
-#' sizes) or, for the plots with an image ([VAT()], [dissplot()] and
-#' [copheneticVAT()]), a number (default 500) that is the maximal number of
+#' cells in `VAT::VAT()`, [dissplot()] and `VAT::copheneticVAT()`, the symbol area in
+#' [order_plot()] and the bar width in `VAT::profile_plot()`)? `TRUE`, `FALSE` (equal
+#' sizes) or, for the plots with an image (`VAT::VAT()`, [dissplot()] and
+#' `VAT::copheneticVAT()`), a number (default 500) that is the maximal number of
 #' objects for which weights are used. Drawing cells of different sizes is slow
 #' for many objects and the sizes make little visible difference for large
 #' samples, so above the number the fast image with equal sizes is drawn and a
-#' message is shown. The default for [order_plot()] and [profile_plot()] is
+#' message is shown. The default for [order_plot()] and `VAT::profile_plot()` is
 #' `TRUE`. The ggplot2 versions do not use weights.
 #' @param main title of the plot. The ggplot2 versions have no `main` argument:
 #' add a title with [ggplot2::labs()].

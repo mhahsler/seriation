@@ -1,6 +1,6 @@
 #######################################################################
 # seriation - Infrastructure for seriation
-# Copyright (C) 2011-2026 Michael Hahsler, Christian Buchta and Kurt Hornik
+# Copyright (C) 2011 Michael Hahsler, Christian Buchta and Kurt Hornik
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -21,13 +21,13 @@
 ggVAT <- function(x,
   upper_tri = TRUE,
   lower_tri = TRUE,
-  sample = 1000,
-  dist_measure = "euclidean",
   ...) {
-  # make x a (sampled) dist object
-  x <- .dissplot_input(x, sample = sample, dist_measure = dist_measure)$x
+  .Deprecated(msg = paste0("ggVAT() was moved to package VAT and will be removed from seriation. ",
+    "Use VAT::ggVAT() instead."))
+  if (!inherits(x, "dist"))
+    stop("x needs to be of class 'dist'!")
   ggpimage(x,
-    seriate(x, "MST_VAT"),
+    seriate(x, "VAT"),
     upper_tri = upper_tri,
     lower_tri = lower_tri,
     ...)
@@ -38,47 +38,15 @@ ggVAT <- function(x,
 ggiVAT <- function(x,
   upper_tri = TRUE,
   lower_tri = TRUE,
-  sample = 1000,
-  dist_measure = "euclidean",
   ...) {
-  # make x a (sampled) dist object
-  x <- .dissplot_input(x, sample = sample, dist_measure = dist_measure)$x
-  x <- dist_path(x)
+  .Deprecated(msg = paste0("ggiVAT() was moved to package VAT and will be removed from seriation. ",
+    "Use VAT::ggiVAT() instead."))
+  if (!inherits(x, "dist"))
+    stop("x needs to be of class 'dist'!")
+  x <- .path_dist(x)
   ggpimage(x,
-    seriate(x, "MST_VAT"),
+    seriate(x, "VAT"),
     upper_tri = upper_tri,
     lower_tri = lower_tri,
-    ...)
-}
-
-#' @rdname VAT
-#' @export
-ggsVAT <- function(x,
-  upper_tri = TRUE,
-  lower_tri = TRUE,
-  sample = 1000,
-  dist_measure = "euclidean",
-  ...) {
-  ggVAT(x,
-    upper_tri = upper_tri,
-    lower_tri = lower_tri,
-    sample = .mmrs_sample(sample, dist_measure),
-    dist_measure = dist_measure,
-    ...)
-}
-
-#' @rdname VAT
-#' @export
-ggsiVAT <- function(x,
-  upper_tri = TRUE,
-  lower_tri = TRUE,
-  sample = 1000,
-  dist_measure = "euclidean",
-  ...) {
-  ggiVAT(x,
-    upper_tri = upper_tri,
-    lower_tri = lower_tri,
-    sample = .mmrs_sample(sample, dist_measure),
-    dist_measure = dist_measure,
     ...)
 }

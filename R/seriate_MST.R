@@ -28,15 +28,14 @@
 ## of Prim’s minimum spanning tree (MST) algorithm using the order 
 ## in which data points are added to the tree. 
 
-## defaults for the orders of VAT and OPTICS
-.mst_vat_control <- list(start = "largest_distance_random_id", ties = "closest_to_last")
-.mst_optics_control <- list(start = 1L, ties = "lower_id")
+## defaults for the order of VAT
+## (the order of OPTICS is start = 1L, ties = "lower_id")
+.mst_control <- list(start = "largest_distance_random_id", ties = "closest_to_last")
 
 .mst_help <- list(
   start = "start object: an object of the longest edge (\"largest_distance_random_id\", \"largest_distance_lower_id\" or \"largest_distance_higher_id\") or the id (index) of an object (e.g., 1 for the first object as in OPTICS)",
   ties = "tie-breaking: \"lower_id\" (smallest id/index, alias \"optics\") or \"closest_to_last\" (prefer objects closest to the most recently added object, alias \"VAT\")")
-attr(.mst_vat_control, "help") <- .mst_help
-attr(.mst_optics_control, "help") <- .mst_help
+attr(.mst_control, "help") <- .mst_help
 
 ## match a control value (spaces are the same as underscores, ignoring case)
 ## to the choices. aliases is a named vector alias = choice.
@@ -84,38 +83,23 @@ attr(.mst_optics_control, "help") <- .mst_help
     PACKAGE = "seriation")
 }
 
-seriate_dist_MST_VAT <- function(x, control = NULL)
-  .seriate_mst(x, control, .mst_vat_control)
-seriate_dist_MST_OPTICS <- function(x, control = NULL)
-  .seriate_mst(x, control, .mst_optics_control)
+seriate_dist_MST <- function(x, control = NULL)
+  .seriate_mst(x, control, .mst_control)
 
 set_seriation_method(
   "dist",
-  "MST_VAT",
-  seriate_dist_MST_VAT,
+  "MST",
+  seriate_dist_MST,
   "Order in which the objects are added to a minimum spanning tree (MST) by Prim's algorithm as done by VAT (visual assessment of clustering tendency; Bezdek and Hathaway, 2002): start with an object of the largest distance and break ties by preferring objects closest to the most recently added object.",
-  .mst_vat_control,
+  .mst_control,
   randomized = TRUE,
   complexity = "O(n^2)",
   details = r"-(Computes the order in which the objects are added to a minimum spanning tree (MST) by Prim's algorithm: It starts with an object and repeatedly adds the object that is closest to any object already in the tree. When the tree enters a tight group of objects, the closest remaining objects are the other members of that group. All objects of a compact cluster are therefore added one after the other before the tree needs to make a long jump to the next cluster.
   
-`"MST_VAT"` is the order used by the visual assessment of (clustering) tendency (VAT) of Bezdek and Hathaway (2002). To prevent zigzagging, it
+`"MST"` is the order used by the visual assessment of (clustering) tendency (VAT) of Bezdek and Hathaway (2002). To prevent zigzagging, it
 starts with one of the two objects that have the largest pair-wise distance. Ties are broken by prefering the object clostest to the most resently added object.
 
-The VAT paper does not specify which of the two objects with the largest distance is used. The control parameter `start` therefore offers `"largest_distance_random_id"` (default; one of the two objects chosen at random), `"largest_distance_lower_id"` and `"largest_distance_higher_id"` (the object with the lower or higher id of the pair; if several pairs have the largest distance, the first one in the distance matrix is used). For replicable results use one of the last two or set the random number seed with `set.seed()`. `start` can also be the id of an object.)-"
-)
+The VAT paper does not specify which of the two objects with the largest distance is used. The control parameter `start` therefore offers `"largest_distance_random_id"` (default; one of the two objects chosen at random), `"largest_distance_lower_id"` and `"largest_distance_higher_id"` (the object with the lower or higher id of the pair; if several pairs have the largest distance, the first one in the distance matrix is used). For replicable results use one of the last two or set the random number seed with `set.seed()`. `start` can also be the id of an object.
 
-set_seriation_method(
-  "dist",
-  "MST_OPTICS",
-  seriate_dist_MST_OPTICS,
-  "Order in which the objects are added to a minimum spanning tree (MST) by Prim's algorithm as done by OPTICS with minPts = 2 and unrestricted eps (Ankerst et al, 1999): start with the first object and break ties by the smallest index.",
-  .mst_optics_control,
-  complexity = "O(n^2)",
-  details = r"-(Computes the order in which the objects are added to a minimum spanning tree (MST) by Prim's algorithm: It starts with an object and repeatedly adds the object that is closest to any object already in the tree. When the tree enters a tight group of objects, the closest remaining objects are the other members of that group. All objects of a compact cluster are therefore added one after the other before the tree needs to make a long jump to the next cluster.
-  
-`"MST_OPTICS"` is the order of OPTICS (Ankerst et al, 1999) for `minPts = 2` and an unrestricted neighborhood (`eps = Inf`). This version always starts with the 
-first object in the data and breaks ties by prefering objects with lower id, i.e., that are earlier in the original data set.)-"
-
-
+The order used by OPTICS (Ankerst et al, 1999) with `minPts = 2` and an unrestricted neighborhood (`eps = Inf`) can be created with `control = list(start = 1L, ties = "lower_id")`. It starts with the first object and breaks ties by preferring the object with the lower id (i.e., earlier in the data set).)-"
 )

@@ -37,8 +37,7 @@ Imports: ca,
   registry,
   stats, 
   TSP
-Suggests: cba,
-  corrgram,
+Suggests: corrgram,
   corrplot,
   corrr,
   dbscan (>= 1.2.7),
@@ -46,7 +45,6 @@ Suggests: cba,
   dendextend,
   doParallel,
   DT,
-  dplyr,
   GA,
   ggplot2,
   heatmaply,
@@ -89,17 +87,14 @@ Collate:
     'SupremeCourt.R'
     'Townships.R'
     'VAT.R'
-    'VATdt.R'
     'Wood.R'
     'Zoo.R'
     'bertinplot.R'
-    'copheneticVAT.R'
     'criterion.R'
     'criterion.array.R'
     'criterion.dist.R'
     'criterion.matrix.R'
     'dissplot.R'
-    'dist_transform.R'
     'find_order.R'
     'get_order.R'
     'ggVAT.R'
@@ -118,7 +113,6 @@ Collate:
     'pimage_weight.R'
     'plot_order.R'
     'plot_params.R'
-    'profile_plot.R'
     'register_DendSer.R'
     'register_GA.R'
     'register_optics.R'

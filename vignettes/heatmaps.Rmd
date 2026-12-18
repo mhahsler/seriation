@@ -7,19 +7,18 @@ vignette: >
     %\VignetteIndexEntry{Heatmaps with Package Seriation}
     %\VignetteEngine{knitr::rmarkdown}
     %\VignetteEncoding{UTF-8}  
+bibliography: seriation.bib
+link-citations: yes
 ---
 
 # Introduction
 
-A [Heatmap](https://en.wikipedia.org/wiki/Heat_map) uses colored tiles to represent the values in a data matrix. Patterns can be easily seen if the rows and columns are appropriately reordered. There are many ways to reorder a matrix, and the order has a significant impact on the visualization's usefulness. The package `seriation` ([Hahsler et al., 2026](#references)) implements a large number of reordering methods (see: the [list with all implemented seriation methods](https://michael.hahsler.net/seriation/articles/seriation_methods.html)). Reordering methods for matrix visualization are surveyed by [Behrisch et al. (2016)](#references). `seriation` also provides a set of functions to display reordered heatmaps:
+A [Heatmap](https://en.wikipedia.org/wiki/Heat_map) uses colored tiles to represent the values in a data matrix. Patterns can be easily seen if the rows and columns are appropriately reordered. There are many ways to reorder a matrix, and the order has a significant impact on the visualization's usefulness. The package **seriation** [@seriation:Hahsler+Hornik:2008] implements a large number of reordering methods (see: the [list with all implemented seriation methods](https://michael.hahsler.net/seriation/articles/seriation_methods.html)). Reordering methods for matrix visualization are surveyed by @seriation:Behrisch:2016. `seriation` also provides a set of functions to display reordered heatmaps:
 
 - `pimage()`
 - `hmap()`, `hmap_dendrogram()` and `hmap_dist()`
 - `gghmap()`
 
-How to cite the `seriation` package:
-
-> Hahsler M, Hornik K, Buchta C (2008). "Getting things in order: An introduction to the R package seriation." *Journal of Statistical Software*, *25*(3), 1-34. ISSN 1548-7660, doi:10.18637/jss.v025.i03 <https://doi.org/10.18637/jss.v025.i03>.
 
 ## Prepare the data
 
@@ -47,7 +46,7 @@ pimage(Wood)
 
 Many seriation methods are available. The [manual page for seriate()](https://mhahsler.r-universe.dev/seriation/doc/manual.html#seriate) describes the methods available in package `seriation`. For visualization purposes it is important to distinguish between ordering 
 based on hierarchical clustering which generate dendrograms and other methods that do not.
-Also, since heatmaps are created for data matrices, we need to simultaneously oder rows and columns.
+Also, since heatmaps are created for data matrices, we need to simultaneously orde rows and columns.
 
 We will first cover dendrogram-based methods and then look at methods that 
 do not create dendrograms.
@@ -108,7 +107,7 @@ hmap_dendrogram(Wood, order = "DendSer_BAR", main = "Wood (Banded anti-Robinson)
 
 ## Heatmaps with distance matrices
 
-Instead of dendrograms, also reordered distance matrices can be displayed in the margins. This follows the matrix visualization approach of [Legát (2005)](#references), which shows the data matrix together with the proximity matrices of the rows and the columns, all permuted by the same seriation orders.
+Instead of dendrograms, also reordered distance matrices can be displayed in the margins. This follows the matrix visualization approach of @seriation:Legat:2005, which shows the data matrix together with the proximity matrices of the rows and the columns, all permuted by the same seriation orders.
 
 ```{r}
 #| fig-asp: 1
@@ -217,10 +216,4 @@ o <- seriate(Wood, method = "Heatmap", seriation_method = "OLO_ward")
 heatmaply(Wood, Rowv = o[[1]], Colv = o[[2]], main = "OLO (Ward)")
 ```
 
-## References {#references}
-
-Behrisch, M., B. Bach, N. Henry Riche, T. Schreck and J.-D. Fekete (2016): Matrix reordering methods for table and network visualization. *Computer Graphics Forum,* **35**(3), 693--716. <https://doi.org/10.1111/cgf.12935>
-
-Legát, D. (2005): Matrix visualization. *WDS'05 Proceedings of Contributed Papers, Part I,* 126--131. Prague: Matfyzpress.
-
-Hahsler M, Buchta C, Hornik K (2026): *seriation: Infrastructure for Ordering Objects Using Seriation*. R package version `r packageVersion("seriation")`. <https://doi.org/10.32614/CRAN.package.seriation>
+## References

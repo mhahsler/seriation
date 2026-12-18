@@ -50,7 +50,7 @@
 #' A definition of the different seriation criteria can be found on the [criterion()] manual page.
 #'
 #' A seriation order can be visualized with [pimage()], [dissplot()], 
-#' [profile_plot()], and [order_plot()].
+#' `VAT::profile_plot()`, and [order_plot()].
 #'
 #' The available methods are described in the sections below.
 #' Methods for distance matrices are listed first, followed by methods for
@@ -69,8 +69,11 @@
 #' (default: varies by data type).
 #' For matrices, the name of a seriation method for distance matrices (e.g., `"OLO"`)
 #' can also be given. In this case, the `"Heatmap"` method is used with this method
-#' to seriate rows and columns. Unrecognized `control` options are passed on to the
-#' distance seriation method.
+#' to seriate rows and columns. A character vector with two methods
+#' (e.g., `c("OLO", "GW")`) also uses the `"Heatmap"` method with the first method
+#' for the rows and the second method for the columns.
+#' Unrecognized `control` options are passed on to the
+#' distance seriation methods.
 #' @param control a list of control options passed on to the seriation
 #' algorithm.
 #' @param margin an integer vector giving the margin indices (dimensions) to be
@@ -257,6 +260,10 @@
 #' order <- seriate(x, method = "PCA")
 #' pimage(x, order, main = "First principal component", prop = FALSE)
 #' criterion(x, order)
+#'
+#' # Two methods: Heatmap seriation using OLO for the rows and GW for the columns
+#' order <- seriate(x, method = c("OLO", "GW"))
+#' order
 #'
 #' order <- seriate(x, method = "heatmap")
 #' pimage(x, order, main = "Heatmap seriation", prop = FALSE)

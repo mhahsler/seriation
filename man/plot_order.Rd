@@ -16,8 +16,9 @@
 \code{print()} invisibly returns \code{x}.
 }
 \description{
-The plot functions \code{\link[=VAT]{VAT()}}, \code{\link[=iVAT]{iVAT()}}, \code{\link[=sVAT]{sVAT()}}, \code{\link[=siVAT]{siVAT()}}, \code{\link[=copheneticVAT]{copheneticVAT()}},
-\code{\link[=order_plot]{order_plot()}} and \code{\link[=profile_plot]{profile_plot()}} invisibly return a list of class
+The plot function \code{\link[=order_plot]{order_plot()}} and the plot functions \code{VAT::VAT()},
+\code{VAT::iVAT()}, \code{VAT::sVAT()}, \code{VAT::siVAT()}, \code{VAT::copheneticVAT()} and
+\code{VAT::profile_plot()} in package \pkg{VAT} invisibly return a list of class
 \code{plot_order}. It contains the \code{order} of the objects that were plotted, the
 \code{sample} (the rows of the data that were used, since large data sets are
 sampled, see \link{sample_methods}), the \code{weight} of the sampled objects (if the
@@ -38,11 +39,11 @@ set.seed(1234)
 x <- create_mixture_data(2000, k = 3, size = c(10, 10, 1), outliers = 10)
 
 # no sampling
-o <- VAT(x[1:100, ], sample = NULL)
+o <- order_plot(x[1:100, ], sample = NULL)
 o
 
 # a sample
-o <- sVAT(x, sample = 50)
+o <- order_plot(x, sample = 50)
 o
 
 # use the result (the sample and the weights) as the order
@@ -51,15 +52,12 @@ order_plot(x, order = o)
 \seealso{
 Other plots:
 \code{\link[=VAT]{VAT()}},
-\code{\link[=VATdt]{VATdt()}},
 \code{\link[=bertinplot]{bertinplot()}},
-\code{\link[=copheneticVAT]{copheneticVAT()}},
 \code{\link[=dissplot]{dissplot()}},
 \code{\link[=hmap_dist]{hmap_dist()}},
 \code{\link[=order_plot]{order_plot()}},
 \code{\link{palette}},
-\code{\link[=pimage]{pimage()}},
-\code{\link[=profile_plot]{profile_plot()}}
+\code{\link[=pimage]{pimage()}}
 }
 \author{
 Michael Hahsler

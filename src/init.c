@@ -8,7 +8,6 @@ extern SEXP ar(SEXP, SEXP, SEXP);
 extern SEXP bar(SEXP, SEXP, SEXP);
 extern SEXP gradient(SEXP, SEXP, SEXP);
 extern SEXP inertia_criterion(SEXP, SEXP);
-extern SEXP isolation_dist(SEXP);
 extern SEXP lazy_path_length(SEXP, SEXP);
 extern SEXP least_squares_criterion(SEXP, SEXP);
 extern SEXP measure_of_effectiveness(SEXP, SEXP, SEXP);
@@ -33,7 +32,6 @@ static const R_CallMethodDef CallEntries[] = {
     {"bar",                     (DL_FUNC) &bar,                     3},
     {"gradient",                (DL_FUNC) &gradient,                3},
     {"inertia_criterion",       (DL_FUNC) &inertia_criterion,       2},
-    {"isolation_dist",          (DL_FUNC) &isolation_dist,          1},
     {"lazy_path_length",        (DL_FUNC) &lazy_path_length,        2},
     {"least_squares_criterion", (DL_FUNC) &least_squares_criterion, 2},
     {"measure_of_effectiveness",(DL_FUNC) &measure_of_effectiveness,3},

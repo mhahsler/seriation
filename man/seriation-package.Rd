@@ -14,14 +14,12 @@ Infrastructure for ordering objects with an implementation of several seriation/
 
 \itemize{
 \item Seriation: \code{\link[=seriate]{seriate()}}, \code{\link[=criterion]{criterion()}}, \code{\link[=get_order]{get_order()}}, \code{\link[=permute]{permute()}}
-\item Visualization: \code{\link[=pimage]{pimage()}}, \code{\link[=bertinplot]{bertinplot()}}, \code{\link[=hmap_dist]{hmap_dist()}}, \code{\link[=hmap_dendrogram]{hmap_dendrogram()}}, \code{\link[=dissplot]{dissplot()}}, \code{\link[=VAT]{VAT()}},
-\code{\link[=order_plot]{order_plot()}}, \code{\link[=profile_plot]{profile_plot()}}.
+\item Visualization: \code{\link[=pimage]{pimage()}}, \code{\link[=bertinplot]{bertinplot()}}, \code{\link[=hmap_dist]{hmap_dist()}}, \code{\link[=hmap_dendrogram]{hmap_dendrogram()}}, \code{\link[=dissplot]{dissplot()}}, \code{\link[=VAT]{VAT()}}.
+More tools for the visual assessment of clustering tendency (sVAT, siVAT, VAT with diagonal
+tracing, cophenetic VAT, order plots and profile plots) are in package \pkg{VAT}.
 \item Large data sets: the plots use a sample of the objects (argument \code{sample}).
 The sampling methods are in \link{sample_methods} (\code{\link[=sample_random]{sample_random()}},
 \code{\link[=sample_mmrs]{sample_mmrs()}}, \code{\link[=sample_kmeans]{sample_kmeans()}}, \code{\link[=sample_d2]{sample_d2()}}, \code{\link[=sample_leader]{sample_leader()}}).
-\item Distance transformations that make structure (clusters) easier to see:
-\code{\link[=dist_path]{dist_path()}}, \code{\link[=dist_cophenetic]{dist_cophenetic()}}, \code{\link[=dist_gaussian_kernel]{dist_gaussian_kernel()}},
-\code{\link[=dist_isolation_kernel]{dist_isolation_kernel()}} and \code{\link[=dist_snn]{dist_snn()}} (see \link{dist_transform}).
 }
 }
 
@@ -39,9 +37,7 @@ The sampling methods are in \link{sample_methods} (\code{\link[=sample_random]{s
 \itemize{
 \item \href{https://michael.hahsler.net/seriation/articles/heatmaps.html}{How to reorder heatmaps}
 \item \href{https://michael.hahsler.net/seriation/articles/correlation_matrix.html}{How to reorder correlation matrices}
-\item \href{https://michael.hahsler.net/seriation/articles/clustering.html}{How to evaluate clusters using dissimilarity plots}
-\item \href{https://michael.hahsler.net/seriation/articles/visual_patterns.html}{How to interpret visual patterns in dissimilarity plots}
-\item \href{https://michael.hahsler.net/seriation/articles/sampling.html}{How to visualize clusters in large data sets using sampling}
+\item \href{https://michael.hahsler.net/VAT/articles/clustering.html}{How to evaluate clusters using dissimilarity plots} (vignette in package \pkg{VAT})
 }
 }
 

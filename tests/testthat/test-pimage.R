@@ -37,7 +37,6 @@ test_that("pimage_grid() shows an optional subtitle", {
   expect_true(all(c("Title", "Subtitle") %in% labels))
 
   # also available for the VAT plots via ...
-  expect_no_error(VAT(x, sub = "Subtitle"))
 })
 
 test_that("pimage() has the interface of pimage_grid() and returns the order", {

@@ -114,11 +114,13 @@ the name of a distance measure supported by \code{\link[stats:dist]{stats::dist(
 \code{"maximum"}, \code{"manhattan"}, \code{"canberra"}, \code{"binary"} or \code{"minkowski"}; the
 data needs to be numeric) or a function that takes the (sampled) data
 (matrix or data.frame, objects are rows) and returns a \link{dist} object, or
-a \link{dist} object for all rows of \code{x} (e.g., \code{dist_snn(x, k = 5)}). The sample is
+a \link{dist} object for all rows of \code{x}. The sample is
 always taken from the data first (see \code{sample}) and a given \link{dist} object is
-subsetted to the sample. Use a function (e.g.,
-\code{function(x) dist_snn(x, k = 5)}) to calculate the dissimilarities only for the
-sample. Default is \code{"euclidean"}. See \code{\link[=dissplot]{dissplot()}} for examples.}
+subsetted to the sample. Use a function to calculate the dissimilarities only
+for the sample. Distance transformations that make clusters easier to see
+(e.g., \code{VAT::dist_snn(k = 5)}, \code{VAT::dist_path()} or the kernel dissimilarities
+in \code{VAT::dist_transform}) from package \pkg{VAT} can be used here.
+Default is \code{"euclidean"}. See \code{\link[=dissplot]{dissplot()}} for examples.}
 
 \item{outliers}{how to handle outliers (objects with cluster 0, e.g.,
 from \code{dbscan::dbscan()}). \code{"sample"} (default) samples them like any other
@@ -146,14 +148,14 @@ north-east to south-west (\code{TRUE}).}
 
 \item{use_sample_weights}{if the sample has weights (see \link{sample_methods}),
 draw sampled objects with a size proportional to their weight (the size of the
-cells in \code{\link[=VAT]{VAT()}}, \code{\link[=dissplot]{dissplot()}} and \code{\link[=copheneticVAT]{copheneticVAT()}}, the symbol area in
-\code{\link[=order_plot]{order_plot()}} and the bar width in \code{\link[=profile_plot]{profile_plot()}})? \code{TRUE}, \code{FALSE} (equal
-sizes) or, for the plots with an image (\code{\link[=VAT]{VAT()}}, \code{\link[=dissplot]{dissplot()}} and
-\code{\link[=copheneticVAT]{copheneticVAT()}}), a number (default 500) that is the maximal number of
+cells in \code{VAT::VAT()}, \code{\link[=dissplot]{dissplot()}} and \code{VAT::copheneticVAT()}, the symbol area in
+\code{\link[=order_plot]{order_plot()}} and the bar width in \code{VAT::profile_plot()})? \code{TRUE}, \code{FALSE} (equal
+sizes) or, for the plots with an image (\code{VAT::VAT()}, \code{\link[=dissplot]{dissplot()}} and
+\code{VAT::copheneticVAT()}), a number (default 500) that is the maximal number of
 objects for which weights are used. Drawing cells of different sizes is slow
 for many objects and the sizes make little visible difference for large
 samples, so above the number the fast image with equal sizes is drawn and a
-message is shown. The default for \code{\link[=order_plot]{order_plot()}} and \code{\link[=profile_plot]{profile_plot()}} is
+message is shown. The default for \code{\link[=order_plot]{order_plot()}} and \code{VAT::profile_plot()} is
 \code{TRUE}. The ggplot2 versions do not use weights.}
 
 \item{options}{a list with options for plotting the matrix (\code{dissplot}
@@ -251,7 +253,7 @@ structure, or the chosen dissimilarity measure or ordering method
 may not suit it.
 }
 
-The vignette \href{https://michael.hahsler.net/seriation/articles/visual_patterns.html}{Visual Patterns in Dissimilarity Plots}
+The vignette "Visual Patterns in Dissimilarity Plots" in package \pkg{VAT}
 shows examples of these patterns.
 }
 
@@ -333,7 +335,7 @@ and \code{fontsize} of the \code{\link[grid:gpar]{grid::gpar()}} objects are tra
 
 A \code{ggplot} version is available as \code{ggdissplot()}.
 
-A 1D view of the seriation order is available with \code{\link[=profile_plot]{profile_plot()}}, and
+A 1D view of the seriation order is available with \code{VAT::profile_plot()}, and
 \code{\link[=order_plot]{order_plot()}} shows the order as a path through a 2D projection of the data.
 }
 }
@@ -359,13 +361,6 @@ dissplot(d)
 dissplot(x_iris, 
   dist_measure = function(x) as.dist(1 - cor(t(x))),
   main = "Data (correlation distance)")
-  
-# Cophenetic distance: the height at which two objects are first merged 
-# in the dendrogram. This is equivalent to VAT's dist_path() and makes
-# clusters more visible.
-dissplot(x_iris, 
-  dist_measure = dist_cophenetic,
-  main = "Data (cophenetic distance)")
 
 # Assess the a k-means clustering and 3 clusters (which does not work well!)
 l <- kmeans(x_iris, centers = 3)$cluster
@@ -489,15 +484,12 @@ Computing,} \bold{15}(2), 208--230.
 \seealso{
 Other plots:
 \code{\link[=VAT]{VAT()}},
-\code{\link[=VATdt]{VATdt()}},
 \code{\link[=bertinplot]{bertinplot()}},
-\code{\link[=copheneticVAT]{copheneticVAT()}},
 \code{\link[=hmap_dist]{hmap_dist()}},
 \code{\link[=order_plot]{order_plot()}},
 \code{\link{palette}},
 \code{\link[=pimage]{pimage()}},
-\code{\link{plot_order}},
-\code{\link[=profile_plot]{profile_plot()}}
+\code{\link{plot_order}}
 }
 \author{
 Michael Hahsler

@@ -9,7 +9,7 @@ test_that("all seriation methods have a time complexity in big O notation", {
   }
 
   # the complexity is shown by print and in the registry
-  expect_output(print(get_seriation_method("dist", "MST_VAT")), "complexity:  O\\(n\\^2\\)")
+  expect_output(print(get_seriation_method("dist", "MST")), "complexity:  O\\(n\\^2\\)")
   expect_equal(get_seriation_method("dist", "OLO")$complexity, "O(n^3)")
 
   # complexity is optional for new methods

@@ -18,8 +18,9 @@
 
 #' Results of Plots that Order Objects
 #'
-#' The plot functions [VAT()], [iVAT()], [sVAT()], [siVAT()], [copheneticVAT()],
-#' [order_plot()] and [profile_plot()] invisibly return a list of class
+#' The plot function [order_plot()] and the plot functions `VAT::VAT()`,
+#' `VAT::iVAT()`, `VAT::sVAT()`, `VAT::siVAT()`, `VAT::copheneticVAT()` and
+#' `VAT::profile_plot()` in package \pkg{VAT} invisibly return a list of class
 #' `plot_order`. It contains the `order` of the objects that were plotted, the
 #' `sample` (the rows of the data that were used, since large data sets are
 #' sampled, see [sample_methods]), the `weight` of the sampled objects (if the
@@ -47,11 +48,11 @@
 #' x <- create_mixture_data(2000, k = 3, size = c(10, 10, 1), outliers = 10)
 #'
 #' # no sampling
-#' o <- VAT(x[1:100, ], sample = NULL)
+#' o <- order_plot(x[1:100, ], sample = NULL)
 #' o
 #'
 #' # a sample
-#' o <- sVAT(x, sample = 50)
+#' o <- order_plot(x, sample = 50)
 #' o
 #'
 #' # use the result (the sample and the weights) as the order

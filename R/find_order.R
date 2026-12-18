@@ -20,7 +20,7 @@
 #' Find or Create a Seriation Order
 #'
 #' Converts the `order` argument used by plotting and permutation functions
-#' (e.g., [pimage()], [permute()], [profile_plot()] and [order_plot()]) into a
+#' (e.g., [pimage()], [permute()], `VAT::profile_plot()` and [order_plot()]) into a
 #' [ser_permutation] object. The argument can be a ready-made order or a
 #' specification of how to create one by seriation.
 #'
@@ -34,21 +34,21 @@
 #' * A function that is called with `x` as its only argument and returns an
 #'   order, e.g., a [ser_permutation], a [ser_permutation_vector] or an integer
 #'   vector. This is a convenient way to use a seriation method with
-#'   parameters, e.g., `function(d) seriate(d, "MST_VAT", control = list(start = "largest_distance_lower_id"))`
-#'   or `\(d) seriate(d, "MST_VAT", control = list(start = "largest_distance_lower_id"))`.
+#'   parameters, e.g., `function(d) seriate(d, "MST", control = list(start = "largest_distance_lower_id"))`
+#'   or `\(d) seriate(d, "MST", control = list(start = "largest_distance_lower_id"))`.
 #' * An existing order: an object of class [ser_permutation],
 #'   [ser_permutation_vector], or any data that can be coerced to these classes
 #'   (e.g., an integer vector). A list with an element `order` (e.g., the
-#'   value returned by [VAT()], [profile_plot()] or [order_plot()]) is also
+#'   value returned by `VAT::VAT()`, `VAT::profile_plot()` or [order_plot()]) is also
 #'   accepted and its `order` element is used. If the list also has an element
 #'   `weight` (the weights of the sampled objects, see [sample_methods]), then the
 #'   plotting functions that support weights ([pimage()], [order_plot()] and
-#'   [profile_plot()]) use them to draw the objects with a size proportional to
+#'   `VAT::profile_plot()`) use them to draw the objects with a size proportional to
 #'   their weight (for `pimage()` the objects need to be the sampled objects,
-#'   e.g., the `dist` object returned by [VAT()] in `dist`). If the list also has
-#'   an element `sample` (the objects used, e.g., from [sVAT()] or [VAT()] with
+#'   e.g., the `dist` object returned by `VAT::VAT()` in `dist`). If the list also has
+#'   an element `sample` (the objects used, e.g., from `VAT::sVAT()` or `VAT::VAT()` with
 #'   sampling) and `x` contains all objects, then [order_plot()] and
-#'   [profile_plot()] use this sample, so `order_plot(x, order = sVAT(x, sample = 50))`
+#'   `VAT::profile_plot()` use this sample, so `order_plot(x, order = VAT::sVAT(x, sample = 50))`
 #'   shows the sampled objects. `find_order()` itself only returns the order.
 #'
 #' @family permutation
@@ -70,10 +70,10 @@
 #' find_order(d, "OLO")
 #'
 #' # a method with parameters passed on to seriate()
-#' find_order(d, "MST_VAT", control = list(start = 1))
+#' find_order(d, "MST", control = list(start = 1))
 #'
 #' # a function
-#' find_order(d, \(d) seriate(d, "MST_VAT", 
+#' find_order(d, \(d) seriate(d, "MST", 
 #'                      control = list(start = "largest_distance_lower_id")))
 #'
 #' # an existing order

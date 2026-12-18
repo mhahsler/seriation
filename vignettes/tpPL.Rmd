@@ -7,15 +7,15 @@ vignette: >
     %\VignetteIndexEntry{How to use Tree-Penalized Path Length Criterion with Package seriation}
     %\VignetteEngine{knitr::rmarkdown}
     %\VignetteEncoding{UTF-8} 
+bibliography: seriation.bib
+link-citations: yes
 ---
 
 ## Introduction
 
-The tree-penalized path length criterion was introduced in
+The tree-penalized path length criterion was introduced by @seriation:Aliyev+Zirbel:2023.
 
-> Denis A. Aliyev, Craig L. Zirbel, [Seriation using tree-penalized path length](https://doi.org/10.1016/j.ejor.2022.06.026), European Journal of Operational Research, Volume 305, Issue 2, 2023, Pages 617-629
-
-This short vignette shows how to use the tree-penalized path length criterion seriation with the R package `seriation`.
+This short vignette shows how to use the tree-penalized path length criterion seriation with the R package **seriation** [@seriation:Hahsler+Hornik:2008].
 
 The idea of the tree-penalized path length criterion is to apply TSP-based seriation to a modified distance matrix that incorporates clustering structure into the distance information. This is achieved by using the modified distance matrix:
 
@@ -68,5 +68,3 @@ for (beta in betas) {
 We see that as $\beta$ is increased the seriation follows more and more the clustering. For $\beta$ approaching $\infty$, the seriation order approaches optimal leaf ordering (OLO).
 
 ## References
-
-Hahsler M, Buchta C, Hornik K (2026): *seriation: Infrastructure for Ordering Objects Using Seriation*. R package version `r packageVersion("seriation")`. <https://doi.org/10.32614/CRAN.package.seriation>

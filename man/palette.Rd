@@ -80,15 +80,12 @@ pimage(m,
 \seealso{
 Other plots:
 \code{\link[=VAT]{VAT()}},
-\code{\link[=VATdt]{VATdt()}},
 \code{\link[=bertinplot]{bertinplot()}},
-\code{\link[=copheneticVAT]{copheneticVAT()}},
 \code{\link[=dissplot]{dissplot()}},
 \code{\link[=hmap_dist]{hmap_dist()}},
 \code{\link[=order_plot]{order_plot()}},
 \code{\link[=pimage]{pimage()}},
-\code{\link{plot_order}},
-\code{\link[=profile_plot]{profile_plot()}}
+\code{\link{plot_order}}
 }
 \author{
 Michael Hahsler

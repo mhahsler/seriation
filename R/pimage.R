@@ -181,10 +181,11 @@
 #'
 #' ## weighted images: the size of a cell is proportional to the number of
 #' ## objects it represents (here, the size of the k-means clusters)
-#' x_large <- create_mixture_data(2000, k = 3, size = c(10, 10, 1), outliers = 10)
+#' x_large <- rbind(matrix(rnorm(1000), ncol = 2), matrix(rnorm(1000, 8), ncol = 2),
+#'   matrix(rnorm(20, 4), ncol = 2))
 #' take <- sample_kmeans(x_large, 60)
 #' d_sample <- dist(x_large[take, ])
-#' o <- seriate(d_sample, "MST_VAT")
+#' o <- seriate(d_sample, "MST")
 #' pimage(d_sample, o, main = "Equal cell sizes")
 #' pimage(d_sample, o, weight = attr(take, "weight"), main = "Weighted by cluster size")
 #'

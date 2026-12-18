@@ -27,6 +27,10 @@ seriate.data.frame <- function(x,
   if (rep > 1L)
     return(seriate_rep(x, method, control, rep = rep, margin = margin, ...))
 
+  # two methods (rows, columns): Heatmap seriation with these methods
+  if (.is_method_pair(method))
+    return(seriate.matrix(as.matrix(x), method, control, margin, ...))
+
   .seriate_array_helper(as.matrix(x),
     method,
     control,

@@ -46,8 +46,11 @@ seriate(x, ...)
 (default: varies by data type).
 For matrices, the name of a seriation method for distance matrices (e.g., \code{"OLO"})
 can also be given. In this case, the \code{"Heatmap"} method is used with this method
-to seriate rows and columns. Unrecognized \code{control} options are passed on to the
-distance seriation method.}
+to seriate rows and columns. A character vector with two methods
+(e.g., \code{c("OLO", "GW")}) also uses the \code{"Heatmap"} method with the first method
+for the rows and the second method for the columns.
+Unrecognized \code{control} options are passed on to the
+distance seriation methods.}
 
 \item{control}{a list of control options passed on to the seriation
 algorithm.}
@@ -97,7 +100,7 @@ If no criterion is mentioned, then the method does not directly optimize a crite
 A definition of the different seriation criteria can be found on the \code{\link[=criterion]{criterion()}} manual page.
 
 A seriation order can be visualized with \code{\link[=pimage]{pimage()}}, \code{\link[=dissplot]{dissplot()}},
-\code{\link[=profile_plot]{profile_plot()}}, and \code{\link[=order_plot]{order_plot()}}.
+\code{VAT::profile_plot()}, and \code{\link[=order_plot]{order_plot()}}.
 
 The available methods are described in the sections below.
 Methods for distance matrices are listed first, followed by methods for
@@ -861,14 +864,16 @@ Properties:
 }
 
 Control parameters: none
-\item \strong{\code{"MST_VAT"}}: Order in which the objects are added to a minimum spanning tree (MST) by Prim's algorithm as done by VAT (visual assessment of clustering tendency; Bezdek and Hathaway, 2002): start with an object of the largest distance and break ties by preferring objects closest to the most recently added object.
+\item \strong{\code{"MST"}}: Order in which the objects are added to a minimum spanning tree (MST) by Prim's algorithm as done by VAT (visual assessment of clustering tendency; Bezdek and Hathaway, 2002): start with an object of the largest distance and break ties by preferring objects closest to the most recently added object.
 
 Computes the order in which the objects are added to a minimum spanning tree (MST) by Prim's algorithm: It starts with an object and repeatedly adds the object that is closest to any object already in the tree. When the tree enters a tight group of objects, the closest remaining objects are the other members of that group. All objects of a compact cluster are therefore added one after the other before the tree needs to make a long jump to the next cluster.
 
-\code{"MST_VAT"} is the order used by the visual assessment of (clustering) tendency (VAT) of Bezdek and Hathaway (2002). To prevent zigzagging, it
+\code{"MST"} is the order used by the visual assessment of (clustering) tendency (VAT) of Bezdek and Hathaway (2002). To prevent zigzagging, it
 starts with one of the two objects that have the largest pair-wise distance. Ties are broken by prefering the object clostest to the most resently added object.
 
 The VAT paper does not specify which of the two objects with the largest distance is used. The control parameter \code{start} therefore offers \code{"largest_distance_random_id"} (default; one of the two objects chosen at random), \code{"largest_distance_lower_id"} and \code{"largest_distance_higher_id"} (the object with the lower or higher id of the pair; if several pairs have the largest distance, the first one in the distance matrix is used). For replicable results use one of the last two or set the random number seed with \code{set.seed()}. \code{start} can also be the id of an object.
+
+The order used by OPTICS (Ankerst et al, 1999) with \code{minPts = 2} and an unrestricted neighborhood (\code{eps = Inf}) can be created with \code{control = list(start = 1L, ties = "lower_id")}. It starts with the first object and breaks ties by preferring the object with the lower id (i.e., earlier in the data set).
 
 Properties:
 \itemize{
@@ -881,25 +886,6 @@ Control parameters:
 \itemize{
 \item \code{start} (default: \code{"largest_distance_random_id"}): start object: an object of the longest edge ("largest_distance_random_id", "largest_distance_lower_id" or "largest_distance_higher_id") or the id (index) of an object (e.g., 1 for the first object as in OPTICS)
 \item \code{ties} (default: \code{"closest_to_last"}): tie-breaking: "lower_id" (smallest id/index, alias "optics") or "closest_to_last" (prefer objects closest to the most recently added object, alias "VAT")
-}
-\item \strong{\code{"MST_OPTICS"}}: Order in which the objects are added to a minimum spanning tree (MST) by Prim's algorithm as done by OPTICS with minPts = 2 and unrestricted eps (Ankerst et al, 1999): start with the first object and break ties by the smallest index.
-
-Computes the order in which the objects are added to a minimum spanning tree (MST) by Prim's algorithm: It starts with an object and repeatedly adds the object that is closest to any object already in the tree. When the tree enters a tight group of objects, the closest remaining objects are the other members of that group. All objects of a compact cluster are therefore added one after the other before the tree needs to make a long jump to the next cluster.
-
-\code{"MST_OPTICS"} is the order of OPTICS (Ankerst et al, 1999) for \code{minPts = 2} and an unrestricted neighborhood (\code{eps = Inf}). This version always starts with the
-first object in the data and breaks ties by prefering objects with lower id, i.e., that are earlier in the original data set.
-
-Properties:
-\itemize{
-\item optimizes: N/A
-\item randomized: FALSE
-\item time complexity: \eqn{O(n^2)}
-}
-
-Control parameters:
-\itemize{
-\item \code{start} (default: \code{1L}): start object: an object of the longest edge ("largest_distance_random_id", "largest_distance_lower_id" or "largest_distance_higher_id") or the id (index) of an object (e.g., 1 for the first object as in OPTICS)
-\item \code{ties} (default: \code{"lower_id"}): tie-breaking: "lower_id" (smallest id/index, alias "optics") or "closest_to_last" (prefer objects closest to the most recently added object, alias "VAT")
 }
 \item \strong{\code{"optics"}}: Use ordering points to identify the clustering structure (OPTICS) to create an order
 
@@ -1346,6 +1332,10 @@ criterion(x, order)
 order <- seriate(x, method = "PCA")
 pimage(x, order, main = "First principal component", prop = FALSE)
 criterion(x, order)
+
+# Two methods: Heatmap seriation using OLO for the rows and GW for the columns
+order <- seriate(x, method = c("OLO", "GW"))
+order
 
 order <- seriate(x, method = "heatmap")
 pimage(x, order, main = "Heatmap seriation", prop = FALSE)

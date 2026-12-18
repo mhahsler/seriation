@@ -232,7 +232,7 @@ test_that("order can be a seriation result and method is deprecated", {
     invisible(NULL)
   })
   hmap_dist(Wood, order = o2, showdist = "none")
-  expect_equal(sub_used, "Euclidean distance \u00b7 Heatmap order")
+  expect_equal(sub_used, "Euclidean distance \u00b7 MDS_angle (Heatmap) order")
   # an order without a method: only the distance is shown
   hmap_dist(d, order = ser_permutation(ser_permutation_vector(1:30)),
     showdist = "none")
@@ -312,7 +312,7 @@ test_that("hmap_dendrogram() shows the distance and the seriation method as subt
   expect_true("Manhattan distance · OLO_single order" %in%
       mtext_texts(hmap_dendrogram(d, "OLO_single")))
   o <- seriate(Wood, "Heatmap", seriation_method = "OLO_ward")
-  expect_true("Euclidean distance · Heatmap order" %in%
+  expect_true("Euclidean distance · OLO_ward (Heatmap) order" %in%
       mtext_texts(hmap_dendrogram(Wood, o)))
 
   # the outer margins are restored
@@ -381,10 +381,30 @@ test_that("distfun was replaced by dist_measure in hmap_dist() and hmap_dendrogr
   expect_error(hmap_dist(Wood, distfun = dist), "dist_measure")
   expect_error(hmap_dendrogram(Wood, distfun = dist), "dist_measure")
 
+  dist_cor <- function(x) as.dist(sqrt(2 * (1 - cor(t(x)))))
   grDevices::pdf(NULL)
   on.exit(grDevices::dev.off())
   expect_no_error(hmap_dendrogram(Wood, dist_measure = dist_cor))
   expect_no_error(hmap_dist(Wood, dist_measure = dist_cor))
   # hmap() still uses distfun
   expect_no_error(hmap(Wood, distfun = dist_cor))
+})
+
+test_that("order can be a vector with two method names for rows and columns", {
+  data("Wood")
+
+  expect_no_error(r <- hmap_dendrogram(Wood, order = c("OLO_complete", "GW_average")))
+  expect_identical(get_method(r$o[[1]]), "OLO_complete (Heatmap)")
+  expect_identical(get_method(r$o[[2]]), "GW_average (Heatmap)")
+  expect_equal(r$seriation_method, "OLO_complete/GW_average")
+  expect_equal(get_order(r$o, 1),
+    get_order(seriate(Wood, "Heatmap", seriation_method = "OLO_complete"), 1))
+
+  expect_no_error(hmap_dist(Wood, order = c("MDS_angle", "TSP")))
+  expect_no_error(hmap(Wood, order = c("OLO_complete", "GW_average"),
+    plot_margins = "none"))
+  expect_s3_class(gghmap(Wood, order = c("OLO_complete", "GW_average")), "ggplot")
+
+  # not for dist objects
+  expect_error(hmap_dist(dist(Wood[1:20, ]), order = c("OLO", "GW")), "single")
 })

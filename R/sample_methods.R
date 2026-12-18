@@ -19,7 +19,7 @@
 #' Sampling Methods to Reduce the Number of Objects
 #'
 #' Functions to draw a sample of objects from a large data set or a distance
-#' matrix. The sample is used by the plotting functions (e.g., [VAT()],
+#' matrix. The sample is used by the plotting functions (e.g., `VAT::VAT()`,
 #' [dissplot()], [order_plot()]) via their argument `sample` to reduce
 #' the number of objects. All functions return the indices of the sampled
 #' objects and share the interface `sample_*(x, size, ...)`.
@@ -122,7 +122,7 @@
 #'   supported distance measures.
 #'
 #' @section Using the sampling methods in plots:
-#' The plotting functions (e.g., [VAT()], [dissplot()]) have the argument
+#' The plotting functions (e.g., `VAT::VAT()`, [dissplot()]) have the argument
 #' `sample`. A single number (default 1000)
 #' draws a random sample with `sample_random()`. Other sampling methods are used
 #' by passing a function that creates the sample (or the result of a sampling
@@ -139,19 +139,19 @@
 #' happens before the dissimilarities are calculated.
 #'
 #' The attribute `"sample_method"` of the result is used in the message that is
-#' shown when a sample is used. The attribute `"weight"` is used by [VAT()] and
+#' shown when a sample is used. The attribute `"weight"` is used by `VAT::VAT()` and
 #' [dissplot()] to draw the sampled objects with a size proportional to the
-#' number of objects they represent. [sVAT()] and [siVAT()] use MMRS.
+#' number of objects they represent. `VAT::sVAT()` and `VAT::siVAT()` use MMRS.
 #'
 #' @section Choosing a method:
 #' Random sampling is fast and keeps the density of the data, but small
 #' clusters and outliers are likely to be missing from the sample, which can
 #' hide cluster structure. It is the default of the plotting functions.
 #' When small clusters or outliers matter (e.g., for cluster tendency
-#' assessment with [VAT()] or [dissplot()]), we recommend MMRS. It works
+#' assessment with `VAT::VAT()` or [dissplot()]), we recommend MMRS. It works
 #' for `dist` objects and data, and is fast. Note that MMRS over-represents
 #' sparse regions, so the sizes of clusters in a sample do not reflect the
-#' data. [VAT()], [dissplot()] and [pimage()] use the weights of the sample to
+#' data. `VAT::VAT()`, [dissplot()] and [pimage()] use the weights of the sample to
 #' draw objects with a size proportional to the number of objects they
 #' represent. k-means sampling gives an evenly thinned-out sample for Euclidean data
 #' and D\eqn{^2} sampling is a randomized alternative to MMRS that can be slow
@@ -254,7 +254,11 @@
 #' @examples
 #' set.seed(1234)
 #' # two large clusters, a small cluster and 10 outliers
-#' x <- create_mixture_data(2000, k = 3, size = c(50, 20, 1), outliers = 10)
+#' id <- rep(c(1, 2, 3, 0), times = c(1400, 590, 10, 10))
+#' centers <- rbind(c(0, 0), c(10, 0), c(5, 9))
+#' x <- data.frame(centers[pmax(id, 1), ] + matrix(rnorm(4020), ncol = 2))
+#' x[id == 0, ] <- matrix(runif(20, -10, 20), ncol = 2)
+#' attr(x, "id") <- id
 #'
 #' # helper to show a sample (red) in a scatter plot of the data (gray). The
 #' # symbol area is proportional to the weights if they differ.
@@ -298,22 +302,14 @@
 #'
 #' # use the sampling methods in the plots with a function that creates the
 #' # sample (the sampling is done by the plotting function)
-#' VAT(x, sample = \(x) sample_mmrs(x, size = 50))
-#' profile_plot(x, sample = \(x) sample_random(x, size = 50))
-#' order_plot(x, sample = \(x) sample_kmeans(x, size = 50))
-#' order_plot(x, sample = \(x) sample_kmeans(x, size = 50, remove_small_clusters = 5))
+#' dissplot(x, sample = \(x) sample_mmrs(x, size = 50))
+#' dissplot(x, sample = \(x) sample_kmeans(x, size = 50))
 #'
 #' # the take vector can also be calculated first
-#' VAT(x, sample = sample_mmrs(x, 50))
+#' dissplot(x, sample = sample_mmrs(x, 50))
 #'
 #' # a number is a stratified random sample if dissplot() has a clustering
 #' dissplot(x, cluster = cl, sample = 50)
-#'
-#' # siVAT is sVAT with MMRS sampling
-#' set.seed(1)
-#' siVAT(x, sample = 50)
-#' set.seed(1)
-#' iVAT(x, sample = \(x) sample_mmrs(x, size = 50))
 #' @export
 sample_random <- function(x, size, dist_measure = NULL,
   cluster = NULL, outliers = c("sample", "keep", "remove"),

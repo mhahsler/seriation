@@ -1,30 +1,19 @@
 url: https://michael.hahsler.net/seriation/
 template:
   bootstrap: 5
-  math-rendering: katex
+  math-rendering: mathjax
 
 toc:
   depth: 3
 
 articles:
 - title: Implemented Methods
-  navbar: Implemented Methods
-  contents:
-  - seriation_methods
-  - seriation_criteria
+  contents: [seriation_methods, seriation_criteria]
 - title: About Seriation Methods
-  navbar: About Seriation Methods
-  contents:
-  - comparison
-  - visual_patterns
-  - tpPL
+  contents: [comparison, tpPL]
 - title: How-to Guides
   navbar: How-to Guides
-  contents:
-  - heatmaps
-  - correlation_matrix
-  - clustering
-  - sampling
+  contents: [heatmaps, correlation_matrix]
 
 reference:
 - title: Seriation Methods
@@ -55,10 +44,6 @@ reference:
   desc: Reduce the number of objects for large data sets.
   contents:
   - has_concept("sampling")
-- title: Distance Transformations
-  desc: Dissimilarities that make cluster structure easier to see.
-  contents:
-  - dist_transform
 - title: Data Sets
   contents:
   - has_concept("data") 

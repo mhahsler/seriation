@@ -63,11 +63,13 @@ the name of a distance measure supported by \code{\link[stats:dist]{stats::dist(
 \code{"maximum"}, \code{"manhattan"}, \code{"canberra"}, \code{"binary"} or \code{"minkowski"}; the
 data needs to be numeric) or a function that takes the (sampled) data
 (matrix or data.frame, objects are rows) and returns a \link{dist} object, or
-a \link{dist} object for all rows of \code{x} (e.g., \code{dist_snn(x, k = 5)}). The sample is
+a \link{dist} object for all rows of \code{x}. The sample is
 always taken from the data first (see \code{sample}) and a given \link{dist} object is
-subsetted to the sample. Use a function (e.g.,
-\code{function(x) dist_snn(x, k = 5)}) to calculate the dissimilarities only for the
-sample. Default is \code{"euclidean"}. See \code{\link[=dissplot]{dissplot()}} for examples.}
+subsetted to the sample. Use a function to calculate the dissimilarities only
+for the sample. Distance transformations that make clusters easier to see
+(e.g., \code{VAT::dist_snn(k = 5)}, \code{VAT::dist_path()} or the kernel dissimilarities
+in \code{VAT::dist_transform}) from package \pkg{VAT} can be used here.
+Default is \code{"euclidean"}. See \code{\link[=dissplot]{dissplot()}} for examples.}
 
 \item{line_args}{a list with additional arguments for \code{\link[graphics:lines]{graphics::lines()}}
 (e.g., \code{col}, \code{lwd}, \code{lty}) used to draw the order. The default is a
@@ -81,14 +83,14 @@ path (red by default, see \code{line_args}).}
 
 \item{use_sample_weights}{if the sample has weights (see \link{sample_methods}),
 draw sampled objects with a size proportional to their weight (the size of the
-cells in \code{\link[=VAT]{VAT()}}, \code{\link[=dissplot]{dissplot()}} and \code{\link[=copheneticVAT]{copheneticVAT()}}, the symbol area in
-\code{\link[=order_plot]{order_plot()}} and the bar width in \code{\link[=profile_plot]{profile_plot()}})? \code{TRUE}, \code{FALSE} (equal
-sizes) or, for the plots with an image (\code{\link[=VAT]{VAT()}}, \code{\link[=dissplot]{dissplot()}} and
-\code{\link[=copheneticVAT]{copheneticVAT()}}), a number (default 500) that is the maximal number of
+cells in \code{VAT::VAT()}, \code{\link[=dissplot]{dissplot()}} and \code{VAT::copheneticVAT()}, the symbol area in
+\code{\link[=order_plot]{order_plot()}} and the bar width in \code{VAT::profile_plot()})? \code{TRUE}, \code{FALSE} (equal
+sizes) or, for the plots with an image (\code{VAT::VAT()}, \code{\link[=dissplot]{dissplot()}} and
+\code{VAT::copheneticVAT()}), a number (default 500) that is the maximal number of
 objects for which weights are used. Drawing cells of different sizes is slow
 for many objects and the sizes make little visible difference for large
 samples, so above the number the fast image with equal sizes is drawn and a
-message is shown. The default for \code{\link[=order_plot]{order_plot()}} and \code{\link[=profile_plot]{profile_plot()}} is
+message is shown. The default for \code{\link[=order_plot]{order_plot()}} and \code{VAT::profile_plot()} is
 \code{TRUE}. The ggplot2 versions do not use weights.}
 
 \item{main}{title of the plot. The ggplot2 versions have no \code{main} argument:
@@ -183,15 +185,12 @@ order_plot(x, sample = \(x) sample_mmrs(x, size = 15))
 \seealso{
 Other plots:
 \code{\link[=VAT]{VAT()}},
-\code{\link[=VATdt]{VATdt()}},
 \code{\link[=bertinplot]{bertinplot()}},
-\code{\link[=copheneticVAT]{copheneticVAT()}},
 \code{\link[=dissplot]{dissplot()}},
 \code{\link[=hmap_dist]{hmap_dist()}},
 \code{\link{palette}},
 \code{\link[=pimage]{pimage()}},
-\code{\link{plot_order}},
-\code{\link[=profile_plot]{profile_plot()}}
+\code{\link{plot_order}}
 }
 \author{
 Michael Hahsler
