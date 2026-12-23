@@ -14,9 +14,7 @@ Infrastructure for ordering objects with an implementation of several seriation/
 
 \itemize{
 \item Seriation: \code{\link[=seriate]{seriate()}}, \code{\link[=criterion]{criterion()}}, \code{\link[=get_order]{get_order()}}, \code{\link[=permute]{permute()}}
-\item Visualization: \code{\link[=pimage]{pimage()}}, \code{\link[=bertinplot]{bertinplot()}}, \code{\link[=hmap_dist]{hmap_dist()}}, \code{\link[=hmap_dendrogram]{hmap_dendrogram()}}, \code{\link[=dissplot]{dissplot()}}, \code{\link[=VAT]{VAT()}}.
-More tools for the visual assessment of clustering tendency (sVAT, siVAT, VAT with diagonal
-tracing, cophenetic VAT, order plots and profile plots) are in package \pkg{VAT}.
+\item Visualization: \code{\link[=pimage]{pimage()}}, \code{\link[=bertinplot]{bertinplot()}}, \code{\link[=hmap_dist]{hmap_dist()}}, \code{\link[=hmap_dendrogram]{hmap_dendrogram()}}, \code{\link[=dissplot]{dissplot()}}, \code{\link[=VAT]{VAT()}}, \code{\link[=order_plot]{order_plot()}}, \code{\link[=profile_plot]{profile_plot()}}.
 \item Large data sets: the plots use a sample of the objects (argument \code{sample}).
 The sampling methods are in \link{sample_methods} (\code{\link[=sample_random]{sample_random()}},
 \code{\link[=sample_mmrs]{sample_mmrs()}}, \code{\link[=sample_kmeans]{sample_kmeans()}}, \code{\link[=sample_d2]{sample_d2()}}, \code{\link[=sample_leader]{sample_leader()}}).
@@ -26,9 +24,12 @@ The sampling methods are in \link{sample_methods} (\code{\link[=sample_random]{s
 \section{Available seriation methods and criteria}{
 
 \itemize{
-\item \href{https://michael.hahsler.net/seriation/articles/seriation_methods.html}{A list with the implemented seriation methods}
-\item \href{https://michael.hahsler.net/seriation/articles/comparison.html}{A visual comparison between seriation methods}
-\item \href{https://michael.hahsler.net/seriation/articles/seriation_criteria.html}{A list with the implemented seriation criteria}
+\item \href{https://michael.hahsler.net/seriation/articles/seriation_methods_dist.html}{A list with the implemented seriation methods for dissimilarity data}
+\item \href{https://michael.hahsler.net/seriation/articles/seriation_methods_array.html}{A list with the implemented seriation methods for data matrices, tables and data frames}
+\item \href{https://michael.hahsler.net/seriation/articles/comparison_dist.html}{A visual comparison between seriation methods for dissimilarity data}
+\item \href{https://michael.hahsler.net/seriation/articles/comparison_array.html}{A visual comparison between seriation methods for data matrices}
+\item \href{https://michael.hahsler.net/seriation/articles/seriation_criteria_dist.html}{A list with the implemented seriation criteria for dissimilarity data}
+\item \href{https://michael.hahsler.net/seriation/articles/seriation_criteria_array.html}{A list with the implemented seriation criteria for data matrices, tables and data frames}
 }
 }
 
@@ -37,7 +38,6 @@ The sampling methods are in \link{sample_methods} (\code{\link[=sample_random]{s
 \itemize{
 \item \href{https://michael.hahsler.net/seriation/articles/heatmaps.html}{How to reorder heatmaps}
 \item \href{https://michael.hahsler.net/seriation/articles/correlation_matrix.html}{How to reorder correlation matrices}
-\item \href{https://michael.hahsler.net/VAT/articles/clustering.html}{How to evaluate clusters using dissimilarity plots} (vignette in package \pkg{VAT})
 }
 }
 

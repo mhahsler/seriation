@@ -29,7 +29,9 @@
 #' @family permutation
 #'
 #' @param x an object of class [ser_permutation] or
-#' [ser_permutation_vector].
+#' [ser_permutation_vector]. `get_order()` also works for the results of
+#' the plot functions [order_plot()], [profile_plot()] and [dissplot()] and
+#' returns the order that was used.
 #' @param dim order information for which dimension should be returned?
 #' @param ... further arguments are ignored for `get_order()`.  For
 #' `get_rank()` and for `get_permutation_matrix()` the additional
@@ -92,6 +94,23 @@ get_order.list <-
   function(x, dim = 1, ...)
     get_order(x$order, dim = dim, ...)
 
+
+## the results of the plot functions contain the order (see plot_order)
+#' @rdname get_order
+#' @export
+get_order.plot_order <- function(x, dim = 1, ...)
+  .get_order_of_result(x, dim, ...)
+
+#' @rdname get_order
+#' @export
+get_order.reordered_cluster_dissimilarity_matrix <- function(x, dim = 1, ...)
+  .get_order_of_result(x, dim, ...)
+
+.get_order_of_result <- function(x, dim = 1, ...) {
+  if (is.null(x[["order"]]))
+    stop("The object does not contain an order.", call. = FALSE)
+  get_order(x[["order"]], dim = dim, ...)
+}
 
 #' @rdname get_order
 #' @export

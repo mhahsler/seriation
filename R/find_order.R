@@ -20,7 +20,7 @@
 #' Find or Create a Seriation Order
 #'
 #' Converts the `order` argument used by plotting and permutation functions
-#' (e.g., [pimage()], [permute()], `VAT::profile_plot()` and [order_plot()]) into a
+#' (e.g., [pimage()], [permute()], [profile_plot()] and [order_plot()]) into a
 #' [ser_permutation] object. The argument can be a ready-made order or a
 #' specification of how to create one by seriation.
 #'
@@ -39,16 +39,16 @@
 #' * An existing order: an object of class [ser_permutation],
 #'   [ser_permutation_vector], or any data that can be coerced to these classes
 #'   (e.g., an integer vector). A list with an element `order` (e.g., the
-#'   value returned by `VAT::VAT()`, `VAT::profile_plot()` or [order_plot()]) is also
+#'   value returned by [VAT()], [profile_plot()] or [order_plot()]) is also
 #'   accepted and its `order` element is used. If the list also has an element
 #'   `weight` (the weights of the sampled objects, see [sample_methods]), then the
 #'   plotting functions that support weights ([pimage()], [order_plot()] and
-#'   `VAT::profile_plot()`) use them to draw the objects with a size proportional to
+#'   [profile_plot()]) use them to draw the objects with a size proportional to
 #'   their weight (for `pimage()` the objects need to be the sampled objects,
-#'   e.g., the `dist` object returned by `VAT::VAT()` in `dist`). If the list also has
-#'   an element `sample` (the objects used, e.g., from `VAT::sVAT()` or `VAT::VAT()` with
+#'   e.g., the `dist` object returned by [VAT()] in `dist`). If the list also has
+#'   an element `sample` (the objects used, e.g., from [VAT()] with
 #'   sampling) and `x` contains all objects, then [order_plot()] and
-#'   `VAT::profile_plot()` use this sample, so `order_plot(x, order = VAT::sVAT(x, sample = 50))`
+#'   [profile_plot()] use this sample, so `order_plot(x, order = VAT(x, sample = 50))`
 #'   shows the sampled objects. `find_order()` itself only returns the order.
 #'
 #' @family permutation
@@ -123,13 +123,13 @@ find_order <- function(x, order, ...) {
   # the weights in the result of dissplot() are in the order of the plot
   if (inherits(order, "reordered_cluster_dissimilarity_matrix")) {
     w_orig <- numeric(n)
-    w_orig[as.integer(order[["order"]])] <- w
+    w_orig[as.integer(get_order(order[["order"]]))] <- w
     w <- w_orig
   }
   w
 }
 
-## The sample in a list that contains an order, e.g., the result of sVAT() or
+## The sample in a list that contains an order, e.g., the result of VAT() or
 ## VAT() with sampling, as a take vector with the weights (attribute weight). It
 ## is used if the order is for fewer objects than the n objects in x (i.e.,
 ## x contains all objects, and the order is for the sample). Returns NULL
@@ -139,7 +139,7 @@ find_order <- function(x, order, ...) {
       is.null(order[["order"]]) || is.null(order[["sample"]]))
     return(NULL)
   take <- order[["sample"]]
-  m <- length(as.integer(order[["order"]]))
+  m <- length(get_order(order[["order"]]))
   if (!is.numeric(take) || length(take) != m || m >= n || anyNA(take) ||
       any(take < 1L) || any(take > n))
     return(NULL)
@@ -156,12 +156,40 @@ find_order <- function(x, order, ...) {
   is.function(order) || is.character(order) || is.logical(order)
 
 ## order of the objects in the dist object d as an integer vector with the
-## name of the seriation method (NULL if unknown) as attribute "method".
-.find_order_vector <- function(order, d) {
+## name of the seriation method (NULL if unknown) as attribute "method" and the
+## used ser_permutation_vector (which may contain a dendrogram) as attribute
+## "ser" (see .order_result()). If the order is already given (not created by
+## seriation), then no distances are needed: d can be NULL and n is the number
+## of objects.
+.find_order_vector <- function(order, d, n = attr(d, "Size")) {
   o <- find_order(d, order)
   method <- .order_method(o)
+  ser <- if (inherits(o, "ser_permutation")) o[[1L]] else o
   o <- as.integer(get_order(o))
-  if (length(o) != attr(d, "Size"))
+  if (length(o) != n)
     stop("The length of 'order' does not match the number of objects in 'x'.")
-  structure(o, method = method)
+  structure(o, method = method, ser = ser)
+}
+
+## The sample for an existing order (not created by seriation): either the sample
+## in the result of a plot function or the sample argument if it is a vector of
+## the sampled objects with the same length as the order (an order of a sample).
+## NULL otherwise.
+.order_sample_arg <- function(order, sample, n) {
+  if (.order_needs_seriation(order))
+    return(NULL)
+  take <- .order_sample(order, n)
+  if (!is.null(take))
+    return(take)
+  if (!is.numeric(sample) || length(sample) < 2L || length(sample) >= n ||
+      anyNA(sample) || any(sample < 1L) || any(sample > n) || anyDuplicated(sample))
+    return(NULL)
+  m <- tryCatch(length(get_order(order)), error = function(e) NA_integer_)
+  if (is.na(m) || m != length(sample))
+    return(NULL)
+  attrs <- attributes(sample)
+  sample <- as.integer(sample)
+  attr(sample, "weight") <- attrs$weight
+  attr(sample, "sample_method") <- attrs$sample_method
+  sample
 }

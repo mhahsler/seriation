@@ -18,10 +18,11 @@
 
 #' Results of Plots that Order Objects
 #'
-#' The plot function [order_plot()] and the plot functions `VAT::VAT()`,
-#' `VAT::iVAT()`, `VAT::sVAT()`, `VAT::siVAT()`, `VAT::copheneticVAT()` and
-#' `VAT::profile_plot()` in package \pkg{VAT} invisibly return a list of class
-#' `plot_order`. It contains the `order` of the objects that were plotted, the
+#' The plot functions [order_plot()], [profile_plot()], [VAT()] and [iVAT()]
+#' invisibly return a list of class
+#' `plot_order`. It contains the `order` of the objects that were plotted (a
+#' [ser_permutation] like the result of [seriate()] which includes the
+#' dendrogram if the order was created by a hierarchical method), the
 #' `sample` (the rows of the data that were used, since large data sets are
 #' sampled, see [sample_methods]), the `weight` of the sampled objects (if the
 #' weights differ) and further elements that depend on the plot (e.g., the
@@ -64,8 +65,8 @@ NULL
 print.plot_order <- function(x, ...) {
   plot <- attr(x, "plot")
   n <- attr(x, "n")
-  n_used <- length(as.integer(x[["order"]]))
-  method <- tryCatch(get_method(x[["order"]]), error = function(e) NULL)
+  n_used <- length(get_order(x[["order"]]))
+  method <- tryCatch(.order_method(x[["order"]]), error = function(e) NULL)
 
   cat(if (!is.null(plot)) paste0(plot, "(): "), "Order of the objects used for plotting\n", sep = "")
   cat("  objects in the order: ", n_used, "\n", sep = "")

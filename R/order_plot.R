@@ -56,15 +56,32 @@
 #' red line. For `ggorder_plot()`, the list is passed on to
 #' [ggplot2::geom_path()] (e.g., `color`, `linewidth`).
 #' @param show_direction logical; show the direction of the order by marking the
-#' first object with a circle and adding an arrow head to the last
-#' step of the path pointing to the last object. Both use the color of the
-#' path (red by default, see `line_args`).
+#' first object with a large circle, the last object with a smaller circle,
+#' and adding an arrow head to the last step of the path. All use the color of
+#' the path (red by default, see `line_args`).
+#' @param mark_jumps `NULL` (default) or a number. Steps of the path that are
+#' longer than `mark_jumps` (the Euclidean distance between the two objects in
+#' the 2D plot) are drawn with the arguments in `jump_args` (a dashed line by
+#' default). This makes jumps between clusters visible.
+#' @param jump_args a list with arguments for drawing the jumps (see
+#' `mark_jumps`) in the same format as `line_args`. They replace the arguments
+#' in `line_args` for the jumps (e.g., `list(lty = "dotted", col = "orange")`).
+#' The default is `list(lty = "dashed")` (`ggorder_plot()`:
+#' `list(linetype = "dashed")`).
 #' @param ... further arguments are passed on to [graphics::plot()] which draws
-#' the objects (e.g., `pch`, `col`, `main`). For `ggorder_plot()`, they are
-#' passed on to [ggplot2::geom_point()] (e.g., `color`, `size`).
+#' the objects (e.g., `pch`, `col`, `main`). The default aspect ratio is
+#' `asp = 1` so distances in the 2D plot are not distorted; use `asp = NA` to
+#' fill the plot region. For `ggorder_plot()`, add
+#' [ggplot2::coord_fixed()] to the plot to get a fixed aspect ratio; its `...`
+#' arguments are passed on to [ggplot2::geom_point()] (e.g., `color`, `size`).
 #'
 #' @details Sampling (argument `sample`) is only used if `order` is created by
-#' seriation (not for an existing order). The explained variance of a
+#' seriation (not for an existing order).
+#' An existing order of a sample can be used with `sample` set to the sampled
+#' objects (a vector with the rows of `x`, in the same order as the objects in
+#' `order` before it is applied, e.g., the result of [sample_mmrs()]; see
+#' [extend_order()]).
+#' The explained variance of a
 #' projection is shown at the bottom of the plot.
 #'
 #' If the sample has weights (e.g., from [sample_kmeans()], see
@@ -74,8 +91,12 @@
 #'
 #' @returns `order_plot()` returns invisibly a list with the elements
 #' `order` (the order shown as row indices of `coordinates`; a
-#' [ser_permutation_vector] with the object labels as names and the seriation
-#' method, see `get_method()`),
+#' [ser_permutation] like the result of [seriate()]. Use `get_order()` to get
+#' the order as an integer vector with the object labels as names. The seriation
+#' method is available with `get_method(order[[1]])`. If the order was created
+#' by a hierarchical method (e.g., `"GW"` or `"OLO"`), then `order[[1]]` also
+#' contains the dendrogram (an `hclust` object for the plotted objects),
+#' else it is a [ser_permutation_vector]),
 #' `coordinates` (the 2D coordinates of the plotted objects, one row per object),
 #' `sample` (the row numbers of the objects in `x` that were used, so
 #' `sample[order]` is the order in terms of the rows of `x`; all rows if no
@@ -92,27 +113,35 @@
 #' @examples
 #' set.seed(1234)
 #' # three clusters in random order
-#' x <- create_mixture_data(150, k = 3, sd = .5, outliers = 10)
+#' x <- create_mixture_data(50, k = 3, sd = .5, outliers = 10)
 #'
 #' # Original randomized order
 #' order_plot(x, order = "Identity")
 #' 
-#' # Data are plotted as they are (2 columns); the path visits one cluster
-#' # after the other. The plot invisibly returns the found order.
-#' o <- order_plot(x, order = "TSP")
-#' str(o)
+#' # Order plot with default reordering
+#' o <- order_plot(x)
+#' o
+#'
+#' str(get_order(o))
+#' plot(as.hclust(o))
+#'
+#' # Mark jumps (distance > 2) with dashed lines
+#' order_plot(x, o, mark_jumps = 2)
 #'
 #' # Distance matrix: the projection uses MDS
 #' d <- dist(x)
-#' order_plot(d, order = "OLO")
+#' order_plot(d, order = "OLO_complete")
 #'
-#' # Use an existing order and change the line
-#' o <- seriate(d, "GW")
-#' order_plot(d, order = o, 
+#' # Use an existing order and change the line and do not show the direction
+#' o <- seriate(d, "GW_single")
+#' order_plot(d, order = o, show_direction = FALSE,
 #'            line_args = list(col = "blue", lwd = 2, lty = 2))
 #' 
 #' # With sampling. Points are resized depending on the sampled points represent
-#' order_plot(x, sample = \(x) sample_mmrs(x, size = 15))
+#' set.seed(1234)
+#' o <- order_plot(x, sample = \(x) sample_mmrs(x, size = 20), mark_jumps = 5)
+#' order_plot(x, o, mark_jumps = 5,  
+#'            jump_args = list(col = NULL), show_direction = FALSE)
 #' @export
 order_plot <- function(x,
   order = "GW_single",
@@ -120,6 +149,8 @@ order_plot <- function(x,
   dist_measure = "euclidean",
   line_args = NULL,
   show_direction = TRUE,
+  mark_jumps = NULL,
+  jump_args = list(lty = "dashed"),
   use_sample_weights = TRUE,
   main = "Order plot",
   sub = NULL,
@@ -131,7 +162,7 @@ order_plot <- function(x,
   o <- r$order
 
   args <- c(list(main = main), list(...))
-  defaults <- list(xlab = r$xlab, ylab = r$ylab, pch = 19, col = "gray40")
+  defaults <- list(xlab = r$xlab, ylab = r$ylab, pch = 19, col = "gray40", asp = 1)
   # sampled objects that represent several objects are drawn larger
   if (!is.null(r$weight))
     defaults$cex <- .weight_cex(r$weight)
@@ -144,17 +175,44 @@ order_plot <- function(x,
   do.call(graphics::plot, c(list(x = coords[, 1L], y = coords[, 2L]), args))
 
   largs <- c(line_args, list(col = "red")[setdiff("col", names(line_args))])
-  do.call(graphics::lines, c(list(x = coords[o, 1L], y = coords[o, 2L]), largs))
+  n <- length(o)
+  p <- coords[o, , drop = FALSE]
+  jump <- .is_jump(p, mark_jumps)
+  # the last step is drawn by the arrow (not twice, since overlapping dashed
+  # lines look solid)
+  arrow <- show_direction && n > 1L && any(p[n - 1L, ] != p[n, ])
+  steps <- seq_len(n - 1L)
+  if (arrow) steps <- steps[-length(steps)]
+  # arguments of a step: jump_args replace line_args for jumps
+  args_of <- function(isjump)
+    if (isjump) c(jump_args, largs[setdiff(names(largs), names(jump_args))]) else largs
+
+  if (!any(jump)) {
+    # one polyline
+    if (length(steps))
+      do.call(graphics::lines, c(list(x = p[c(steps, max(steps) + 1L), 1L],
+        y = p[c(steps, max(steps) + 1L), 2L]), largs))
+  } else {
+    # solid (or lty) steps and dashed jumps
+    for (isjump in c(FALSE, TRUE)) {
+      i <- steps[jump[steps] == isjump]
+      if (!length(i)) next
+      sargs <- args_of(isjump)
+      do.call(graphics::segments, c(list(x0 = p[i, 1L], y0 = p[i, 2L],
+        x1 = p[i + 1L, 1L], y1 = p[i + 1L, 2L]), sargs))
+    }
+  }
   if (show_direction) {
-    graphics::points(coords[o[1L], 1L], coords[o[1L], 2L],
+    graphics::points(p[1L, 1L], p[1L, 2L],
       pch = 1, cex = 2.5, lwd = 2, col = largs$col)
-    n <- length(o)
-    if (n > 1L) {
-      # arrow head on the last step of the path
-      last <- coords[o[(n - 1L):n], , drop = FALSE]
-      if (any(last[1L, ] != last[2L, ]))
-        graphics::arrows(last[1L, 1L], last[1L, 2L], last[2L, 1L], last[2L, 2L],
-          length = 0.15, col = largs$col, lwd = if (is.null(largs$lwd)) 1 else largs$lwd)
+    graphics::points(p[n, 1L], p[n, 2L],
+      pch = 1, cex = 1.5, lwd = 2, col = largs$col)
+    if (arrow) {
+      # arrow head on the last step of the path (uses line_args)
+      aargs <- args_of(any(jump) && jump[n - 1L])
+      do.call(graphics::arrows, c(list(x0 = p[n - 1L, 1L], y0 = p[n - 1L, 2L],
+        x1 = p[n, 1L], y1 = p[n, 2L]),
+        aargs, list(length = 0.15)[setdiff("length", names(aargs))]))
     }
   }
 
@@ -163,7 +221,7 @@ order_plot <- function(x,
   if (!is.null(sub) && any(nzchar(sub)))
     graphics::mtext(sub, side = 3, line = 0.4, cex = 0.85)
 
-  r$order <- .order_vector(r$order, r$labels, method = r$method)
+  r$order <- .order_result(r$ser, r$order, r$labels, method = r$method)
   invisible(.plot_order(r[c("order", "coordinates", "sample", "explained",
     "dist_measure", "weight")[c(TRUE, TRUE, TRUE, TRUE, TRUE, !is.null(r$weight))]],
     "order_plot", r, r$dist_measure))
@@ -177,6 +235,8 @@ ggorder_plot <- function(x,
   dist_measure = "euclidean",
   line_args = NULL,
   show_direction = TRUE,
+  mark_jumps = NULL,
+  jump_args = list(linetype = "dashed"),
   ...) {
   check_installed("ggplot2")
 
@@ -188,18 +248,37 @@ ggorder_plot <- function(x,
   pargs <- c(pargs, list(color = "gray40")[setdiff("color", names(pargs))])
   largs <- c(line_args, list(color = "red")[setdiff("color", names(line_args))])
 
+  jump <- .is_jump(as.matrix(path), mark_jumps)
+  steps <- data.frame(x = path$x[-nrow(path)], y = path$y[-nrow(path)],
+    xend = path$x[-1L], yend = path$y[-1L])
+
   ggplot2::ggplot(pts, ggplot2::aes(x = x, y = y)) +
-    do.call(ggplot2::geom_path, c(list(data = path), largs)) +
+    (if (!any(jump))
+      do.call(ggplot2::geom_path, c(list(data = path), largs))
+    else
+      list(
+        if (any(!jump))
+          do.call(ggplot2::geom_segment, c(list(data = steps[!jump, , drop = FALSE],
+            mapping = ggplot2::aes(x = x, y = y, xend = xend, yend = yend)), largs)),
+        do.call(ggplot2::geom_segment, c(list(data = steps[jump, , drop = FALSE],
+          mapping = ggplot2::aes(x = x, y = y, xend = xend, yend = yend)),
+          c(jump_args, largs[setdiff(names(largs), names(jump_args))]))))) +
     do.call(ggplot2::geom_point, pargs) +
     (if (show_direction)
       ggplot2::geom_point(data = path[1L, , drop = FALSE], shape = 1,
         size = 5, stroke = 1, color = largs$color)) +
     (if (show_direction && nrow(path) > 1L)
+      ggplot2::geom_point(data = path[nrow(path), , drop = FALSE], shape = 1,
+        size = 3, stroke = 1, color = largs$color)) +
+    (if (show_direction && nrow(path) > 1L)
       do.call(ggplot2::geom_segment,
         c(list(data = data.frame(x = path$x[nrow(path) - 1L], y = path$y[nrow(path) - 1L],
           xend = path$x[nrow(path)], yend = path$y[nrow(path)]),
           mapping = ggplot2::aes(x = x, y = y, xend = xend, yend = yend),
-          arrow = grid::arrow(length = grid::unit(0.15, "inches"))), largs))) +
+          arrow = grid::arrow(length = grid::unit(0.15, "inches"))),
+          if (any(jump) && jump[length(jump)])
+            c(jump_args, largs[setdiff(names(largs), names(jump_args))])
+          else largs))) +
     ggplot2::labs(x = r$xlab, y = r$ylab,
       subtitle = .explained_subtitle(r$explained)) +
     ggplot2::theme_minimal()
@@ -218,11 +297,10 @@ ggorder_plot <- function(x,
   take <- NULL
   weight <- NULL
   sample_method <- NULL
-  # an order that is the result of a plot of a sample (e.g., VAT::sVAT()) also gives
+  # an order that is the result of a plot of a sample (e.g., VAT()) also gives
   # the sample (and the weights)
   n <- if (is_dist) attr(x, "Size") else nrow(x)
-  order_sample <- if (.order_needs_seriation(order)) NULL else
-    .order_sample(order, n)
+  order_sample <- .order_sample_arg(order, sample, n)
   if (!is.null(order_sample))
     sample <- order_sample
   if (.order_needs_seriation(order) || !is.null(order_sample)) {
@@ -233,14 +311,22 @@ ggorder_plot <- function(x,
     sample_method <- s$sample_method
     x <- s$x
   }
-  d <- if (is_dist) x else if (given)
+  # distances are only calculated if they are needed: not for data with a given
+  # order (the projection uses the data)
+  no_dist <- !is_dist && .dist_not_needed(x, order, dist_measure)
+  d <- if (no_dist) NULL else if (is_dist) x else if (given)
     (if (is.null(take)) dist_measure else .rearrange_dist(dist_measure, take)) else
     .dist_data(x, dist_measure)
-  # weights of an existing order that is the result of a plot (e.g., VAT::VAT())
+  n_used <- if (no_dist) nrow(x) else attr(d, "Size")
+  labels <- if (no_dist) rownames(x) else attr(d, "Labels")
+  dist_label <- if (no_dist) .dist_label_data(x, dist_measure) else
+    .dist_label(x_in, dist_measure, d)
+  # weights of an existing order that is the result of a plot (e.g., VAT())
   if (!.order_needs_seriation(order) && is.null(order_sample))
-    weight <- .order_weight(order, attr(d, "Size"))
-  o <- .find_order_vector(order, d)
+    weight <- .order_weight(order, n_used)
+  o <- .find_order_vector(order, d, n_used)
   method <- attr(o, "method")
+  ser <- attr(o, "ser")
   o <- as.integer(o)
 
   if (is_dist) {
@@ -267,9 +353,20 @@ ggorder_plot <- function(x,
   if (is.null(ylab)) ylab <- "y"
 
   list(coordinates = unname(coords), order = o,
-    method = method, labels = attr(d, "Labels"), dist_measure = .dist_label(x_in, dist_measure, d),
-    sample = .sample_index(take, attr(d, "Size")), explained = explained,
-    xlab = xlab, ylab = ylab, weight = weight, n = n, sample_method = sample_method)
+    method = method, labels = labels, dist_measure = dist_label,
+    sample = .sample_index(take, n_used), explained = explained,
+    xlab = xlab, ylab = ylab, weight = weight, n = n, sample_method = sample_method,
+    ser = ser)
+}
+
+## TRUE for each step of the path p (matrix with one row per object in the order)
+## that is longer than mark_jumps (length nrow(p) - 1)
+.is_jump <- function(p, mark_jumps) {
+  n <- nrow(p)
+  if (is.null(mark_jumps) || n < 2L) return(rep(FALSE, max(n - 1L, 0L)))
+  if (!is.numeric(mark_jumps) || length(mark_jumps) != 1L || is.na(mark_jumps))
+    stop("'mark_jumps' needs to be NULL or a single number.")
+  sqrt(rowSums((p[-1L, , drop = FALSE] - p[-n, , drop = FALSE])^2)) > mark_jumps
 }
 
 ## symbol size for weighted objects: proportional to the square root of the

@@ -59,11 +59,7 @@ ggdissplot(
 \arguments{
 \item{x}{a \code{dist} object or a data set (a data matrix or a data.frame
 with objects as rows). For a data set, the distances between objects are
-calculated internally using \code{dist_measure} (after sampling, see \code{sample}).
-Note that only objects of class \link{dist} are interpreted as distances.
-For data with mixed numeric and categorical columns, calculate a \link{dist}
-object first (e.g., with \code{cluster::daisy()}; see Foss et al., 2019, for an
-overview of distances for mixed-type data).}
+calculated using \code{dist_measure} after sampling).}
 
 \item{cluster}{\code{NULL} or an integer vector of the same length as
 rows/columns in \code{x} indicating the cluster membership for each object
@@ -94,33 +90,16 @@ can contain a list of two named elements (\code{inter_cluster} and
 \code{intra_cluster}) containing each a list with the control options for
 the respective algorithm.}
 
-\item{sample}{\code{NULL}, a single integer, a vector of object indices or a
-function. If \code{x} contains more than \code{sample} objects (rows for data), then a
-random sample of \code{sample} objects is drawn using \code{\link[=sample_random]{sample_random()}} and used
-instead of all objects. This keeps the runtime and the size of the plot
-manageable for large data sets. A message is shown when a sample is used.
-Use \code{\link[=set.seed]{set.seed()}} for reproducible samples or \code{NULL} to always use all
-objects. For other sampling methods, use a function that is called with \code{x}
-and returns a take vector, e.g., \verb{\\(x) sample_kmeans(x, size = 1000)}, or a
-vector of at least 2 object indices (a take vector, e.g., the result of
-\code{sample_mmrs(x, 500)}). See \link{sample_methods} for the available sampling
-methods. If the sample has different weights (attribute \code{weight} of the
-sample, e.g., the sizes of the k-means clusters or the MMRS partitions), then
-the sampled objects are drawn with a size proportional to their weight (see
-\code{use_sample_weights}), so the sizes of the clusters in the plot reflect the data.}
+\item{sample}{a single integer for the random sample size (default: 1000),
+a vector of object indices, a sampling function or \code{NULL} (no sampling).
+For other sampling methods, use a function that is called with \code{x}
+and returns a take vector, e.g., \verb{\\(x) sample_mmrs(x, size = 1000)}.
+See \link{sample_methods} for the available sampling methods.}
 
 \item{dist_measure}{used only if \code{x} is a data matrix or a data.frame. Either
-the name of a distance measure supported by \code{\link[stats:dist]{stats::dist()}} (\code{"euclidean"},
-\code{"maximum"}, \code{"manhattan"}, \code{"canberra"}, \code{"binary"} or \code{"minkowski"}; the
-data needs to be numeric) or a function that takes the (sampled) data
-(matrix or data.frame, objects are rows) and returns a \link{dist} object, or
-a \link{dist} object for all rows of \code{x}. The sample is
-always taken from the data first (see \code{sample}) and a given \link{dist} object is
-subsetted to the sample. Use a function to calculate the dissimilarities only
-for the sample. Distance transformations that make clusters easier to see
-(e.g., \code{VAT::dist_snn(k = 5)}, \code{VAT::dist_path()} or the kernel dissimilarities
-in \code{VAT::dist_transform}) from package \pkg{VAT} can be used here.
-Default is \code{"euclidean"}. See \code{\link[=dissplot]{dissplot()}} for examples.}
+the name of a distance measure supported by \code{\link[stats:dist]{stats::dist()}} or a distance
+function that returns a \link{dist} object.
+Default is \code{"euclidean"}.}
 
 \item{outliers}{how to handle outliers (objects with cluster 0, e.g.,
 from \code{dbscan::dbscan()}). \code{"sample"} (default) samples them like any other
@@ -147,16 +126,11 @@ the diagonal from north-west to south-east (\code{FALSE}; default) or from
 north-east to south-west (\code{TRUE}).}
 
 \item{use_sample_weights}{if the sample has weights (see \link{sample_methods}),
-draw sampled objects with a size proportional to their weight (the size of the
-cells in \code{VAT::VAT()}, \code{\link[=dissplot]{dissplot()}} and \code{VAT::copheneticVAT()}, the symbol area in
-\code{\link[=order_plot]{order_plot()}} and the bar width in \code{VAT::profile_plot()})? \code{TRUE}, \code{FALSE} (equal
-sizes) or, for the plots with an image (\code{VAT::VAT()}, \code{\link[=dissplot]{dissplot()}} and
-\code{VAT::copheneticVAT()}), a number (default 500) that is the maximal number of
-objects for which weights are used. Drawing cells of different sizes is slow
-for many objects and the sizes make little visible difference for large
-samples, so above the number the fast image with equal sizes is drawn and a
-message is shown. The default for \code{\link[=order_plot]{order_plot()}} and \code{VAT::profile_plot()} is
-\code{TRUE}. The ggplot2 versions do not use weights.}
+draw sampled objects with a size proportional to their weight.
+Since this is only fast and useful for small plots, a number (default: 500)
+can be specified for the maximal number of
+objects for which weights are used for drawing.
+The ggplot2 versions do not use weights.}
 
 \item{options}{a list with options for plotting the matrix (\code{dissplot}
 only).
@@ -173,8 +147,9 @@ weights are used. Above it, the fast image with equal sizes is drawn and a
 message is shown. Use \code{FALSE} for equal sizes.
 For \code{dissplot()} this is also available as the argument \code{use_sample_weights}.
 \item \code{threshold} a numeric. If used, only plot distances
-below the threshold are displayed. Consider also using \code{zlim} for this
-purpose.
+below the threshold are displayed. \code{zlim} (default: the range of the whole
+matrix before the threshold is applied) and the color key are not changed,
+but the part of the key above the threshold is white.
 \item \code{col} colors used for the image plot.
 \item \code{key} a logical indicating whether to place a color key right of the plot.
 \item \code{zlim} range of values to display (defaults to range \code{x}).
@@ -198,8 +173,14 @@ containing graphical parameters for the cluster lines and cluster labels
 \value{
 \code{dissplot()} returns an invisible object of class
 \code{cluster_proximity_matrix} with the following elements:
-\item{order}{\code{NULL} or a \link{ser_permutation_vector} giving the order used to plot \code{x}.
-The object labels are its names and \code{get_method()} gives the seriation method.}
+\item{order}{\code{NULL} or a \link{ser_permutation} (the same type as the result of
+\code{\link[=seriate]{seriate()}}) giving the order used to plot \code{x}. Use \code{get_order()} to get the
+order as an integer vector (the object labels are its names). If the whole
+matrix is reordered by a hierarchical seriation method (no clusters are
+given), then the permutation also contains the dendrogram (an \code{hclust}
+object, see \code{order[[1]]}). With clusters, the order is a combination of
+the order of the clusters and the order within clusters, and no dendrogram
+is available.}
 \item{cluster_order}{ \code{NULL} or integer vector giving the order of the
 clusters as plotted.}
 \item{method}{ vector of character strings indicating
@@ -253,7 +234,7 @@ structure, or the chosen dissimilarity measure or ordering method
 may not suit it.
 }
 
-The vignette "Visual Patterns in Dissimilarity Plots" in package \pkg{VAT}
+The vignette \href{https://michael.hahsler.net/seriation/articles/visual_patterns.html}{Visual Inspection of Seriation Patterns}
 shows examples of these patterns.
 }
 
@@ -335,7 +316,7 @@ and \code{fontsize} of the \code{\link[grid:gpar]{grid::gpar()}} objects are tra
 
 A \code{ggplot} version is available as \code{ggdissplot()}.
 
-A 1D view of the seriation order is available with \code{VAT::profile_plot()}, and
+A 1D view of the seriation order is available with \code{\link[=profile_plot]{profile_plot()}}, and
 \code{\link[=order_plot]{order_plot()}} shows the order as a path through a 2D projection of the data.
 }
 }
@@ -489,7 +470,8 @@ Other plots:
 \code{\link[=order_plot]{order_plot()}},
 \code{\link{palette}},
 \code{\link[=pimage]{pimage()}},
-\code{\link{plot_order}}
+\code{\link{plot_order}},
+\code{\link[=profile_plot]{profile_plot()}}
 }
 \author{
 Michael Hahsler

@@ -37,7 +37,7 @@
 #' only the order is returned.
 #'
 #' The distance of each object to the closest earlier object in the order can be
-#' shown with `VAT::profile_plot()`. For the `"MST"` order with `control = list(start = 1L, ties = "lower_id")`
+#' shown with [profile_plot()]. For the `"MST"` order with `control = list(start = 1L, ties = "lower_id")`
 #' it is the same as the OPTICS reachability plot with `minPts = 2`.
 #'
 #' **Note:** Package \pkg{dbscan} needs to be installed.

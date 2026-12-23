@@ -353,7 +353,8 @@ Other plots:
 \code{\link[=hmap_dist]{hmap_dist()}},
 \code{\link[=order_plot]{order_plot()}},
 \code{\link{palette}},
-\code{\link{plot_order}}
+\code{\link{plot_order}},
+\code{\link[=profile_plot]{profile_plot()}}
 }
 \author{
 Christian Buchta and Michael Hahsler

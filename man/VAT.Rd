@@ -8,27 +8,24 @@
 \alias{ggiVAT}
 \title{Visual Analysis for Cluster Tendency Assessment (VAT/iVAT)}
 \usage{
-VAT(x, upper_tri = TRUE, lower_tri = TRUE, ...)
+VAT(x, ...)
 
-iVAT(x, upper_tri = TRUE, lower_tri = TRUE, ...)
+iVAT(x, ...)
 
 path_dist(x)
 
-ggVAT(x, upper_tri = TRUE, lower_tri = TRUE, ...)
+ggVAT(x, ...)
 
-ggiVAT(x, upper_tri = TRUE, lower_tri = TRUE, ...)
+ggiVAT(x, ...)
 }
 \arguments{
 \item{x}{a \code{dist} object.}
-
-\item{upper_tri, lower_tri}{a logical indicating whether to show the upper or
-lower triangle of the VAT matrix.}
 
 \item{...}{further arguments are passed on to \code{\link{pimage}} for the
 regular plots and \code{\link{ggpimage}} for the ggplot2 plots.}
 }
 \value{
-Nothing.
+Invisibly returns the order as a \code{set_permutation} object.
 }
 \description{
 Implements Visual Analysis for Cluster Tendency Assessment (VAT; Bezdek and
@@ -36,51 +33,36 @@ Hathaway, 2002) and Improved Visual Analysis for Cluster Tendency Assessment
 (iVAT; Wang et al, 2010).
 }
 \details{
-\code{path_dist()} redefines the distance between two objects as the minimum
-over the largest distances in all possible paths between the objects as used
-for iVAT.
+VAT uses the original distances. iVAT uses
+\code{path_dist()} to redefine the distance between two objects as the minimum
+over the largest distances in all possible paths between the objects leading
+to a more visible cluster structure.
 }
-\section{Deprecated}{
-
-These functions were moved to package \pkg{VAT} (\code{VAT::VAT()}, \code{VAT::iVAT()},
-\code{VAT::ggVAT()}, \code{VAT::ggiVAT()} and \code{VAT::dist_path()} for \code{path_dist()}), which
-provides extended versions (e.g., sampling for large data sets). They are
-deprecated here and will be removed from seriation.
-}
-
 \examples{
 ## lines data set from Havens and Bezdek (2011)
-x <- create_lines_data(250)
-plot(x, xlim=c(-5,5), ylim=c(-3,3), cex=.2)
+set.seed(1234) 
+x <- create_lines_data(100)
+plot(x, xlim=c(-5,5), ylim=c(-3,3), cex=.2, col = attr(x, "id"))
 d <- dist(x)
 
 ## create regular VAT
 VAT(d, main = "VAT for Lines")
-## same as: pimage(d, seriate(d, "VAT"))
+## same with pimage (the seed is used to choose the same starting object)
+pimage(d, order = "VAT", main = "VAT for Lines")
 
 ## ggplot2 version
 if (require("ggplot2")) {
-  ggVAT(d) + labs(title = "VAT")
+library("ggplot2")
+ggVAT(d) + labs(title = "VAT")
 }
 
 ## create iVAT which shows visually the three lines
 iVAT(d, main = "iVAT for Lines")
-## same as:
-## d_path <- path_dist(d)
-## pimage(d_path, order = "VAT", main = "VAT for Lines")
 
 ## ggplot2 version
 if (require("ggplot2")) {
-  ggiVAT(d) + labs(title = "iVAT for Lines")
+ggiVAT(d) + labs(title = "iVAT for Lines")
 }
-
-## compare with dissplot (shows banded structures and relationship between
-## center line and the two outer lines)
-dissplot(d, method = "OLO_single", main = "Dissplot for Lines", col = bluered(100, bias = .5))
-
-## compare with optimally reordered heatmap
-hmap_dist(d, order = "OLO_single", main = "Heatmap for Lines (opt. leaf ordering)",
-  col = bluered(100, bias = .5))
 }
 \references{
 Bezdek, J.C. and Hathaway, R.J. (2002): VAT: a tool for visual
@@ -104,7 +86,8 @@ Other plots:
 \code{\link[=order_plot]{order_plot()}},
 \code{\link{palette}},
 \code{\link[=pimage]{pimage()}},
-\code{\link{plot_order}}
+\code{\link{plot_order}},
+\code{\link[=profile_plot]{profile_plot()}}
 }
 \author{
 Michael Hahsler

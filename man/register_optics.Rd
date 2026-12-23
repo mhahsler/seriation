@@ -31,7 +31,7 @@ If the OPTICS reachability order cannot be converted to an
 only the order is returned.
 
 The distance of each object to the closest earlier object in the order can be
-shown with \code{VAT::profile_plot()}. For the \code{"MST"} order with \code{control = list(start = 1L, ties = "lower_id")}
+shown with \code{\link[=profile_plot]{profile_plot()}}. For the \code{"MST"} order with \code{control = list(start = 1L, ties = "lower_id")}
 it is the same as the OPTICS reachability plot with \code{minPts = 2}.
 
 \strong{Note:} Package \pkg{dbscan} needs to be installed.

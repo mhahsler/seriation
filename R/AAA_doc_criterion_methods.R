@@ -3,24 +3,70 @@
 # (so it is only used when the documentation is built). It uses .doc_control()
 # and .doc_math_to_rd() from AAA_doc_seriation_methods.R.
 
-# order in which the criteria are shown
-.doc_criterion_order <- function(kind) {
+# groups of criteria shown on the manual page (same groups and order as in the
+# vignettes seriation_criteria_dist and seriation_criteria_array)
+.doc_criterion_groups <- function(kind) {
   if (kind == "dist")
-    c("Gradient_raw", "Gradient_weighted", "AR_events", "AR_deviations", "RGAR",
-      "BAR", "Path_length", "Lazy_path_length", "Inertia", "Least_squares",
-      "LS", "2SUM", "Rho", "ME", "Moore_stress", "Neumann_stress",
-      "ARc", "smacof_stress0", "MDS_stress")
+    list(
+      list(
+        title = "Anti-Robinson Structure",
+        desc = paste(
+          "These criteria measure how close the reordered dissimilarity matrix",
+          "is to an anti-Robinson form, i.e., values increase when moving away",
+          "from the diagonal."
+        ),
+        criteria = c("AR_events", "AR_deviations", "RGAR", "BAR", "ARc",
+                     "Gradient_raw", "Gradient_weighted")
+      ),
+      list(
+        title = "Value differences weighted by rank differences",
+        desc = paste(
+          "These criteria weight the dissimilarities (or their differences) by",
+          "the rank differences of the objects in the order. Similar objects",
+          "should be close to each other in the order."
+        ),
+        criteria = c("LS", "2SUM", "Inertia", "Least_squares", "Rho")
+      ),
+      list(
+        title = "Graph-based",
+        desc = paste(
+          "These criteria evaluate the path through the objects given by the",
+          "order or the neighbors of a value in the reordered matrix."
+        ),
+        criteria = c("Path_length", "Lazy_path_length", "ME", "Moore_stress",
+                     "Neumann_stress")
+      ),
+      list(
+        title = "Other criteria",
+        desc = "",
+        criteria = c("MDS_stress", "smacof_stress0")
+      )
+    )
   else
-    c("ME", "Cor_R", "Moore_stress", "Neumann_stress")
+    list(
+      list(
+        title = "Value differences weighted by rank differences",
+        desc = paste(
+          "These criteria weight the values by the positions of the rows and",
+          "columns in the order."
+        ),
+        criteria = "Cor_R"
+      ),
+      list(
+        title = "Graph-based",
+        desc = paste(
+          "These criteria evaluate the neighbors of each value in the reordered",
+          "matrix (a grid graph)."
+        ),
+        criteria = c("ME", "Moore_stress", "Neumann_stress")
+      )
+    )
 }
 
-# criteria in the order used on the manual page and in the vignette: first
-# the criteria in .doc_criterion_order() and then all other criteria
-# (sorted by name).
-.doc_criterion_sort <- function(kind, available) {
-  c(intersect(.doc_criterion_order(kind), available),
-    sort(setdiff(available, .doc_criterion_order(kind))))
-}
+# criteria in the order used on the manual page and in the vignettes: the
+# criteria in the groups followed by all other criteria (sorted by name).
+.doc_criterion_order <- function(kind)
+  unlist(lapply(.doc_criterion_groups(kind), function(g) g$criteria))
 
 .doc_criterion_method <- function(x, printed) {
   body <- x$description
@@ -79,7 +125,6 @@ optimized_by_methods <- function(criterion) {
             "missing from the manual page: ", paste(missing, collapse = ", "),
             call. = FALSE)
 
-  names <- .doc_criterion_sort(kind, available)
   printed <- new.env()
   printed$details <- character()
 
@@ -113,8 +158,25 @@ optimized_by_methods <- function(criterion) {
   }
   out <- .doc_math_to_rd(out)
 
-  for (m in names)
-    out <- c(out, .doc_criterion_method(l[[which(available == m)[1L]]], printed))
+  for (g in .doc_criterion_groups(kind)) {
+    criteria <- intersect(g$criteria, available)
+    if (!length(criteria)) next
+    out <- c(out, paste("##", g$title), "")
+    if (nzchar(g$desc)) out <- c(out, g$desc, "")
+    for (m in criteria)
+      out <- c(out, .doc_criterion_method(l[[which(available == m)[1L]]], printed))
+  }
+
+  ## criteria that are not in a group
+  others <- sort(setdiff(available, .doc_criterion_order(kind)))
+  if (length(others)) {
+    warning("Documentation (", kind, "): the following registered criteria ",
+            "are not in any group: ", paste(others, collapse = ", "),
+            call. = FALSE)
+    out <- c(out, "## Other criteria", "")
+    for (m in others)
+      out <- c(out, .doc_criterion_method(l[[which(available == m)[1L]]], printed))
+  }
 
   out
 }

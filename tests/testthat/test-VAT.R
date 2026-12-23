@@ -1,12 +1,12 @@
-test_that("VAT, iVAT and path_dist work and are deprecated (moved to VAT)", {
+test_that("VAT, iVAT and path_dist work", {
   set.seed(1234)
   x <- matrix(rnorm(60), ncol = 2)
   d <- dist(x)
 
-  expect_warning(VAT(d), "moved to package VAT")
-  expect_warning(iVAT(d), "VAT::iVAT")
-  expect_warning(pd <- path_dist(d), "VAT::dist_path")
-  expect_warning(expect_error(VAT(x)), "moved to package VAT")
+  expect_no_warning(VAT(d))
+  expect_no_warning(iVAT(d))
+  expect_no_warning(pd <- path_dist(d))
+  expect_error(VAT(x))
 
   expect_s3_class(pd, "dist")
   expect_equal(attr(pd, "Size"), attr(d, "Size"))
@@ -14,18 +14,18 @@ test_that("VAT, iVAT and path_dist work and are deprecated (moved to VAT)", {
   expect_true(all(pd <= d + 1e-12))
 })
 
-test_that("ggVAT and ggiVAT return ggplot objects and are deprecated", {
+test_that("ggVAT and ggiVAT return ggplot objects", {
   skip_if_not_installed("ggplot2")
   set.seed(1234)
   d <- dist(matrix(rnorm(40), ncol = 2))
-  expect_warning(p <- ggVAT(d), "VAT::ggVAT")
+  expect_no_warning(p <- ggVAT(d))
   expect_s3_class(p, "ggplot")
-  expect_warning(p <- ggiVAT(d), "VAT::ggiVAT")
+  expect_no_warning(p <- ggiVAT(d))
   expect_s3_class(p, "ggplot")
 })
 
-test_that("create_lines_data() is deprecated", {
+test_that("create_lines_data() works", {
   set.seed(1234)
-  expect_warning(x <- create_lines_data(50), "VAT::create_lines_data")
+  expect_no_warning(x <- create_lines_data(50))
   expect_equal(nrow(x), 50L)
 })

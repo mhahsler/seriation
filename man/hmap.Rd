@@ -87,9 +87,7 @@ all rows.}
 the name of a distance measure supported by \code{\link[stats:dist]{stats::dist()}} (\code{"euclidean"},
 \code{"maximum"}, \code{"manhattan"}, \code{"canberra"}, \code{"binary"} or \code{"minkowski"}) or a
 function that takes a matrix (objects are rows) and returns a \link{dist} object.
-The measure is used for the rows and the columns (the transposed data).
-Transformations from package \pkg{VAT} (e.g., \code{VAT::dist_cor}, see
-\code{VAT::dist_transform}) can be used.}
+The measure is used for the rows and the columns (the transposed data).}
 
 \item{scale}{character indicating if the values should be centered and
 scaled in either the row direction or the column direction, or none. Default
@@ -183,7 +181,10 @@ Use \code{hmap_dist()} or \code{hmap_dendrogram()} instead.
 }
 }
 \examples{
+# we will use a sampe of 50 trees from the Wood dataset
 data("Wood")
+set.seed(1234)
+Wood <- Wood[sample(nrow(Wood), 50), ]
 
 # Default heatmap does Euclidean distance, hierarchical clustering with
 # complete-link and optimal leaf ordering. Note that the rows are
@@ -216,7 +217,7 @@ hmap_dist(Wood, order = "MDS_angle", col = greenred(100),
 hmap_dist(Wood, order = c("OLO_complete", "Identity"))
 
 # Manually create a simple heatmap with pimage.
-o <- seriate(Wood, method = "Heatmap", seriation_method = "OLO_ward")
+o <- seriate(Wood, method = "OLO_ward")
 o
 
 pimage(Wood, o)
@@ -253,7 +254,8 @@ Other plots:
 \code{\link[=order_plot]{order_plot()}},
 \code{\link{palette}},
 \code{\link[=pimage]{pimage()}},
-\code{\link{plot_order}}
+\code{\link{plot_order}},
+\code{\link[=profile_plot]{profile_plot()}}
 }
 \author{
 Michael Hahsler

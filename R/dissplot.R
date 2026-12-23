@@ -51,7 +51,7 @@
 #'   structure, or the chosen dissimilarity measure or ordering method 
 #'   may not suit it. 
 #' 
-#' The vignette "Visual Patterns in Dissimilarity Plots" in package \pkg{VAT}
+#' The vignette [Visual Inspection of Seriation Patterns](https://michael.hahsler.net/seriation/articles/visual_patterns.html)
 #' shows examples of these patterns.
 #' 
 #' 
@@ -130,7 +130,7 @@
 #'
 #' A `ggplot` version is available as `ggdissplot()`.
 #'
-#' A 1D view of the seriation order is available with `VAT::profile_plot()`, and
+#' A 1D view of the seriation order is available with [profile_plot()], and
 #' [order_plot()] shows the order as a path through a 2D projection of the data.
 #'
 #' @family plots
@@ -192,8 +192,9 @@
 #'   message is shown. Use `FALSE` for equal sizes.
 #'   For `dissplot()` this is also available as the argument `use_sample_weights`.
 #' - `threshold` a numeric. If used, only plot distances
-#'   below the threshold are displayed. Consider also using `zlim` for this
-#'   purpose.
+#'   below the threshold are displayed. `zlim` (default: the range of the whole
+#'   matrix before the threshold is applied) and the color key are not changed,
+#'   but the part of the key above the threshold is white.
 #' - `col` colors used for the image plot.
 #' - `key` a logical indicating whether to place a color key right of the plot.
 #' - `zlim` range of values to display (defaults to range `x`).
@@ -213,8 +214,14 @@
 #'   `ggdissplot()` further arguments are passed on to [ggpimage()].
 #' @return `dissplot()` returns an invisible object of class
 #' `cluster_proximity_matrix` with the following elements:
-#' \item{order}{`NULL` or a [ser_permutation_vector] giving the order used to plot `x`.
-#'   The object labels are its names and `get_method()` gives the seriation method.}
+#' \item{order}{`NULL` or a [ser_permutation] (the same type as the result of
+#'   [seriate()]) giving the order used to plot `x`. Use `get_order()` to get the
+#'   order as an integer vector (the object labels are its names). If the whole
+#'   matrix is reordered by a hierarchical seriation method (no clusters are
+#'   given), then the permutation also contains the dendrogram (an `hclust`
+#'   object, see `order[[1]]`). With clusters, the order is a combination of
+#'   the order of the clusters and the order within clusters, and no dendrogram
+#'   is available.}
 #' \item{cluster_order}{ `NULL` or integer vector giving the order of the
 #'   clusters as plotted.}
 #' \item{method}{ vector of character strings indicating
@@ -418,7 +425,7 @@ dissplot <- function(x,
   a$dist_measure <- .dist_label(x_in, dist_measure, x)
   # weights of the sampled objects in the order of the plot
   a$weight <- if (is.null(s$weight)) NULL else
-    if (is.null(a$order)) s$weight else s$weight[as.integer(a$order)]
+    if (is.null(a$order)) s$weight else s$weight[as.integer(get_order(a$order))]
 
   if (is.null(options$plot) || options$plot)
     plot(a, lower_tri, upper_tri, diag, options)
@@ -548,6 +555,20 @@ dissplot <- function(x,
     stop("A dist object in 'dist_measure' needs to contain all rows of the data 'x'.",
       call. = FALSE)
   TRUE
+}
+
+## TRUE if the distances between the objects in the data x are not needed
+## because the order is given (and not created by seriation). A dist object
+## given in dist_measure is used as it is.
+.dist_not_needed <- function(x, order, dist_measure)
+  (is.data.frame(x) || is.matrix(x)) && !.order_needs_seriation(order) &&
+    !inherits(dist_measure, "dist")
+
+## Name of the distance measure for data without calculating all distances. The
+## measure is checked and its name is found using the first rows of the data.
+.dist_label_data <- function(x, dist_measure = "euclidean") {
+  d <- .dist_data(x[seq_len(min(2L, nrow(x))), , drop = FALSE], dist_measure)
+  .dist_label(x, dist_measure, d)
 }
 
 ## calculate a dist object from a data matrix or data.frame
@@ -764,6 +785,7 @@ dissplot <- function(x,
       control <- list(inter_cluster = control, intra_cluster = control)
     }
 
+    ser_order <- NULL
     if (!is.null(method$inter_cluster)
       && is.na(method$inter_cluster)) {
       ## no seriation
@@ -786,6 +808,8 @@ dissplot <- function(x,
       order <- seriate(x,
         method = method$intra_cluster,
         control = control$intra_cluster)[[1]]
+      # keep the seriation (it may contain a dendrogram) for the result
+      ser_order <- order
 
       method$intra_cluster <- if (!is.null(attr(order, "method")))
         attr(order, "method")
@@ -924,9 +948,11 @@ dissplot <- function(x,
 
     ## clean order from names, etc. and return it as a ser_permutation_vector
     ## with the labels of the objects as names
+    ## (the same type as the result of seriate(); a dendrogram is only available
+    ## if the whole matrix was reordered by a single seriation method)
     attributes(order) <- NULL
     if (!is.null(order))
-      order <- .order_vector(order, attr(x, "Labels"),
+      order <- .order_result(ser_order, order, attr(x, "Labels"),
         method = if (is.null(labels)) as.character(method$intra_cluster)[1L]
         else "dissplot")
 
@@ -1147,6 +1173,8 @@ plot.reordered_cluster_dissimilarity_matrix <-
 
     if (is.null(options$zlim))
       options$zlim <- range(m, na.rm = TRUE)
+    ## values above the threshold are not displayed (zlim and the color key
+    ## still cover the whole range, but the part above the threshold is white)
     if (!is.null(options$threshold))
       m[m > options$threshold] <- NA
 
@@ -1225,6 +1253,7 @@ plot.reordered_cluster_dissimilarity_matrix <-
       col_labels = options$axes %in% c("x", "both"),
       prop = TRUE,
       weight = if (is.null(wt)) NULL else list(wt, wt_x),
+      .key_threshold = options$threshold,
       .add = add,
       .mar_extra = extra
     )

@@ -94,6 +94,7 @@ URL: \url{https://www.wu.ac.at/mca}
 %% \VignetteIndexEntry{An Introduction to the R package seriation}
 
 \begin{document}
+\SweaveOpts{concordance=FALSE}
 
 %\title{Getting Things in Order: An introduction to the
 %R~package~\pkg{seriation}}
@@ -989,8 +990,9 @@ For visualization, the package offers several options:
         displays the matrix as is with the first element in the top
         left-hand corner and using a gamma-corrected gray scale.
 
-\item Different heat maps (e.g., with optimally reordered
-    dendrograms) with \func{hmap}.
+\item Different heat maps including reordered
+    dendrograms with \func{hmap\_dendrogram} and general 
+    orders with \func{hmap\_dist}.
 
 \item Visualization of data matrices in the spirit
 of~\cite{seriation:Bertin:1981} with \func{bertinplot}.
@@ -1388,7 +1390,7 @@ find the optimal ordering of the leaf nodes of a dendrogram which minimizes
 the distances between adjacent objects in reasonable time.  Such an order might
 provide an improvement over using simple reordering such as the row or column
 means with respect to presentation. In \pkg{seriation} we provide
-the function \func{hmap} which uses optimal ordering and can also use
+the function \func{hmap\_dendrogram} which uses optimal ordering and can also use
 seriation directly on distance matrices without using hierarchical
 clustering to produce dendrograms first.
 
@@ -1402,10 +1404,10 @@ x <- scale(x, center = FALSE)
 
 To produce a heat map with optimally reordered dendrograms (using
 by default Optimal Leaf Ordering), the function
-\func{hmap} can be used with its default settings.
+\func{hmap\_dendrogram} can be used with its default settings.
 
 <<eval=FALSE>>=
-hmap(x, margin = c(7, 4), cexCol = 1, row_labels = FALSE)
+hmap_dendrogram(x, margin = c(7, 4), cexCol = 1, row_labels = FALSE)
 @
 
 With these settings, the
@@ -1416,7 +1418,7 @@ resulting dendrograms are optimally reordered, and \func{heatmap.2} in package
 (see Figure~\ref{fig:heatmap}(a) for the resulting plot).
 
 <<eval=FALSE>>=
-hmap(x, method = "MDS")
+hmap_dist(x, order = "MDS")
 @
 
 If a seriation method is used that does not depend on dendrograms, instead of hierarchical clustering,
@@ -1430,12 +1432,12 @@ seriation methods.
 #bitmap(file = "seriation_vignette-heatmap1.png", type = "pnggray",
 #    height = 6, width = 6, res = 300, pointsize=14)
 pdf(file = "seriation_vignette-heatmap1.pdf")
-hmap(x, margin = c(7, 4), row_labels = FALSE, cexCol = 1)
+hmap_dendrogram(x, margin = c(7, 4), row_labels = FALSE, cexCol = 1)
 tmp <- dev.off()
 @
 <<echo=FALSE, fig=FALSE, include=FALSE>>=
 pdf(file = "seriation_vignette-heatmap2.pdf")
-hmap(x, method="MDS")
+hmap_dist(x, order="MDS")
 tmp <- dev.off()
 @
 
@@ -1867,14 +1869,14 @@ the cluster solution and the interpretations of the dissimilarity plot.
 
 <<>>=
 #names(res)
-table(iris[res$order, 5], res$label)[,res$cluster_order]
+table(iris[get_order(res), 5], res$labels)
 #$
 @
 
-As the plot in Figure~\ref{fig:dissplot3} indicated, the clusters 10, 9, 5, 7,
-8, 4 and 2 should be a single cluster containing only flowers of the species
-Iris Setosa. The clusters 6, 3 and 1 are more problematic since they contain a
-mixture of Iris Versicolor and Virginica.
+As the plot in Figure~\ref{fig:dissplot3} indicated, the clusters 3, 2, 
+and 10 should be a single cluster containing only flowers of the species
+Iris Setosa. The clusters 6, 5 and 9 contain mostly Iris Versicolor, and
+clusters 4, 7, 8 are mostly Iris Virginica. Cluster 1 is mixed.
 
 To illustrate the results of the dissimilarity plot in case a clustering
 with a $k$ smaller than the actual number of groups in the data is used,

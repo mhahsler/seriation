@@ -62,8 +62,6 @@
 #' `"maximum"`, `"manhattan"`, `"canberra"`, `"binary"` or `"minkowski"`) or a
 #' function that takes a matrix (objects are rows) and returns a [dist] object.
 #' The measure is used for the rows and the columns (the transposed data).
-#' Transformations from package \pkg{VAT} (e.g., `VAT::dist_cor`, see
-#' `VAT::dist_transform`) can be used.
 #' @param order a character string with the name of the seriation method used
 #' (see [seriate.dist()]), a character vector with two names (the methods used for the rows and for
 #' the columns; not for [dist] objects) or an existing order: the result of a seriation
@@ -108,7 +106,10 @@
 #' @author Michael Hahsler
 #' @keywords hplot
 #' @examples
+#' # we will use a sampe of 50 trees from the Wood dataset
 #' data("Wood")
+#' set.seed(1234)
+#' Wood <- Wood[sample(nrow(Wood), 50), ]
 #'
 #' # Default heatmap does Euclidean distance, hierarchical clustering with
 #' # complete-link and optimal leaf ordering. Note that the rows are
@@ -141,7 +142,7 @@
 #' hmap_dist(Wood, order = c("OLO_complete", "Identity"))
 #'
 #' # Manually create a simple heatmap with pimage.
-#' o <- seriate(Wood, method = "Heatmap", seriation_method = "OLO_ward")
+#' o <- seriate(Wood, method = "OLO_ward")
 #' o
 #'
 #' pimage(Wood, o)

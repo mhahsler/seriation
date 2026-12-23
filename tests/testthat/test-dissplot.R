@@ -90,3 +90,27 @@ test_that("dissplot() unpacks the cluster labels from clustering results", {
   skip_if_not_installed("ggplot2")
   expect_no_error(ggdissplot(x, km))
 })
+
+test_that("dissplot() threshold keeps zlim and whites out the key above it", {
+  set.seed(1)
+  x <- as.matrix(iris[sample(150), 1:4])
+  args <- NULL
+  pdf(NULL)
+  # add = TRUE: do not remove the handler that undoes the mocked binding
+  on.exit(dev.off(), add = TRUE)
+  local_mocked_bindings(.pimage_impl = function(m, ..., zlim, .key_threshold) {
+    args <<- list(zlim = zlim, threshold = .key_threshold)
+    expect_true(all(m[!is.na(m)] <= 2))
+    invisible(NULL)
+  })
+
+  dissplot(x, options = list(threshold = 2))
+  # zlim is the range of the whole matrix (before the threshold is applied)
+  expect_equal(args$zlim, range(dist(x)))
+  expect_gt(args$zlim[2], 2)
+  expect_equal(args$threshold, 2)
+
+  # a given zlim is kept
+  dissplot(x, options = list(threshold = 2, zlim = c(0, 1)))
+  expect_equal(args$zlim, c(0, 1))
+})

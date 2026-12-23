@@ -5,10 +5,20 @@
 # methods that are intentionally not documented (deprecated)
 .doc_excluded_methods <- "SGD"
 
-# groups of methods shown on the manual page (same as in the vignette)
+# groups of methods shown on the manual page (same groups and order as in the
+# vignettes seriation_methods_dist and seriation_methods_array)
 .doc_method_groups <- function(kind, available) {
   if (kind == "dist") {
     list(
+      list(
+        title = "Anti-Robinson Optimization",
+        desc = paste(
+          "These methods try to reorder the matrix such that values increase",
+          "when moving away from the diagonal (i.e., approximate an",
+          "anti-Robinson structure)."
+        ),
+        methods = c("ARSA", "BBURCG", "BBWRCG")
+      ),
       list(
         title = "Dendrogram leaf order",
         desc = paste(
@@ -18,41 +28,63 @@
         ),
         methods = c(
           "HC", grep("^HC_", available, value = TRUE),
-          "GW", grep("^GW_", available, value = TRUE),
           "OLO", grep("^OLO_", available, value = TRUE),
-          "DendSer", grep("^DendSer_", available, value = TRUE)
+          "GW", grep("^GW_", available, value = TRUE),
+          "DendSer", grep("^DendSer_", available, value = TRUE),
+          "MST", "optics"
         )
+      ),
+      list(
+        title = "Traveling Salesperson Problem Solvers",
+        desc = paste(
+          "These methods minimize the Hamiltonian path length to place similar",
+          "points close to each other."
+        ),
+        methods = "TSP"
+      ),
+      list(
+        title = "Quadratic Assignment Heuristics",
+        desc = paste(
+          "These methods formulate the optimization problem for several",
+          "criteria as a QAP and use a heuristic solver."
+        ),
+        methods = c("QAP_LS", "QAP_2SUM", "QAP_BAR", "QAP_Inertia")
+      ),
+      list(
+        title = "Spectral Methods",
+        desc = paste(
+          "These methods minimize the 2-Sum criterion using the Fiedler vector",
+          "of the similarity matrix's Laplacian."
+        ),
+        methods = c("Spectral", "Spectral_norm")
       ),
       list(
         title = "Dimensionality reduction",
         desc = paste(
           "Find a seriation order by reducing the dimensionality to 1 dimension.",
           "This is typically done by minimizing a stress measure or the",
-          "reconstruction error. Note that dimensionality reduction to a single",
-          "dimension is a very difficult discrete optimization problem. For",
-          "example, MDS algorithms used for a single dimension tend to end up in",
-          "local optima (see Maier and De Leeuw, 2015). However, ordering along a",
-          "single component of MDS generally provides results that are good",
-          "enough for applications like visualization."
+          "reconstruction error."
         ),
         methods = c("MDS", "MDS_angle", "isoMDS", "isomap", "monoMDS", "metaMDS",
                     "Sammon_mapping", "MDS_smacof", "tsne", "umap")
       ),
       list(
-        title = "Optimization",
+        title = "Exact methods and Heuristics for different Criteria",
         desc = paste(
-          "These methods try to optimize a seriation criterion directly,",
-          "typically using a heuristic approach."
+          "These methods try to optimize a seriation criterion directly using",
+          "an exhaustive search (`\"Enumerate\"`) or a heuristic approach."
         ),
-        methods = c("ARSA", "Enumerate", "BBURCG", "BBWRCG", "GA", "GSA", "SGLS",
-                    "QAP_LS", "QAP_2SUM", "QAP_BAR", "QAP_Inertia", "Spectral",
-                    "Spectral_norm", "TSP")
+        methods = c("Enumerate", "GA", "GSA", "SGLS")
       ),
       list(
         title = "Other methods",
         desc = "",
-        methods = c("Identity", "MST", "optics", "R2E", "Random", "Reverse",
-                    "SPIN_NH", "SPIN_STS")
+        methods = c("R2E", "SPIN_NH", "SPIN_STS")
+      ),
+      list(
+        title = "Identity, Reverse and Random",
+        desc = "",
+        methods = c("Identity", "Random", "Reverse")
       )
     )
   } else {
@@ -64,19 +96,30 @@
       ),
       list(
         title = "Seriating rows and columns separately using dissimilarities",
-        desc = "",
+        desc = paste(
+          "The method `\"Heatmap\"` calculates distances between rows and between",
+          "columns and applies a seriation method for dissimilarities to each. It",
+          "is used by `seriate()` if the argument `method` is the name of a",
+          "method for dissimilarities (same method for rows and columns) or a",
+          "vector with two such methods (rows, columns), e.g.,",
+          "`method = c(\"OLO\", \"GW\")`. Use `\"Heatmap\"` directly for more",
+          "control options (see the control parameters of the method)."
+        ),
         methods = "Heatmap"
       ),
       list(
         title = "Seriate rows using the data matrix",
         desc = paste(
           "These methods need access to the data matrix instead of",
-          "dissimilarities to reorder objects (rows). Columns can also be",
-          "reordered by applying the same technique to the transposed data",
-          "matrix."
+          "dissimilarities to reorder objects (rows). The same approach can be",
+          "applied to columns."
         ),
-        methods = c("LLE", "PCA", "PCA_angle", "AOE", "Mean", "tsne", "umap",
-                    "Identity", "Reverse", "Random")
+        methods = c("LLE", "PCA", "PCA_angle", "AOE", "Mean", "tsne", "umap")
+      ),
+      list(
+        title = "Identity, Reverse and Random",
+        desc = "",
+        methods = c("Identity", "Reverse", "Random")
       )
     )
   }
@@ -175,7 +218,7 @@
         "dissimilarities. Seriation algorithms fall into different groups based",
         "on the approach. A list with all methods and the available parameters",
         "is available",
-        "[here](https://michael.hahsler.net/seriation/articles/seriation_methods.html).",
+        "[here](https://michael.hahsler.net/seriation/articles/seriation_methods_dist.html).",
         "[Hahsler (2017)](https://michael.hahsler.net/research/paper/EJOR_seriation_2016.pdf)",
         "gives a more detailed description and an experimental comparison of the",
         "most popular methods. The time complexity of a method is given for the",
@@ -191,8 +234,10 @@
         "that the matrix is positive. Data frames and contingency tables",
         "([base::table]) are converted into a matrix. However, the default",
         "methods are different. Some methods find the row and column order",
-        "simultaneously, while others calculate them independently. The time",
-        "complexity of a method is given for the default settings, where",
+        "simultaneously, while others calculate them independently. A list with",
+        "all methods and the available parameters is available",
+        "[here](https://michael.hahsler.net/seriation/articles/seriation_methods_array.html).",
+        "The time complexity of a method is given for the default settings, where",
         "\\eqn{n} is the larger of the number of rows and the number of columns."
       ), ""
     )

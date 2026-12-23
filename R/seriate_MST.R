@@ -30,11 +30,11 @@
 
 ## defaults for the order of VAT
 ## (the order of OPTICS is start = 1L, ties = "lower_id")
-.mst_control <- list(start = "largest_distance_random_id", ties = "closest_to_last")
+.mst_control <- list(start = "largest_distance_lower_id", ties = "closest_to_last")
 
 .mst_help <- list(
-  start = "start object: an object of the longest edge (\"largest_distance_random_id\", \"largest_distance_lower_id\" or \"largest_distance_higher_id\") or the id (index) of an object (e.g., 1 for the first object as in OPTICS)",
-  ties = "tie-breaking: \"lower_id\" (smallest id/index, alias \"optics\") or \"closest_to_last\" (prefer objects closest to the most recently added object, alias \"VAT\")")
+  start = "start object: an object of the longest edge (\"largest_distance_random_id\", \"largest_distance_lower_id\" or \"largest_distance_higher_id\") or the id (index) of an object (e.g., 1 for the first object)",
+  ties = "tie-breaking: \"lower_id\" (smallest id/index) or \"closest_to_last\" (prefer objects closest to the most recently added object")
 attr(.mst_control, "help") <- .mst_help
 
 ## match a control value (spaces are the same as underscores, ignoring case)
@@ -90,16 +90,12 @@ set_seriation_method(
   "dist",
   "MST",
   seriate_dist_MST,
-  "Order in which the objects are added to a minimum spanning tree (MST) by Prim's algorithm as done by VAT (visual assessment of clustering tendency; Bezdek and Hathaway, 2002): start with an object of the largest distance and break ties by preferring objects closest to the most recently added object.",
+  "Order in which the objects are added to a minimum spanning tree (MST) by Prim's algorithm (Bezdek and Hathaway, 2002)",
   .mst_control,
   randomized = TRUE,
   complexity = "O(n^2)",
-  details = r"-(Computes the order in which the objects are added to a minimum spanning tree (MST) by Prim's algorithm: It starts with an object and repeatedly adds the object that is closest to any object already in the tree. When the tree enters a tight group of objects, the closest remaining objects are the other members of that group. All objects of a compact cluster are therefore added one after the other before the tree needs to make a long jump to the next cluster.
+  details = r"-(Computes the order in which the objects are added to a minimum spanning tree (MST) by Prim's algorithm: It starts with an object and repeatedly adds the object that is closest to any object already in the tree. When the tree enters a tight group of objects, the closest remaining objects are the other members of that group. All objects of a compact cluster are therefore added one after the other before the tree needs to make a long jump to the next cluster. This method is identical to single-link hierarchical clustering, but is is faster and creates a specific leaf order.
   
-`"MST"` is the order used by the visual assessment of (clustering) tendency (VAT) of Bezdek and Hathaway (2002). To prevent zigzagging, it
-starts with one of the two objects that have the largest pair-wise distance. Ties are broken by prefering the object clostest to the most resently added object.
-
-The VAT paper does not specify which of the two objects with the largest distance is used. The control parameter `start` therefore offers `"largest_distance_random_id"` (default; one of the two objects chosen at random), `"largest_distance_lower_id"` and `"largest_distance_higher_id"` (the object with the lower or higher id of the pair; if several pairs have the largest distance, the first one in the distance matrix is used). For replicable results use one of the last two or set the random number seed with `set.seed()`. `start` can also be the id of an object.
-
-The order used by OPTICS (Ankerst et al, 1999) with `minPts = 2` and an unrestricted neighborhood (`eps = Inf`) can be created with `control = list(start = 1L, ties = "lower_id")`. It starts with the first object and breaks ties by preferring the object with the lower id (i.e., earlier in the data set).)-"
+This method is used by visual assessment of (clustering) tendency (VAT) of Bezdek and Hathaway (2002). To prevent zigzagging, it
+starts with one of the two objects that have the largest pair-wise distance. Ties are broken by prefering the object clostest to the most resently added object.)-"
 )

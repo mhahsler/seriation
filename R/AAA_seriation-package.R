@@ -2,22 +2,22 @@
 #'
 #' @section Key functions:
 #' - Seriation: [seriate()], [criterion()], [get_order()], [permute()]
-#' - Visualization: [pimage()], [bertinplot()], [hmap_dist()], [hmap_dendrogram()], [dissplot()], [VAT()].
-#'   More tools for the visual assessment of clustering tendency (sVAT, siVAT, VAT with diagonal
-#'   tracing, cophenetic VAT, order plots and profile plots) are in package \pkg{VAT}.
+#' - Visualization: [pimage()], [bertinplot()], [hmap_dist()], [hmap_dendrogram()], [dissplot()], [VAT()], [order_plot()], [profile_plot()].
 #' - Large data sets: the plots use a sample of the objects (argument `sample`).
 #'   The sampling methods are in [sample_methods] ([sample_random()],
 #'   [sample_mmrs()], [sample_kmeans()], [sample_d2()], [sample_leader()]).
 #'
 #' @section Available seriation methods and criteria:
-#' * [A list with the implemented seriation methods](https://michael.hahsler.net/seriation/articles/seriation_methods.html)
-#' * [A visual comparison between seriation methods](https://michael.hahsler.net/seriation/articles/comparison.html)
-#' * [A list with the implemented seriation criteria](https://michael.hahsler.net/seriation/articles/seriation_criteria.html)
+#' * [A list with the implemented seriation methods for dissimilarity data](https://michael.hahsler.net/seriation/articles/seriation_methods_dist.html)
+#' * [A list with the implemented seriation methods for data matrices, tables and data frames](https://michael.hahsler.net/seriation/articles/seriation_methods_array.html)
+#' * [A visual comparison between seriation methods for dissimilarity data](https://michael.hahsler.net/seriation/articles/comparison_dist.html)
+#' * [A visual comparison between seriation methods for data matrices](https://michael.hahsler.net/seriation/articles/comparison_array.html)
+#' * [A list with the implemented seriation criteria for dissimilarity data](https://michael.hahsler.net/seriation/articles/seriation_criteria_dist.html)
+#' * [A list with the implemented seriation criteria for data matrices, tables and data frames](https://michael.hahsler.net/seriation/articles/seriation_criteria_array.html)
 #'
 #' @section Quickstart guides:
 #' * [How to reorder heatmaps](https://michael.hahsler.net/seriation/articles/heatmaps.html)
 #' * [How to reorder correlation matrices](https://michael.hahsler.net/seriation/articles/correlation_matrix.html)
-#' * [How to evaluate clusters using dissimilarity plots](https://michael.hahsler.net/VAT/articles/clustering.html) (vignette in package \pkg{VAT})
 #'
 #' @references Michael Hahsler, Kurt Hornik, and Christian Buchta. 
 #' Getting things in order: An introduction to the R package seriation. 

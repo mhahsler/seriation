@@ -8,7 +8,7 @@ test_that("order_plot() works", {
   # 2 columns: plotted as they are
   r <- order_plot(x, order = "TSP")
   expect_equal(r$coordinates, unname(x))
-  expect_setequal(r$order, 1:40)
+  expect_setequal(get_order(r$order), 1:40)
 
   # dist: MDS
   r <- order_plot(d, order = "OLO")
@@ -23,9 +23,14 @@ test_that("order_plot() works", {
   # existing order, options
   o <- seriate(d, "GW")
   r <- order_plot(d, order = o, line_args = list(col = "blue", lwd = 2), main = "x")
-  expect_s3_class(r$order, "ser_permutation_vector")
-  expect_identical(get_method(r$order), "GW")
-  expect_equal(as.integer(r$order), as.integer(get_order(o)))
+  # the same type as the result of seriate() including the dendrogram
+  expect_s3_class(r$order, "ser_permutation")
+  expect_s3_class(r$order[[1]], "ser_permutation_vector")
+  expect_s3_class(r$order[[1]], "hclust")
+  expect_identical(get_method(r$order[[1]]), "GW")
+  expect_equal(as.integer(get_order(r$order)), as.integer(get_order(o)))
+  # no dendrogram for an integer order
+  expect_false(inherits(order_plot(x, order = 40:1)$order[[1]], "hclust"))
   expect_no_error(order_plot(x, order = 40:1))
   expect_error(order_plot(d, order = 1:10))
   expect_error(order_plot(1:10))
@@ -94,7 +99,7 @@ test_that("order_plot() returns the sample and order", {
   expect_equal(r$coordinates, unname(x[r$sample, ]))
   expect_equal(nrow(r$coordinates), 30L)
   # order in terms of the rows of x
-  expect_length(r$sample[r$order], 30L)
+  expect_length(r$sample[get_order(r$order)], 30L)
 
   d <- dist(x)
   expect_message(r <- order_plot(d, sample = 20), "random sample")
@@ -159,8 +164,10 @@ test_that("show_direction marks the start and the end of the order", {
 
   r <- order_plot(x, order = c(5:20, 1:4))
   p <- getOption("os_pts")
-  expect_length(p, 1)
+  # first (large) and last (small) object are marked
+  expect_length(p, 2)
   expect_equal(c(p[[1]][[1]], p[[1]][[2]]), unname(r$coordinates[5, ]))
+  expect_equal(c(p[[2]][[1]], p[[2]][[2]]), unname(r$coordinates[4, ]))
   expect_equal(p[[1]][[3]], "red")
   expect_equal(getOption("os_arr")[[1]],
     c(r$coordinates[3, ], r$coordinates[4, ]))
@@ -178,7 +185,7 @@ test_that("show_direction marks the start and the end of the order", {
   skip_if_not_installed("ggplot2")
   p1 <- ggorder_plot(x, order = "Identity")
   p0 <- ggorder_plot(x, order = "Identity", show_direction = FALSE)
-  expect_length(p1$layers, length(p0$layers) + 2L)
+  expect_length(p1$layers, length(p0$layers) + 3L)
   expect_no_error(ggplot2::ggplot_build(p1))
 })
 
@@ -199,4 +206,85 @@ test_that("order_plot uses sample weights for symbol size", {
   expect_null(r$weight)
   expect_null(getOption(".t_cex"))
   dev.off()
+})
+
+test_that("order_plot() marks jumps and the last object", {
+  set.seed(1)
+  x <- create_mixture_data(60, k = 3, sd = .3, outliers = 0)
+  pdf(NULL); on.exit(dev.off())
+  o <- order_plot(x, order = "Identity", mark_jumps = 1)
+  expect_s3_class(o, "plot_order")
+  expect_no_error(order_plot(x, order = "TSP", mark_jumps = 100))
+  expect_error(order_plot(x, mark_jumps = "a"), "mark_jumps")
+  expect_equal(seriation:::.is_jump(cbind(c(0, 1, 5), 0), 2), c(FALSE, TRUE))
+  expect_equal(seriation:::.is_jump(cbind(c(0, 1, 5), 0), NULL), c(FALSE, FALSE))
+  skip_if_not_installed("ggplot2")
+  expect_s3_class(ggorder_plot(x, order = "Identity", mark_jumps = 1), "ggplot")
+})
+
+test_that("order_plot() uses jump_args for jumps", {
+  set.seed(1)
+  x <- create_mixture_data(60, k = 3, sd = .3, outliers = 0)
+  pdf(NULL); on.exit(dev.off())
+  options(os_lty = NULL)
+  on.exit(options(os_lty = NULL), add = TRUE)
+  suppressMessages(trace(graphics::segments, print = FALSE, where = asNamespace("seriation"),
+    tracer = quote(options(os_lty = c(getOption("os_lty"), as.character(lty))))))
+  on.exit(suppressMessages(untrace(graphics::segments, where = asNamespace("seriation"))), add = TRUE)
+
+  order_plot(x, order = "Identity", mark_jumps = 1, jump_args = list(lty = "dotted"),
+    line_args = list(lty = "solid"))
+  expect_true("dotted" %in% getOption("os_lty"))
+  expect_true("solid" %in% getOption("os_lty"))
+
+  # default is dashed
+  options(os_lty = NULL)
+  order_plot(x, order = "Identity", mark_jumps = 1)
+  expect_true("dashed" %in% getOption("os_lty"))
+
+  skip_if_not_installed("ggplot2")
+  g <- ggorder_plot(x, order = "Identity", mark_jumps = 1,
+    jump_args = list(linetype = "dotted"))
+  expect_true("dotted" %in% unlist(lapply(g$layers, function(l) l$aes_params$linetype)))
+  expect_no_error(ggplot2::ggplot_build(g))
+})
+
+test_that("order_plot() shows the method of a heatmap seriation of a matrix", {
+  set.seed(1)
+  x <- matrix(rnorm(60), nrow = 10)
+  o <- seriate(x, method = "Heatmap")
+  pdf(NULL); on.exit(dev.off())
+  r <- order_plot(x, order = o)
+  expect_identical(get_method(r$order[[1]]), "OLO_complete")
+  expect_identical(get_method(profile_plot(x, order = o)$order[[1]]), "OLO_complete")
+  expect_identical(seriation:::.order_method(o), "OLO_complete")
+})
+
+test_that("order_plot() does not calculate distances for data with a given order", {
+  set.seed(1234)
+  x <- create_mixture_data(300, k = 3, outliers = 5)
+  o <- sample(300)
+  pdf(NULL); on.exit(dev.off())
+
+  sizes <- NULL
+  suppressMessages(trace(stats::dist, print = FALSE, where = asNamespace("seriation"),
+    tracer = quote(options(os_dist = c(getOption("os_dist"), nrow(as.matrix(x)))))))
+  on.exit(suppressMessages(untrace(stats::dist, where = asNamespace("seriation"))), add = TRUE)
+  on.exit(options(os_dist = NULL), add = TRUE)
+
+  options(os_dist = NULL)
+  r <- order_plot(x, order = o, sample = NULL)
+  # only the first rows are used to find the name of the distance measure
+  expect_true(all(getOption("os_dist") <= 2L))
+  expect_identical(r$dist_measure, "euclidean")
+  expect_equal(as.integer(get_order(r$order)), o)
+  expect_equal(r$sample, 1:300)
+  expect_no_error(ggorder_plot(x, order = o))
+
+  # a function for the distance measure gives its name
+  expect_identical(order_plot(x, order = o,
+    dist_measure = function(x) dist(x, "manhattan"))$dist_measure, "manhattan")
+  # invalid measures are still reported
+  expect_error(order_plot(x, order = o, dist_measure = "no_measure"))
+  expect_error(order_plot(x, order = 1:10), "length")
 })

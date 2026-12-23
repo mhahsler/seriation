@@ -55,43 +55,10 @@ registry (see \link{registry_for_criterion_methods}).
 
 
 For a symmetric dissimilarity matrix \eqn{D} with elements \eqn{d(i,j)} where \eqn{i, j = 1 \ldots n}, the aim is generally to place low distance values close to the diagonal. The following criteria to judge the quality of a certain permutation of the objects in a dissimilarity matrix are currently implemented (for a more detailed description and an experimental comparison see Hahsler (2017)):
+\subsection{Anti-Robinson Structure}{
+
+These criteria measure how close the reordered dissimilarity matrix is to an anti-Robinson form, i.e., values increase when moving away from the diagonal.
 \itemize{
-\item \strong{\code{"Gradient_raw"}}: Gradient measure: Evaluates how well distances increase when moving away from the diagonal of the distance matrix (Hubert et al, 2001).
-
-A symmetric dissimilarity matrix where the values in all rows and columns only increase when moving away from the main diagonal is called a perfect \emph{anti-Robinson matrix} (Robinson 1951). A suitable merit measure which quantifies the divergence of a matrix from the anti-Robinson form is
-
-\deqn{M(D) = \sum_{i=1}^n \sum_{i<k<j} f(d_{ij}, d_{ik}) + \sum_{i<k<j} f(d_{ij}, d_{kj})}
-
-where \eqn{f(.,.)} is a function which defines how a violation or satisfaction of a gradient condition for an object triple (\eqn{O_i, O_k, O_j}) is counted.
-Hubert et al (2001). \code{"Gradient_raw"} uses:
-
-\deqn{f(z,y) = sign(y-z) = +1 \ \text{if}\ z < y;\ 0\ \text{if}\ z = y; \ \text{and}\ -1 \ \text{if}\ z > y.}
-
-It results in the raw number of triples satisfying the gradient constraints minus triples which violate the constraints.
-
-This is a merit measure (higher is better).
-
-Optimized by seriation method(s): \code{"BBURCG"}.
-
-Control parameters: none
-\item \strong{\code{"Gradient_weighted"}}: Gradient measure (weighted): Evaluates how well distances increase when moving away from the diagonal of the distance matrix (Hubert et al, 2001).
-
-A symmetric dissimilarity matrix where the values in all rows and columns only increase when moving away from the main diagonal is called a perfect \emph{anti-Robinson matrix} (Robinson 1951). A suitable merit measure which quantifies the divergence of a matrix from the anti-Robinson form is
-
-\deqn{M(D) = \sum_{i=1}^n \sum_{i<k<j} f(d_{ij}, d_{ik}) + \sum_{i<k<j} f(d_{ij}, d_{kj})}
-
-where \eqn{f(.,.)} is a function which defines how a violation or satisfaction of a gradient condition for an object triple (\eqn{O_i, O_k, O_j}) is counted.
-Hubert et al (2001). \code{"Gradient_weighted"} uses:
-
-\deqn{f(z,y) = |y-z| sign(y-z) = y-z}
-
-It weights each satisfaction or violation by its magnitude given by the absolute difference between the values.
-
-This is a merit measure (higher is better).
-
-Optimized by seriation method(s): \code{"BBWRCG"}.
-
-Control parameters: none
 \item \strong{\code{"AR_events"}}: Anti-Robinson events: The number of violations of the anti-Robinson form (Chen, 2002).
 
 \code{"AR_events"} counts the number of violations of the anti-Robinson form called \emph{anti-Robinson events}. \deqn{L(D) = \sum_{i=1}^n \sum_{i<k<j} f(d_{ik}, d_{ij}) + \sum_{i<k<j} f(d_{kj}, d_{ij})}
@@ -146,6 +113,116 @@ Control parameters:
 \itemize{
 \item \code{b} (default: \code{NULL}): band size defaults to a band of 20\% of n
 }
+\item \strong{\code{"ARc"}}: Anti-Robinson form cost (Earle and Hurley, 2015).
+
+This is a loss measure (lower is better).
+
+Optimized by seriation method(s): \code{"DendSer_ARc"}.
+
+Control parameters: none
+\item \strong{\code{"Gradient_raw"}}: Gradient measure: Evaluates how well distances increase when moving away from the diagonal of the distance matrix (Hubert et al, 2001).
+
+A symmetric dissimilarity matrix where the values in all rows and columns only increase when moving away from the main diagonal is called a perfect \emph{anti-Robinson matrix} (Robinson 1951). A suitable merit measure which quantifies the divergence of a matrix from the anti-Robinson form is
+
+\deqn{M(D) = \sum_{i=1}^n \sum_{i<k<j} f(d_{ij}, d_{ik}) + \sum_{i<k<j} f(d_{ij}, d_{kj})}
+
+where \eqn{f(.,.)} is a function which defines how a violation or satisfaction of a gradient condition for an object triple (\eqn{O_i, O_k, O_j}) is counted.
+Hubert et al (2001). \code{"Gradient_raw"} uses:
+
+\deqn{f(z,y) = sign(y-z) = +1 \ \text{if}\ z < y;\ 0\ \text{if}\ z = y; \ \text{and}\ -1 \ \text{if}\ z > y.}
+
+It results in the raw number of triples satisfying the gradient constraints minus triples which violate the constraints.
+
+This is a merit measure (higher is better).
+
+Optimized by seriation method(s): \code{"BBURCG"}.
+
+Control parameters: none
+\item \strong{\code{"Gradient_weighted"}}: Gradient measure (weighted): Evaluates how well distances increase when moving away from the diagonal of the distance matrix (Hubert et al, 2001).
+
+A symmetric dissimilarity matrix where the values in all rows and columns only increase when moving away from the main diagonal is called a perfect \emph{anti-Robinson matrix} (Robinson 1951). A suitable merit measure which quantifies the divergence of a matrix from the anti-Robinson form is
+
+\deqn{M(D) = \sum_{i=1}^n \sum_{i<k<j} f(d_{ij}, d_{ik}) + \sum_{i<k<j} f(d_{ij}, d_{kj})}
+
+where \eqn{f(.,.)} is a function which defines how a violation or satisfaction of a gradient condition for an object triple (\eqn{O_i, O_k, O_j}) is counted.
+Hubert et al (2001). \code{"Gradient_weighted"} uses:
+
+\deqn{f(z,y) = |y-z| sign(y-z) = y-z}
+
+It weights each satisfaction or violation by its magnitude given by the absolute difference between the values.
+
+This is a merit measure (higher is better).
+
+Optimized by seriation method(s): \code{"BBWRCG"}.
+
+Control parameters: none
+}
+}
+
+\subsection{Value differences weighted by rank differences}{
+
+These criteria weight the dissimilarities (or their differences) by the rank differences of the objects in the order. Similar objects should be close to each other in the order.
+\itemize{
+\item \strong{\code{"LS"}}: Linear Seriation Criterion: Weights the distances with the absolute rank differences (Hubert and Schultz, 1976).
+
+Weights the distances with the absolute rank differences (Hubert and Schultz, 1976).
+
+\deqn{L(D) = \sum_{i,j=1}^n d(i,j) |i-j|}
+
+This is a merit measure (higher is better).
+
+Optimized by seriation method(s): \code{"ARSA"}, \code{"QAP_LS"}.
+
+Control parameters: none
+\item \strong{\code{"2SUM"}}: 2-Sum Criterion: The 2-Sum loss criterion multiplies the similarity between objects with the squared rank differences (Barnard, Pothen and Simon, 1993).
+
+The 2-Sum loss criterion multiplies the similarity between objects with the squared rank differences (Barnard, Pothen and Simon, 1993).
+
+\deqn{L(D) = \sum_{i,j=1}^n 1/(1+d(i,j)) (i-j)^2,}
+
+where \eqn{s(i,j) = 1/(1+d(i,j))} represents the similarity between objects \eqn{i} and \eqn{j}.
+
+This is a loss measure (lower is better).
+
+Optimized by seriation method(s): \code{"QAP_2SUM"}, \code{"Spectral"}, \code{"Spectral_norm"}.
+
+Control parameters: none
+\item \strong{\code{"Inertia"}}: Inertia criterion: Measures the moment of the inertia of dissimilarity values around the diagonal of the distance matrix (Caraux and Pinloche, 2005).
+
+Measures the moment of the inertia of dissimilarity values around the diagonal as
+
+\deqn{M(D) = \sum_{i=1}^n \sum_{j=1}^n d(i,j)|i-j|^2}
+
+\eqn{|i-j|} is used as a measure for the distance to the diagonal and \eqn{d(i,j)} gives the weight (Caraux and Pinloche, 2005). This criterion gives higher weight to values farther away from the diagonal. It increases with quality.
+
+This is a merit measure (higher is better).
+
+Optimized by seriation method(s): \code{"QAP_Inertia"}.
+
+Control parameters: none
+\item \strong{\code{"Least_squares"}}: Least squares criterion: The sum of squared differences between distances and the rank differences (Caraux and Pinloche, 2005).
+
+The sum of squared differences between distances and the rank differences (Caraux and Pinloche, 2005): \deqn{L(D) = \sum_{i=1}^n \sum_{j=1}^n (d(i,j) - |i-j|)^2,} where \eqn{d(i,j)} is an element of the dissimilarity matrix \eqn{D} and \eqn{|i-j|} is the rank difference between the objects.
+
+Note that if Euclidean distance is used to calculate \eqn{D} from a data matrix \eqn{X}, the order of the elements in \eqn{X} by projecting them on the first principal component of \eqn{X} minimizes this criterion. The least squares criterion is related to \emph{unidimensional scaling.}
+
+This is a loss measure (lower is better).
+
+Control parameters: none
+\item \strong{\code{"Rho"}}: Absolute value of the Spearman rank correlation between original distances and rank differences of the order.
+
+The absolute value of the Spearman rank correlation between the original distances and the rank differences in the order. The absolute value is taken because a reverse order is equivalent.
+
+This is a merit measure (higher is better).
+
+Control parameters: none
+}
+}
+
+\subsection{Graph-based}{
+
+These criteria evaluate the path through the objects given by the order or the neighbors of a value in the reordered matrix.
+\itemize{
 \item \strong{\code{"Path_length"}}: Hamiltonian path length: Sum of distances by following the permutation (Caraux and Pinloche, 2005).
 
 The order of the objects in a dissimilarity matrix corresponds to a path through a graph where each node represents an object and is visited exactly once, i.e., a Hamilton path. The length of the path is defined as the sum of the edge weights, i.e., dissimilarities (Caraux and Pinloche, 2005).
@@ -172,59 +249,6 @@ Earle and Hurley (2015) proposed this criterion for reordering in visualizations
 This is a loss measure (lower is better).
 
 Optimized by seriation method(s): \code{"DendSer_LPL"}.
-
-Control parameters: none
-\item \strong{\code{"Inertia"}}: Inertia criterion: Measures the moment of the inertia of dissimilarity values around the diagonal of the distance matrix (Caraux and Pinloche, 2005).
-
-Measures the moment of the inertia of dissimilarity values around the diagonal as
-
-\deqn{M(D) = \sum_{i=1}^n \sum_{j=1}^n d(i,j)|i-j|^2}
-
-\eqn{|i-j|} is used as a measure for the distance to the diagonal and \eqn{d(i,j)} gives the weight (Caraux and Pinloche, 2005). This criterion gives higher weight to values farther away from the diagonal. It increases with quality.
-
-This is a merit measure (higher is better).
-
-Optimized by seriation method(s): \code{"QAP_Inertia"}.
-
-Control parameters: none
-\item \strong{\code{"Least_squares"}}: Least squares criterion: The sum of squared differences between distances and the rank differences (Caraux and Pinloche, 2005).
-
-The sum of squared differences between distances and the rank differences (Caraux and Pinloche, 2005): \deqn{L(D) = \sum_{i=1}^n \sum_{j=1}^n (d(i,j) - |i-j|)^2,} where \eqn{d(i,j)} is an element of the dissimilarity matrix \eqn{D} and \eqn{|i-j|} is the rank difference between the objects.
-
-Note that if Euclidean distance is used to calculate \eqn{D} from a data matrix \eqn{X}, the order of the elements in \eqn{X} by projecting them on the first principal component of \eqn{X} minimizes this criterion. The least squares criterion is related to \emph{unidimensional scaling.}
-
-This is a loss measure (lower is better).
-
-Control parameters: none
-\item \strong{\code{"LS"}}: Linear Seriation Criterion: Weights the distances with the absolute rank differences (Hubert and Schultz, 1976).
-
-Weights the distances with the absolute rank differences (Hubert and Schultz, 1976).
-
-\deqn{L(D) = \sum_{i,j=1}^n d(i,j) |i-j|}
-
-This is a merit measure (higher is better).
-
-Optimized by seriation method(s): \code{"ARSA"}, \code{"QAP_LS"}.
-
-Control parameters: none
-\item \strong{\code{"2SUM"}}: 2-Sum Criterion: The 2-Sum loss criterion multiplies the similarity between objects with the squared rank differences (Barnard, Pothen and Simon, 1993).
-
-The 2-Sum loss criterion multiplies the similarity between objects with the squared rank differences (Barnard, Pothen and Simon, 1993).
-
-\deqn{L(D) = \sum_{i,j=1}^n 1/(1+d(i,j)) (i-j)^2,}
-
-where \eqn{s(i,j) = 1/(1+d(i,j))} represents the similarity between objects \eqn{i} and \eqn{j}.
-
-This is a loss measure (lower is better).
-
-Optimized by seriation method(s): \code{"QAP_2SUM"}, \code{"Spectral"}, \code{"Spectral_norm"}.
-
-Control parameters: none
-\item \strong{\code{"Rho"}}: Absolute value of the Spearman rank correlation between original distances and rank differences of the order.
-
-The absolute value of the Spearman rank correlation between the original distances and the rank differences in the order. The absolute value is taken because a reverse order is equivalent.
-
-This is a merit measure (higher is better).
 
 Control parameters: none
 \item \strong{\code{"ME"}}: Measure of effectiveness applied to the reordered similarity matrix (McCormick, 1972).
@@ -255,13 +279,21 @@ Control parameters: none
 This is a loss measure (lower is better).
 
 Control parameters: none
-\item \strong{\code{"ARc"}}: Anti-Robinson form cost (Earle and Hurley, 2015).
+}
+}
+
+\subsection{Other criteria}{
+\itemize{
+\item \strong{\code{"MDS_stress"}}: Normalized stress of a configuration given by a seriation order
 
 This is a loss measure (lower is better).
 
-Optimized by seriation method(s): \code{"DendSer_ARc"}.
+Optimized by seriation method(s): \code{"MDS"}, \code{"Sammon_mapping"}, \code{"isoMDS"}, \code{"metaMDS"}, \code{"monoMDS"}.
 
-Control parameters: none
+Control parameters:
+\itemize{
+\item \code{warn} (default: \code{FALSE}): produce a warning if the 1D MDS fit does not preserve the given order (see ? seriation::uniscale).
+}
 \item \strong{\code{"smacof_stress0"}}: Stress0 calculated for different transformation types from package smacof.
 
 This is a loss measure (lower is better).
@@ -274,15 +306,6 @@ Control parameters:
 \item \code{warn} (default: \code{FALSE}): produce a warning if the 1D MDS fit does not preserve the given order (see ? seriation::uniscale).
 \item \code{more} (default: \code{NA}): more arguments are passed on to smacof::stress0.
 }
-\item \strong{\code{"MDS_stress"}}: Normalized stress of a configuration given by a seriation order
-
-This is a loss measure (lower is better).
-
-Optimized by seriation method(s): \code{"MDS"}, \code{"Sammon_mapping"}, \code{"isoMDS"}, \code{"metaMDS"}, \code{"monoMDS"}.
-
-Control parameters:
-\itemize{
-\item \code{warn} (default: \code{FALSE}): produce a warning if the 1D MDS fit does not preserve the given order (see ? seriation::uniscale).
 }
 }
 }
@@ -291,6 +314,25 @@ Control parameters:
 
 
 For a general matrix \eqn{X = x_{ij}}, \eqn{i = 1 \ldots n} and \eqn{j = 1 \ldots m}, currently the following loss/merit functions are implemented. The measures reward different patterns: \code{"ME"} and \code{"Cor_R"} are merit measures that reward large values being concentrated (anywhere for ME, along the diagonal for Cor_R). The stress measures are loss measures that reward neighboring values being similar, whatever their size.
+\subsection{Value differences weighted by rank differences}{
+
+These criteria weight the values by the positions of the rows and columns in the order.
+\itemize{
+\item \strong{\code{"Cor_R"}}: Weighted correlation coefficient R: A measure of effectiveness normalized between -1 and 1 (Deutsch and Martin, 1971).
+
+Developed as the Measure of Effectiveness for the Moment Ordering Algorithm (Deutsch and Martin, 1971). R is a merit measure normalized so that its value always lies in \eqn{[-1,1]}. For the special case of a square matrix \eqn{R=1} corresponds to only the main diagonal being filled, \eqn{R=0} to a random distribution of value throughout the array, and \eqn{R=-1} to the opposite diagonal only being filled.
+
+\strong{Note:} Cor_R rewards large values that lie along the main diagonal. Since the values are used as weights, large entries away from the diagonal lower R. It is therefore more specific than ME, which rewards large values next to each other anywhere in the matrix.
+
+This is a merit measure (higher is better).
+
+Control parameters: none
+}
+}
+
+\subsection{Graph-based}{
+
+These criteria evaluate the neighbors of each value in the reordered matrix (a grid graph).
 \itemize{
 \item \strong{\code{"ME"}}: Measure of effectiveness (McCormick, 1972).
 
@@ -311,15 +353,6 @@ Maximizing ME is the objective of the bond energy algorithm (BEA). ME is not def
 This is a merit measure (higher is better).
 
 Optimized by seriation method(s): \code{"BEA"}, \code{"BEA_TSP"}.
-
-Control parameters: none
-\item \strong{\code{"Cor_R"}}: Weighted correlation coefficient R: A measure of effectiveness normalized between -1 and 1 (Deutsch and Martin, 1971).
-
-Developed as the Measure of Effectiveness for the Moment Ordering Algorithm (Deutsch and Martin, 1971). R is a merit measure normalized so that its value always lies in \eqn{[-1,1]}. For the special case of a square matrix \eqn{R=1} corresponds to only the main diagonal being filled, \eqn{R=0} to a random distribution of value throughout the array, and \eqn{R=-1} to the opposite diagonal only being filled.
-
-\strong{Note:} Cor_R rewards large values that lie along the main diagonal. Since the values are used as weights, large entries away from the diagonal lower R. It is therefore more specific than ME, which rewards large values next to each other anywhere in the matrix.
-
-This is a merit measure (higher is better).
 
 Control parameters: none
 \item \strong{\code{"Moore_stress"}}: Stress criterion (Moore neighborhood) applied to the reordered matrix (Niermann, 2005).
@@ -350,6 +383,7 @@ Note that for the Neumann neighborhood (in comparison to the Moore Neighborhood)
 This is a loss measure (lower is better).
 
 Control parameters: none
+}
 }
 }
 

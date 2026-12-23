@@ -24,6 +24,15 @@
 #' used to reorder the dissimilarity matrix/data matrix using
 #' [permute()].
 #'
+#' Finding an optimal order is NP-hard for most seriation criteria. For
+#' example, fitting a Robinson structure (the ideal structure for seriation) to
+#' a dissimilarity matrix is NP-hard (Chepoi, Fichet and
+#' Seston, 2009), and many criteria can be formulated as a traveling salesperson
+#' problem (TSP) or a quadratic assignment problem (QAP), which are both NP-hard
+#' (Garey and Johnson, 1979; Sahni and Gonzalez, 1976). Therefore, most methods
+#' are heuristics that find a good, but not necessarily optimal, order.
+#' Hahsler (2017) gives an overview and an experimental comparison of the methods.
+#'
 #' Seriation methods are managed via a registry. See
 #' [list_seriation_methods()] for help. In the following, we focus on
 #' discussing the
@@ -50,7 +59,7 @@
 #' A definition of the different seriation criteria can be found on the [criterion()] manual page.
 #'
 #' A seriation order can be visualized with [pimage()], [dissplot()], 
-#' `VAT::profile_plot()`, and [order_plot()].
+#' [profile_plot()], and [order_plot()].
 #'
 #' The available methods are described in the sections below.
 #' Methods for distance matrices are listed first, followed by methods for
@@ -67,11 +76,15 @@
 #' @param x the data.
 #' @param method a character string with the name of the seriation method
 #' (default: varies by data type).
-#' For matrices, the name of a seriation method for distance matrices (e.g., `"OLO"`)
-#' can also be given. In this case, the `"Heatmap"` method is used with this method
-#' to seriate rows and columns. A character vector with two methods
-#' (e.g., `c("OLO", "GW")`) also uses the `"Heatmap"` method with the first method
-#' for the rows and the second method for the columns.
+#' For matrices and data frames, the name of a seriation method for distance
+#' matrices (e.g., `"OLO"`) can also be given. A character vector with two
+#' methods (e.g., `c("OLO", "GW")`) uses the first method for the rows and the
+#' second method for the columns. This is the preferred way to seriate rows and
+#' columns with methods for distance matrices. Internally, it uses the
+#' `"Heatmap"` method. Use `method = "Heatmap"` directly only for more control,
+#' e.g., different control options for rows and columns, the distance
+#' calculation, scaling or the special method `"HC_Mean"` (see
+#' `get_seriation_method("matrix", "Heatmap")`).
 #' Unrecognized `control` options are passed on to the
 #' distance seriation methods.
 #' @param control a list of control options passed on to the seriation
@@ -136,6 +149,11 @@
 #' via Iteratively Generated Correlation Matrices. _Statistica Sinica,_
 #' **12**(1), 7--29.
 #'
+#' Chepoi, V., Fichet, B., and Seston, M. (2009): Seriation in the Presence of
+#' Errors: NP-Hardness of \eqn{\ell_\infty}-Fitting Robinson Structures to
+#' Dissimilarity Matrices. _Journal of Classification,_ **26**(3), 279--296.
+#' \doi{10.1007/s00357-009-9041-0}
+#'
 #' Ding, C. and Xiaofeng He (2004): Linearized cluster assignment via spectral
 #' ordering. _Proceedings of the Twenty-first International Conference on
 #' Machine learning (ICML '04)_.
@@ -155,6 +173,9 @@
 #'
 #' Friendly, M. (2023). _vcdExtra: 'vcd' Extensions and Additions_. R
 #' package version 0.8-5, <https://CRAN.R-project.org/package=vcdExtra>.
+#'
+#' Garey, M. R. and Johnson, D. S. (1979): _Computers and Intractability: A Guide
+#' to the Theory of NP-Completeness._ New York: W. H. Freeman.
 #'
 #' Gruvaeus, G. and Wainer, H. (1972): Two Additions to Hierarchical Cluster
 #' Analysis, _British Journal of Mathematical and Statistical Psychology,_
@@ -210,6 +231,10 @@
 #' **21**(10) 2301--8.
 #' \doi{10.1093/bioinformatics/bti329}
 #'
+#' Sahni, S. and Gonzalez, T. (1976): P-Complete Approximation Problems.
+#' _Journal of the ACM,_ **23**(3), 555--565.
+#' \doi{10.1145/321958.321975}
+#'
 #' Sammon, J. W. (1969) A non-linear mapping for data structure analysis.
 #' _IEEE Trans. Comput._, **C-18** 401--409.
 #' @keywords optimize cluster
@@ -261,13 +286,21 @@
 #' pimage(x, order, main = "First principal component", prop = FALSE)
 #' criterion(x, order)
 #'
-#' # Two methods: Heatmap seriation using OLO for the rows and GW for the columns
+#' # Two methods: OLO for the rows and GW for the columns. This creates a
+#' # heatmap seriation (see method "Heatmap").
 #' order <- seriate(x, method = c("OLO", "GW"))
 #' order
-#'
-#' order <- seriate(x, method = "heatmap")
-#' pimage(x, order, main = "Heatmap seriation", prop = FALSE)
+#' pimage(x, order, main = "Heatmap seriation (OLO, GW)", prop = FALSE)
 #' criterion(x, order)
+#'
+#' # One method for rows and columns
+#' order <- seriate(x, method = "OLO")
+#'
+#' # Method "Heatmap" gives more control (e.g., scaling and different control
+#' # options for rows and columns)
+#' order <- seriate(x, method = "Heatmap",
+#'   control = list(seriation_method = list(row = "OLO", col = "GW"),
+#'                  scale = "rows"))
 #'
 #' # reorder the matrix
 #' x_reordered <- permute(x, order)

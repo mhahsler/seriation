@@ -54,12 +54,12 @@
         is.integer(order[[i]]))
       names(order[[i]]) <- dimnames(x)[[i]][order[[i]]]
   # The Heatmap method uses other seriation methods for the margins. Report the
-  # method actually used with "(Heatmap)", e.g., "OLO (Heatmap)".
+  # method actually used, e.g., "OLO".
   vec_method <- function(o) {
     used <- get_method(o)
     if (identical(method$name, "Heatmap") && !is.null(used) &&
         !identical(used, "Heatmap"))
-      paste0(used, " (Heatmap)")
+      used
     else
       method$name
   }

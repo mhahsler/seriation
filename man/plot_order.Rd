@@ -16,10 +16,11 @@
 \code{print()} invisibly returns \code{x}.
 }
 \description{
-The plot function \code{\link[=order_plot]{order_plot()}} and the plot functions \code{VAT::VAT()},
-\code{VAT::iVAT()}, \code{VAT::sVAT()}, \code{VAT::siVAT()}, \code{VAT::copheneticVAT()} and
-\code{VAT::profile_plot()} in package \pkg{VAT} invisibly return a list of class
-\code{plot_order}. It contains the \code{order} of the objects that were plotted, the
+The plot functions \code{\link[=order_plot]{order_plot()}}, \code{\link[=profile_plot]{profile_plot()}}, \code{\link[=VAT]{VAT()}} and \code{\link[=iVAT]{iVAT()}}
+invisibly return a list of class
+\code{plot_order}. It contains the \code{order} of the objects that were plotted (a
+\link{ser_permutation} like the result of \code{\link[=seriate]{seriate()}} which includes the
+dendrogram if the order was created by a hierarchical method), the
 \code{sample} (the rows of the data that were used, since large data sets are
 sampled, see \link{sample_methods}), the \code{weight} of the sampled objects (if the
 weights differ) and further elements that depend on the plot (e.g., the
@@ -57,7 +58,8 @@ Other plots:
 \code{\link[=hmap_dist]{hmap_dist()}},
 \code{\link[=order_plot]{order_plot()}},
 \code{\link{palette}},
-\code{\link[=pimage]{pimage()}}
+\code{\link[=pimage]{pimage()}},
+\code{\link[=profile_plot]{profile_plot()}}
 }
 \author{
 Michael Hahsler

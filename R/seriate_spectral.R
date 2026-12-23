@@ -25,13 +25,31 @@
 ## Minimizes: sum_{i,j} (i-j)^2 * d_{pi_i,pi_j}
 
 seriate_dist_spectral <- function(x, control = NULL) {
-  #param <- .get_parameters(control, NULL)
-  .get_parameters(control, NULL)
+  param <- .get_parameters(control, list(start = NULL, end = NULL))
+  se <- .start_end_index(x, param$start, param$end)
 
   ### calculate Laplacian
   W <- 1 / (1 + as.matrix(x))
   D <- diag(rowSums(W))
   L <- D - W
+
+  ## fixed start and end: the values for the start and the end are fixed to -1
+  ## and 1 (boundary values) and the others are found by solving L_II z_I = -L_IB z_B
+  ## (Dirichlet problem). The values of the other objects are between -1 and 1.
+  if (!is.null(se$start) || !is.null(se$end)) {
+    if (is.null(se$start) || is.null(se$end))
+      stop("Spectral seriation needs both 'start' and 'end' or none of them.")
+    b <- c(se$start, se$end)
+    i <- setdiff(seq_len(nrow(W)), b)
+    z <- numeric(nrow(W))
+    z[b] <- c(-1, 1)
+    if (length(i) > 0L)
+      z[i] <- solve(L[i, i, drop = FALSE], -L[i, b, drop = FALSE] %*% z[b])
+    o <- order(z)
+    names(z) <- attr(x, "Labels")
+    attr(o, "configuration") <- z
+    return(o)
+  }
 
   ## The Fiedler vector is the eigenvector with the smallest eigenvalue
   ## eigen reports eigenvectors/values in decreasing order
@@ -77,8 +95,9 @@ set_seriation_method(
   "Spectral",
   seriate_dist_spectral,
   "Spectral seriation (Ding and He 2004) uses a relaxation to minimize the 2-Sum Problem (Barnard, Pothen, and Simon 1993). It uses the order of the Fiedler vector of the similarity matrix's Laplacian.",
+  control = list(start = NULL, end = NULL),
   optimizes = .opt("2SUM", "2-sum criterion"),
-  details = .spectral_details
+  details = paste0(.spectral_details, "\n\nThe first and the last object of the order can be fixed with the control arguments `start` and `end` (objects as index or label; both need to be given). Their values are fixed to -1 and 1 and the values of the other objects are found by solving the resulting system of equations of the Laplacian (a Dirichlet problem), so all other objects are placed between them.")
 )
 
 set_seriation_method(

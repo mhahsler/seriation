@@ -20,7 +20,7 @@ An object of class \link{ser_permutation}.
 }
 \description{
 Converts the \code{order} argument used by plotting and permutation functions
-(e.g., \code{\link[=pimage]{pimage()}}, \code{\link[=permute]{permute()}}, \code{VAT::profile_plot()} and \code{\link[=order_plot]{order_plot()}}) into a
+(e.g., \code{\link[=pimage]{pimage()}}, \code{\link[=permute]{permute()}}, \code{\link[=profile_plot]{profile_plot()}} and \code{\link[=order_plot]{order_plot()}}) into a
 \link{ser_permutation} object. The argument can be a ready-made order or a
 specification of how to create one by seriation.
 }
@@ -40,16 +40,16 @@ or \verb{\\(d) seriate(d, "MST", control = list(start = "largest_distance_lower_
 \item An existing order: an object of class \link{ser_permutation},
 \link{ser_permutation_vector}, or any data that can be coerced to these classes
 (e.g., an integer vector). A list with an element \code{order} (e.g., the
-value returned by \code{VAT::VAT()}, \code{VAT::profile_plot()} or \code{\link[=order_plot]{order_plot()}}) is also
+value returned by \code{\link[=VAT]{VAT()}}, \code{\link[=profile_plot]{profile_plot()}} or \code{\link[=order_plot]{order_plot()}}) is also
 accepted and its \code{order} element is used. If the list also has an element
 \code{weight} (the weights of the sampled objects, see \link{sample_methods}), then the
 plotting functions that support weights (\code{\link[=pimage]{pimage()}}, \code{\link[=order_plot]{order_plot()}} and
-\code{VAT::profile_plot()}) use them to draw the objects with a size proportional to
+\code{\link[=profile_plot]{profile_plot()}}) use them to draw the objects with a size proportional to
 their weight (for \code{pimage()} the objects need to be the sampled objects,
-e.g., the \code{dist} object returned by \code{VAT::VAT()} in \code{dist}). If the list also has
-an element \code{sample} (the objects used, e.g., from \code{VAT::sVAT()} or \code{VAT::VAT()} with
+e.g., the \code{dist} object returned by \code{\link[=VAT]{VAT()}} in \code{dist}). If the list also has
+an element \code{sample} (the objects used, e.g., from \code{\link[=VAT]{VAT()}} with
 sampling) and \code{x} contains all objects, then \code{\link[=order_plot]{order_plot()}} and
-\code{VAT::profile_plot()} use this sample, so \code{order_plot(x, order = VAT::sVAT(x, sample = 50))}
+\code{\link[=profile_plot]{profile_plot()}} use this sample, so \code{order_plot(x, order = VAT(x, sample = 50))}
 shows the sampled objects. \code{find_order()} itself only returns the order.
 }
 }
@@ -74,6 +74,7 @@ find_order(d, sample(20))
 }
 \seealso{
 Other permutation:
+\code{\link{as_hclust}},
 \code{\link[=get_order]{get_order()}},
 \code{\link[=permutation_vector2matrix]{permutation_vector2matrix()}},
 \code{\link[=permute]{permute()}},

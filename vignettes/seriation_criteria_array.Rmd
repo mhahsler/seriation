@@ -1,0 +1,61 @@
+---
+title: "Seriation Criteria for Data Matrices, Tables and Data Frames"
+author: "Michael Hahsler"
+output:
+  rmarkdown::html_vignette:
+    toc: true
+vignette: >
+    %\VignetteIndexEntry{Seriation Criteria for Data Matrices, Tables and Data Frames}
+    %\VignetteEngine{knitr::rmarkdown}
+    %\VignetteEncoding{UTF-8}  
+bibliography: seriation.bib
+link-citations: yes
+nocite: |
+  @seriation:Deutsch:1971, @seriation:McCormick:1972, @seriation:Niermann:2005
+---
+
+This document contains the seriation criteria for judging the quality of permutations of data matrices, tables and data.frames (two-way data) implemented in the R package **seriation** [@seriation:Hahsler+Hornik:2008]. The criteria for dissimilarity data (`dist` objects) are listed in [Seriation Criteria for Dissimilarity Data](seriation_criteria_dist.html).
+
+This list was created for the following version of seriation:
+
+```{r}
+library("seriation")
+packageVersion('seriation')
+```
+
+```{r, echo = FALSE}
+source("helpers_criteria.R")
+```
+
+Register some additional criteria
+
+```{r, results="hide", warning=FALSE, message=FALSE}
+register_DendSer()
+register_smacof()
+```
+
+Under properties, we specify if the measure is formulated as a merit function.
+You can use `force_loss = FALSE` to make sure that all criteria are converted 
+into loss functions. 
+
+If a seriation method directly tries to optimize the criterion, than its name is specified under "optimized by". The names can be used as the `method` argument in `seriate()`.
+
+Additional parameters can be passed on to `criterion(x, order = NULL, method = NULL, force_loss = FALSE, ...)` as the 
+further arguments.
+
+The measures reward different patterns: `ME` and `Cor_R` are merit measures that reward large values being concentrated (anywhere for ME, along the diagonal for Cor_R). The stress measures (`Moore_stress` and `Neumann_stress`) are loss measures that reward neighboring values being similar, whatever their size.
+
+```{r, results='asis', echo = FALSE}
+.printed_details <- character()
+l <- list_criterion_methods(kind = "matrix", names_only = FALSE)
+
+print_criterion_group("Value differences weighted by rank differences",
+                      "These criteria weight the values by the positions of the rows and columns in the order.",
+  c("Cor_R"), l)
+
+print_criterion_group("Graph-based",
+                      "These criteria evaluate the neighbors of each value in the reordered matrix (a grid graph).",
+  c("ME", "Moore_stress", "Neumann_stress"), l)
+```
+
+# References

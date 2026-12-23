@@ -24,11 +24,15 @@ test_that("dissplot() returns the order as a ser_permutation_vector", {
   on.exit(dev.off())
 
   o <- dissplot(d)$order
-  expect_s3_class(o, "ser_permutation_vector")
-  expect_identical(get_method(o), "GW_single")
-  expect_setequal(as.integer(o), 1:40)
+  # the same type as the result of seriate()
+  expect_s3_class(o, "ser_permutation")
+  expect_s3_class(o[[1]], "ser_permutation_vector")
+  expect_identical(get_method(o[[1]]), "GW_single")
+  expect_setequal(as.integer(get_order(o)), 1:40)
+  # the dendrogram is available if the whole matrix is reordered
+  expect_s3_class(o[[1]], "hclust")
   # names are the labels of the objects in the order
-  expect_identical(names(get_order(o)), rownames(x)[as.integer(o)])
+  expect_identical(names(get_order(o)), rownames(x)[as.integer(get_order(o))])
 
   # the capitalization of the method name in the registry is used
   expect_identical(get_method(seriate(d, "olo")[[1]]), "OLO")

@@ -122,8 +122,10 @@ well for one goal need not be best for another. Use `criterion()` to compare
 orders using measures that match the purpose of the analysis.
 
 An order can also be inspected visually with `pimage()` and `dissplot()`.
-Package **VAT** adds order plots and profile plots that show the order in 1D and
-2D, and additional plots for the visual assessment of clustering tendency.
+`order_plot()` shows the order as a path through a 2D projection of the data, and
+`profile_plot()` shows its seriation profile in 1D. `VAT()` and `iVAT()` show
+the reordered dissimilarity matrix for the visual assessment of clustering
+tendency.
 
 ## Visualize large data sets and different notions of distance
 
@@ -145,19 +147,25 @@ x <- rbind(matrix(rnorm(4000), ncol = 2), matrix(rnorm(4000, 8), ncol = 2),
 dissplot(x, sample = \(x) sample_mmrs(x, 500))
 ```
 
-Package **VAT** provides versions of these plots for large data sets that use sampling
-and weights, and allow distance transformations via the argument `dist_measure`.
+`order_plot()` and `profile_plot()` also have the argument `sample`, and all
+three plots use the argument `dist_measure` to change the notion of distance. See
+the vignette [Seriation of Large Data Sets Using Sampling](sampling.html) for
+more on sampling.
 
 ## Seriate a data matrix
 
 For a rectangular matrix, rows and columns can be seriated separately. The
 `Wood` data contains expression measurements for 136 genes at six locations.
 
+For a matrix, a vector with two seriation methods for distance matrices gives
+the method for the rows and the method for the columns. A single method name
+uses the same method for both.
+
 ```{r matrix-order}
 data("Wood")
 dim(Wood)
 
-o_matrix <- seriate(Wood, method = "Heatmap")
+o_matrix <- seriate(Wood, method = c("OLO", "GW"))
 o_matrix
 ```
 
@@ -195,6 +203,14 @@ list_seriation_methods("dist")
 list_seriation_methods("matrix")
 ```
 
+Finding an optimal order is NP-hard for most seriation criteria. For example,
+fitting a Robinson structure to a dissimilarity matrix is NP-hard
+[@seriation:Chepoi:2009], and many criteria can be formulated as a traveling
+salesperson problem (TSP) or a quadratic assignment problem (QAP), which are both
+NP-hard [@seriation:Garey:1979; @seriation:Sahni:1976]. Therefore, most
+methods are heuristics that find a good, but not necessarily optimal, order, and
+no single method is best for every purpose.
+
 A comprehensive comparison of different seriation methods can be found in
 the paper 
 [An experimental comparison of seriation methods for one-mode two-way data](http://dx.doi.org/10.1016/j.ejor.2016.08.066)
@@ -204,8 +220,9 @@ Useful starting points are:
 - `"Spectral"` and `"QAP_2SUM"` for general dissimilarity data,
 - `"OLO"` for a hierarchical clustering with optimal leaf ordering,
 - `"TSP"` for a short path through the objects, and
-- `"Heatmap"` for ordering the rows and columns of a data matrix using
-  separate dissimilarities.
+- two methods (e.g., `c("OLO", "GW")`) for ordering the rows and columns of a
+  data matrix using separate dissimilarities (this uses the `"Heatmap"`
+  method internally, which also offers more control options).
   
 
 Detailed method descriptions, what measure is optimized, 
@@ -225,10 +242,12 @@ directly through `...`.
 
 The package includes more focused guides:
 
-- [Seriation methods](seriation_methods.html) lists the available algorithms
-  and their control parameters.
-- [Seriation criteria](seriation_criteria.html) describes measures for
-  evaluating an order.
+- [Seriation methods for dissimilarity data](seriation_methods_dist.html) and
+  [Seriation methods for data matrices](seriation_methods_array.html) list
+  the available algorithms and their control parameters.
+- [Seriation criteria for dissimilarity data](seriation_criteria_dist.html) and
+  [Seriation criteria for data matrices](seriation_criteria_array.html) describe
+  measures for evaluating an order.
 - [Heatmaps](heatmaps.html) covers `pimage()`, `hmap()`, and `gghmap()`.
 - [Correlation matrices](correlation_matrix.html) shows methods designed for
   correlations.

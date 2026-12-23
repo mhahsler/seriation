@@ -1,3 +1,6 @@
+## the orders of a seriation (the calls stored in the dendrograms differ)
+.orders <- function(o) lapply(o, function(v) as.integer(get_order(v)))
+
 test_that("hmap() with distance margins works with par(mfrow)", {
   data("Wood")
   op <- par(mfrow = c(1, 2), mar = c(5, 4, 4, 2) + .1, xpd = FALSE)
@@ -205,8 +208,8 @@ test_that("order can be a seriation result and method is deprecated", {
   o <- seriate(Wood, "Heatmap", seriation_method = "OLO_ward")
   r_name <- hmap_dist(Wood, order = "OLO_ward")
   r_given <- hmap_dist(Wood, order = o)
-  expect_identical(r_given$o, r_name$o)
-  expect_identical(hmap(Wood, order = o)$o, r_name$o)
+  expect_identical(.orders(r_given$o), .orders(r_name$o))
+  expect_identical(.orders(hmap(Wood, order = o)$o), .orders(r_name$o))
   expect_no_error(hmap_dendrogram(Wood, order = o))
   expect_no_error(hmap(Wood, order = o, plot_margins = "none"))
 
@@ -232,7 +235,7 @@ test_that("order can be a seriation result and method is deprecated", {
     invisible(NULL)
   })
   hmap_dist(Wood, order = o2, showdist = "none")
-  expect_equal(sub_used, "Euclidean distance \u00b7 MDS_angle (Heatmap) order")
+  expect_equal(sub_used, "Euclidean distance \u00b7 MDS_angle order")
   # an order without a method: only the distance is shown
   hmap_dist(d, order = ser_permutation(ser_permutation_vector(1:30)),
     showdist = "none")
@@ -241,16 +244,16 @@ test_that("order can be a seriation result and method is deprecated", {
   # method is deprecated
   for (f in list(hmap, hmap_dist, hmap_dendrogram)) {
     expect_warning(r <- f(Wood, method = "OLO_ward"), "deprecated")
-    expect_identical(r$o, r_name$o)
+    expect_identical(.orders(r$o), .orders(r_name$o))
     expect_equal(r$seriation_method, "OLO_ward")
   }
   expect_error(suppressWarnings(hmap(Wood, order = "OLO", method = "OLO")),
     "only 'order'")
   # positional use: order is the second argument of hmap_dist()/hmap_dendrogram()
   # (as in pimage()) and the third argument of hmap()
-  expect_identical(hmap_dist(Wood, o)$o, r_name$o)
-  expect_identical(hmap_dendrogram(Wood, o)$o, r_name$o)
-  expect_identical(hmap(Wood, stats::dist, "OLO_ward")$o, r_name$o)
+  expect_identical(.orders(hmap_dist(Wood, o)$o), .orders(r_name$o))
+  expect_identical(.orders(hmap_dendrogram(Wood, o)$o), .orders(r_name$o))
+  expect_identical(.orders(hmap(Wood, stats::dist, "OLO_ward")$o), .orders(r_name$o))
 })
 
 test_that("gghmap() accepts a method name or an order like hmap()", {
@@ -312,7 +315,7 @@ test_that("hmap_dendrogram() shows the distance and the seriation method as subt
   expect_true("Manhattan distance · OLO_single order" %in%
       mtext_texts(hmap_dendrogram(d, "OLO_single")))
   o <- seriate(Wood, "Heatmap", seriation_method = "OLO_ward")
-  expect_true("Euclidean distance · OLO_ward (Heatmap) order" %in%
+  expect_true("Euclidean distance · OLO_ward order" %in%
       mtext_texts(hmap_dendrogram(Wood, o)))
 
   # the outer margins are restored
@@ -394,8 +397,8 @@ test_that("order can be a vector with two method names for rows and columns", {
   data("Wood")
 
   expect_no_error(r <- hmap_dendrogram(Wood, order = c("OLO_complete", "GW_average")))
-  expect_identical(get_method(r$o[[1]]), "OLO_complete (Heatmap)")
-  expect_identical(get_method(r$o[[2]]), "GW_average (Heatmap)")
+  expect_identical(get_method(r$o[[1]]), "OLO_complete")
+  expect_identical(get_method(r$o[[2]]), "GW_average")
   expect_equal(r$seriation_method, "OLO_complete/GW_average")
   expect_equal(get_order(r$o, 1),
     get_order(seriate(Wood, "Heatmap", seriation_method = "OLO_complete"), 1))

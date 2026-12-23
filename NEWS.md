@@ -1,56 +1,52 @@
 # seriation 1.6.1 (unreleased)
 
 ## New Features
-* __Seriation methods:__ New method `"MST"` (the order used by VAT; the order of OPTICS with
-  `minPts = 2` is available with `control = list(start = 1L, ties = "lower_id")`). `"optics"`
-  returns the complete hierarchy as an `hclust` object. Methods have a new field `complexity`
-  with the worst-case time complexity.
-* __Heatmap seriation:__ `seriate()` for matrices and the argument `order` of `hmap()`,
-  `hmap_dendrogram()`, `hmap_dist()` and `gghmap()` accept a vector with two methods (rows,
-  columns). The result reports the methods used, e.g., `"OLO_complete (Heatmap)"`.
+* __Seriation methods:__ New method `"MST"` (the order used by VAT and OPTICS)
 * __Sampling:__ New `sample_random()` (supports stratification by a clustering, `outliers`
   and `remove_small_clusters`), `sample_mmrs()`, `sample_kmeans()`, `sample_d2()` and
-  `sample_leader()` (see `?sample_methods`). The result has the attribute `sample_method`.
-  A warning is given if `size` is larger than the number of objects.
-* __Order plot:__ New `order_plot()` and `ggorder_plot()` show an order on the data projected
-  to 2D (symbol areas are proportional to the sample weights). The plot functions return the
-  order as a `plot_order` object with a `print()` method.
-* __Deprecated functions:__ `VAT()`, `iVAT()`, `ggVAT()`, `ggiVAT()`, `path_dist()` and
-  `create_lines_data()` moved to the new package __VAT__ and give a deprecation warning.
-  __VAT__ also provides extended versions (e.g., sampling for large data sets) and further
-  tools for assessing clustering tendency.
-* `hmap()` is now  deprecated, use `hmap_dist()` or `hmap_dendrogram()`.
-* `hmap()`, `hmap_dist()`, `hmap_dendrogram()` and `gghmap()`: the argument `method` was renamed to `order`.
-  It can now also be a seriation result (e.g., from `seriate()`). 
+  `sample_leader()` (see `?sample_methods`). Sampling is now used by default in 
+  `dissplot()` and `ggdissplot()` for data with >1000 objects.
+  New `extend_order()` extends the order of a sample to all objects
+  (methods distance and seriate; TSP fixes the end points of each group).
+* __Seriation methods:__ `"TSP"` and `"Spectral"` can fix the first and last object of the order with the new control arguments `start` and `end`.
+* __Data:__ New data creation function `create_mixture_data()` (Gaussian mixture with different
+  cluster sizes and outliers).
+* __Order plots:__ New `order_plot()` and `ggorder_plot()` show an order on the data projected
+  to 2D (symbol areas are proportional to the sample weights). New `profile_plot()`,
+  `ggprofile_plot()` and `profile_values()` show the seriation profile (1D) of an order.
+* New `as.hclust()` methods extract the dendrogram from a seriation (`ser_permutation`, `ser_permutation_vector`)
+  and from the results of `order_plot()`, `profile_plot()` and `dissplot()` (error if none is available).
+  `get_order()` also works for the results of these plot functions.
+* `dissplot()` returns the order as a `ser_permutation` (like `seriate()`), which contains the
+  dendrogram if the matrix is reordered by a hierarchical method.
+* __Heatmap seriation:__ `seriate()` for matrices and the argument `order` of `hmap()`,
+  `hmap_dendrogram()`, `hmap_dist()` and `gghmap()` accept now also a vector with 
+  two methods (rows, columns) and create a heatmap order. 
 
 ## Changes
-* __Sampling:__ `dissplot()` and `ggdissplot()` gained the argument `sample` (default 1000
-  for larger inputs): a sample size, a vector of object indices (e.g., from `sample_mmrs()`)
-  or a function of the data. They also accept data matrices and data.frames via `dist_measure`.
+* `hmap_dist()`, `hmap_dendrogram()` and `gghmap()`: the argument `method` was renamed to `order`.
+  It can now also be a seriation result (e.g., from `seriate()`). 
 * __`dissplot()` and `ggdissplot()`:__ default to the faster `"GW_single"` method. The
   argument `labels` was renamed to `cluster` (`labels` is deprecated). Random sampling is
   stratified by `cluster`; new arguments `outliers` and `remove_small_clusters` control the
   handling of outliers (cluster 0) and small clusters.
-* __Return values:__ `dissplot()` returns the order as a `ser_permutation_vector`;
-  `pimage()` invisibly returns the order (a `ser_permutation`) used to arrange the image.
 * __Plot appearance:__ `pimage()`, `dissplot()`, the VAT plots and `hmap()` now draw with
-  base R instead of grid (`pimage_grid()` is the grid version) and use faster color
-  mapping. `pimage()` and `dissplot()`
-  have a subtitle (argument `sub`) that shows the distance measure and seriation method.
-* __Speed:__ `seriate()` is faster (no garbage collection for timing), as are `"SPIN_NH"` and
-  `"SPIN_STS"`.
-* `seriate()` for matrices accepts the name of a distance seriation method (e.g., `"OLO"`)
-  and then uses the `"Heatmap"` method with it for rows and columns.
+  base R instead of grid.
+* __Speed:__ `seriate()` is faster (no garbage collection for timing). `"SPIN_NH"` and
+  `"SPIN_STS"` algorithms were reimplemented to increase speed. 
 
-## Documentation
-* The seriation and criterion man pages and vignettes are built from the registry.
+## Deprecation Notices
+* `hmap()` is now  deprecated, use `hmap_dist()` or `hmap_dendrogram()`.
 
 ## Bug Fixes
+* stress.c: Use `R_xlen_t` to prevent integer overflows in large distance matrices.
 * `dissplot()`: The space on the right adapts to the width of the row labels
   (`axes = "y"`), so long labels are no longer cut off.
 * `pimage()` leaves enough space right of the color key for the key label.
 * `seriate()` with method `"GSA"` no longer warns for very small problems.
-* stress.c: Use `R_xlen_t` to prevent integer overflows in large distance matrices.
+
+## Documentation
+* The seriation and criterion man pages and vignettes are built from the registry.
 
 # seriation 1.6.0 (10/06/2026)
 

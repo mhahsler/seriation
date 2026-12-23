@@ -97,7 +97,7 @@ show the sample in proportion to the data.
 }
 \description{
 Functions to draw a sample of objects from a large data set or a distance
-matrix. The sample is used by the plotting functions (e.g., \code{VAT::VAT()},
+matrix. The sample is used by the plotting functions (e.g., \code{\link[=VAT]{VAT()}},
 \code{\link[=dissplot]{dissplot()}}, \code{\link[=order_plot]{order_plot()}}) via their argument \code{sample} to reduce
 the number of objects. All functions return the indices of the sampled
 objects and share the interface \verb{sample_*(x, size, ...)}.
@@ -203,7 +203,7 @@ supported distance measures.
 
 \section{Using the sampling methods in plots}{
 
-The plotting functions (e.g., \code{VAT::VAT()}, \code{\link[=dissplot]{dissplot()}}) have the argument
+The plotting functions (e.g., \code{\link[=VAT]{VAT()}}, \code{\link[=dissplot]{dissplot()}}) have the argument
 \code{sample}. A single number (default 1000)
 draws a random sample with \code{sample_random()}. Other sampling methods are used
 by passing a function that creates the sample (or the result of a sampling
@@ -219,9 +219,9 @@ Since the sample is created inside the plotting function, the sampling
 happens before the dissimilarities are calculated.
 
 The attribute \code{"sample_method"} of the result is used in the message that is
-shown when a sample is used. The attribute \code{"weight"} is used by \code{VAT::VAT()} and
+shown when a sample is used. The attribute \code{"weight"} is used by \code{\link[=VAT]{VAT()}} and
 \code{\link[=dissplot]{dissplot()}} to draw the sampled objects with a size proportional to the
-number of objects they represent. \code{VAT::sVAT()} and \code{VAT::siVAT()} use MMRS.
+number of objects they represent.
 }
 
 \section{Choosing a method}{
@@ -230,10 +230,10 @@ Random sampling is fast and keeps the density of the data, but small
 clusters and outliers are likely to be missing from the sample, which can
 hide cluster structure. It is the default of the plotting functions.
 When small clusters or outliers matter (e.g., for cluster tendency
-assessment with \code{VAT::VAT()} or \code{\link[=dissplot]{dissplot()}}), we recommend MMRS. It works
+assessment with \code{\link[=VAT]{VAT()}} or \code{\link[=dissplot]{dissplot()}}), we recommend MMRS. It works
 for \code{dist} objects and data, and is fast. Note that MMRS over-represents
 sparse regions, so the sizes of clusters in a sample do not reflect the
-data. \code{VAT::VAT()}, \code{\link[=dissplot]{dissplot()}} and \code{\link[=pimage]{pimage()}} use the weights of the sample to
+data. \code{\link[=VAT]{VAT()}}, \code{\link[=dissplot]{dissplot()}} and \code{\link[=pimage]{pimage()}} use the weights of the sample to
 draw objects with a size proportional to the number of objects they
 represent. k-means sampling gives an evenly thinned-out sample for Euclidean data
 and D\eqn{^2} sampling is a randomized alternative to MMRS that can be slow
@@ -341,6 +341,10 @@ Hartigan, J.A. (1975): \emph{Clustering Algorithms.} John Wiley & Sons.
 Arthur, D. and Vassilvitskii, S. (2007): k-means++: The advantages of careful
 seeding. \emph{Proceedings of the Eighteenth Annual ACM-SIAM Symposium on Discrete
 Algorithms (SODA '07),} 1027--1035.
+}
+\seealso{
+Other sampling:
+\code{\link[=extend_order]{extend_order()}}
 }
 \author{
 Michael Hahsler

@@ -120,10 +120,12 @@ set_seriation_method(
   control = .heatmap_contr,
   details = r"-(Calculates distances between rows and between columns and then applies seriation to each. This is the default method for data frames.
 
+For the common case, the methods can be specified directly with the `method` argument of `seriate()`: a seriation method for distances (e.g., `method = "OLO"`) is used for rows and columns, and a vector with two methods (e.g., `method = c("OLO", "GW")`) uses the first for the rows and the second for the columns. This uses the `"Heatmap"` method internally. Use `"Heatmap"` directly if you need the following `control` parameters.
+
 `control` parameters:
 
-* `"seriation_method"`: a list with row and column seriation methods. The special method `"HC_Mean"` is available to use hierarchical clustering with reordering the leaves by the row/column means (see `stats::heatmap()`). Defaults to optimal leaf ordering `"OLO"`.
+* `"seriation_method"`: a list with row and column seriation methods (or a single method used for both). The special method `"HC_Mean"` is available to use hierarchical clustering with reordering the leaves by the row/column means (see `stats::heatmap()`). Defaults to optimal leaf ordering `"OLO_complete"`.
 * `"seriation_control"`: a list with control parameters for row and column seriation methods.
-* `"dist_fun"`: specify the distance calculation as a function.
-* `"scale"`: `"none"`, `"row"`, or `"col"`.)-"
+* `"dist_fun"`: specify the distance calculation as a function (or a list with functions for rows and columns).
+* `"scale"`: `"none"`, `"rows"`, or `"cols"`.)-"
 )

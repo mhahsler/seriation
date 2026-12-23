@@ -6,62 +6,36 @@
 \arguments{
 \item{x}{a \code{dist} object or a data set (a data matrix or a data.frame
 with objects as rows). For a data set, the distances between objects are
-calculated internally using \code{dist_measure} (after sampling, see \code{sample}).
-Note that only objects of class \link{dist} are interpreted as distances.
-For data with mixed numeric and categorical columns, calculate a \link{dist}
-object first (e.g., with \code{cluster::daisy()}; see Foss et al., 2019, for an
-overview of distances for mixed-type data).}
+calculated using \code{dist_measure} after sampling).}
 
-\item{sample}{\code{NULL}, a single integer, a vector of object indices or a
-function. If \code{x} contains more than \code{sample} objects (rows for data), then a
-random sample of \code{sample} objects is drawn using \code{\link[=sample_random]{sample_random()}} and used
-instead of all objects. This keeps the runtime and the size of the plot
-manageable for large data sets. A message is shown when a sample is used.
-Use \code{\link[=set.seed]{set.seed()}} for reproducible samples or \code{NULL} to always use all
-objects. For other sampling methods, use a function that is called with \code{x}
-and returns a take vector, e.g., \verb{\\(x) sample_kmeans(x, size = 1000)}, or a
-vector of at least 2 object indices (a take vector, e.g., the result of
-\code{sample_mmrs(x, 500)}). See \link{sample_methods} for the available sampling
-methods. If the sample has different weights (attribute \code{weight} of the
-sample, e.g., the sizes of the k-means clusters or the MMRS partitions), then
-the sampled objects are drawn with a size proportional to their weight (see
-\code{use_sample_weights}), so the sizes of the clusters in the plot reflect the data.}
+\item{sample}{a single integer for the random sample size (default: 1000),
+a vector of object indices, a sampling function or \code{NULL} (no sampling).
+For other sampling methods, use a function that is called with \code{x}
+and returns a take vector, e.g., \verb{\\(x) sample_mmrs(x, size = 1000)}.
+See \link{sample_methods} for the available sampling methods.}
 
 \item{dist_measure}{used only if \code{x} is a data matrix or a data.frame. Either
-the name of a distance measure supported by \code{\link[stats:dist]{stats::dist()}} (\code{"euclidean"},
-\code{"maximum"}, \code{"manhattan"}, \code{"canberra"}, \code{"binary"} or \code{"minkowski"}; the
-data needs to be numeric) or a function that takes the (sampled) data
-(matrix or data.frame, objects are rows) and returns a \link{dist} object, or
-a \link{dist} object for all rows of \code{x}. The sample is
-always taken from the data first (see \code{sample}) and a given \link{dist} object is
-subsetted to the sample. Use a function to calculate the dissimilarities only
-for the sample. Distance transformations that make clusters easier to see
-(e.g., \code{VAT::dist_snn(k = 5)}, \code{VAT::dist_path()} or the kernel dissimilarities
-in \code{VAT::dist_transform}) from package \pkg{VAT} can be used here.
-Default is \code{"euclidean"}. See \code{\link[=dissplot]{dissplot()}} for examples.}
+the name of a distance measure supported by \code{\link[stats:dist]{stats::dist()}} or a distance
+function that returns a \link{dist} object.
+Default is \code{"euclidean"}.}
 
 \item{use_sample_weights}{if the sample has weights (see \link{sample_methods}),
-draw sampled objects with a size proportional to their weight (the size of the
-cells in \code{VAT::VAT()}, \code{\link[=dissplot]{dissplot()}} and \code{VAT::copheneticVAT()}, the symbol area in
-\code{\link[=order_plot]{order_plot()}} and the bar width in \code{VAT::profile_plot()})? \code{TRUE}, \code{FALSE} (equal
-sizes) or, for the plots with an image (\code{VAT::VAT()}, \code{\link[=dissplot]{dissplot()}} and
-\code{VAT::copheneticVAT()}), a number (default 500) that is the maximal number of
-objects for which weights are used. Drawing cells of different sizes is slow
-for many objects and the sizes make little visible difference for large
-samples, so above the number the fast image with equal sizes is drawn and a
-message is shown. The default for \code{\link[=order_plot]{order_plot()}} and \code{VAT::profile_plot()} is
-\code{TRUE}. The ggplot2 versions do not use weights.}
+draw sampled objects with a size proportional to their weight.
+Since this is only fast and useful for small plots, a number (default: 500)
+can be specified for the maximal number of
+objects for which weights are used for drawing.
+The ggplot2 versions do not use weights.}
 
-\item{main}{title of the plot. The ggplot2 versions have no \code{main} argument:
+\item{main}{title of the plot. The ggplot2 versions have no \code{main} argument,
 add a title with \code{\link[ggplot2:labs]{ggplot2::labs()}}.}
 
 \item{sub}{subtitle of the plot shown below the title. The default \code{NULL}
-shows the distance measure and the seriation method (e.g., "Euclidean
-distance · GW_single order"). Use \code{""} to show no subtitle.}
+shows the distance measure and the seriation method.
+Use \code{""} to show no subtitle.}
 }
 \description{
-Arguments that are used by several plotting functions (e.g., \code{VAT::VAT()},
-\code{\link[=dissplot]{dissplot()}}, \code{\link[=order_plot]{order_plot()}}, \code{VAT::profile_plot()} and \code{VAT::copheneticVAT()}). They
+Arguments that are used by several plotting functions (\code{\link[=dissplot]{dissplot()}},
+\code{\link[=order_plot]{order_plot()}}, \code{\link[=profile_plot]{profile_plot()}}). They
 are documented here once and are inherited by the help pages of these
 functions.
 }

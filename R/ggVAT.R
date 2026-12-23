@@ -19,34 +19,22 @@
 #' @rdname VAT
 #' @export
 ggVAT <- function(x,
-  upper_tri = TRUE,
-  lower_tri = TRUE,
   ...) {
-  .Deprecated(msg = paste0("ggVAT() was moved to package VAT and will be removed from seriation. ",
-    "Use VAT::ggVAT() instead."))
   if (!inherits(x, "dist"))
     stop("x needs to be of class 'dist'!")
   ggpimage(x,
     seriate(x, "VAT"),
-    upper_tri = upper_tri,
-    lower_tri = lower_tri,
     ...)
 }
 
 #' @rdname VAT
 #' @export
 ggiVAT <- function(x,
-  upper_tri = TRUE,
-  lower_tri = TRUE,
   ...) {
-  .Deprecated(msg = paste0("ggiVAT() was moved to package VAT and will be removed from seriation. ",
-    "Use VAT::ggiVAT() instead."))
   if (!inherits(x, "dist"))
     stop("x needs to be of class 'dist'!")
   x <- .path_dist(x)
   ggpimage(x,
     seriate(x, "VAT"),
-    upper_tri = upper_tri,
-    lower_tri = lower_tri,
     ...)
 }

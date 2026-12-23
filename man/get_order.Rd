@@ -5,6 +5,8 @@
 \alias{get_order.ser_permutation_vector}
 \alias{get_order.ser_permutation}
 \alias{get_order.list}
+\alias{get_order.plot_order}
+\alias{get_order.reordered_cluster_dissimilarity_matrix}
 \alias{get_order.hclust}
 \alias{get_order.dendrogram}
 \alias{get_order.integer}
@@ -21,6 +23,10 @@ get_order(x, ...)
 
 \method{get_order}{list}(x, dim = 1, ...)
 
+\method{get_order}{plot_order}(x, dim = 1, ...)
+
+\method{get_order}{reordered_cluster_dissimilarity_matrix}(x, dim = 1, ...)
+
 \method{get_order}{hclust}(x, ...)
 
 \method{get_order}{dendrogram}(x, ...)
@@ -35,7 +41,9 @@ get_permutation_matrix(x, ...)
 }
 \arguments{
 \item{x}{an object of class \link{ser_permutation} or
-\link{ser_permutation_vector}.}
+\link{ser_permutation_vector}. \code{get_order()} also works for the results of
+the plot functions \code{\link[=order_plot]{order_plot()}}, \code{\link[=profile_plot]{profile_plot()}} and \code{\link[=dissplot]{dissplot()}} and
+returns the order that was used.}
 
 \item{...}{further arguments are ignored for \code{get_order()}.  For
 \code{get_rank()} and for \code{get_permutation_matrix()} the additional
@@ -104,6 +112,7 @@ get_permutation_matrix(p2, dim = 2)
 }
 \seealso{
 Other permutation:
+\code{\link{as_hclust}},
 \code{\link[=find_order]{find_order()}},
 \code{\link[=permutation_vector2matrix]{permutation_vector2matrix()}},
 \code{\link[=permute]{permute()}},

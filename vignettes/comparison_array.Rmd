@@ -1,0 +1,97 @@
+---
+title: "A Comparison of Seriation Methods for Data Matrices"
+author: "Michael Hahsler"
+output:
+  rmarkdown::html_vignette
+vignette: >
+    %\VignetteIndexEntry{A Comparison of Seriation Methods for Data Matrices}
+    %\VignetteEngine{knitr::rmarkdown}
+    %\VignetteEncoding{UTF-8}  
+bibliography: seriation.bib
+link-citations: yes
+---
+
+# Introduction
+
+
+This document compares the seriation methods for data matrices available in the package 
+**seriation** [@seriation:Hahsler+Hornik:2008].
+Matrix seriation reorders the rows and columns of a data matrix. The methods vary significantly in 
+terms of runtime and quality of the resulting order. 
+
+We use the 150 flowers from the Iris data set that contains three
+different subspecies of iris flowers. 
+We first shuffle the flowers which are
+originally in the order of subspecies. A limitation of the presentation here
+is that to make this vignette run fast, 
+only a single dataset and a single run is used for the comparison. However, the
+results will give some general idea about how the methods compare in practice.
+
+Note that also just the flowers can be seriated using a distance matrix. 
+The comparison of the methods for dissimilarity data can be found in
+[A Comparison of Seriation Methods for Dissimilarity Data](comparison_dist.html).
+
+```{r}
+set.seed(1234)
+library("seriation")
+library("DT")
+
+data("iris")
+x <- as.matrix(iris[sample(nrow(iris), size = 150), -5])
+```
+
+# Perform seriation
+
+We seriate the rows and columns using several implemented seriation methods
+for matrices.
+
+```{r}
+methods <- sort(list_seriation_methods("matrix"))
+
+# AOE if for correlation matrices, and BK_unconstrained is for binary matrices.
+methods <- setdiff(methods, c("AOE", "BK_unconstrained"))
+methods 
+```
+
+```{r, fig.height= 5}
+orders <- list()
+criterion <- list()
+for (m in methods) {
+  cat(m)
+  tm <- system.time(orders[[m]] <- seriate(x, method = m))
+  criterion[[m]] <- data.frame(time = tm[1]+tm[2], rbind(criterion(x, orders[[m]])))
+  cat(" took", tm[1]+tm[2], "sec.\n")
+}
+
+criterion <- do.call(rbind, criterion)
+```
+
+# Comparison between methods
+
+
+```{r}
+datatable(round(criterion, 2), extensions = "FixedColumns",
+    options = list(paging = FALSE, searching = TRUE, info = FALSE,
+      sort = TRUE, scrollX = TRUE, fixedColumns = list(leftColumns = 1))) %>%
+    formatRound(columns = colnames(criterion) , mark = "", digits = 2)
+```
+
+# Visualize the results
+
+```{r}
+best_to_worse <- names(orders)[order(criterion[["Moore_stress"]], decreasing = FALSE)]
+```
+
+```{r}
+#| fig-asp: 1
+#| fig-show: hold
+#| out-width: 30%
+#| layout-ncol: 3 
+for (n in best_to_worse) {
+  pimage(x, orders[[n]], main = n , key = FALSE)
+  order_plot(x, orders[[n]], main = n)
+  profile_plot(x, orders[[n]], main = n)
+}
+```
+
+# References

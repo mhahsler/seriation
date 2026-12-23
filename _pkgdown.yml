@@ -7,13 +7,14 @@ toc:
   depth: 3
 
 articles:
-- title: Implemented Methods
-  contents: [seriation_methods, seriation_criteria]
+- title: Implemented Seriation Methods
+  contents: [seriation_methods_dist, seriation_methods_array]
+- title: Implemented Seriation Criteria
+  contents: [seriation_criteria_dist, seriation_criteria_array]
 - title: About Seriation Methods
-  contents: [comparison, tpPL]
+  contents: [comparison_dist, comparison_array, visual_patterns]
 - title: How-to Guides
-  navbar: How-to Guides
-  contents: [heatmaps, correlation_matrix]
+  contents: [sampling, heatmaps, correlation_matrix, tpPL]
 
 reference:
 - title: Seriation Methods
@@ -21,6 +22,7 @@ reference:
   contents:
   - seriate
   - seriate_best
+  - registry_seriate
   - has_concept("seriation")
 - title: Seriation Criterion
   desc: Calculate seriation criteria for a seriation order.
@@ -32,6 +34,10 @@ reference:
   - get_order
   - permute
   - has_concept("permutation")
+- title: Sampling
+  desc: Reduce the number of objects for large data sets.
+  contents:
+  - has_concept("sampling")
 - title: Visualizations
   desc: Visualize seriated data to discover patterns.
   contents:
@@ -40,10 +46,6 @@ reference:
   - hmap
   - VAT
   - has_concept("plots")
-- title: Sampling
-  desc: Reduce the number of objects for large data sets.
-  contents:
-  - has_concept("sampling")
 - title: Data Sets
   contents:
   - has_concept("data") 

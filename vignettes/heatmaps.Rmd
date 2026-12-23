@@ -13,7 +13,7 @@ link-citations: yes
 
 # Introduction
 
-A [Heatmap](https://en.wikipedia.org/wiki/Heat_map) uses colored tiles to represent the values in a data matrix. Patterns can be easily seen if the rows and columns are appropriately reordered. There are many ways to reorder a matrix, and the order has a significant impact on the visualization's usefulness. The package **seriation** [@seriation:Hahsler+Hornik:2008] implements a large number of reordering methods (see: the [list with all implemented seriation methods](https://michael.hahsler.net/seriation/articles/seriation_methods.html)). Reordering methods for matrix visualization are surveyed by @seriation:Behrisch:2016. `seriation` also provides a set of functions to display reordered heatmaps:
+A [Heatmap](https://en.wikipedia.org/wiki/Heat_map) uses colored tiles to represent the values in a data matrix. Patterns can be easily seen if the rows and columns are appropriately reordered. There are many ways to reorder a matrix, and the order has a significant impact on the visualization's usefulness. The package **seriation** [@seriation:Hahsler+Hornik:2008] implements a large number of reordering methods (see: the list with all implemented seriation methods for [dissimilarity data](https://michael.hahsler.net/seriation/articles/seriation_methods_dist.html) and [data matrices](https://michael.hahsler.net/seriation/articles/seriation_methods_array.html)). Reordering methods for matrix visualization are surveyed by @seriation:Behrisch:2016. `seriation` also provides a set of functions to display reordered heatmaps:
 
 - `pimage()`
 - `hmap()`, `hmap_dendrogram()` and `hmap_dist()`
@@ -69,14 +69,27 @@ hmap_dendrogram(Wood, order = "GW_complete", main = "Wood")
 ```
 
 Here are the manual steps.
-To reorder data matrices with the same method for rows and columns, the method  `heatmap` is provided.
+To reorder data matrices, `seriate()` accepts a seriation method for
+dissimilarities (used for rows and columns) or a vector with two methods (for
+rows and for columns).
 
 ```{r}
-o <- seriate(Wood, method = "Heatmap", seriation_method = "HC_Complete")
+o <- seriate(Wood, method = c("OLO", "GW"))
 o
 ```
 
-The method `heatmap` automatically performs hierarchical clustering and then applies the seriation method for reordering of dendrogram leaves. Here we use the row/column mean to reorder the dendrogram. The resulting order (2 means second dimension, i.e., columns) can be shown, and the reordered dendrogram and a reordered image can be plotted.
+This uses the method `"Heatmap"`, which calculates distances between rows and
+between columns and then applies the seriation methods. Use `"Heatmap"` directly
+for more control, e.g., the special method `"HC_Mean"` that performs hierarchical
+clustering and reorders the dendrogram leaves by the row/column means (as
+`stats::heatmap()` does).
+
+```{r}
+o <- seriate(Wood, method = "Heatmap", control = list(seriation_method = "HC_Mean"))
+o
+```
+
+Here we use the row/column mean to reorder the dendrogram. The resulting order (2 means second dimension, i.e., columns) can be shown, and the reordered dendrogram and a reordered image can be plotted.
 
 ```{r}
 get_order(o, 2)
@@ -176,7 +189,7 @@ This is R's standard heatmap function. `seriate()` can be used to supply the reo
 #| fig-asp: 1
 #| out-width: "50%"
 #| fig-align: "center"
-o <- seriate(Wood, method = "Heatmap", seriation_method = "OLO")
+o <- seriate(Wood, method = "OLO")
 heatmap(Wood, Rowv = as.dendrogram(o[[1]]), Colv = as.dendrogram(o[[2]]))
 ```
 
@@ -186,7 +199,7 @@ We can also supply the rank order for any seriation method as weights and the de
 #| fig-asp: 1
 #| out-width: "50%"
 #| fig-align: "center"
-o <- seriate(Wood, method = "Heatmap", seriation_method = "Spectral")
+o <- seriate(Wood, method = "Spectral")
 heatmap(Wood, Rowv =  get_rank(o, 1), Colv =  get_rank(o, 2))
 ```
 

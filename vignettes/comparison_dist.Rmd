@@ -1,10 +1,10 @@
 ---
-title: "A Comparison of Seriation Methods"
+title: "A Comparison of Seriation Methods for Dissimilarity Data (dist)"
 author: "Michael Hahsler"
 output:
   rmarkdown::html_vignette
 vignette: >
-    %\VignetteIndexEntry{A Comparison of Seriation Methods}
+    %\VignetteIndexEntry{A Comparison of Seriation Methods for Dissimilarity Data (dist)}
     %\VignetteEngine{knitr::rmarkdown}
     %\VignetteEncoding{UTF-8}  
 bibliography: seriation.bib
@@ -15,27 +15,27 @@ link-citations: yes
 
 Seriation is a combinatorial optimization problem which leads to methods that 
 are typically quite expensive and slow. The methods vary significantly in 
-terms of runtime and quality of the resulting order. A detailed comparison of 
-several popular methods can be found in @hahsler:Hahsler2016d.
-
-This document compares the seriation methods available in the package 
-**seriation** [@seriation:Hahsler+Hornik:2008] using the 150 flowers from the Iris data set that contains three
+terms of runtime and quality of the resulting order.  
+This document compares the seriation methods for dissimilarity data (`dist` objects) available in the package 
+**seriation** [@seriation:Hahsler+Hornik:2008]
+using the 150 flowers from the Iris data set that contains three
 different subspecies of iris flowers. We first shuffle the flowers which are
-originally in the order of subspecies. A limitation of the presentation here
-is that to make this vignette run fast, 
-only a single dataset and a single run is used for the comparison. However, the
+originally in the order of subspecies and then apply different seriation methods.
+While this comparison only uses a single data set, the
 results will give some general idea about how the methods compare in practice.
+A detailed comparison of 
+several popular methods for distance matrices can be found in @hahsler:Hahsler2016d.
 
 ```{r}
 set.seed(1234)
 library("seriation")
 
 data("iris")
-x <- as.matrix(iris[sample(nrow(iris), size = 150), -5])
+x <- as.matrix(iris[sample(nrow(iris), size = 100), -5])
 d <- dist(x)
 ```
 
-# Distance seriation
+# Computing the seriation orders
 
 We first register more seriation methods. Some of these methods require installing additional packages.
 
@@ -53,14 +53,12 @@ alias are skipped).
 methods <- sort(list_seriation_methods("dist"))
 skip <- c("BBURCG", "BBWRCG", "Enumerate", "GSA", "SGD", 
           "SGLS", "SPIN_STS", "SPIN_NH",
-          "HC", "GW", "OLO", "DendSer"
+          "HC", "GW", "OLO", "DendSer", "MDS_smacof"
           )
 
 methods <- setdiff(methods, skip)
 methods 
 ```
-
-Details about the method can be found in the [manual page for `seriate()`](https://mhahsler.r-universe.dev/seriation/doc/manual.html#seriate).
 
 We use a loop to run the function `seriate()` with each method and calculate criterion measures which indicate how good the order is.
 
@@ -78,7 +76,7 @@ for (m in methods) {
 criterion <- do.call(rbind, criterion)
 ```
 
-## Comparison between methods
+# Comparison between methods
 
 We can compare the seriation methods by how similar the orders are that they produce (measured using Spearman's rank-order correlation). 
 The following code calculates distances between orders and then performs hierarchical clustering.
@@ -138,7 +136,7 @@ barplot(timing, names.arg = names(timing), las = 2, xlab = "")
 par(old_par)
 ```
 
-## Visualize the results
+# Visualize the results
 
 
 Plot the reordered dissimilarity matrices. Dark blocks along the main diagonal mean that the order reveals a "cluster" of similar objects. The Iris dataset contains three species, but two of them are very similar, so we expect to see one smaller block and one larger block.
@@ -148,71 +146,18 @@ To better compare them visually, we first align the seriation orders. The reason
 ```{r}
 #| fig-asp: 1
 #| fig-show: hold
-#| out-width: 50%
-#| layout-ncol: 2 
+#| out-width: 30%
+#| layout-ncol: 3 
 
-orders_plot <- orders[order(criterion$AR_deviations)]
-orders_plot <- ser_align(orders_plot)
+orders <- ser_align(orders)
+names_ordered <- names(orders)[order(criterion$AR_deviations)]
 
-for (n in names(orders_plot)) {
-  pimage(d, orders_plot[[n]], main = n , key = FALSE)
+for (n in names_ordered) {
+  pimage(d, orders[[n]], main = n, key = FALSE)
+  order_plot(d, orders[[n]], main = n)
+  profile_plot(d, orders[[n]], main = n)
+  
 }
-```
-
-
-
-# Matrix seriation
-
-Matrix seriation reorders rows and columns of a data matrix. We perform the same steps as for distances in the previous section.
-
-```{r}
-methods <- sort(list_seriation_methods("matrix"))
-
-# AOE if for correlation matrices only
-methods <- setdiff(methods, c("AOE"))
-methods 
-```
-
-Performing seriation.
-
-```{r, fig.height= 5}
-orders <- list()
-criterion <- list()
-for (m in methods) {
-  cat(m)
-  tm <- system.time(orders[[m]] <- seriate(x, method = m))
-  criterion[[m]] <- data.frame(time = tm[1]+tm[2], rbind(criterion(x, orders[[m]])))
-  cat(" took", tm[1]+tm[2], "sec.\n")
-}
-
-criterion <- do.call(rbind, criterion)
-```
-
-## Comparison between methods
-
-```{r}
-datatable(round(criterion, 2), extensions = "FixedColumns",
-    options = list(paging = TRUE, searching = TRUE, info = FALSE,
-      sort = TRUE, scrollX = TRUE, fixedColumns = list(leftColumns = 1))) %>%
-    formatRound(columns = colnames(criterion) , mark = "", digits = 2)
-```
-
-## Visualize the results
-
-```{r}
-best_to_worse <- order(criterion[["Moore_stress"]], decreasing = FALSE)
-
-orders <- orders[best_to_worse]
-criterion <- criterion[best_to_worse, ]
-```
-
-```{r}
-#| fig-asp: 1
-#| fig-show: hold
-#| out-width: 25%
-#| layout-ncol: 2 
-for (n in names(orders))
-  pimage(x, orders[[n]], main = n , key = FALSE)
 ```
 
 # References

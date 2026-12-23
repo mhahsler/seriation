@@ -19,3 +19,4 @@ revdep
 ^vignettes/figures/.*\.R$
 ^\.claude$
 ^Rplots\.pdf$
+^figure$

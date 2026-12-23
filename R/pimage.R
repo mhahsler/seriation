@@ -337,6 +337,7 @@ pimage <- function(x,
   .row_labels_side = 2L,
   .mar_labels = NULL,
   .key_lines = NULL,
+  .key_threshold = NULL,
   ...) {
   is_dist <- inherits(x, "dist")
 
@@ -616,7 +617,13 @@ pimage <- function(x,
     x0 <- xl[2] + key_bar[["gap"]] * lh * ux
     x1 <- x0 + key_bar[["width"]] * lh * ux
     yb <- seq(yl[1], yl[2], length.out = length(col) + 1)
-    rect(x0, yb[-length(yb)], x1, yb[-1], col = col, border = NA)
+    key_col <- col
+    if (!is.null(.key_threshold)) {
+      # white out the part of the key above the threshold
+      centers <- zlim[1] + (seq_along(col) - .5) / length(col) * diff(zlim)
+      key_col[centers > .key_threshold] <- NA
+    }
+    rect(x0, yb[-length(yb)], x1, yb[-1], col = key_col, border = NA)
     rect(x0, yl[1], x1, yl[2])
 
     ypos <- yl[1] + (key_at - zlim[1]) / diff(zlim) * diff(yl)

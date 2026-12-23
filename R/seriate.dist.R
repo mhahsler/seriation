@@ -24,6 +24,9 @@ seriate.dist <-
     control = NULL,
     rep = 1L,
     ...) {
+    cl <- match.call()
+    cl[[1L]] <- as.name("seriate")
+
     ## check x
     if (anyNA(x)) stop("NAs not allowed in distance matrix x!")
     if (any(x < 0)) stop("Negative distances not supported!")
@@ -59,8 +62,21 @@ seriate.dist <-
         control$verbose)
       cat("Seriation took", tm[1] + tm[2], "sec\n\n")
 
+    # an hclust object created by the method (not a user supplied one) gets the
+    # call of seriate() and the seriation method
+    if (inherits(order, "hclust") && is.null(control$hclust))
+      order <- .set_hclust_info(order, cl, method$name)
+
     ser_permutation(ser_permutation_vector(order, method = method$name))
   }
+
+## Set the call and the method of an hclust object. They are used by print()
+## and plot() for hclust objects.
+.set_hclust_info <- function(hc, call, method) {
+  hc$call <- call
+  hc$method <- method
+  hc
+}
 
 
 

@@ -1,0 +1,77 @@
+---
+title: "Seriation Methods for Data Matrices, Tables and Data Frames"
+output:
+  rmarkdown::html_vignette:
+      toc: true
+vignette: >
+    %\VignetteIndexEntry{Seriation Methods for Data Matrices, Tables and Data Frames}
+    %\VignetteEngine{knitr::rmarkdown}
+    %\VignetteEncoding{UTF-8}  
+bibliography: seriation.bib
+link-citations: yes
+nocite: |
+  @seriation:Arabie:1990, @seriation:Bar-Joseph:2001, @seriation:Brower:1988, @seriation:Friendly:2002, @seriation:Friendly:2023, @seriation:Lenstra:1974, @seriation:McCormick:1972, @seriation:McInnes:2018, @seriation:vanderMaaten:2008
+---
+
+This document contains the seriation methods for data matrices, tables and data.frames (two-way data) currently implemented in the R package **seriation** [@seriation:Hahsler+Hornik:2008]. The methods for dissimilarity data (`dist` objects) are listed in [Seriation Methods for Dissimilarity Data](seriation_methods_dist.html). Many of them can also be used for the rows and columns of a matrix (see the group "Seriating rows and columns separately using dissimilarities").
+
+This list was created for the following version of seriation:
+
+```{r}
+library("seriation")
+packageVersion('seriation')
+```
+
+Some additional methods need to be registered.
+
+```{r, results="hide", warning=FALSE, message=FALSE}
+register_DendSer()
+register_optics()
+register_smacof()
+register_GA()
+register_tsne()
+register_umap()
+register_vegan()
+```
+
+```{r, echo = FALSE}
+source("helpers_methods.R")
+```
+
+Seriation methods on a data matrix `x` can be used in
+
+```{r, eval=FALSE}
+seriate(x, method = "PCA", control = NULL, rep = 1L)
+```
+
+A vector with two methods for dissimilarity data, e.g., `method = c("OLO", "GW")`, uses the first method for the rows and the second method for the columns.
+
+The list below shows what seriation criterion (if any) is optimized by the method.
+
+If the method uses randomization (see randomized below), then `rep` can be used to run the algorithms several times and return the best permutation.
+
+Available control parameters can be passed on as a list using the `control` argument.
+
+The worst-case time complexity of each method is given in big O notation for the default settings. Here, $n$ is the larger of the number of rows and the number of columns. Other symbols are names of control parameters or are explained in the method description.
+
+```{r, results='asis', echo = FALSE}
+l <- list_seriation_methods(kind = "matrix", names_only = FALSE)
+
+print_method_group("Seriating rows and columns simultaneously",
+                   "Row and column order influence each other.",
+  c("BEA", "BEA_TSP", "BK_unconstrained", "CA"), l)
+
+print_method_group("Seriating rows and columns separately using dissimilarities",
+                   "The method `\"Heatmap\"` calculates distances between rows and between columns and applies a seriation method for dissimilarities to each. It is used by `seriate()` if the argument `method` is the name of a method for dissimilarities (same method for rows and columns) or a vector with two such methods (rows, columns), e.g., `method = c(\"OLO\", \"GW\")`. Use `\"Heatmap\"` directly for more control options (see the control parameters of the method).",
+  "Heatmap", l)
+
+print_method_group("Seriate rows using the data matrix",
+                   "These methods need access to the data matrix instead of dissimilarities to reorder objects (rows). The same approach can be applied to columns.",
+  c("LLE", "PCA", "PCA_angle", "AOE", "Mean", "tsne", "umap"), l) 
+    
+print_method_group("Identity, Reverse and Random",
+                   "",
+  c("Identity", "Reverse", "Random"), l)
+```
+
+# References

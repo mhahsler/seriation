@@ -25,6 +25,9 @@ seriate.matrix <- function(x,
   margin = c(1L, 2L),
   rep = 1L,
   ...) {
+  cl <- match.call()
+  cl[[1L]] <- as.name("seriate")
+
   if (rep > 1L)
     return(seriate_rep(x, method, control, rep = rep, margin = margin, ...))
 
@@ -32,20 +35,31 @@ seriate.matrix <- function(x,
   # use the Heatmap method
   if (.is_method_pair(method) || .is_dist_only_method(method)) {
     hm <- .dist_to_heatmap(method, control, list(...))
-    return(.seriate_array_helper(x,
+    return(.set_hclust_calls(.seriate_array_helper(x,
       "Heatmap",
       hm,
       margin,
-      datatype = "matrix"))
+      datatype = "matrix"), cl))
   }
 
-  .seriate_array_helper(x,
+  .set_hclust_calls(.seriate_array_helper(x,
     method,
     control,
     margin,
     datatype = "matrix",
-    ...)
+    ...), cl)
   }
+
+# The hclust objects (dendrograms for the rows and columns) created by the
+# Heatmap method get the call of seriate() and the seriation method (as
+# reported by get_method()).
+.set_hclust_calls <- function(o, call) {
+  for (i in seq_along(o))
+    if (inherits(o[[i]], "hclust") && !is.null(m <- get_method(o[[i]])) &&
+        length(m) == 1L && !is.na(m))
+      o[[i]] <- ser_permutation_vector(.set_hclust_info(o[[i]], call, m), method = m)
+  o
+}
 
 # TRUE if method is a character vector with two methods (rows and columns).
 .is_method_pair <- function(method)

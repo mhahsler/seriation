@@ -262,12 +262,35 @@ summary.ser_permutation_vector <- function(object, ...) {
   ser_permutation_vector(o, method = method)
 }
 
+## The order for the return value of a plot function in the same form as the
+## result of seriate(): a ser_permutation. ser is the ser_permutation_vector
+## of the used order (attribute ser of the result of .find_order_vector()). It
+## is kept if it contains more than the permutation (an hclust or dendrogram,
+## so the plot returns the dendrogram with the order). Otherwise, the order o
+## (integer vector) is used with the labels as names and the method.
+.order_result <- function(ser, o, labels = NULL, method = NULL) {
+  if (is.null(o))
+    return(NULL)
+  if (inherits(ser, "ser_permutation_vector") &&
+      (inherits(ser, "hclust") || inherits(ser, "dendrogram")) &&
+      identical(as.integer(get_order(ser)), as.integer(o))) {
+    if (is.null(attr(ser, "method")) && !is.null(method))
+      attr(ser, "method") <- method
+    v <- ser
+  } else
+    v <- .order_vector(o, labels, method = method)
+  ser_permutation(v)
+}
+
 ## method name of an order: the method name (with the capitalization used in
-## the registry) or the method attribute (NULL if unknown).
+## the registry) or the method attribute (NULL if unknown). For a seriation of
+## several dimensions the method of the first one.
 .order_method <- function(o) {
   if (is.character(o) && length(o) == 1L)
     return(.registry_name(o))
-  if (inherits(o, "ser_permutation") && length(o) == 1L)
+  # the first order (the rows for a heatmap seriation of a matrix) is used,
+  # see get_order()
+  if (inherits(o, "ser_permutation") && length(o) >= 1L)
     o <- o[[1L]]
   get_method(o)
 }

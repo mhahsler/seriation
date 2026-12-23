@@ -59,6 +59,6 @@ test_that("plot results with weights are honored", {
   # the weights of dissplot() are in the order of the plot
   ds <- suppressMessages(dissplot(d, method = "OLO", sample = NULL))
   ds$weight <- seq_len(40)
-  expect_equal(seriation:::.order_weight(ds, 40)[as.integer(ds$order)], seq_len(40))
+  expect_equal(seriation:::.order_weight(ds, 40)[as.integer(get_order(ds$order))], seq_len(40))
 })
 

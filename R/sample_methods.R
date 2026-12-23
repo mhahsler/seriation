@@ -19,7 +19,7 @@
 #' Sampling Methods to Reduce the Number of Objects
 #'
 #' Functions to draw a sample of objects from a large data set or a distance
-#' matrix. The sample is used by the plotting functions (e.g., `VAT::VAT()`,
+#' matrix. The sample is used by the plotting functions (e.g., [VAT()],
 #' [dissplot()], [order_plot()]) via their argument `sample` to reduce
 #' the number of objects. All functions return the indices of the sampled
 #' objects and share the interface `sample_*(x, size, ...)`.
@@ -122,7 +122,7 @@
 #'   supported distance measures.
 #'
 #' @section Using the sampling methods in plots:
-#' The plotting functions (e.g., `VAT::VAT()`, [dissplot()]) have the argument
+#' The plotting functions (e.g., [VAT()], [dissplot()]) have the argument
 #' `sample`. A single number (default 1000)
 #' draws a random sample with `sample_random()`. Other sampling methods are used
 #' by passing a function that creates the sample (or the result of a sampling
@@ -139,19 +139,19 @@
 #' happens before the dissimilarities are calculated.
 #'
 #' The attribute `"sample_method"` of the result is used in the message that is
-#' shown when a sample is used. The attribute `"weight"` is used by `VAT::VAT()` and
+#' shown when a sample is used. The attribute `"weight"` is used by [VAT()] and
 #' [dissplot()] to draw the sampled objects with a size proportional to the
-#' number of objects they represent. `VAT::sVAT()` and `VAT::siVAT()` use MMRS.
+#' number of objects they represent.
 #'
 #' @section Choosing a method:
 #' Random sampling is fast and keeps the density of the data, but small
 #' clusters and outliers are likely to be missing from the sample, which can
 #' hide cluster structure. It is the default of the plotting functions.
 #' When small clusters or outliers matter (e.g., for cluster tendency
-#' assessment with `VAT::VAT()` or [dissplot()]), we recommend MMRS. It works
+#' assessment with [VAT()] or [dissplot()]), we recommend MMRS. It works
 #' for `dist` objects and data, and is fast. Note that MMRS over-represents
 #' sparse regions, so the sizes of clusters in a sample do not reflect the
-#' data. `VAT::VAT()`, [dissplot()] and [pimage()] use the weights of the sample to
+#' data. [VAT()], [dissplot()] and [pimage()] use the weights of the sample to
 #' draw objects with a size proportional to the number of objects they
 #' represent. k-means sampling gives an evenly thinned-out sample for Euclidean data
 #' and D\eqn{^2} sampling is a randomized alternative to MMRS that can be slow

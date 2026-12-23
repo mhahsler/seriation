@@ -60,3 +60,30 @@
 
   defaults
 }
+
+## Check the start and end objects (index or label) for seriation methods with
+## fixed end points. Returns a list with the indices (NULL if not used).
+.start_end_index <- function(x, start = NULL, end = NULL) {
+  n <- attr(x, "Size")
+  idx <- function(v, name) {
+    if (is.null(v))
+      return(NULL)
+    if (length(v) != 1L || is.na(v))
+      stop("'", name, "' needs to be a single object (index or label).")
+    if (is.character(v)) {
+      i <- match(v, attr(x, "Labels"))
+      if (is.na(i))
+        stop("'", name, "' is not a label of an object.")
+      return(i)
+    }
+    i <- as.integer(v)
+    if (i < 1L || i > n)
+      stop("'", name, "' needs to be an object between 1 and ", n, ".")
+    i
+  }
+  start <- idx(start, "start")
+  end <- idx(end, "end")
+  if (!is.null(start) && !is.null(end) && start == end)
+    stop("'start' and 'end' need to be different objects.")
+  list(start = start, end = end)
+}

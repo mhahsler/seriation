@@ -140,6 +140,7 @@ plot(permute(hc, "TSP", dist = d))
 }
 \seealso{
 Other permutation:
+\code{\link{as_hclust}},
 \code{\link[=find_order]{find_order()}},
 \code{\link[=get_order]{get_order()}},
 \code{\link[=permutation_vector2matrix]{permutation_vector2matrix()}},

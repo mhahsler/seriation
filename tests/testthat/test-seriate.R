@@ -712,12 +712,12 @@ test_that("dissplot and ggdissplot accept data sets", {
 
   a_f <- dissplot(x, dist_measure = function(x) dist(x, method = "manhattan"),
     options = list(plot = FALSE))
-  expect_identical(a_f$order, a_man$order)
+  expect_identical(get_order(a_f$order), get_order(a_man$order))
 
   # function returning a symmetric matrix
   a_f2 <- dissplot(x, dist_measure = function(x) as.matrix(dist(x, method = "manhattan")),
     options = list(plot = FALSE))
-  expect_identical(a_f2$order, a_man$order)
+  expect_identical(get_order(a_f2$order), get_order(a_man$order))
 
   # matrices are always data (even symmetric ones), only dist objects are distances
   dm <- as.matrix(d)
@@ -831,20 +831,20 @@ test_that("Heatmap seriation reports the method actually used", {
   m <- matrix(rnorm(60), 12, 5)
 
   o <- seriate(m, "Heatmap", control = list(seriation_method = "OLO"))
-  expect_identical(get_method(o[[1]]), "OLO (Heatmap)")
-  expect_identical(get_method(o[[2]]), "OLO (Heatmap)")
+  expect_identical(get_method(o[[1]]), "OLO")
+  expect_identical(get_method(o[[2]]), "OLO")
 
   o <- seriate(m, "Heatmap",
     control = list(seriation_method = list(row = "TSP", col = "GW")))
-  expect_identical(get_method(o[[1]]), "TSP (Heatmap)")
-  expect_identical(get_method(o[[2]]), "GW (Heatmap)")
+  expect_identical(get_method(o[[1]]), "TSP")
+  expect_identical(get_method(o[[2]]), "GW")
 
   o <- seriate(m, "Heatmap", control = list(seriation_method = "HC_Mean"))
-  expect_identical(get_method(o[[1]]), "HC_Mean (Heatmap)")
+  expect_identical(get_method(o[[1]]), "HC_Mean")
 
   # non-seriated margins are identity permutations
   o <- seriate(m, "Heatmap", margin = 1)
-  expect_identical(get_method(o[[1]]), "OLO_complete (Heatmap)")
+  expect_identical(get_method(o[[1]]), "OLO_complete")
   expect_identical(get_method(o[[2]]), "Identity")
 
   # other methods are unchanged
@@ -856,8 +856,8 @@ test_that("a vector with two methods creates a Heatmap seriation", {
   m <- matrix(rnorm(60), 12, 5)
 
   o <- seriate(m, c("OLO", "GW"))
-  expect_identical(get_method(o[[1]]), "OLO (Heatmap)")
-  expect_identical(get_method(o[[2]]), "GW (Heatmap)")
+  expect_identical(get_method(o[[1]]), "OLO")
+  expect_identical(get_method(o[[2]]), "GW")
   o2 <- seriate(m, "Heatmap",
     control = list(seriation_method = list(row = "OLO", col = "GW")))
   expect_equal(get_order(o, 1), get_order(o2, 1))
@@ -871,12 +871,46 @@ test_that("a vector with two methods creates a Heatmap seriation", {
   # one margin only
   o4 <- seriate(m, c("OLO", "GW"), margin = 2)
   expect_identical(get_method(o4[[1]]), "Identity")
-  expect_identical(get_method(o4[[2]]), "GW (Heatmap)")
+  expect_identical(get_method(o4[[2]]), "GW")
 
   # control options are passed on to both methods
   o5 <- seriate(m, c("MST", "MST"), control = list(start = 1L))
-  expect_identical(get_method(o5[[1]]), "MST (Heatmap)")
+  expect_identical(get_method(o5[[1]]), "MST")
   expect_equal(get_order(o5, 1)[1], 1L, ignore_attr = TRUE)
 
   expect_error(seriate(m, c("OLO", "nonexistent_method")))
+})
+
+test_that("TSP and Spectral seriation with fixed start and end", {
+  set.seed(1234)
+  d <- dist(iris[1:30, 1:4])
+  n <- 30L
+
+  for (ctl in list(list(start = 5L, end = 12L),
+    list(start = 5L), list(end = 12L), list(start = 5L, end = 12L, method = "nn"))) {
+    o <- as.integer(get_order(seriate(d, "TSP", control = ctl)))
+    expect_setequal(o, 1:n)
+    if (!is.null(ctl$start)) expect_identical(o[1L], 5L)
+    if (!is.null(ctl$end)) expect_identical(o[n], 12L)
+  }
+
+  # labels can be used
+  d2 <- d
+  attr(d2, "Labels") <- paste0("o", 1:n)
+  o <- as.integer(get_order(seriate(d2, "TSP", control = list(start = "o3", end = "o20"))))
+  expect_identical(o[c(1L, n)], c(3L, 20L))
+
+  # Spectral needs both start and end
+  o <- seriate(d, "Spectral", control = list(start = 5L, end = 12L))
+  expect_identical(as.integer(get_order(o))[c(1L, n)], c(5L, 12L))
+  expect_error(seriate(d, "Spectral", control = list(start = 5L)), "both")
+
+  # checks
+  expect_error(seriate(d, "TSP", control = list(start = 5L, end = 5L)), "different")
+  expect_error(seriate(d, "TSP", control = list(start = 100L)), "between")
+  expect_error(seriate(d, "TSP", control = list(start = "x")), "label")
+
+  # without start and end, the result is not affected
+  expect_setequal(as.integer(get_order(seriate(d, "Spectral"))), 1:n)
+  expect_setequal(as.integer(get_order(seriate(d, "TSP"))), 1:n)
 })
