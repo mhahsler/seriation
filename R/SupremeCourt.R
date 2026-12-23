@@ -10,40 +10,43 @@
 #' @docType data
 #' @family data
 #' @format
-#'   A square, symmetric 9-by-9 matrix with the joint probability for disagreement.
+#' `SupremeCourt` is  square, symmetric 9-by-9 matrix with the joint probability for disagreement.
+#'   
+#' `SupremeCourt_dist` is the same data as a `dist` object.  
 #' @references
-#'     Sirovich, L. (2003). A pattern analysis of the second Rehnquist
-#'     U.S. Supreme Court. _Proceedings of the National Academy of Sciences of the United
-#'     States of America,_ **100**, 7432-7437. \doi{10.1073/pnas.1132164100}
+#' Sirovich, L. (2003). A pattern analysis of the second Rehnquist
+#' U.S. Supreme Court. _Proceedings of the National Academy of Sciences of the United
+#' States of America,_ **100**, 7432-7437. \doi{10.1073/pnas.1132164100}
 #' @author Michael Hahsler
 #' @examples
 #' data("SupremeCourt")
 #'
 #' # a matrix with joint probability of disagreement
-#' SupremeCourt
+#' SupremeCourt_dist
 #'
 #' # show judges in original alphabetical order
-#' d <- as.dist(SupremeCourt)
-#' pimage(d, diag = TRUE, upper_tri = TRUE)
+#' dissplot(SupremeCourt_dist, order = "Identity")
 #'
 #' # reorder judges using seriation based on similar decisions
-#' o <- seriate(d)
+#' o <- seriate(SupremeCourt_dist)
 #' o
 #'
-#' pimage(d, o, diag = TRUE, upper_tri = TRUE)
+#' dissplot(SupremeCourt_dist, order = o)
 #'
 #' # Use optimal leaf ordering (hierarchical clustering with reordering)
 #' # which uses a dendrogram
-#' o <- seriate(d, method = "OLO")
+#' o <- seriate(SupremeCourt_dist, method = "OLO_single")
 #' o
 #'
-#' plot(o[[1]])
+#' plot(as.hclust(o))
 #'
-#' # Use multi-dimensional scaling and show the configuration
-#' o <- seriate(d, method = "sammon")
+#' # Use multi-dimensional scaling 
+#' o <- seriate(SupremeCourt_dist, method = "sammon")
 #' o
-#'
-#' pimage(d, o, diag = TRUE, upper_tri = TRUE)
-#' plot_config(o[[1]])
+#' 
+#' dissplot(SupremeCourt_dist, order = o)
+#' 
+#' # scaling also provides a configuration
+#' plot_config(o)
 #' @keywords datasets
 NULL

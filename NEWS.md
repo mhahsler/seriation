@@ -33,7 +33,8 @@
 * __Plot appearance:__ `pimage()`, `dissplot()`, the VAT plots and `hmap()` now draw with
   base R instead of grid.
 * __Speed:__ `seriate()` is faster (no garbage collection for timing). `"SPIN_NH"` and
-  `"SPIN_STS"` algorithms were reimplemented to increase speed. 
+  `"SPIN_STS"` algorithms were reimplemented to increase speed.
+* The Supreme Court data is now also available as a dist object.
 
 ## Deprecation Notices
 * `hmap()` is now  deprecated, use `hmap_dist()` or `hmap_dendrogram()`.
