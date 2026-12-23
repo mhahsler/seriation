@@ -80,40 +80,40 @@ for (m in methods) {
 }
 ```
 
-    ## ARSA took 0.126 sec.
-    ## DendSer_ARc took 0.297 sec.
-    ## DendSer_BAR took 0.274 sec.
-    ## DendSer_LPL took 0.376 sec.
-    ## DendSer_PL took 0.384 sec.
+    ## ARSA took 0.24 sec.
+    ## DendSer_ARc took 0.601 sec.
+    ## DendSer_BAR took 0.548 sec.
+    ## DendSer_LPL took 0.756 sec.
+    ## DendSer_PL took 0.763 sec.
     ## GW_average took 0.002 sec.
-    ## GW_complete took 0.001 sec.
-    ## GW_single took 0.001 sec.
-    ## GW_ward took 0.001 sec.
-    ## HC_average took 0.001 sec.
-    ## HC_complete took 0.001 sec.
-    ## HC_single took 0.001 sec.
+    ## GW_complete took 0.002 sec.
+    ## GW_single took 0.002 sec.
+    ## GW_ward took 0.002 sec.
+    ## HC_average took 0.002 sec.
+    ## HC_complete took 0.002 sec.
+    ## HC_single took 0.002 sec.
     ## HC_ward took 0.002 sec.
     ## Identity took 0.001 sec.
-    ## isoMDS took 0.009 sec.
-    ## MDS took 0.003 sec.
-    ## MDS_angle took 0.002 sec.
+    ## isoMDS took 0.018 sec.
+    ## MDS took 0.006 sec.
+    ## MDS_angle took 0.007 sec.
     ## MST took 0.002 sec.
-    ## OLO_average took 0.001 sec.
+    ## OLO_average took 0.002 sec.
     ## OLO_complete took 0.002 sec.
-    ## OLO_single took 0.001 sec.
-    ## OLO_ward took 0.002 sec.
-    ## optics took 0.008 sec.
-    ## QAP_2SUM took 0.008 sec.
-    ## QAP_BAR took 0.007 sec.
-    ## QAP_Inertia took 0.007 sec.
-    ## QAP_LS took 0.008 sec.
-    ## R2E took 0.006 sec.
-    ## Random took 0.001 sec.
+    ## OLO_single took 0.002 sec.
+    ## OLO_ward took 0.003 sec.
+    ## optics took 0.015 sec.
+    ## QAP_2SUM took 0.013 sec.
+    ## QAP_BAR took 0.011 sec.
+    ## QAP_Inertia took 0.013 sec.
+    ## QAP_LS took 0.014 sec.
+    ## R2E took 0.011 sec.
+    ## Random took 0.002 sec.
     ## Reverse took 0.001 sec.
-    ## Sammon_mapping took 0.009 sec.
-    ## Spectral took 0.004 sec.
-    ## Spectral_norm took 0.003 sec.
-    ## TSP took 0.004 sec.
+    ## Sammon_mapping took 0.025 sec.
+    ## Spectral took 0.006 sec.
+    ## Spectral_norm took 0.009 sec.
+    ## TSP took 0.006 sec.
 
 ``` r
 

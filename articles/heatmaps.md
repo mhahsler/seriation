@@ -297,6 +297,35 @@ heatmaply(Wood, seriate = "OLO", main = "OLO")
     ## Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
     ## generated.
 
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+
 Any dendrogram-based seriation method from `seriation` can be supplied.
 
 ``` r
@@ -304,6 +333,35 @@ Any dendrogram-based seriation method from `seriation` can be supplied.
 o <- seriate(Wood, method = "Heatmap", seriation_method = "OLO_ward")
 heatmaply(Wood, Rowv = o[[1]], Colv = o[[2]], main = "OLO (Ward)")
 ```
+
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
+    ## Warning in .local(x, ...): No method asJSON S3 class: formula
 
 ### References
 
