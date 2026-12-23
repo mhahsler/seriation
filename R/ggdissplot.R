@@ -20,7 +20,7 @@
 #' @export
 ggdissplot <- function(x,
                        cluster = NULL,
-                       method = list(inter_cluster = "QAP_LS", intra_cluster = "GW_single"),
+                       order = list(inter_cluster = "QAP_LS", intra_cluster = "GW_single"),
                        control = NULL,
                        sample = 1000,
                        dist_measure = "euclidean",
@@ -38,18 +38,22 @@ ggdissplot <- function(x,
   outliers <- match.arg(outliers)
   d <- .deprecated_labels(cluster, list(...), "ggdissplot")
   cluster <- d$cluster
+  d <- .deprecated_method(order, missing(order), d$dots, "ggdissplot")
+  order <- d$order
   dots <- d$dots
 
   # make x a (sampled) dist object
-  s <- .dissplot_input(x, cluster, sample, dist_measure,
+  p <- .dissplot_order_arg(order, x, sample)
+  s <- .dissplot_input(x, cluster, p$sample, dist_measure,
                        outliers, remove_small_clusters)
   x <- s$x
   labels <- s$labels
 
   x <- .arrange_dissimilarity_matrix(x,
                                      labels = labels,
-                                     method = method,
-                                     control = control)
+                                     method = p$method,
+                                     control = control,
+                                     given_order = .dissplot_given_order(p, x))
 
   m  <- .average_tri(x,
                      lower_tri = lower_tri,

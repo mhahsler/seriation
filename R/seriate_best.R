@@ -243,7 +243,7 @@ seriate_rep <- function(x,
   if (!m$randomized && rep > 1L) {
     rep <- 1L
     if (verbose)
-      cat("Method not randomized. Running once")
+      cat("Method is not randomized. Running once")
   }
 
   if (verbose && rep > 1L) {

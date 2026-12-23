@@ -91,7 +91,7 @@
 #' The silhouette panel (Rousseeuw 1987) that could be added with the option
 #' `silhouettes` in earlier versions was removed since the plot now uses base
 #' graphics. The option is ignored with a warning. The silhouette width can
-#' still be used to order objects within clusters (see `method`).
+#' still be used to order objects within clusters (see `order`).
 #'
 #' See [seriate()] for other available seriation methods for distance matrices.
 #' 
@@ -153,10 +153,12 @@
 #' clusters with fewer than this number of members before sampling and plotting
 #' (counted after outliers are removed). Needs `cluster`. The remaining clusters
 #' are renumbered consecutively.
-#' @param method a list with three named elements
-#'   * `inter_cluster`: seriation method for objects within clusters (default: `"GW_single"`)
-#'   * `intra_cluster`: seriation method for reordering clusters when `cluster` 
-#'      are specified (default: `"spectral"`).
+#' @param order how the matrix is ordered. It can be a list with three named
+#'   elements that specify the seriation methods (default),
+#'   * `inter_cluster`: seriation method for reordering the clusters when `cluster`
+#'      is specified (default: `"QAP_LS"`).
+#'   * `intra_cluster`: seriation method for the objects within clusters, or for
+#'      all objects if there are no clusters (default: `"GW_single"`).
 #'   * `aggregation`: controls how
 #'      inter cluster dissimilarities are computed from from the given dissimilarity
 #'      matrix. The choices are `"avg"` (average pairwise dissimilarities;
@@ -165,6 +167,15 @@
 #'      `"Hausdorff"` (pairs up each point from one cluster with the most
 #'      similar point from the other cluster and then uses the largest dissimilarity
 #'      of paired up points). (default: `"avg"`).
+#'
+#'   For convenience, `order` can also be a single seriation method name (used for
+#'   clusters and within clusters), `FALSE` or `NA` (no reordering; with `cluster`, only
+#'   the clusters are put together), `TRUE` (the default
+#'   list), or an existing order returned by `seriate()` or another plot 
+#'   function (see [find_order()]).
+#'
+#'   The former name of this argument, `method`, is deprecated and still
+#'   accepted via `...`.
 #'
 #' @param control a list of control options passed on to the seriation
 #' algorithm.  In case of two different seriation algorithms, `control`
@@ -213,7 +224,10 @@
 #' @param ... `dissplot()`: further arguments are added to `options`.
 #'   `ggdissplot()` further arguments are passed on to [ggpimage()].
 #' @return `dissplot()` returns an invisible object of class
-#' `cluster_proximity_matrix` with the following elements:
+#' `reordered_cluster_dissimilarity_matrix` with the following elements
+#' (`print()` shows a summary and the names of the available elements):
+#' \item{x_reordered}{ the reordered (and sampled) `dist` object that is plotted.}
+#' \item{labels}{ `NULL` or the cluster labels in the plotted order.}
 #' \item{order}{`NULL` or a [ser_permutation] (the same type as the result of
 #'   [seriate()]) giving the order used to plot `x`. Use `get_order()` to get the
 #'   order as an integer vector (the object labels are its names). If the whole
@@ -224,8 +238,15 @@
 #'   is available.}
 #' \item{cluster_order}{ `NULL` or integer vector giving the order of the
 #'   clusters as plotted.}
-#' \item{method}{ vector of character strings indicating
-#'   the seriation methods used for plotting `x`.}
+#' \item{seriation_methods}{ list with the seriation methods used between
+#'   (`inter_cluster`) and within (`intra_cluster`) clusters.}
+#' \item{aggregation_method}{ how the dissimilarities between clusters were aggregated.}
+#' \item{cluster_dissimilarities}{ `NULL` or the matrix of aggregated
+#'   dissimilarities between the clusters (in plotted order).}
+#' \item{sil}{ `NULL` or the silhouette information of the objects.}
+#' \item{diss_measure}{ the `method` attribute of the dissimilarity matrix.}
+#' \item{weight}{ the weights of the sampled objects in the plotted order (only if
+#'   a sample with weights was used).}
 #' \item{dist_measure}{ name of the distance measure used (e.g., `"euclidean"`).}
 #' \item{k}{ `NULL` or integer scalar giving the number of clusters generated.}
 #' \item{description}{ a `data.frame` containing information (label, size, average
@@ -274,7 +295,7 @@
 #' d <- dist(x_iris)
 #'
 #' # Plot original matrix
-#' dissplot(x_iris, method = "Identity", main = "Original Distance Matrix")
+#' dissplot(x_iris, order = "Identity", main = "Original Distance Matrix")
 #'
 #' # Plot reordered matrix to assess clustering tendency
 #' dissplot(x_iris)
@@ -285,22 +306,17 @@
 #' # Use a function to calculate other dissimilarities
 #' # Correlation distance
 #' dissplot(x_iris, 
-#'   dist_measure = function(x) as.dist(1 - cor(t(x))),
-#'   main = "Data (correlation distance)")
+#'   dist_measure = \(x) structure(as.dist(1 - cor(t(x))), method = "correlation"))
 #'
 #' # Assess the a k-means clustering and 3 clusters (which does not work well!)
 #' l <- kmeans(x_iris, centers = 3)$cluster
 #' dissplot(x_iris, cluster = l, main = "k-means")
 #' 
-#' # Order the objects in the clusters by their silhouette width
-#' dissplot(x_iris, cluster = l,
-#'   method = list(inter_cluster = "QAP_LS", intra_cluster = "silhouette"))
-#'
 #' # Use par(mfrow) to place several plots on a page
 #' op <- par(mfrow = c(2, 2))
 #'
 #' # Visualize the clustering (using Spectral between clusters and MDS within)
-#' res <- dissplot(d, l, method = list(inter_cluster = "Spectral",
+#' res <- dissplot(d, l, order = list(inter_cluster = "Spectral",
 #'                                     intra_cluster = "MDS"),
 #'     main = "K-Means + Seriation")
 #'
@@ -324,7 +340,6 @@
 #'
 #' # The reordered_cluster_dissimilarity_matrix object
 #' res
-#' names(res)
 #'
 #' ## --------------------------------------------------------------------
 #' ## ggplot-based dissplot
@@ -346,7 +361,7 @@
 #'   labs(title = "Clustering Quality (K-means)")
 #'
 #' # Diverging color palette with manual set midpoint and different seriation methods
-#' ggdissplot(x_iris, l, method = list(inter_cluster = "ARSA", 
+#' ggdissplot(x_iris, l, order = list(inter_cluster = "ARSA", 
 #'                                intra_cluster = "Spectral")) +
 #'   labs(title = "Clustering Quality (K-means)", subtitle = "biased color scale") +
 #'   scale_fill_gradient2(midpoint = 2)
@@ -385,7 +400,7 @@
 #' @export
 dissplot <- function(x,
   cluster = NULL,
-  method = list(inter_cluster = "QAP_LS", intra_cluster = "GW_single"),
+  order = list(inter_cluster = "QAP_LS", intra_cluster = "GW_single"),
   control = NULL,
   sample = 1000,
   dist_measure = "euclidean",
@@ -404,6 +419,8 @@ dissplot <- function(x,
   dots <- list(...)
   d <- .deprecated_labels(cluster, dots, "dissplot")
   cluster <- d$cluster
+  d <- .deprecated_method(order, missing(order), d$dots, "dissplot")
+  order <- d$order
   ## add ... to options
   options <- c(options, d$dots)
   options$cluster_labels <- cluster_labels
@@ -413,16 +430,22 @@ dissplot <- function(x,
 
   ## make x a (sampled) dist object
   x_in <- x
-  s <- .dissplot_input(x, cluster, sample, dist_measure,
+  p <- .dissplot_order_arg(order, x, sample)
+  s <- .dissplot_input(x, cluster, p$sample, dist_measure,
     outliers, remove_small_clusters)
   x <- s$x
   labels <- s$labels
+  if (p$given && is.null(s$weight))
+    s$weight <- .order_weight(order, attr(x, "Size"))
 
   a <- .arrange_dissimilarity_matrix(x,
     labels = labels,
-    method = method,
-    control = control)
+    method = p$method,
+    control = control,
+    given_order = .dissplot_given_order(p, x))
   a$dist_measure <- .dist_label(x_in, dist_measure, x)
+  attr(a, "n") <- s$n
+  attr(a, "sample_method") <- s$sample_method
   # weights of the sampled objects in the order of the plot
   a$weight <- if (is.null(s$weight)) NULL else
     if (is.null(a$order)) s$weight else s$weight[as.integer(get_order(a$order))]
@@ -445,6 +468,67 @@ dissplot <- function(x,
     dots[["labels"]] <- NULL
   }
   list(cluster = cluster, dots = dots)
+}
+
+## 'method' was renamed to 'order'. It is still accepted via ... with a
+## deprecation message. Returns the order argument and the remaining ... list.
+.deprecated_method <- function(order, order_missing, dots, fun) {
+  if ("method" %in% names(dots)) {
+    warning("The argument 'method' of ", fun, "() is deprecated. Use 'order' instead.",
+      call. = FALSE)
+    if (order_missing)
+      order <- dots[["method"]]
+    dots[["method"]] <- NULL
+  }
+  list(order = order, dots = dots)
+}
+
+## Interprets the argument order of dissplot() and ggdissplot(). It is either
+## a list with the components inter_cluster, intra_cluster and aggregation (or a
+## single seriation method, NA, TRUE or FALSE) that describes how the order is
+## created, or an order that is used as it is (a ser_permutation, a
+## ser_permutation_vector, an integer vector, the result of a plot function
+## or a function that creates the order from a dist object).
+## Returns the method specification (method), if the order is given (given),
+## the order (order) and the sample to use (sample).
+.dissplot_order_arg <- function(order, x, sample = NULL) {
+  default <- eval(formals(dissplot)$order)
+  n <- if (inherits(x, "dist")) attr(x, "Size") else nrow(x)
+  res <- list(method = order, given = FALSE, order = NULL, sample = sample)
+
+  if (is.null(order))
+    stop("'order' cannot be NULL.", call. = FALSE)
+
+  if (is.logical(order) && length(order) == 1L) {
+    if (is.na(order))
+      return(res)
+    res$method <- if (order) default else NA
+    return(res)
+  }
+
+  is_spec <- is.character(order) ||
+    (is.list(order) && !inherits(order, "ser_permutation") &&
+        is.null(order[["order"]]))
+  if (is_spec)
+    return(res)
+
+  res$given <- TRUE
+  res$order <- order
+  res$method <- "given"
+  # the sample of an existing order is used (as in order_plot()); a function
+  # creates the order for the sample
+  if (!is.function(order)) {
+    res$sample <- .order_sample_arg(order, sample, n)
+  }
+  res
+}
+
+## the order as an integer vector with attributes method and ser for the
+## (sampled) dist object x (NULL if the order is not given)
+.dissplot_given_order <- function(p, x) {
+  if (!p$given)
+    return(NULL)
+  .find_order_vector(p$order, x, attr(x, "Size"))
 }
 
 ## Cluster labels can be the result of a clustering function: a list with an
@@ -746,7 +830,8 @@ dissplot <- function(x,
   function(x,
     labels = NULL,
     method = NULL,
-    control = NULL) {
+    control = NULL,
+    given_order = NULL) {
     ## x is already of class dist
     dim <- attr(x, "Size")
     diss_measure <- attr(x, "method")
@@ -786,7 +871,29 @@ dissplot <- function(x,
     }
 
     ser_order <- NULL
-    if (!is.null(method$inter_cluster)
+    if (!is.null(given_order)) {
+      ## use the given order as it is
+      order <- as.integer(given_order)
+      if (!identical(sort(order), seq_len(dim)))
+        stop("'order' needs to be a permutation of all objects in 'x'.")
+      ser_order <- attr(given_order, "ser")
+      m_given <- attr(given_order, "method")
+      method$inter_cluster <- method$intra_cluster <-
+        if (is.null(m_given)) "given" else m_given
+
+      if (!is.null(labels)) {
+        if (anyDuplicated(rle(labels[order])$values))
+          stop("With 'cluster', 'order' needs to keep the objects of each cluster together.")
+        k <- length(unique(labels))
+        cluster_order <- unique(labels[order])
+        cluster_dissimilarities <- .cluster_dissimilarity(x, labels,
+          aggregation)
+        aggregation <- attr(cluster_dissimilarities, "method")
+        sil <- cluster::silhouette(labels, x)
+        cluster_dissimilarities <-
+          cluster_dissimilarities[cluster_order, cluster_order]
+      }
+    } else if (!is.null(method$inter_cluster)
       && is.na(method$inter_cluster)) {
       ## no seriation
       if (!is.null(labels)) {
@@ -1281,31 +1388,43 @@ plot.reordered_cluster_dissimilarity_matrix <-
 print.reordered_cluster_dissimilarity_matrix <-
   function(x, ...)
   {
-    d <- attr(x$x_reordered, "Size")
-    k <- if (!is.null(x$k))
-      x$k
-    else
-      NA
+    n_used <- attr(x$x_reordered, "Size")
+    n <- attr(x, "n")
+    k <- x$k
+    sm <- x$seriation_methods
+    nm <- function(m) paste(unique(as.character(m)), collapse = ", ")
 
-    cat(gettextf("object of class '%s'\n", class(x)))
-    cat("matrix dimensions:", d, "x", d, "\n")
-    cat(gettextf("dissimilarity measure: '%s'\n", x$diss_measure))
-    cat("number of clusters k:", k, "\n")
-    if (!is.null(x$k)) {
+    cat("dissplot(): Reordered dissimilarity matrix\n")
+    cat("  objects in the matrix: ", n_used, "\n", sep = "")
+    cat("  distance measure:      ", x$dist_measure, "\n", sep = "")
+    if (is.null(k)) {
+      cat("  seriation method:      ", nm(sm$intra_cluster), "\n", sep = "")
+    } else {
+      cat("  clusters:              ", k, "\n", sep = "")
+      cat("  cluster order method:  ", nm(sm$inter_cluster), "\n", sep = "")
+      cat("  within clusters:       ", nm(sm$intra_cluster), "\n", sep = "")
+      cat("  cluster aggregation:   ", x$aggregation_method, "\n", sep = "")
+    }
+
+    if (!is.null(n) && n > n_used) {
+      cat("  sample:                ", n_used, " of ", n, " objects (",
+        .sample_method_label(attr(x, "sample_method")), " sample)\n", sep = "")
+      w <- x$weight
+      if (!is.null(w))
+        cat("  weights:               ", format(min(w), digits = 3), " to ",
+          format(max(w), digits = 3), " (represented objects per sampled object, total ",
+          format(sum(w), digits = 4), ")\n", sep = "")
+      else
+        cat("  weights:               none\n")
+    } else
+      cat("  sample:                none (all objects are used)\n")
+
+    cat("  elements:              ", paste(names(x), collapse = ", "), "\n", sep = "")
+
+    if (!is.null(k)) {
       cat("\ncluster description\n")
       print(x$description)
     }
-
-    cat("\n")
-    cat("used seriation methods\n")
-    cat(gettextf("inter-cluster: '%s'\n", x$seriation_methods$inter_cluster))
-    cat(gettextf("intra-cluster: '%s'\n", x$seriation_methods$intra_cluster))
-
-    cat("\n")
-    cat(gettextf(
-      "dissimilarity aggregation method: '%s'\n",
-      x$aggregation_method
-    ))
 
     invisible(x)
   }

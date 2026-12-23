@@ -59,6 +59,7 @@ dissimilarities, we convert the symmetric matrix to an R `dist` object.
 ```{r prepare-distance}
 data("SupremeCourt")
 d <- as.dist(SupremeCourt)
+attr(d, "method") <-  "joint probability for disagreement"
 d
 ```
 
@@ -67,7 +68,7 @@ shows the dissimilarities using color; darker cells represent smaller
 dissimilarities.
 
 ```{r original-distance, fig.width=5, fig.height=5}
-pimage(d, main = "Original alphabetical order")
+dissplot(d, order = "Identity")
 ```
 
 `seriate()` computes an order. Methods are selected by name. Here we use
@@ -98,7 +99,7 @@ Most plotting functions in the package accept the order directly, so it is
 usually unnecessary to create a reordered copy just for visualization.
 
 ```{r reordered-distance, fig.width=5, fig.height=5}
-pimage(d, order = o, main = "Spectral seriation")
+dissplot(d, order = o)
 ```
 
 The reordered plot places justices with similar voting patterns next to one
@@ -127,16 +128,31 @@ An order can also be inspected visually with `pimage()` and `dissplot()`.
 the reordered dissimilarity matrix for the visual assessment of clustering
 tendency.
 
+## Finding a suitable seriation method
+
+Often it is not clear what heuristic method creates a good seriation. The user can fist pick
+a seriation criterion and then use `seriate_best()` to find a good method.
+Here we want a good seriation for anti-Robinson deviations. `seriate_best()`
+will try several promising methods and pick the best. Randomized methods will be
+run several times. Replications can executed in parallel by registering a parallel 
+backend for `foreach`. 
+
+```{r seriate_best}
+o <- seriate_best(d, criterion = "AR_deviations")
+o
+```
+
+
 ## Visualize large data sets and different notions of distance
 
-The plot `dissplot()` needs all
-pairwise distances, so its cost grows with the square of the number of
-objects. For large data sets, the argument `sample` draws a sample of the
+Reordering and visualizing distance matrices 
+requires memory that grows with the square of the number of
+objects. For large data sets, the argument `sample` 
+for several plots including `dissplot()`
+draws a sample of the
 objects first. The default is a simple random sample, which can miss small
-clusters and outliers. Other samplers (`sample_mmrs()`, `sample_kmeans()`,
-`sample_d2()` and `sample_leader()`, see `?sample_methods`) can be used with
-`sample = \(x) sample_mmrs(x, 500)`, and the sampled objects are drawn with a
-size that reflects how many objects they represent. 
+clusters and outliers. Other samplers (e.g., `sample_mmrs()`) can be 
+used by providing a function as the `sample` argument. 
 
 ```{r sampling}
 #| fig-width: 5
@@ -193,14 +209,20 @@ o_rows <- seriate(Wood, method = "PCA", margin = 1)
 head(get_order(o_rows, dim = 1))
 ```
 
-## Choose a method
+## Choose a seriation criterion and a seriaiton method
 
-Available methods depend on the input type. Use
-`list_seriation_methods()` to discover valid method names. 
+Available criteria and methods depend on the input type. Use
+`list_criterion_methods()`
+`list_seriation_methods()` to discover valid criterion and 
+method names. 
+
+```{r criteria}
+list_criterion_methods()
+```
+
 
 ```{r methods}
-list_seriation_methods("dist")
-list_seriation_methods("matrix")
+list_seriation_methods()
 ```
 
 Finding an optimal order is NP-hard for most seriation criteria. For example,
@@ -211,16 +233,17 @@ NP-hard [@seriation:Garey:1979; @seriation:Sahni:1976]. Therefore, most
 methods are heuristics that find a good, but not necessarily optimal, order, and
 no single method is best for every purpose.
 
-A comprehensive comparison of different seriation methods can be found in
+To choose a suitable criterion and seriation method, consult [vignettes supplied with the seriation package.](https://michael.hahsler.net/seriation/articles/index.html) 
+A comprehensive comparison of different seriation methods can also be found in
 the paper 
 [An experimental comparison of seriation methods for one-mode two-way data](http://dx.doi.org/10.1016/j.ejor.2016.08.066)
 ([open-access preprint](http://michael.hahsler.net/research/paper/EJOR_seriation_2016.pdf)).
 Useful starting points are:
 
 - `"Spectral"` and `"QAP_2SUM"` for general dissimilarity data,
-- `"OLO"` for a hierarchical clustering with optimal leaf ordering,
+- `"OLO_single"` or `"OLO_complete"` for a hierarchical clustering with optimal leaf ordering,
 - `"TSP"` for a short path through the objects, and
-- two methods (e.g., `c("OLO", "GW")`) for ordering the rows and columns of a
+- two methods (e.g., `c("OLO_single", "GW_single")`) for ordering the rows and columns of a
   data matrix using separate dissimilarities (this uses the `"Heatmap"`
   method internally, which also offers more control options).
   

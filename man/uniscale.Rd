@@ -32,8 +32,12 @@ given order.}
 \item{refit}{logical; forces to refit a minimum-stress MDS configuration,
 even if \code{order} contains a configuration.}
 
-\item{x}{a scaling returned by \code{uniscale()} or a
-\code{ser_permutation} with a configuration attribute.}
+\item{x}{a scaling returned by \code{uniscale()}, a \code{ser_permutation} or
+\code{ser_permutation_vector} with a configuration attribute, or the result of a
+plot function that contains an order (see \link{plot_order}; e.g., from
+\code{\link[=order_plot]{order_plot()}}, \code{\link[=profile_plot]{profile_plot()}} or \code{\link[=dissplot]{dissplot()}}). For the result of
+\code{\link[=order_plot]{order_plot()}} without a configuration, the 2D coordinates of the plot
+are used.}
 
 \item{dim}{The dimension if \code{x} is a \code{ser_permutation} object.}
 
@@ -79,6 +83,25 @@ is returned if the seriation did not produce a configuration.
 
 \code{plot_config()} plots 1D and 2D configurations. \code{...} is passed on
 to \code{\link{plot.default}} and accepts \code{col}, \code{labels}, etc.
+
+The following seriation methods return a configuration:
+\itemize{
+\item Dissimilarity data (see \code{\link[=seriate]{seriate()}}): \code{"MDS"}, \code{"isoMDS"} and
+\code{"Sammon_mapping"} (1D MDS configuration), \code{"MDS_angle"} (2D
+configuration; the order is the angle in this space), \code{"Spectral"} and
+\code{"Spectral_norm"} (1D, the eigenvector used for the order).
+\item Matrix data (see \code{\link[=seriate]{seriate()}}): \code{"PCA"} (scores of the first principal
+component) and \code{"LLE"} (first LLE score).
+\item Methods that need to be registered first: \code{"MDS_smacof"}
+(\code{\link[=register_smacof]{register_smacof()}}), \code{"tsne"} (\code{\link[=register_tsne]{register_tsne()}}) and \code{"umap"}
+(\code{\link[=register_umap]{register_umap()}}), which return the 1D embedding (for dissimilarities,
+and for \code{tsne} and \code{umap} also for matrix data).
+}
+
+All other methods do not return a configuration, and \code{get_config()} returns
+\code{NULL}. Use \code{uniscale()} to calculate a 1D configuration for any order.
+The results of plot functions (see \link{plot_order}) can also be used. For the
+result of \code{\link[=order_plot]{order_plot()}} the 2D coordinates of the plot are used.
 }
 \examples{
 data(SupremeCourt)

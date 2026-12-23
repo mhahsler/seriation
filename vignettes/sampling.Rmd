@@ -183,7 +183,7 @@ a sampling function can also be used.
 
 ```{r dissplot, fig.height=5.5}
 set.seed(1234)
-dissplot(x, method = "GW_single", sample = \(x) sample_mmrs(x, 100))
+dissplot(x, order = "GW_single", sample = \(x) sample_mmrs(x, 100))
 ```
 
 `dissplot()` draws each sampled object with a width and height

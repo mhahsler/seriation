@@ -47,6 +47,24 @@
 #' `plot_config()` plots 1D and 2D configurations. `...` is passed on
 #'   to [`plot.default`] and accepts `col`, `labels`, etc.
 #'
+#' The following seriation methods return a configuration:
+#'
+#' * Dissimilarity data (see [seriate()]): `"MDS"`, `"isoMDS"` and
+#'   `"Sammon_mapping"` (1D MDS configuration), `"MDS_angle"` (2D
+#'   configuration; the order is the angle in this space), `"Spectral"` and
+#'   `"Spectral_norm"` (1D, the eigenvector used for the order).
+#' * Matrix data (see [seriate()]): `"PCA"` (scores of the first principal
+#'   component) and `"LLE"` (first LLE score).
+#' * Methods that need to be registered first: `"MDS_smacof"`
+#'   ([register_smacof()]), `"tsne"` ([register_tsne()]) and `"umap"`
+#'   ([register_umap()]), which return the 1D embedding (for dissimilarities,
+#'   and for `tsne` and `umap` also for matrix data).
+#'
+#' All other methods do not return a configuration, and `get_config()` returns
+#' `NULL`. Use `uniscale()` to calculate a 1D configuration for any order.
+#' The results of plot functions (see [plot_order]) can also be used. For the
+#' result of [order_plot()] the 2D coordinates of the plot are used.
+#'
 #' @family helper
 #' @param d a dissimilarity matrix.
 #' @param order a precomputed permutation (configuration) order.
@@ -203,6 +221,15 @@ set_criterion_method(
 #' @param dim The dimension if `x` is a `ser_permutation` object.
 #' @export
 get_config <- function(x, dim = 1L, ...) {
+  # the result of a plot function (e.g., order_plot() or dissplot()) is a list
+  # with an element order. order_plot() also returns the coordinates.
+  if (is.list(x) && !inherits(x, "ser_permutation") && !is.null(x[["order"]])) {
+    conf <- get_config(x[["order"]], dim = dim)
+    if (is.null(conf) && !is.null(x[["coordinates"]]))
+      conf <- as.matrix(x[["coordinates"]])
+    return(conf)
+  }
+
   if (inherits(x, "ser_permutation"))
     x <- x[[dim]]
 
@@ -220,8 +247,12 @@ get_config <- function(x, dim = 1L, ...) {
 
 
 #' @rdname uniscale
-#' @param x a scaling returned by `uniscale()` or a
-#'   `ser_permutation` with a configuration attribute.
+#' @param x a scaling returned by `uniscale()`, a `ser_permutation` or
+#'   `ser_permutation_vector` with a configuration attribute, or the result of a
+#'   plot function that contains an order (see [plot_order]; e.g., from
+#'   [order_plot()], [profile_plot()] or [dissplot()]). For the result of
+#'   [order_plot()] without a configuration, the 2D coordinates of the plot
+#'   are used.
 #' @param main main plot label
 #' @param pch print character
 #' @param labels add the object names to the plot

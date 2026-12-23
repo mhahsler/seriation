@@ -20,7 +20,8 @@ An object of class \link{ser_permutation}.
 }
 \description{
 Converts the \code{order} argument used by plotting and permutation functions
-(e.g., \code{\link[=pimage]{pimage()}}, \code{\link[=permute]{permute()}}, \code{\link[=profile_plot]{profile_plot()}} and \code{\link[=order_plot]{order_plot()}}) into a
+(e.g., \code{\link[=pimage]{pimage()}}, \code{\link[=permute]{permute()}}, \code{\link[=profile_plot]{profile_plot()}}, \code{\link[=order_plot]{order_plot()}},
+and \code{\link[=dissplot]{dissplot()}}) into a
 \link{ser_permutation} object. The argument can be a ready-made order or a
 specification of how to create one by seriation.
 }
@@ -60,7 +61,7 @@ d <- dist(matrix(rnorm(40), ncol = 2))
 # identity, default method and a named method
 find_order(d, FALSE)
 find_order(d, TRUE)
-find_order(d, "OLO")
+find_order(d, "OLO_single")
 
 # a method with parameters passed on to seriate()
 find_order(d, "MST", control = list(start = 1))

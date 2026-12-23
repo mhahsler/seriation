@@ -55,21 +55,18 @@ The \code{call} and \code{method} of the returned \link{hclust} object are the c
 \examples{
 set.seed(1234)
 x <- create_mixture_data(100, k = 3)
+plot(x, col = attr(x, "id"))
 d <- dist(x)
 
 # seriation
-o <- seriate(d, "GW")
+o <- seriate(d, "GW_single")
 hc <- as.hclust(o)
 hc
 plot(hc, labels = FALSE)
 
 # the result of a plot
-r <- profile_plot(d, order = "OLO")
+r <- profile_plot(d, order = "OLO_single")
 as.hclust(r)
-
-# no dendrogram is available for methods that are not based on hierarchical
-# clustering
-try(as.hclust(seriate(d, "TSP")))
 }
 \seealso{
 Other permutation:

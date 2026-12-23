@@ -13,7 +13,7 @@ test_that("dissplot() shows a subtitle with the distance measure and methods", {
   expect_equal(seriation:::.dissplot_sub(a),
     "Euclidean distance · QAP_LS cluster order · GW_single within clusters")
 
-  a <- dissplot(dist(x, method = "manhattan"), l, method = list(inter_cluster = "Identity", intra_cluster = NA),
+  a <- dissplot(dist(x, method = "manhattan"), l, order = list(inter_cluster = "Identity", intra_cluster = NA),
     plot = FALSE)
   expect_equal(a$dist_measure, "manhattan")
   expect_false(grepl("within", seriation:::.dissplot_sub(a)))
@@ -113,4 +113,81 @@ test_that("dissplot() threshold keeps zlim and whites out the key above it", {
   # a given zlim is kept
   dissplot(x, options = list(threshold = 2, zlim = c(0, 1)))
   expect_equal(args$zlim, c(0, 1))
+})
+
+test_that("dissplot() accepts the deprecated argument 'method'", {
+  set.seed(1)
+  x <- matrix(rnorm(60), ncol = 2)
+  pdf(NULL)
+  on.exit(dev.off(), add = TRUE)
+  expect_warning(a <- dissplot(x, method = "OLO", sample = NULL,
+    options = list(plot = FALSE)), "deprecated")
+  b <- dissplot(x, order = "OLO", sample = NULL, options = list(plot = FALSE))
+  expect_equal(get_order(a$order), get_order(b$order))
+  expect_warning(g <- ggdissplot(x, method = "OLO", sample = NULL), "deprecated")
+  expect_s3_class(g, "ggplot")
+})
+
+test_that("dissplot() accepts orders like the other plot functions", {
+  set.seed(1)
+  x <- matrix(rnorm(80), ncol = 2)
+  d <- dist(x)
+  np <- list(plot = FALSE)
+  f <- function(...) suppressMessages(dissplot(..., sample = NULL, options = np))
+
+  # method name, FALSE/NA, TRUE
+  expect_equal(as.integer(get_order(f(d, order = "OLO")$order)),
+    as.integer(get_order(seriate(d, "OLO"))))
+  # no reordering (and no order in the result without clusters)
+  expect_null(f(d, order = FALSE)$order)
+  expect_null(f(d, order = NA)$order)
+  expect_no_error(f(d, order = TRUE))
+
+  # existing orders
+  o <- seriate(d, "OLO")
+  expect_equal(as.integer(get_order(f(d, order = o)$order)), as.integer(get_order(o)))
+  expect_equal(as.integer(get_order(f(d, order = get_order(o))$order)),
+    as.integer(get_order(o)))
+  a <- f(d, order = \(d) seriate(d, "GW"))
+  expect_equal(as.integer(get_order(a$order)), as.integer(get_order(seriate(d, "GW"))))
+  # result of a plot function
+  pdf(NULL)
+  on.exit(dev.off(), add = TRUE)
+  op <- suppressMessages(order_plot(d, order = "OLO", sample = NULL))
+  expect_equal(as.integer(get_order(f(d, order = op)$order)),
+    as.integer(get_order(op$order)))
+  # data matrix
+  expect_equal(as.integer(get_order(f(x, order = o)$order)), as.integer(get_order(o)))
+
+  # a dendrogram is kept for a hierarchical order
+  expect_s3_class(f(d, order = seriate(d, "GW"))$order[[1]], "ser_permutation_vector")
+
+  # wrong length / not a permutation
+  expect_error(f(d, order = 1:10), "length")
+  expect_error(f(d, order = rep(1L, 40)))
+
+  # clusters: an order must keep them together
+  l <- rep(1:2, each = 20)
+  expect_error(f(d, l, order = sample(40)), "together")
+  oc <- c(21:40, 20:1)
+  a <- f(d, l, order = oc)
+  expect_equal(as.integer(get_order(a$order)), oc)
+  expect_equal(a$k, 2L)
+
+  expect_no_error(suppressMessages(ggdissplot(d, order = o, sample = NULL)))
+  expect_error(dissplot(d, order = NULL), "NULL")
+})
+
+test_that("print() of dissplot() results lists the elements", {
+  set.seed(1)
+  a <- dissplot(dist(matrix(rnorm(60), ncol = 2)), sample = NULL,
+    options = list(plot = FALSE))
+  out <- capture.output(print(a))
+  expect_true(any(grepl("^  elements: +x_reordered, .*order", out)))
+  expect_true(any(grepl("^dissplot\\(\\)", out)))
+  expect_true(any(grepl("sample: +none", out)))
+
+  x <- create_mixture_data(300, k = 3)
+  a <- suppressMessages(dissplot(x, sample = 60, options = list(plot = FALSE)))
+  expect_true(any(grepl("60 of 300", capture.output(print(a)))))
 })

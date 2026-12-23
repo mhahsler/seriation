@@ -1744,7 +1744,7 @@ solution.
 
 <<eval=FALSE, label=dissplot1>>=
 ## plot original matrix
-dissplot(d_iris, method = NA)
+dissplot(d_iris, order = NA)
 @
 
 <<eval=FALSE, label=dissplot2>>=

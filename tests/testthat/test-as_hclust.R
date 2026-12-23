@@ -24,7 +24,7 @@ test_that("as.hclust() returns the dendrogram of an order", {
   expect_equal(as.hclust(order_plot(d, order = o))$merge, hc$merge)
 
   # dissplot without clusters has the dendrogram, with clusters not
-  ds <- dissplot(d, method = "GW", sample = NULL)
+  ds <- dissplot(d, order = "GW", sample = NULL)
   expect_s3_class(as.hclust(ds), "hclust")
   expect_error(as.hclust(dissplot(d, cluster = rep(1:2, each = 20), sample = NULL)),
     "No dendrogram")
@@ -47,7 +47,7 @@ test_that("get_order() works for the results of the plot functions", {
   expect_equal(get_order(r), get_order(r$order))
   expect_setequal(get_order(r), 1:40)
   expect_equal(get_order(profile_plot(x, order = 40:1)), get_order(40:1), ignore_attr = TRUE)
-  ds <- dissplot(dist(x), method = "OLO", sample = NULL)
+  ds <- dissplot(dist(x), order = "OLO", sample = NULL)
   expect_equal(get_order(ds), get_order(ds$order))
   expect_equal(get_rank(r), get_rank(r$order))
   expect_error(get_order(structure(list(a = 1), class = "plot_order")), "order")

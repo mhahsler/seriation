@@ -53,21 +53,18 @@
 #' @examples
 #' set.seed(1234)
 #' x <- create_mixture_data(100, k = 3)
+#' plot(x, col = attr(x, "id"))
 #' d <- dist(x)
 #'
 #' # seriation
-#' o <- seriate(d, "GW")
+#' o <- seriate(d, "GW_single")
 #' hc <- as.hclust(o)
 #' hc
 #' plot(hc, labels = FALSE)
 #'
 #' # the result of a plot
-#' r <- profile_plot(d, order = "OLO")
+#' r <- profile_plot(d, order = "OLO_single")
 #' as.hclust(r)
-#'
-#' # no dendrogram is available for methods that are not based on hierarchical
-#' # clustering
-#' try(as.hclust(seriate(d, "TSP")))
 #' @name as_hclust
 #' @aliases as.hclust.ser_permutation_vector as.hclust.ser_permutation as.hclust.plot_order as.hclust.reordered_cluster_dissimilarity_matrix
 #' @importFrom stats as.hclust

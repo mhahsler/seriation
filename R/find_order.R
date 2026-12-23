@@ -20,7 +20,8 @@
 #' Find or Create a Seriation Order
 #'
 #' Converts the `order` argument used by plotting and permutation functions
-#' (e.g., [pimage()], [permute()], [profile_plot()] and [order_plot()]) into a
+#' (e.g., [pimage()], [permute()], [profile_plot()], [order_plot()], 
+#' and [dissplot()]) into a
 #' [ser_permutation] object. The argument can be a ready-made order or a
 #' specification of how to create one by seriation.
 #'
@@ -67,7 +68,7 @@
 #' # identity, default method and a named method
 #' find_order(d, FALSE)
 #' find_order(d, TRUE)
-#' find_order(d, "OLO")
+#' find_order(d, "OLO_single")
 #'
 #' # a method with parameters passed on to seriate()
 #' find_order(d, "MST", control = list(start = 1))

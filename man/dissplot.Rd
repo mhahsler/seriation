@@ -10,7 +10,7 @@
 dissplot(
   x,
   cluster = NULL,
-  method = list(inter_cluster = "QAP_LS", intra_cluster = "GW_single"),
+  order = list(inter_cluster = "QAP_LS", intra_cluster = "GW_single"),
   control = NULL,
   sample = 1000,
   dist_measure = "euclidean",
@@ -41,7 +41,7 @@ dissplot(
 ggdissplot(
   x,
   cluster = NULL,
-  method = list(inter_cluster = "QAP_LS", intra_cluster = "GW_single"),
+  order = list(inter_cluster = "QAP_LS", intra_cluster = "GW_single"),
   control = NULL,
   sample = 1000,
   dist_measure = "euclidean",
@@ -69,11 +69,13 @@ used: a list with an element \code{cluster} (e.g., from \code{\link[stats:kmeans
 \code{dbscan::dbscan()}) or \code{clustering} (e.g., from \code{cluster::pam()}) is unpacked.
 The former name of this argument, \code{labels}, is deprecated and still accepted via \code{...}.}
 
-\item{method}{a list with three named elements
+\item{order}{how the matrix is ordered. It can be a list with three named
+elements that specify the seriation methods (default),
 \itemize{
-\item \code{inter_cluster}: seriation method for objects within clusters (default: \code{"GW_single"})
-\item \code{intra_cluster}: seriation method for reordering clusters when \code{cluster}
-are specified (default: \code{"spectral"}).
+\item \code{inter_cluster}: seriation method for reordering the clusters when \code{cluster}
+is specified (default: \code{"QAP_LS"}).
+\item \code{intra_cluster}: seriation method for the objects within clusters, or for
+all objects if there are no clusters (default: \code{"GW_single"}).
 \item \code{aggregation}: controls how
 inter cluster dissimilarities are computed from from the given dissimilarity
 matrix. The choices are \code{"avg"} (average pairwise dissimilarities;
@@ -82,7 +84,16 @@ average-link), \code{"min"} (minimal pairwise dissimilarities; single-link),
 \code{"Hausdorff"} (pairs up each point from one cluster with the most
 similar point from the other cluster and then uses the largest dissimilarity
 of paired up points). (default: \code{"avg"}).
-}}
+}
+
+For convenience, \code{order} can also be a single seriation method name (used for
+clusters and within clusters), \code{FALSE} or \code{NA} (no reordering; with \code{cluster}, only
+the clusters are put together), \code{TRUE} (the default
+list), or an existing order returned by \code{seriate()} or another plot
+function (see \code{\link[=find_order]{find_order()}}).
+
+The former name of this argument, \code{method}, is deprecated and still
+accepted via \code{...}.}
 
 \item{control}{a list of control options passed on to the seriation
 algorithm.  In case of two different seriation algorithms, \code{control}
@@ -172,7 +183,10 @@ containing graphical parameters for the cluster lines and cluster labels
 }
 \value{
 \code{dissplot()} returns an invisible object of class
-\code{cluster_proximity_matrix} with the following elements:
+\code{reordered_cluster_dissimilarity_matrix} with the following elements
+(\code{print()} shows a summary and the names of the available elements):
+\item{x_reordered}{ the reordered (and sampled) \code{dist} object that is plotted.}
+\item{labels}{ \code{NULL} or the cluster labels in the plotted order.}
 \item{order}{\code{NULL} or a \link{ser_permutation} (the same type as the result of
 \code{\link[=seriate]{seriate()}}) giving the order used to plot \code{x}. Use \code{get_order()} to get the
 order as an integer vector (the object labels are its names). If the whole
@@ -183,8 +197,15 @@ the order of the clusters and the order within clusters, and no dendrogram
 is available.}
 \item{cluster_order}{ \code{NULL} or integer vector giving the order of the
 clusters as plotted.}
-\item{method}{ vector of character strings indicating
-the seriation methods used for plotting \code{x}.}
+\item{seriation_methods}{ list with the seriation methods used between
+(\code{inter_cluster}) and within (\code{intra_cluster}) clusters.}
+\item{aggregation_method}{ how the dissimilarities between clusters were aggregated.}
+\item{cluster_dissimilarities}{ \code{NULL} or the matrix of aggregated
+dissimilarities between the clusters (in plotted order).}
+\item{sil}{ \code{NULL} or the silhouette information of the objects.}
+\item{diss_measure}{ the \code{method} attribute of the dissimilarity matrix.}
+\item{weight}{ the weights of the sampled objects in the plotted order (only if
+a sample with weights was used).}
 \item{dist_measure}{ name of the distance measure used (e.g., \code{"euclidean"}).}
 \item{k}{ \code{NULL} or integer scalar giving the number of clusters generated.}
 \item{description}{ a \code{data.frame} containing information (label, size, average
@@ -275,7 +296,7 @@ together.
 The silhouette panel (Rousseeuw 1987) that could be added with the option
 \code{silhouettes} in earlier versions was removed since the plot now uses base
 graphics. The option is ignored with a warning. The silhouette width can
-still be used to order objects within clusters (see \code{method}).
+still be used to order objects within clusters (see \code{order}).
 
 See \code{\link[=seriate]{seriate()}} for other available seriation methods for distance matrices.
 }
@@ -329,7 +350,7 @@ x_iris <- iris[sample(seq(nrow(iris))), -5]
 d <- dist(x_iris)
 
 # Plot original matrix
-dissplot(x_iris, method = "Identity", main = "Original Distance Matrix")
+dissplot(x_iris, order = "Identity", main = "Original Distance Matrix")
 
 # Plot reordered matrix to assess clustering tendency
 dissplot(x_iris)
@@ -340,22 +361,17 @@ dissplot(d)
 # Use a function to calculate other dissimilarities
 # Correlation distance
 dissplot(x_iris, 
-  dist_measure = function(x) as.dist(1 - cor(t(x))),
-  main = "Data (correlation distance)")
+  dist_measure = \(x) structure(as.dist(1 - cor(t(x))), method = "correlation"))
 
 # Assess the a k-means clustering and 3 clusters (which does not work well!)
 l <- kmeans(x_iris, centers = 3)$cluster
 dissplot(x_iris, cluster = l, main = "k-means")
 
-# Order the objects in the clusters by their silhouette width
-dissplot(x_iris, cluster = l,
-  method = list(inter_cluster = "QAP_LS", intra_cluster = "silhouette"))
-
 # Use par(mfrow) to place several plots on a page
 op <- par(mfrow = c(2, 2))
 
 # Visualize the clustering (using Spectral between clusters and MDS within)
-res <- dissplot(d, l, method = list(inter_cluster = "Spectral",
+res <- dissplot(d, l, order = list(inter_cluster = "Spectral",
                                     intra_cluster = "MDS"),
     main = "K-Means + Seriation")
 
@@ -379,7 +395,6 @@ par(op)
 
 # The reordered_cluster_dissimilarity_matrix object
 res
-names(res)
 
 ## --------------------------------------------------------------------
 ## ggplot-based dissplot
@@ -401,7 +416,7 @@ ggdissplot(x_iris, cluster = l, lower_tri = TRUE, upper_tri = FALSE) +
   labs(title = "Clustering Quality (K-means)")
 
 # Diverging color palette with manual set midpoint and different seriation methods
-ggdissplot(x_iris, l, method = list(inter_cluster = "ARSA", 
+ggdissplot(x_iris, l, order = list(inter_cluster = "ARSA", 
                                intra_cluster = "Spectral")) +
   labs(title = "Clustering Quality (K-means)", subtitle = "biased color scale") +
   scale_fill_gradient2(midpoint = 2)
