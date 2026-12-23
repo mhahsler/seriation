@@ -10,6 +10,12 @@ Create a seriation order which is a permutation of objects.
   [`seriate_rep()`](https://michael.hahsler.net/seriation/reference/seriate_best.md)
   [`seriate_improve()`](https://michael.hahsler.net/seriation/reference/seriate_best.md)
   : Best Seriation
+- [`registry_seriate`](https://michael.hahsler.net/seriation/reference/registry_for_seriation_methods.md)
+  [`list_seriation_methods()`](https://michael.hahsler.net/seriation/reference/registry_for_seriation_methods.md)
+  [`get_seriation_method()`](https://michael.hahsler.net/seriation/reference/registry_for_seriation_methods.md)
+  [`set_seriation_method()`](https://michael.hahsler.net/seriation/reference/registry_for_seriation_methods.md)
+  [`print(`*`<seriation_method>`*`)`](https://michael.hahsler.net/seriation/reference/registry_for_seriation_methods.md)
+  : Registry for Seriation Methods
 - [`register_DendSer()`](https://michael.hahsler.net/seriation/reference/register_DendSer.md)
   : Register Seriation Methods from Package DendSer
 - [`register_GA()`](https://michael.hahsler.net/seriation/reference/register_GA.md)
@@ -25,12 +31,6 @@ Create a seriation order which is a permutation of objects.
   : Register Seriation Based on 1D UMAP
 - [`register_vegan()`](https://michael.hahsler.net/seriation/reference/register_vegan.md)
   : Register Seriation Methods from Package vegan
-- [`registry_seriate`](https://michael.hahsler.net/seriation/reference/registry_for_seriation_methods.md)
-  [`list_seriation_methods()`](https://michael.hahsler.net/seriation/reference/registry_for_seriation_methods.md)
-  [`get_seriation_method()`](https://michael.hahsler.net/seriation/reference/registry_for_seriation_methods.md)
-  [`set_seriation_method()`](https://michael.hahsler.net/seriation/reference/registry_for_seriation_methods.md)
-  [`print(`*`<seriation_method>`*`)`](https://michael.hahsler.net/seriation/reference/registry_for_seriation_methods.md)
-  : Registry for Seriation Methods
 
 ## Seriation Criterion
 
@@ -55,6 +55,11 @@ Work with permutations returned by seriation methods.
   : Extracting Order Information from a Permutation Object
 - [`permute()`](https://michael.hahsler.net/seriation/reference/permute.md)
   : Permute the Order in Various Objects
+- [`as.hclust(`*`<ser_permutation_vector>`*`)`](https://michael.hahsler.net/seriation/reference/as_hclust.md)
+  [`as.hclust(`*`<ser_permutation>`*`)`](https://michael.hahsler.net/seriation/reference/as_hclust.md)
+  [`as.hclust(`*`<plot_order>`*`)`](https://michael.hahsler.net/seriation/reference/as_hclust.md)
+  [`as.hclust(`*`<reordered_cluster_dissimilarity_matrix>`*`)`](https://michael.hahsler.net/seriation/reference/as_hclust.md)
+  : Get the Dendrogram of a Seriation Order as an hclust Object
 - [`find_order()`](https://michael.hahsler.net/seriation/reference/find_order.md)
   : Find or Create a Seriation Order
 - [`permutation_vector2matrix()`](https://michael.hahsler.net/seriation/reference/permutation_vector2matrix.md)
@@ -82,6 +87,19 @@ Work with permutations returned by seriation methods.
   [`summary(`*`<ser_permutation_vector>`*`)`](https://michael.hahsler.net/seriation/reference/ser_permutation_vector.md)
   : Class ser_permutation_vector – A Single Permutation Vector for
   Seriation
+
+## Sampling
+
+Reduce the number of objects for large data sets.
+
+- [`extend_order()`](https://michael.hahsler.net/seriation/reference/extend_order.md)
+  : Extend the Order of a Sample to All Objects
+- [`sample_random()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+  [`sample_mmrs()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+  [`sample_kmeans()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+  [`sample_d2()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+  [`sample_leader()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
+  : Sampling Methods to Reduce the Number of Objects
 
 ## Visualizations
 
@@ -131,17 +149,10 @@ Visualize seriated data to discover patterns.
   : Different Useful Color Palettes
 - [`print(`*`<plot_order>`*`)`](https://michael.hahsler.net/seriation/reference/plot_order.md)
   : Results of Plots that Order Objects
-
-## Sampling
-
-Reduce the number of objects for large data sets.
-
-- [`sample_random()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
-  [`sample_mmrs()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
-  [`sample_kmeans()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
-  [`sample_d2()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
-  [`sample_leader()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
-  : Sampling Methods to Reduce the Number of Objects
+- [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+  [`ggprofile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+  [`profile_values()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+  : Profile Plot: Profile of a Seriation Order
 
 ## Data Sets
 
@@ -168,6 +179,7 @@ Reduce the number of objects for large data sets.
   Data Set
 - [`create_lines_data()`](https://michael.hahsler.net/seriation/reference/create_lines_data.md)
   [`create_ordered_data()`](https://michael.hahsler.net/seriation/reference/create_lines_data.md)
+  [`create_mixture_data()`](https://michael.hahsler.net/seriation/reference/create_lines_data.md)
   : Create Simulated Data for Seriation Evaluation
 - [`is.robinson()`](https://michael.hahsler.net/seriation/reference/is.robinson.md)
   [`random.robinson()`](https://michael.hahsler.net/seriation/reference/is.robinson.md)

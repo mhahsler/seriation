@@ -22,10 +22,9 @@ dissimilarity plots, and visual assessment of cluster tendency plots
   [`hmap_dist()`](https://michael.hahsler.net/seriation/reference/hmap.md),
   [`hmap_dendrogram()`](https://michael.hahsler.net/seriation/reference/hmap.md),
   [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
-  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md).
-  More tools for the visual assessment of clustering tendency (sVAT,
-  siVAT, VAT with diagonal tracing, cophenetic VAT, order plots and
-  profile plots) are in package VAT.
+  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
+  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
+  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md).
 
 - Large data sets: the plots use a sample of the objects (argument
   `sample`). The sampling methods are in
@@ -38,14 +37,25 @@ dissimilarity plots, and visual assessment of cluster tendency plots
 
 ## Available seriation methods and criteria
 
-- [A list with the implemented seriation
-  methods](https://michael.hahsler.net/seriation/articles/seriation_methods.html)
+- [A list with the implemented seriation methods for dissimilarity
+  data](https://michael.hahsler.net/seriation/articles/seriation_methods_dist.html)
 
-- [A visual comparison between seriation
-  methods](https://michael.hahsler.net/seriation/articles/comparison.html)
+- [A list with the implemented seriation methods for data matrices,
+  tables and data
+  frames](https://michael.hahsler.net/seriation/articles/seriation_methods_array.html)
 
-- [A list with the implemented seriation
-  criteria](https://michael.hahsler.net/seriation/articles/seriation_criteria.html)
+- [A visual comparison between seriation methods for dissimilarity
+  data](https://michael.hahsler.net/seriation/articles/comparison_dist.html)
+
+- [A visual comparison between seriation methods for data
+  matrices](https://michael.hahsler.net/seriation/articles/comparison_array.html)
+
+- [A list with the implemented seriation criteria for dissimilarity
+  data](https://michael.hahsler.net/seriation/articles/seriation_criteria_dist.html)
+
+- [A list with the implemented seriation criteria for data matrices,
+  tables and data
+  frames](https://michael.hahsler.net/seriation/articles/seriation_criteria_array.html)
 
 ## Quickstart guides
 
@@ -54,10 +64,6 @@ dissimilarity plots, and visual assessment of cluster tendency plots
 
 - [How to reorder correlation
   matrices](https://michael.hahsler.net/seriation/articles/correlation_matrix.html)
-
-- [How to evaluate clusters using dissimilarity
-  plots](https://michael.hahsler.net/VAT/articles/clustering.html)
-  (vignette in package VAT)
 
 ## References
 

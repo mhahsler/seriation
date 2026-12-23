@@ -188,7 +188,8 @@ Other plots:
 [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
 [`palette`](https://michael.hahsler.net/seriation/reference/palette.md),
 [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
-[`plot_order`](https://michael.hahsler.net/seriation/reference/plot_order.md)
+[`plot_order`](https://michael.hahsler.net/seriation/reference/plot_order.md),
+[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
 
 ## Author
 

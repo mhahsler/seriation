@@ -73,62 +73,11 @@ quality of a certain permutation of the objects in a dissimilarity
 matrix are currently implemented (for a more detailed description and an
 experimental comparison see Hahsler (2017)):
 
-- **`"Gradient_raw"`**: Gradient measure: Evaluates how well distances
-  increase when moving away from the diagonal of the distance matrix
-  (Hubert et al, 2001).
+### Anti-Robinson Structure
 
-  A symmetric dissimilarity matrix where the values in all rows and
-  columns only increase when moving away from the main diagonal is
-  called a perfect *anti-Robinson matrix* (Robinson 1951). A suitable
-  merit measure which quantifies the divergence of a matrix from the
-  anti-Robinson form is
-
-  \$\$M(D) = \sum\_{i=1}^n \sum\_{i\<k\<j} f(d\_{ij}, d\_{ik}) +
-  \sum\_{i\<k\<j} f(d\_{ij}, d\_{kj})\$\$
-
-  where \\f(.,.)\\ is a function which defines how a violation or
-  satisfaction of a gradient condition for an object triple (\\O_i, O_k,
-  O_j\\) is counted. Hubert et al (2001). `"Gradient_raw"` uses:
-
-  \$\$f(z,y) = sign(y-z) = +1 \\ \text{if}\\ z \< y;\\ 0\\ \text{if}\\ z
-  = y; \\ \text{and}\\ -1 \\ \text{if}\\ z \> y.\$\$
-
-  It results in the raw number of triples satisfying the gradient
-  constraints minus triples which violate the constraints.
-
-  This is a merit measure (higher is better).
-
-  Optimized by seriation method(s): `"BBURCG"`.
-
-  Control parameters: none
-
-- **`"Gradient_weighted"`**: Gradient measure (weighted): Evaluates how
-  well distances increase when moving away from the diagonal of the
-  distance matrix (Hubert et al, 2001).
-
-  A symmetric dissimilarity matrix where the values in all rows and
-  columns only increase when moving away from the main diagonal is
-  called a perfect *anti-Robinson matrix* (Robinson 1951). A suitable
-  merit measure which quantifies the divergence of a matrix from the
-  anti-Robinson form is
-
-  \$\$M(D) = \sum\_{i=1}^n \sum\_{i\<k\<j} f(d\_{ij}, d\_{ik}) +
-  \sum\_{i\<k\<j} f(d\_{ij}, d\_{kj})\$\$
-
-  where \\f(.,.)\\ is a function which defines how a violation or
-  satisfaction of a gradient condition for an object triple (\\O_i, O_k,
-  O_j\\) is counted. Hubert et al (2001). `"Gradient_weighted"` uses:
-
-  \$\$f(z,y) = \|y-z\| sign(y-z) = y-z\$\$
-
-  It weights each satisfaction or violation by its magnitude given by
-  the absolute difference between the values.
-
-  This is a merit measure (higher is better).
-
-  Optimized by seriation method(s): `"BBWRCG"`.
-
-  Control parameters: none
+These criteria measure how close the reordered dissimilarity matrix is
+to an anti-Robinson form, i.e., values increase when moving away from
+the diagonal.
 
 - **`"AR_events"`**: Anti-Robinson events: The number of violations of
   the anti-Robinson form (Chen, 2002).
@@ -219,6 +168,165 @@ experimental comparison see Hahsler (2017)):
 
   - `b` (default: `NULL`): band size defaults to a band of 20% of n
 
+- **`"ARc"`**: Anti-Robinson form cost (Earle and Hurley, 2015).
+
+  This is a loss measure (lower is better).
+
+  Optimized by seriation method(s): `"DendSer_ARc"`.
+
+  Control parameters: none
+
+- **`"Gradient_raw"`**: Gradient measure: Evaluates how well distances
+  increase when moving away from the diagonal of the distance matrix
+  (Hubert et al, 2001).
+
+  A symmetric dissimilarity matrix where the values in all rows and
+  columns only increase when moving away from the main diagonal is
+  called a perfect *anti-Robinson matrix* (Robinson 1951). A suitable
+  merit measure which quantifies the divergence of a matrix from the
+  anti-Robinson form is
+
+  \$\$M(D) = \sum\_{i=1}^n \sum\_{i\<k\<j} f(d\_{ij}, d\_{ik}) +
+  \sum\_{i\<k\<j} f(d\_{ij}, d\_{kj})\$\$
+
+  where \\f(.,.)\\ is a function which defines how a violation or
+  satisfaction of a gradient condition for an object triple (\\O_i, O_k,
+  O_j\\) is counted. Hubert et al (2001). `"Gradient_raw"` uses:
+
+  \$\$f(z,y) = sign(y-z) = +1 \\ \text{if}\\ z \< y;\\ 0\\ \text{if}\\ z
+  = y; \\ \text{and}\\ -1 \\ \text{if}\\ z \> y.\$\$
+
+  It results in the raw number of triples satisfying the gradient
+  constraints minus triples which violate the constraints.
+
+  This is a merit measure (higher is better).
+
+  Optimized by seriation method(s): `"BBURCG"`.
+
+  Control parameters: none
+
+- **`"Gradient_weighted"`**: Gradient measure (weighted): Evaluates how
+  well distances increase when moving away from the diagonal of the
+  distance matrix (Hubert et al, 2001).
+
+  A symmetric dissimilarity matrix where the values in all rows and
+  columns only increase when moving away from the main diagonal is
+  called a perfect *anti-Robinson matrix* (Robinson 1951). A suitable
+  merit measure which quantifies the divergence of a matrix from the
+  anti-Robinson form is
+
+  \$\$M(D) = \sum\_{i=1}^n \sum\_{i\<k\<j} f(d\_{ij}, d\_{ik}) +
+  \sum\_{i\<k\<j} f(d\_{ij}, d\_{kj})\$\$
+
+  where \\f(.,.)\\ is a function which defines how a violation or
+  satisfaction of a gradient condition for an object triple (\\O_i, O_k,
+  O_j\\) is counted. Hubert et al (2001). `"Gradient_weighted"` uses:
+
+  \$\$f(z,y) = \|y-z\| sign(y-z) = y-z\$\$
+
+  It weights each satisfaction or violation by its magnitude given by
+  the absolute difference between the values.
+
+  This is a merit measure (higher is better).
+
+  Optimized by seriation method(s): `"BBWRCG"`.
+
+  Control parameters: none
+
+### Value differences weighted by rank differences
+
+These criteria weight the dissimilarities (or their differences) by the
+rank differences of the objects in the order. Similar objects should be
+close to each other in the order.
+
+- **`"LS"`**: Linear Seriation Criterion: Weights the distances with the
+  absolute rank differences (Hubert and Schultz, 1976).
+
+  Weights the distances with the absolute rank differences (Hubert and
+  Schultz, 1976).
+
+  \$\$L(D) = \sum\_{i,j=1}^n d(i,j) \|i-j\|\$\$
+
+  This is a merit measure (higher is better).
+
+  Optimized by seriation method(s): `"ARSA"`, `"QAP_LS"`.
+
+  Control parameters: none
+
+- **`"2SUM"`**: 2-Sum Criterion: The 2-Sum loss criterion multiplies the
+  similarity between objects with the squared rank differences (Barnard,
+  Pothen and Simon, 1993).
+
+  The 2-Sum loss criterion multiplies the similarity between objects
+  with the squared rank differences (Barnard, Pothen and Simon, 1993).
+
+  \$\$L(D) = \sum\_{i,j=1}^n 1/(1+d(i,j)) (i-j)^2,\$\$
+
+  where \\s(i,j) = 1/(1+d(i,j))\\ represents the similarity between
+  objects \\i\\ and \\j\\.
+
+  This is a loss measure (lower is better).
+
+  Optimized by seriation method(s): `"QAP_2SUM"`, `"Spectral"`,
+  `"Spectral_norm"`.
+
+  Control parameters: none
+
+- **`"Inertia"`**: Inertia criterion: Measures the moment of the inertia
+  of dissimilarity values around the diagonal of the distance matrix
+  (Caraux and Pinloche, 2005).
+
+  Measures the moment of the inertia of dissimilarity values around the
+  diagonal as
+
+  \$\$M(D) = \sum\_{i=1}^n \sum\_{j=1}^n d(i,j)\|i-j\|^2\$\$
+
+  \\\|i-j\|\\ is used as a measure for the distance to the diagonal and
+  \\d(i,j)\\ gives the weight (Caraux and Pinloche, 2005). This
+  criterion gives higher weight to values farther away from the
+  diagonal. It increases with quality.
+
+  This is a merit measure (higher is better).
+
+  Optimized by seriation method(s): `"QAP_Inertia"`.
+
+  Control parameters: none
+
+- **`"Least_squares"`**: Least squares criterion: The sum of squared
+  differences between distances and the rank differences (Caraux and
+  Pinloche, 2005).
+
+  The sum of squared differences between distances and the rank
+  differences (Caraux and Pinloche, 2005): \$\$L(D) = \sum\_{i=1}^n
+  \sum\_{j=1}^n (d(i,j) - \|i-j\|)^2,\$\$ where \\d(i,j)\\ is an element
+  of the dissimilarity matrix \\D\\ and \\\|i-j\|\\ is the rank
+  difference between the objects.
+
+  Note that if Euclidean distance is used to calculate \\D\\ from a data
+  matrix \\X\\, the order of the elements in \\X\\ by projecting them on
+  the first principal component of \\X\\ minimizes this criterion. The
+  least squares criterion is related to *unidimensional scaling.*
+
+  This is a loss measure (lower is better).
+
+  Control parameters: none
+
+- **`"Rho"`**: Absolute value of the Spearman rank correlation between
+  original distances and rank differences of the order.
+
+  The absolute value of the Spearman rank correlation between the
+  original distances and the rank differences in the order. The absolute
+  value is taken because a reverse order is equivalent.
+
+  This is a merit measure (higher is better).
+
+  Control parameters: none
+
+### Graph-based
+
+These criteria evaluate the path through the objects given by the order
+or the neighbors of a value in the reordered matrix.
+
 - **`"Path_length"`**: Hamiltonian path length: Sum of distances by
   following the permutation (Caraux and Pinloche, 2005).
 
@@ -265,89 +373,6 @@ experimental comparison see Hahsler (2017)):
 
   Control parameters: none
 
-- **`"Inertia"`**: Inertia criterion: Measures the moment of the inertia
-  of dissimilarity values around the diagonal of the distance matrix
-  (Caraux and Pinloche, 2005).
-
-  Measures the moment of the inertia of dissimilarity values around the
-  diagonal as
-
-  \$\$M(D) = \sum\_{i=1}^n \sum\_{j=1}^n d(i,j)\|i-j\|^2\$\$
-
-  \\\|i-j\|\\ is used as a measure for the distance to the diagonal and
-  \\d(i,j)\\ gives the weight (Caraux and Pinloche, 2005). This
-  criterion gives higher weight to values farther away from the
-  diagonal. It increases with quality.
-
-  This is a merit measure (higher is better).
-
-  Optimized by seriation method(s): `"QAP_Inertia"`.
-
-  Control parameters: none
-
-- **`"Least_squares"`**: Least squares criterion: The sum of squared
-  differences between distances and the rank differences (Caraux and
-  Pinloche, 2005).
-
-  The sum of squared differences between distances and the rank
-  differences (Caraux and Pinloche, 2005): \$\$L(D) = \sum\_{i=1}^n
-  \sum\_{j=1}^n (d(i,j) - \|i-j\|)^2,\$\$ where \\d(i,j)\\ is an element
-  of the dissimilarity matrix \\D\\ and \\\|i-j\|\\ is the rank
-  difference between the objects.
-
-  Note that if Euclidean distance is used to calculate \\D\\ from a data
-  matrix \\X\\, the order of the elements in \\X\\ by projecting them on
-  the first principal component of \\X\\ minimizes this criterion. The
-  least squares criterion is related to *unidimensional scaling.*
-
-  This is a loss measure (lower is better).
-
-  Control parameters: none
-
-- **`"LS"`**: Linear Seriation Criterion: Weights the distances with the
-  absolute rank differences (Hubert and Schultz, 1976).
-
-  Weights the distances with the absolute rank differences (Hubert and
-  Schultz, 1976).
-
-  \$\$L(D) = \sum\_{i,j=1}^n d(i,j) \|i-j\|\$\$
-
-  This is a merit measure (higher is better).
-
-  Optimized by seriation method(s): `"ARSA"`, `"QAP_LS"`.
-
-  Control parameters: none
-
-- **`"2SUM"`**: 2-Sum Criterion: The 2-Sum loss criterion multiplies the
-  similarity between objects with the squared rank differences (Barnard,
-  Pothen and Simon, 1993).
-
-  The 2-Sum loss criterion multiplies the similarity between objects
-  with the squared rank differences (Barnard, Pothen and Simon, 1993).
-
-  \$\$L(D) = \sum\_{i,j=1}^n 1/(1+d(i,j)) (i-j)^2,\$\$
-
-  where \\s(i,j) = 1/(1+d(i,j))\\ represents the similarity between
-  objects \\i\\ and \\j\\.
-
-  This is a loss measure (lower is better).
-
-  Optimized by seriation method(s): `"QAP_2SUM"`, `"Spectral"`,
-  `"Spectral_norm"`.
-
-  Control parameters: none
-
-- **`"Rho"`**: Absolute value of the Spearman rank correlation between
-  original distances and rank differences of the order.
-
-  The absolute value of the Spearman rank correlation between the
-  original distances and the rank differences in the order. The absolute
-  value is taken because a reverse order is equivalent.
-
-  This is a merit measure (higher is better).
-
-  Control parameters: none
-
 - **`"ME"`**: Measure of effectiveness applied to the reordered
   similarity matrix (McCormick, 1972).
 
@@ -386,13 +411,20 @@ experimental comparison see Hahsler (2017)):
 
   Control parameters: none
 
-- **`"ARc"`**: Anti-Robinson form cost (Earle and Hurley, 2015).
+### Other criteria
+
+- **`"MDS_stress"`**: Normalized stress of a configuration given by a
+  seriation order
 
   This is a loss measure (lower is better).
 
-  Optimized by seriation method(s): `"DendSer_ARc"`.
+  Optimized by seriation method(s): `"MDS"`, `"Sammon_mapping"`,
+  `"isoMDS"`, `"metaMDS"`, `"monoMDS"`.
 
-  Control parameters: none
+  Control parameters:
+
+  - `warn` (default: `FALSE`): produce a warning if the 1D MDS fit does
+    not preserve the given order (see ? seriation::uniscale).
 
 - **`"smacof_stress0"`**: Stress0 calculated for different
   transformation types from package smacof.
@@ -411,19 +443,6 @@ experimental comparison see Hahsler (2017)):
   - `more` (default: `NA`): more arguments are passed on to
     smacof::stress0.
 
-- **`"MDS_stress"`**: Normalized stress of a configuration given by a
-  seriation order
-
-  This is a loss measure (lower is better).
-
-  Optimized by seriation method(s): `"MDS"`, `"Sammon_mapping"`,
-  `"isoMDS"`, `"metaMDS"`, `"monoMDS"`.
-
-  Control parameters:
-
-  - `warn` (default: `FALSE`): produce a warning if the 1D MDS fit does
-    not preserve the given order (see ? seriation::uniscale).
-
 ## Criteria for matrices (matrix)
 
 For a general matrix \\X = x\_{ij}\\, \\i = 1 \ldots n\\ and \\j = 1
@@ -433,6 +452,35 @@ implemented. The measures reward different patterns: `"ME"` and
 (anywhere for ME, along the diagonal for Cor_R). The stress measures are
 loss measures that reward neighboring values being similar, whatever
 their size.
+
+### Value differences weighted by rank differences
+
+These criteria weight the values by the positions of the rows and
+columns in the order.
+
+- **`"Cor_R"`**: Weighted correlation coefficient R: A measure of
+  effectiveness normalized between -1 and 1 (Deutsch and Martin, 1971).
+
+  Developed as the Measure of Effectiveness for the Moment Ordering
+  Algorithm (Deutsch and Martin, 1971). R is a merit measure normalized
+  so that its value always lies in \\\[-1,1\]\\. For the special case of
+  a square matrix \\R=1\\ corresponds to only the main diagonal being
+  filled, \\R=0\\ to a random distribution of value throughout the
+  array, and \\R=-1\\ to the opposite diagonal only being filled.
+
+  **Note:** Cor_R rewards large values that lie along the main diagonal.
+  Since the values are used as weights, large entries away from the
+  diagonal lower R. It is therefore more specific than ME, which rewards
+  large values next to each other anywhere in the matrix.
+
+  This is a merit measure (higher is better).
+
+  Control parameters: none
+
+### Graph-based
+
+These criteria evaluate the neighbors of each value in the reordered
+matrix (a grid graph).
 
 - **`"ME"`**: Measure of effectiveness (McCormick, 1972).
 
@@ -460,25 +508,6 @@ their size.
   This is a merit measure (higher is better).
 
   Optimized by seriation method(s): `"BEA"`, `"BEA_TSP"`.
-
-  Control parameters: none
-
-- **`"Cor_R"`**: Weighted correlation coefficient R: A measure of
-  effectiveness normalized between -1 and 1 (Deutsch and Martin, 1971).
-
-  Developed as the Measure of Effectiveness for the Moment Ordering
-  Algorithm (Deutsch and Martin, 1971). R is a merit measure normalized
-  so that its value always lies in \\\[-1,1\]\\. For the special case of
-  a square matrix \\R=1\\ corresponds to only the main diagonal being
-  filled, \\R=0\\ to a random distribution of value throughout the
-  array, and \\R=-1\\ to the opposite diagonal only being filled.
-
-  **Note:** Cor_R rewards large values that lie along the main diagonal.
-  Since the values are used as weights, large entries away from the
-  diagonal lower R. It is therefore more specific than ME, which rewards
-  large values next to each other anywhere in the matrix.
-
-  This is a merit measure (higher is better).
 
   Control parameters: none
 
@@ -625,18 +654,18 @@ rbind(
     unordered = criterion(d),
     ordered = criterion(d, o)
 )
-#>                2SUM AR_deviations AR_events      BAR Gradient_raw
-#> unordered 1042.8504     42.605409       126 19.06098          -12
-#> ordered    905.4322      6.689809        50  9.85200          140
-#>           Gradient_weighted  Inertia       LS Lazy_path_length Least_squares
-#> unordered         -6.172674 1057.870 208.7539         38.35079      1277.754
-#> ordered           60.821320 1395.117 253.4166         15.52760      1188.428
+#>                2SUM AR_deviations AR_events       BAR Gradient_raw
+#> unordered 1141.0701     38.992612       114 13.745877           12
+#> ordered    991.4352      4.795517        41  8.295934          158
+#>           Gradient_weighted   Inertia       LS Lazy_path_length Least_squares
+#> unordered         -8.022305  782.1064 160.8003         21.29476      1357.457
+#> ordered           56.306347 1157.2465 203.6861         12.77536      1271.686
 #>           MDS_stress       ME Moore_stress Neumann_stress Path_length      RGAR
-#> unordered  0.6871916 78.04828     38.86075      27.948280    7.430886 0.5250000
-#> ordered    0.3435647 83.44852     16.11788       7.631802    2.874809 0.2083333
+#> unordered  0.7197464 92.25124     30.91883      17.904523    4.685669 0.4750000
+#> ordered    0.2559353 95.70606     12.34751       7.305671    2.820016 0.1708333
 #>                  Rho
-#> unordered 0.09524385
-#> ordered   0.68802023
+#> unordered 0.08978231
+#> ordered   0.68928571
 
 ## compare RGAR by window size (from local to global)
 w <- 2:(nrow(m)-1)

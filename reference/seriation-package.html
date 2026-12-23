@@ -27,15 +27,7 @@ Infrastructure for ordering objects with an implementation of several seriation/
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/seriation.html">Get started</a></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
-    <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item" href="../articles/index.html">More articles...</a></li>
-  </ul></li>
+<li class="nav-item"><a class="nav-link" href="../articles/index.html">Articles</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -64,9 +56,7 @@ Infrastructure for ordering objects with an implementation of several seriation/
 
 
 <ul><li><p>Seriation: <code><a href="seriate.html">seriate()</a></code>, <code><a href="criterion.html">criterion()</a></code>, <code><a href="get_order.html">get_order()</a></code>, <code><a href="permute.html">permute()</a></code></p></li>
-<li><p>Visualization: <code><a href="pimage.html">pimage()</a></code>, <code><a href="bertinplot.html">bertinplot()</a></code>, <code><a href="hmap.html">hmap_dist()</a></code>, <code><a href="hmap.html">hmap_dendrogram()</a></code>, <code><a href="dissplot.html">dissplot()</a></code>, <code><a href="VAT.html">VAT()</a></code>.
-More tools for the visual assessment of clustering tendency (sVAT, siVAT, VAT with diagonal
-tracing, cophenetic VAT, order plots and profile plots) are in package <span class="pkg">VAT</span>.</p></li>
+<li><p>Visualization: <code><a href="pimage.html">pimage()</a></code>, <code><a href="bertinplot.html">bertinplot()</a></code>, <code><a href="hmap.html">hmap_dist()</a></code>, <code><a href="hmap.html">hmap_dendrogram()</a></code>, <code><a href="dissplot.html">dissplot()</a></code>, <code><a href="VAT.html">VAT()</a></code>, <code><a href="order_plot.html">order_plot()</a></code>, <code><a href="profile_plot.html">profile_plot()</a></code>.</p></li>
 <li><p>Large data sets: the plots use a sample of the objects (argument <code>sample</code>).
 The sampling methods are in <a href="sample_methods.html">sample_methods</a> (<code><a href="sample_methods.html">sample_random()</a></code>,
 <code><a href="sample_methods.html">sample_mmrs()</a></code>, <code><a href="sample_methods.html">sample_kmeans()</a></code>, <code><a href="sample_methods.html">sample_d2()</a></code>, <code><a href="sample_methods.html">sample_leader()</a></code>).</p></li>
@@ -75,9 +65,12 @@ The sampling methods are in <a href="sample_methods.html">sample_methods</a> (<c
     <h2 id="available-seriation-methods-and-criteria">Available seriation methods and criteria<a class="anchor" aria-label="anchor" href="#available-seriation-methods-and-criteria"></a></h2>
 
 
-<ul><li><p><a href="https://michael.hahsler.net/seriation/articles/seriation_methods.html">A list with the implemented seriation methods</a></p></li>
-<li><p><a href="https://michael.hahsler.net/seriation/articles/comparison.html">A visual comparison between seriation methods</a></p></li>
-<li><p><a href="https://michael.hahsler.net/seriation/articles/seriation_criteria.html">A list with the implemented seriation criteria</a></p></li>
+<ul><li><p><a href="https://michael.hahsler.net/seriation/articles/seriation_methods_dist.html">A list with the implemented seriation methods for dissimilarity data</a></p></li>
+<li><p><a href="https://michael.hahsler.net/seriation/articles/seriation_methods_array.html">A list with the implemented seriation methods for data matrices, tables and data frames</a></p></li>
+<li><p><a href="https://michael.hahsler.net/seriation/articles/comparison_dist.html">A visual comparison between seriation methods for dissimilarity data</a></p></li>
+<li><p><a href="https://michael.hahsler.net/seriation/articles/comparison_array.html">A visual comparison between seriation methods for data matrices</a></p></li>
+<li><p><a href="https://michael.hahsler.net/seriation/articles/seriation_criteria_dist.html">A list with the implemented seriation criteria for dissimilarity data</a></p></li>
+<li><p><a href="https://michael.hahsler.net/seriation/articles/seriation_criteria_array.html">A list with the implemented seriation criteria for data matrices, tables and data frames</a></p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="quickstart-guides">Quickstart guides<a class="anchor" aria-label="anchor" href="#quickstart-guides"></a></h2>
@@ -85,7 +78,6 @@ The sampling methods are in <a href="sample_methods.html">sample_methods</a> (<c
 
 <ul><li><p><a href="https://michael.hahsler.net/seriation/articles/heatmaps.html">How to reorder heatmaps</a></p></li>
 <li><p><a href="https://michael.hahsler.net/seriation/articles/correlation_matrix.html">How to reorder correlation matrices</a></p></li>
-<li><p><a href="https://michael.hahsler.net/VAT/articles/clustering.html" class="external-link">How to evaluate clusters using dissimilarity plots</a> (vignette in package <span class="pkg">VAT</span>)</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>

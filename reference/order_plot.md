@@ -16,6 +16,8 @@ order_plot(
   dist_measure = "euclidean",
   line_args = NULL,
   show_direction = TRUE,
+  mark_jumps = NULL,
+  jump_args = list(lty = "dashed"),
   use_sample_weights = TRUE,
   main = "Order plot",
   sub = NULL,
@@ -29,6 +31,8 @@ ggorder_plot(
   dist_measure = "euclidean",
   line_args = NULL,
   show_direction = TRUE,
+  mark_jumps = NULL,
+  jump_args = list(linetype = "dashed"),
   ...
 )
 ```
@@ -39,14 +43,7 @@ ggorder_plot(
 
   a `dist` object or a data set (a data matrix or a data.frame with
   objects as rows). For a data set, the distances between objects are
-  calculated internally using `dist_measure` (after sampling, see
-  `sample`). Note that only objects of class
-  [dist](https://rdrr.io/r/stats/dist.html) are interpreted as
-  distances. For data with mixed numeric and categorical columns,
-  calculate a [dist](https://rdrr.io/r/stats/dist.html) object first
-  (e.g., with
-  [`cluster::daisy()`](https://rdrr.io/pkg/cluster/man/daisy.html); see
-  Foss et al., 2019, for an overview of distances for mixed-type data).
+  calculated using `dist_measure` after sampling).
 
 - order:
 
@@ -61,45 +58,20 @@ ggorder_plot(
 
 - sample:
 
-  `NULL`, a single integer, a vector of object indices or a function. If
-  `x` contains more than `sample` objects (rows for data), then a random
-  sample of `sample` objects is drawn using
-  [`sample_random()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
-  and used instead of all objects. This keeps the runtime and the size
-  of the plot manageable for large data sets. A message is shown when a
-  sample is used. Use [`set.seed()`](https://rdrr.io/r/base/Random.html)
-  for reproducible samples or `NULL` to always use all objects. For
+  a single integer for the random sample size (default: 1000), a vector
+  of object indices, a sampling function or `NULL` (no sampling). For
   other sampling methods, use a function that is called with `x` and
-  returns a take vector, e.g., `\(x) sample_kmeans(x, size = 1000)`, or
-  a vector of at least 2 object indices (a take vector, e.g., the result
-  of `sample_mmrs(x, 500)`). See
+  returns a take vector, e.g., `\(x) sample_mmrs(x, size = 1000)`. See
   [sample_methods](https://michael.hahsler.net/seriation/reference/sample_methods.md)
-  for the available sampling methods. If the sample has different
-  weights (attribute `weight` of the sample, e.g., the sizes of the
-  k-means clusters or the MMRS partitions), then the sampled objects are
-  drawn with a size proportional to their weight (see
-  `use_sample_weights`), so the sizes of the clusters in the plot
-  reflect the data.
+  for the available sampling methods.
 
 - dist_measure:
 
   used only if `x` is a data matrix or a data.frame. Either the name of
   a distance measure supported by
-  [`stats::dist()`](https://rdrr.io/r/stats/dist.html) (`"euclidean"`,
-  `"maximum"`, `"manhattan"`, `"canberra"`, `"binary"` or `"minkowski"`;
-  the data needs to be numeric) or a function that takes the (sampled)
-  data (matrix or data.frame, objects are rows) and returns a
-  [dist](https://rdrr.io/r/stats/dist.html) object, or a
-  [dist](https://rdrr.io/r/stats/dist.html) object for all rows of `x`.
-  The sample is always taken from the data first (see `sample`) and a
-  given [dist](https://rdrr.io/r/stats/dist.html) object is subsetted to
-  the sample. Use a function to calculate the dissimilarities only for
-  the sample. Distance transformations that make clusters easier to see
-  (e.g., `VAT::dist_snn(k = 5)`, `VAT::dist_path()` or the kernel
-  dissimilarities in `VAT::dist_transform`) from package VAT can be used
-  here. Default is `"euclidean"`. See
-  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
-  for examples.
+  [`stats::dist()`](https://rdrr.io/r/stats/dist.html) or a distance
+  function that returns a [dist](https://rdrr.io/r/stats/dist.html)
+  object. Default is `"euclidean"`.
 
 - line_args:
 
@@ -113,47 +85,57 @@ ggorder_plot(
 - show_direction:
 
   logical; show the direction of the order by marking the first object
-  with a circle and adding an arrow head to the last step of the path
-  pointing to the last object. Both use the color of the path (red by
-  default, see `line_args`).
+  with a large circle, the last object with a smaller circle, and adding
+  an arrow head to the last step of the path. All use the color of the
+  path (red by default, see `line_args`).
+
+- mark_jumps:
+
+  `NULL` (default) or a number. Steps of the path that are longer than
+  `mark_jumps` (the Euclidean distance between the two objects in the 2D
+  plot) are drawn with the arguments in `jump_args` (a dashed line by
+  default). This makes jumps between clusters visible.
+
+- jump_args:
+
+  a list with arguments for drawing the jumps (see `mark_jumps`) in the
+  same format as `line_args`. They replace the arguments in `line_args`
+  for the jumps (e.g., `list(lty = "dotted", col = "orange")`). The
+  default is `list(lty = "dashed")` (`ggorder_plot()`:
+  `list(linetype = "dashed")`).
 
 - use_sample_weights:
 
   if the sample has weights (see
   [sample_methods](https://michael.hahsler.net/seriation/reference/sample_methods.md)),
-  draw sampled objects with a size proportional to their weight (the
-  size of the cells in `VAT::VAT()`,
-  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
-  and `VAT::copheneticVAT()`, the symbol area in `order_plot()` and the
-  bar width in `VAT::profile_plot()`)? `TRUE`, `FALSE` (equal sizes) or,
-  for the plots with an image (`VAT::VAT()`,
-  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
-  and `VAT::copheneticVAT()`), a number (default 500) that is the
-  maximal number of objects for which weights are used. Drawing cells of
-  different sizes is slow for many objects and the sizes make little
-  visible difference for large samples, so above the number the fast
-  image with equal sizes is drawn and a message is shown. The default
-  for `order_plot()` and `VAT::profile_plot()` is `TRUE`. The ggplot2
-  versions do not use weights.
+  draw sampled objects with a size proportional to their weight. Since
+  this is only fast and useful for small plots, a number (default: 500)
+  can be specified for the maximal number of objects for which weights
+  are used for drawing. The ggplot2 versions do not use weights.
 
 - main:
 
-  title of the plot. The ggplot2 versions have no `main` argument: add a
+  title of the plot. The ggplot2 versions have no `main` argument, add a
   title with
   [`ggplot2::labs()`](https://ggplot2.tidyverse.org/reference/labs.html).
 
 - sub:
 
   subtitle of the plot shown below the title. The default `NULL` shows
-  the distance measure and the seriation method (e.g., "Euclidean
-  distance · GW_single order"). Use `""` to show no subtitle.
+  the distance measure and the seriation method. Use `""` to show no
+  subtitle.
 
 - ...:
 
   further arguments are passed on to
   [`graphics::plot()`](https://rdrr.io/r/graphics/plot.default.html)
-  which draws the objects (e.g., `pch`, `col`, `main`). For
-  `ggorder_plot()`, they are passed on to
+  which draws the objects (e.g., `pch`, `col`, `main`). The default
+  aspect ratio is `asp = 1` so distances in the 2D plot are not
+  distorted; use `asp = NA` to fill the plot region. For
+  `ggorder_plot()`, add
+  [`ggplot2::coord_fixed()`](https://ggplot2.tidyverse.org/reference/coord_fixed.html)
+  to the plot to get a fixed aspect ratio; its `...` arguments are
+  passed on to
   [`ggplot2::geom_point()`](https://ggplot2.tidyverse.org/reference/geom_point.html)
   (e.g., `color`, `size`).
 
@@ -161,9 +143,17 @@ ggorder_plot(
 
 `order_plot()` returns invisibly a list with the elements `order` (the
 order shown as row indices of `coordinates`; a
-[ser_permutation_vector](https://michael.hahsler.net/seriation/reference/ser_permutation_vector.md)
-with the object labels as names and the seriation method, see
-[`get_method()`](https://michael.hahsler.net/seriation/reference/ser_permutation_vector.md)),
+[ser_permutation](https://michael.hahsler.net/seriation/reference/ser_permutation.md)
+like the result of
+[`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md).
+Use
+[`get_order()`](https://michael.hahsler.net/seriation/reference/get_order.md)
+to get the order as an integer vector with the object labels as names.
+The seriation method is available with `get_method(order[[1]])`. If the
+order was created by a hierarchical method (e.g., `"GW"` or `"OLO"`),
+then `order[[1]]` also contains the dendrogram (an `hclust` object for
+the plotted objects), else it is a
+[ser_permutation_vector](https://michael.hahsler.net/seriation/reference/ser_permutation_vector.md)),
 `coordinates` (the 2D coordinates of the plotted objects, one row per
 object), `sample` (the row numbers of the objects in `x` that were used,
 so `sample[order]` is the order in terms of the rows of `x`; all rows if
@@ -206,8 +196,15 @@ The path connecting the objects in the order is drawn with
 [`graphics::lines()`](https://rdrr.io/r/graphics/lines.html).
 
 Sampling (argument `sample`) is only used if `order` is created by
-seriation (not for an existing order). The explained variance of a
-projection is shown at the bottom of the plot.
+seriation (not for an existing order). An existing order of a sample can
+be used with `sample` set to the sampled objects (a vector with the rows
+of `x`, in the same order as the objects in `order` before it is
+applied, e.g., the result of
+[`sample_mmrs()`](https://michael.hahsler.net/seriation/reference/sample_methods.md);
+see
+[`extend_order()`](https://michael.hahsler.net/seriation/reference/extend_order.md)).
+The explained variance of a projection is shown at the bottom of the
+plot.
 
 If the sample has weights (e.g., from
 [`sample_kmeans()`](https://michael.hahsler.net/seriation/reference/sample_methods.md),
@@ -226,7 +223,8 @@ Other plots:
 [`hmap_dist()`](https://michael.hahsler.net/seriation/reference/hmap.md),
 [`palette`](https://michael.hahsler.net/seriation/reference/palette.md),
 [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
-[`plot_order`](https://michael.hahsler.net/seriation/reference/plot_order.md)
+[`plot_order`](https://michael.hahsler.net/seriation/reference/plot_order.md),
+[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
 
 ## Author
 
@@ -237,34 +235,50 @@ Michael Hahsler
 ``` r
 set.seed(1234)
 # three clusters in random order
-x <- create_mixture_data(150, k = 3, sd = .5, outliers = 10)
-#> Error in create_mixture_data(150, k = 3, sd = 0.5, outliers = 10): could not find function "create_mixture_data"
+x <- create_mixture_data(50, k = 3, sd = .5, outliers = 10)
 
 # Original randomized order
 order_plot(x, order = "Identity")
-#> Error: object 'x' not found
 
-# Data are plotted as they are (2 columns); the path visits one cluster
-# after the other. The plot invisibly returns the found order.
-o <- order_plot(x, order = "TSP")
-#> Error: object 'x' not found
-str(o)
-#> Error: object 'o' not found
+
+# Order plot with default reordering
+o <- order_plot(x)
+
+o
+#> order_plot(): Order of the objects used for plotting
+#>   objects in the order: 50
+#>   seriation method:     GW_single
+#>   distance measure:     euclidean
+#>   sample:               none (all objects are used)
+#>   elements:             order, coordinates, sample, explained, dist_measure
+
+str(get_order(o))
+#>  Named int [1:50] 23 20 32 19 29 13 7 9 25 40 ...
+#>  - attr(*, "names")= chr [1:50] "23" "20" "32" "19" ...
+plot(as.hclust(o))
+
+
+# Mark jumps (distance > 2) with dashed lines
+order_plot(x, o, mark_jumps = 2)
+
 
 # Distance matrix: the projection uses MDS
 d <- dist(x)
-#> Error: object 'x' not found
-order_plot(d, order = "OLO")
-#> Error: object 'd' not found
+order_plot(d, order = "OLO_complete")
 
-# Use an existing order and change the line
-o <- seriate(d, "GW")
-#> Error: object 'd' not found
-order_plot(d, order = o, 
+
+# Use an existing order and change the line and do not show the direction
+o <- seriate(d, "GW_single")
+order_plot(d, order = o, show_direction = FALSE,
            line_args = list(col = "blue", lwd = 2, lty = 2))
-#> Error: object 'd' not found
+
 
 # With sampling. Points are resized depending on the sampled points represent
-order_plot(x, sample = \(x) sample_mmrs(x, size = 15))
-#> Error: object 'x' not found
+set.seed(1234)
+o <- order_plot(x, sample = \(x) sample_mmrs(x, size = 20), mark_jumps = 5)
+#> Using a maximin random (MMRS) sample of 20 of 50 objects. Use 'sample = NULL' to plot all objects.
+
+order_plot(x, o, mark_jumps = 5,  
+           jump_args = list(col = NULL), show_direction = FALSE)
+#> Using a maximin random (MMRS) sample of 20 of 50 objects. Use 'sample = NULL' to plot all objects.
 ```

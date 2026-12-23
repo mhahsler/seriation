@@ -7,8 +7,11 @@ pairwise correlation coefficients between variables. Reordering the
 variables and plotting the matrix can help reveal hidden patterns among
 them. The package **seriation** ([Hahsler et al.
 2008](#ref-seriation:Hahsler+Hornik:2008)) implements a large number of
-reordering methods (see: the [list with all implemented seriation
-methods](https://michael.hahsler.net/seriation/articles/seriation_methods.html)).
+reordering methods (see: the list with all implemented seriation methods
+for [dissimilarity
+data](https://michael.hahsler.net/seriation/articles/seriation_methods_dist.html)
+and [data
+matrices](https://michael.hahsler.net/seriation/articles/seriation_methods_array.html)).
 `seriation` also provides a set of functions to display reordered
 matrices:
 

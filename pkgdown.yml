@@ -2,14 +2,19 @@ pandoc: 3.8.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
-  comparison: comparison.html
+  comparison_array: comparison_array.html
+  comparison_dist: comparison_dist.html
   correlation_matrix: correlation_matrix.html
   heatmaps: heatmaps.html
-  seriation_criteria: seriation_criteria.html
-  seriation_methods: seriation_methods.html
+  sampling: sampling.html
+  seriation_criteria_array: seriation_criteria_array.html
+  seriation_criteria_dist: seriation_criteria_dist.html
+  seriation_methods_array: seriation_methods_array.html
+  seriation_methods_dist: seriation_methods_dist.html
   seriation: seriation.html
   tpPL: tpPL.html
-last_built: 2026-12-18T00:44Z
+  visual_patterns: visual_patterns.html
+last_built: 2026-12-23T02:14Z
 urls:
   reference: https://michael.hahsler.net/seriation/reference
   article: https://michael.hahsler.net/seriation/articles

@@ -130,6 +130,7 @@ Analysis and Machine Intelligence* **38**(5):833-48.
 ## See also
 
 Other permutation:
+[`as_hclust`](https://michael.hahsler.net/seriation/reference/as_hclust.md),
 [`find_order()`](https://michael.hahsler.net/seriation/reference/find_order.md),
 [`get_order()`](https://michael.hahsler.net/seriation/reference/get_order.md),
 [`permutation_vector2matrix()`](https://michael.hahsler.net/seriation/reference/permutation_vector2matrix.md),
@@ -164,14 +165,14 @@ os <- sapply(methods, function(m) {
   o
 })
 #> Doing HC_complete ... took 0.002 s.
-#> Doing OLO ... took 0.002 s.
+#> Doing OLO ... took 0.001 s.
 #> Doing GW ... took 0.001 s.
 #> Doing MST ... took 0.001 s.
 #> Doing TSP ... took 0.002 s.
 #> Doing Spectral ... took 0.002 s.
 #> Doing MDS ... took 0.002 s.
 #> Doing Identity ... took 0.001 s.
-#> Doing Random ... took 0.001 s.
+#> Doing Random ... took 0 s.
 
 ## Compare the methods using distances. Default is based on
 ## Spearman's rank correlation coefficient where reverse orders are

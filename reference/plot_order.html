@@ -5,17 +5,19 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Results of Plots that Order Objects — plot_order"><meta name="description" content="The plot function order_plot() and the plot functions VAT::VAT(),
-VAT::iVAT(), VAT::sVAT(), VAT::siVAT(), VAT::copheneticVAT() and
-VAT::profile_plot() in package VAT invisibly return a list of class
-plot_order. It contains the order of the objects that were plotted, the
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Results of Plots that Order Objects — plot_order"><meta name="description" content="The plot functions order_plot(), profile_plot(), VAT() and iVAT()
+invisibly return a list of class
+plot_order. It contains the order of the objects that were plotted (a
+ser_permutation like the result of seriate() which includes the
+dendrogram if the order was created by a hierarchical method), the
 sample (the rows of the data that were used, since large data sets are
 sampled, see sample_methods), the weight of the sampled objects (if the
 weights differ) and further elements that depend on the plot (e.g., the
-distances or the profile)."><meta property="og:description" content="The plot function order_plot() and the plot functions VAT::VAT(),
-VAT::iVAT(), VAT::sVAT(), VAT::siVAT(), VAT::copheneticVAT() and
-VAT::profile_plot() in package VAT invisibly return a list of class
-plot_order. It contains the order of the objects that were plotted, the
+distances or the profile)."><meta property="og:description" content="The plot functions order_plot(), profile_plot(), VAT() and iVAT()
+invisibly return a list of class
+plot_order. It contains the order of the objects that were plotted (a
+ser_permutation like the result of seriate() which includes the
+dendrogram if the order was created by a hierarchical method), the
 sample (the rows of the data that were used, since large data sets are
 sampled, see sample_methods), the weight of the sampled objects (if the
 weights differ) and further elements that depend on the plot (e.g., the
@@ -37,15 +39,7 @@ distances or the profile)."><meta property="og:image" content="https://michael.h
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/seriation.html">Get started</a></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
-    <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item" href="../articles/index.html">More articles...</a></li>
-  </ul></li>
+<li class="nav-item"><a class="nav-link" href="../articles/index.html">Articles</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -63,10 +57,11 @@ distances or the profile)."><meta property="og:image" content="https://michael.h
     </div>
 
     <div class="ref-description section level2">
-    <p>The plot function <code><a href="order_plot.html">order_plot()</a></code> and the plot functions <code>VAT::VAT()</code>,
-<code>VAT::iVAT()</code>, <code>VAT::sVAT()</code>, <code>VAT::siVAT()</code>, <code>VAT::copheneticVAT()</code> and
-<code>VAT::profile_plot()</code> in package <span class="pkg">VAT</span> invisibly return a list of class
-<code>plot_order</code>. It contains the <code>order</code> of the objects that were plotted, the
+    <p>The plot functions <code><a href="order_plot.html">order_plot()</a></code>, <code><a href="profile_plot.html">profile_plot()</a></code>, <code><a href="VAT.html">VAT()</a></code> and <code><a href="VAT.html">iVAT()</a></code>
+invisibly return a list of class
+<code>plot_order</code>. It contains the <code>order</code> of the objects that were plotted (a
+<a href="ser_permutation.html">ser_permutation</a> like the result of <code><a href="seriate.html">seriate()</a></code> which includes the
+dendrogram if the order was created by a hierarchical method), the
 <code>sample</code> (the rows of the data that were used, since large data sets are
 sampled, see <a href="sample_methods.html">sample_methods</a>), the <code>weight</code> of the sampled objects (if the
 weights differ) and further elements that depend on the plot (e.g., the
@@ -114,7 +109,8 @@ plot function), <code>n</code> (the number of objects in the data before samplin
 <code><a href="hmap.html">hmap_dist()</a></code>,
 <code><a href="order_plot.html">order_plot()</a></code>,
 <code><a href="palette.html">palette</a></code>,
-<code><a href="pimage.html">pimage()</a></code></p></div>
+<code><a href="pimage.html">pimage()</a></code>,
+<code><a href="profile_plot.html">profile_plot()</a></code></p></div>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
@@ -124,24 +120,35 @@ plot function), <code>n</code> (the number of objects in the data before samplin
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1234</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu">create_mixture_data</span><span class="op">(</span><span class="fl">2000</span>, k <span class="op">=</span> <span class="fl">3</span>, size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">10</span>, <span class="fl">1</span><span class="op">)</span>, outliers <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in create_mixture_data(2000, k = 3, size = c(10, 10, 1), outliers = 10):</span> could not find function "create_mixture_data"</span>
+<span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="create_lines_data.html">create_mixture_data</a></span><span class="op">(</span><span class="fl">2000</span>, k <span class="op">=</span> <span class="fl">3</span>, size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">10</span>, <span class="fl">1</span><span class="op">)</span>, outliers <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># no sampling</span></span></span>
 <span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu"><a href="order_plot.html">order_plot</a></span><span class="op">(</span><span class="va">x</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">100</span>, <span class="op">]</span>, sample <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> object 'x' not found</span>
+<span class="r-plt img"><img src="plot_order-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="va">o</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> object 'o' not found</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> order_plot(): Order of the objects used for plotting</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   objects in the order: 100</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   seriation method:     GW_single</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   distance measure:     euclidean</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   sample:               none (all objects are used)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   elements:             order, coordinates, sample, explained, dist_measure</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># a sample</span></span></span>
 <span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu"><a href="order_plot.html">order_plot</a></span><span class="op">(</span><span class="va">x</span>, sample <span class="op">=</span> <span class="fl">50</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> object 'x' not found</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Using a random sample of 50 of 2000 objects. Use 'sample = NULL' to plot all objects.</span>
+<span class="r-plt img"><img src="plot_order-2.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="va">o</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> object 'o' not found</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> order_plot(): Order of the objects used for plotting</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   objects in the order: 50</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   seriation method:     GW_single</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   distance measure:     euclidean</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   sample:               50 of 2000 objects (random sample)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   weights:              none</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   elements:             order, coordinates, sample, explained, dist_measure</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># use the result (the sample and the weights) as the order</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="order_plot.html">order_plot</a></span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="va">o</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> object 'x' not found</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Using a random sample of 50 of 2000 objects. Use 'sample = NULL' to plot all objects.</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

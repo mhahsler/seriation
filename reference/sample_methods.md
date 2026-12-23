@@ -2,7 +2,7 @@
 
 Functions to draw a sample of objects from a large data set or a
 distance matrix. The sample is used by the plotting functions (e.g.,
-`VAT::VAT()`,
+[`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
 [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md))
 via their argument `sample` to reduce the number of objects. All
@@ -230,7 +230,8 @@ to show the sample in proportion to the data.
 
 ## Using the sampling methods in plots
 
-The plotting functions (e.g., `VAT::VAT()`,
+The plotting functions (e.g.,
+[`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md))
 have the argument `sample`. A single number (default 1000) draws a
 random sample with `sample_random()`. Other sampling methods are used by
@@ -247,10 +248,10 @@ sampling happens before the dissimilarities are calculated.
 
 The attribute `"sample_method"` of the result is used in the message
 that is shown when a sample is used. The attribute `"weight"` is used by
-`VAT::VAT()` and
+[`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md) and
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
 to draw the sampled objects with a size proportional to the number of
-objects they represent. `VAT::sVAT()` and `VAT::siVAT()` use MMRS.
+objects they represent.
 
 ## Choosing a method
 
@@ -258,11 +259,13 @@ Random sampling is fast and keeps the density of the data, but small
 clusters and outliers are likely to be missing from the sample, which
 can hide cluster structure. It is the default of the plotting functions.
 When small clusters or outliers matter (e.g., for cluster tendency
-assessment with `VAT::VAT()` or
+assessment with
+[`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md) or
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)),
 we recommend MMRS. It works for `dist` objects and data, and is fast.
 Note that MMRS over-represents sparse regions, so the sizes of clusters
-in a sample do not reflect the data. `VAT::VAT()`,
+in a sample do not reflect the data.
+[`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
 and
 [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
@@ -315,6 +318,11 @@ Hartigan, J.A. (1975): *Clustering Algorithms.* John Wiley & Sons.
 Arthur, D. and Vassilvitskii, S. (2007): k-means++: The advantages of
 careful seeding. *Proceedings of the Eighteenth Annual ACM-SIAM
 Symposium on Discrete Algorithms (SODA '07),* 1027–1035.
+
+## See also
+
+Other sampling:
+[`extend_order()`](https://michael.hahsler.net/seriation/reference/extend_order.md)
 
 ## Author
 

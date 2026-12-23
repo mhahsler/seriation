@@ -2,7 +2,8 @@
 
 ## Introduction
 
-A dissimilarity plot
+A dissimilarity plot ([Hahsler and Hornik
+2011](#ref-seriation:Hahsler+Kornik:2011))
 ([`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md))
 shows the reordered dissimilarity matrix of a data set as an image.
 Small dissimilarities are dark and large dissimilarities are light.
@@ -15,6 +16,8 @@ tendency** of a dataset. To see the patterns better, we also show
 [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
 and
 [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md).
+The plots are created with the R package **seriation** ([Hahsler et al.
+2008](#ref-seriation:Hahsler+Hornik:2008)).
 
 ## Data creation
 
@@ -92,8 +95,8 @@ dissplot(x)
 
 ``` r
 
-order_plot(x)
-profile_plot(x)
+order_plot(x, mark_jumps = 5)
+profile_plot(x, mark_jumps = 5)
 ```
 
 ![](visual_patterns_files/figure-html/block-1.png)![](visual_patterns_files/figure-html/block-2.png)![](visual_patterns_files/figure-html/block-3.png)![](visual_patterns_files/figure-html/block-4.png)
@@ -132,8 +135,8 @@ x <- shuffle(rbind(chain, gauss(75, c(6, 7), .4)))
 
 plot(x, pch = 19, col = rgb(0, 0, 0, .5), asp = 1)
 dissplot(x)
-order_plot(x)
-profile_plot(x)
+order_plot(x, mark_jumps = 5)
+profile_plot(x, mark_jumps = 5)
 ```
 
 ![](visual_patterns_files/figure-html/band-1.png)![](visual_patterns_files/figure-html/band-2.png)![](visual_patterns_files/figure-html/band-3.png)![](visual_patterns_files/figure-html/band-4.png)
@@ -160,8 +163,8 @@ x <- shuffle(rbind(
 
 plot(x, pch = 19, col = rgb(0, 0, 0, .5), asp = 1)
 dissplot(x)
-order_plot(x)
-profile_plot(x)
+order_plot(x, mark_jumps = 1)
+profile_plot(x, mark_jumps = 1)
 ```
 
 ![](visual_patterns_files/figure-html/nested-1.png)![](visual_patterns_files/figure-html/nested-2.png)![](visual_patterns_files/figure-html/nested-3.png)![](visual_patterns_files/figure-html/nested-4.png)
@@ -220,8 +223,8 @@ plot(x, pch = 19, col = rgb(0, 0, 0, .5), asp = 1)
 dissplot(x)
 dissplot(x, options = list(threshold = 10))
 dissplot(x, options = list(zlim = c(0,10)))
-order_plot(x)
-profile_plot(x)
+order_plot(x, mark_jumps = 5)
+profile_plot(x, mark_jumps = 5)
 ```
 
 ![](visual_patterns_files/figure-html/outliers-1.png)![](visual_patterns_files/figure-html/outliers-2.png)![](visual_patterns_files/figure-html/outliers-3.png)![](visual_patterns_files/figure-html/outliers-4.png)![](visual_patterns_files/figure-html/outliers-5.png)![](visual_patterns_files/figure-html/outliers-6.png)
@@ -283,10 +286,12 @@ before concluding that there is no structure.
 
 ## References
 
-Hahsler, M. and Hornik, K. (2011): Dissimilarity plots: A visual
-exploration tool for partitional clustering. *Journal of Computational
-and Graphical Statistics,* **20**(2), 335–354.
+Hahsler, Michael, and Kurt Hornik. 2011. “Dissimilarity Plots: A Visual
+Exploration Tool for Partitional Clustering.” *Journal of Computational
+and Graphical Statistics* 20 (2): 335–54.
+<https://doi.org/10.1198/jcgs.2010.09139>.
 
-Hahsler M, Buchta C, Hornik K (2026): *seriation: Infrastructure for
-Ordering Objects Using Seriation*. R package version 1.6.1.
-<https://doi.org/10.32614/CRAN.package.seriation>
+Hahsler, Michael, Kurt Hornik, and Christian Buchta. 2008. “Getting
+Things in Order: An Introduction to the R Package Seriation.” *Journal
+of Statistical Software* 25 (3): 1–34.
+<https://doi.org/10.18637/jss.v025.i03>.

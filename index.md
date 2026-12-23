@@ -22,26 +22,11 @@ techniques to reorder data matrices, dissimilarity matrices, correlation
 matrices, and dendrograms.
 
 The package provides several visualizations (including ggplot2) to
-reveal structural information, including permuted image plots, order,
-configuration and profile plots, reordered heatmaps, and Bertin plots.  
-Clustering tendency can be visualized using visual assessment of cluster
-tendency plots (VAT, iVAT, sVAT, siVAT), dissimilarity plots and
-cophenetic VAT plots including options for distance transformation
-(e.g., path distance, cophenetic distance, kernel distance). For the
-visualization of large data sets, several structure preserving sampling
-methods are implemented.
-
-Implemented seriation methods and criteria:
-
-- [Documentation of the implemented seriation
-  methods](https://michael.hahsler.net/seriation/articles/seriation_methods.html)
-- [Documentation of the implemented seriation
-  criteria](https://michael.hahsler.net/seriation/articles/seriation_criteria.html)
+reveal structural information, including permuted image plots, order
+plots, seriation profile plots, reordered heatmaps, and Bertin plots.
 
 A good starting point is the vignette [Getting started with
 seriation](https://michael.hahsler.net/seriation/articles/seriation.html).
-See also [How to visualize clusters in large data sets using
-sampling](https://michael.hahsler.net/seriation/articles/sampling.html).
 
 The following R packages use `seriation`:
 [adepro](https://CRAN.R-project.org/package=adepro),
@@ -78,7 +63,21 @@ The following R packages use `seriation`:
 Seriation methods for dissimilarity data reorder the set of objects in
 the data. The methods fall into several groups based on the criteria
 they try to optimize, constraints (like dendrograms), and the
-algorithmic approach.
+algorithmic approach. A detailed list with all methods, their properties
+and control parameters is available in [Seriation Methods for
+Dissimilarity
+Data](https://michael.hahsler.net/seriation/articles/seriation_methods_dist.html).
+
+### Anti-Robinson Optimization
+
+These methods try to reorder the matrix such that values increase when
+moving away from the diagonal (i.e., approximate an anti-Robinson
+structure).
+
+- **ARSA** - optimize the linear seriation criterion using simulated
+  annealing  
+- **BBURCG** and **BBWRCG** - Branch-and-bound to minimize the
+  unweighted/weighted column gradient
 
 ### Dendrogram leaf order
 
@@ -86,13 +85,32 @@ These methods create a dendrogram using hierarchical clustering and then
 derive the seriation order from the leaf order in the dendrogram. Leaf
 reordering may be applied.
 
-- **DendSer** - Dendrogram seriation heuristic to optimize various
-  criteria
-- **GW** - Hierarchical clustering reordered by the Gruvaeus and Wainer
-  heuristic
 - **HC** - Hierarchical clustering (single link, avg. link, complete
   link)
 - **OLO** - Hierarchical clustering with optimal leaf ordering
+- **GW** - Hierarchical clustering reordered by the Gruvaeus and Wainer
+  heuristic
+- **DendSer** - Dendrogram seriation heuristic to optimize various
+  criteria
+- **MST** - Order in which Prim’s algorithm adds the objects to a
+  minimum spanning tree (the order used by VAT)
+- **OPTICS** - Order of ordering points to identify the clustering
+  structure
+
+### Traveling Salesperson Problem Solvers
+
+- **TSP** - Traveling salesperson solver to minimize the Hamiltonian
+  path length
+
+### Quadratic Assignment Heuristics
+
+- **QAP** - Quadratic assignment problem heuristic (optimizes 2-SUM,
+  linear seriation, inertia, banded anti-Robinson form)
+
+### Spectral Methods
+
+- **Spectral** seriation to optimize the 2-SUM criterion (unnormalized,
+  normalized)
 
 ### Dimensionality reduction
 
@@ -117,40 +135,30 @@ reconstruction error.
 - **UMAP** - Order along the 1D embedding produced by uniform manifold
   approximation and projection
 
-### Optimization
+### Exact methods and heuristics for different criteria
 
-These methods try to optimize a seriation criterion directly, typically
-using a heuristic approach.
+These methods try to optimize a seriation criterion directly using an
+exhaustive search or a heuristic approach.
 
-- **ARSA** - optimize the linear seriation criterion using simulated
-  annealing  
-- **Branch-and-bound** to minimize the unweighted/weighted column
-  gradient
+- **Enumerate** - Enumerate all permutations
 - **GA** - Genetic algorithm with warm start to optimize any seriation
   criteria
 - **GSA** - General simulated annealing to optimize any seriation
   criteria
 - **SGLS** - stochastic greedy local search to improve an initial order
   for a specified seriation criterion.
-- **QAP** - Quadratic assignment problem heuristic (optimizes 2-SUM,
-  linear seriation, inertia, banded anti-Robinson form)
-- **Spectral** seriation to optimize the 2-SUM criterion (unnormalized,
-  normalized)
-- **TSP** - Traveling salesperson solver to minimize the Hamiltonian
-  path length
 
-### Other Methods
+### Other methods
 
-- **Identity** permutation
-- **MST** - Order in which Prim’s algorithm adds the objects to a
-  minimum spanning tree (the order used by VAT)
-- **OPTICS** - Order of ordering points to identify the clustering
-  structure
 - **R2E** - Rank-two ellipse seriation
-- **Random** permutation
-- **Reverse** order
 - **SPIN** - Sorting points into neighborhoods (neighborhood algorithm,
   side-to-side algorithm)
+
+### No order
+
+- **Identity** permutation
+- **Random** permutation
+- **Reverse** order
 
 A detailed comparison of the most popular methods is available in the
 paper [An experimental comparison of seriation methods for one-mode
@@ -159,7 +167,9 @@ two-way data.](http://dx.doi.org/10.1016/j.ejor.2016.08.066) (read the
 
 ## Available seriation methods to reorder data matrices, count tables, and data.frames
 
-For matrices, rows and columns are reordered.
+For matrices, rows and columns are reordered. A detailed list with all
+methods is available in [Seriation Methods for Data
+Matrices](https://michael.hahsler.net/seriation/articles/seriation_methods_array.html).
 
 ### Seriating rows and columns simultaneously
 
@@ -178,30 +188,45 @@ Row and column order influence each other.
 
 - **Heatmap** - reorders rows and columns independently by calculating
   row/column distances and then applying a seriation method for
-  dissimilarities (see above)
+  dissimilarities (see above). It is used by
+  [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)
+  for a method for dissimilarities or a vector with two methods (rows,
+  columns), e.g., `seriate(x, method = c("OLO", "GW"))`.
 
-### Seriate rows in a data matrix
+### Seriate rows using the data matrix
 
 These methods need access to the data matrix instead of dissimilarities
 to reorder objects (rows). The same approach can be applied to columns.
 
+- **LLE** reorder along a 1D locally linear embedding
+- **PCA** - orders along the first principal component
 - **PCA_angle** - order by the angular order in the 2D PCA projection
   space split by the largest gap
-- **LLE** reorder along a 1D locally linear embedding
-- **Means** - reorders using row means
-- **PCA** - orders along the first principal component
+- **AOE** - order by the angular order of the first two eigenvectors for
+  correlation matrices.
+- **Mean** - reorders using row and column means
 - **TSNE** - Order along the 1D t-distributed stochastic neighbor
   embedding (t-SNE)
 - **UMAP** - Order along the 1D embedding produced by uniform manifold
   approximation and projection
 
-### Other methods
+### No order
 
-- **AOE** - order by the angular order of the first two eigenvectors for
-  correlation matrices.
 - **Identity** permutation
-- **Random** permutation
 - **Reverse** order
+- **Random** permutation
+
+## Seriation criteria
+
+Criteria judge the quality of an order (see
+[`criterion()`](https://michael.hahsler.net/seriation/reference/criterion.md)).
+They are grouped into anti-Robinson structure, value differences
+weighted by rank differences, and graph-based criteria. See [Seriation
+Criteria for Dissimilarity
+Data](https://michael.hahsler.net/seriation/articles/seriation_criteria_dist.html)
+and [Seriation Criteria for Data
+Matrices](https://michael.hahsler.net/seriation/articles/seriation_criteria_array.html)
+for the list of implemented criteria.
 
 ## Installation
 
@@ -375,8 +400,4 @@ To cite package ‘seriation’ in publications use:
   clustering.](http://dx.doi.org/10.1198/jcgs.2010.09139) *Journal of
   Computational and Graphical Statistics,* **10**(2):335–354. DOI:
   10.1198/jcgs.2010.09139 (read the
-  [preprint](https://michael.hahsler.net/research/paper/dissplot_JCGS2011_preprint.pdf);
-  [code
-  examples](https://michael.hahsler.net/seriation/articles/clustering.html))
-- [Reference manual for package
-  seriation.](https://mhahsler.r-universe.dev/seriation/doc/manual.html#seriation-package)
+  [preprint](https://michael.hahsler.net/research/paper/dissplot_JCGS2011_preprint.pdf))

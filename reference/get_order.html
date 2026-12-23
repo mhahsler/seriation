@@ -29,15 +29,7 @@ object's rank or a permutation matrix."><meta property="og:image" content="https
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/seriation.html">Get started</a></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
-    <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item" href="../articles/index.html">More articles...</a></li>
-  </ul></li>
+<li class="nav-item"><a class="nav-link" href="../articles/index.html">Articles</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -74,6 +66,12 @@ object's rank or a permutation matrix.</p>
 <span><span class="co"># S3 method for class 'list'</span></span>
 <span><span class="fu">get_order</span><span class="op">(</span><span class="va">x</span>, dim <span class="op">=</span> <span class="fl">1</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
+<span><span class="co"># S3 method for class 'plot_order'</span></span>
+<span><span class="fu">get_order</span><span class="op">(</span><span class="va">x</span>, dim <span class="op">=</span> <span class="fl">1</span>, <span class="va">...</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S3 method for class 'reordered_cluster_dissimilarity_matrix'</span></span>
+<span><span class="fu">get_order</span><span class="op">(</span><span class="va">x</span>, dim <span class="op">=</span> <span class="fl">1</span>, <span class="va">...</span><span class="op">)</span></span>
+<span></span>
 <span><span class="co"># S3 method for class 'hclust'</span></span>
 <span><span class="fu">get_order</span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
@@ -97,7 +95,9 @@ object's rank or a permutation matrix.</p>
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
 <dd><p>an object of class <a href="ser_permutation.html">ser_permutation</a> or
-<a href="ser_permutation_vector.html">ser_permutation_vector</a>.</p></dd>
+<a href="ser_permutation_vector.html">ser_permutation_vector</a>. <code>get_order()</code> also works for the results of
+the plot functions <code><a href="order_plot.html">order_plot()</a></code>, <code><a href="profile_plot.html">profile_plot()</a></code> and <code><a href="dissplot.html">dissplot()</a></code> and
+returns the order that was used.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -138,6 +138,7 @@ matrix.</p>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other permutation:
+<code><a href="as_hclust.html">as_hclust</a></code>,
 <code><a href="find_order.html">find_order()</a></code>,
 <code><a href="permutation_vector2matrix.html">permutation_vector2matrix()</a></code>,
 <code><a href="permute.html">permute()</a></code>,

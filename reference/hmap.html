@@ -27,15 +27,7 @@ For hierarchical clustering-based, dendrograms can be shown."><meta property="og
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/seriation.html">Get started</a></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
-    <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item" href="../articles/index.html">More articles...</a></li>
-  </ul></li>
+<li class="nav-item"><a class="nav-link" href="../articles/index.html">Articles</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -151,9 +143,7 @@ all rows.</p></dd>
 the name of a distance measure supported by <code><a href="https://rdrr.io/r/stats/dist.html" class="external-link">stats::dist()</a></code> (<code>"euclidean"</code>,
 <code>"maximum"</code>, <code>"manhattan"</code>, <code>"canberra"</code>, <code>"binary"</code> or <code>"minkowski"</code>) or a
 function that takes a matrix (objects are rows) and returns a <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> object.
-The measure is used for the rows and the columns (the transposed data).
-Transformations from package <span class="pkg">VAT</span> (e.g., <code>VAT::dist_cor</code>, see
-<code>VAT::dist_transform</code>) can be used.</p></dd>
+The measure is used for the rows and the columns (the transposed data).</p></dd>
 
 
 <dt id="arg-scale">scale<a class="anchor" aria-label="anchor" href="#arg-scale"></a></dt>
@@ -300,7 +290,8 @@ Papers, Part I,</em> 126–131. Prague: Matfyzpress.</p>
 <code><a href="order_plot.html">order_plot()</a></code>,
 <code><a href="palette.html">palette</a></code>,
 <code><a href="pimage.html">pimage()</a></code>,
-<code><a href="plot_order.html">plot_order</a></code></p></div>
+<code><a href="plot_order.html">plot_order</a></code>,
+<code><a href="profile_plot.html">profile_plot()</a></code></p></div>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
@@ -309,7 +300,10 @@ Papers, Part I,</em> 126–131. Prague: Matfyzpress.</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"Wood"</span><span class="op">)</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># we will use a sampe of 50 trees from the Wood dataset</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"Wood"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1234</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">Wood</span> <span class="op">&lt;-</span> <span class="va">Wood</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">Wood</span><span class="op">)</span>, <span class="fl">50</span><span class="op">)</span>, <span class="op">]</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Default heatmap does Euclidean distance, hierarchical clustering with</span></span></span>
 <span class="r-in"><span><span class="co"># complete-link and optimal leaf ordering. Note that the rows are</span></span></span>
@@ -328,7 +322,7 @@ Papers, Part I,</em> 126–131. Prague: Matfyzpress.</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># large matrices: a random sample of the rows is shown (default: 1000)</span></span></span>
 <span class="r-in"><span><span class="fu">hmap_dist</span><span class="op">(</span><span class="va">Wood</span>, sample <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Using a random sample of 10 of 136 objects. Use 'sample = NULL' to plot all objects.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Using a random sample of 10 of 50 objects. Use 'sample = NULL' to plot all objects.</span>
 <span class="r-plt img"><img src="hmap-4.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># a different distance measure for rows and columns</span></span></span>
@@ -351,14 +345,14 @@ Papers, Part I,</em> 126–131. Prague: Matfyzpress.</p>
 <span class="r-plt img"><img src="hmap-8.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Manually create a simple heatmap with pimage.</span></span></span>
-<span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu"><a href="seriate.html">seriate</a></span><span class="op">(</span><span class="va">Wood</span>, method <span class="op">=</span> <span class="st">"Heatmap"</span>, seriation_method <span class="op">=</span> <span class="st">"OLO_ward"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu"><a href="seriate.html">seriate</a></span><span class="op">(</span><span class="va">Wood</span>, method <span class="op">=</span> <span class="st">"OLO_ward"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">o</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> object of class ‘ser_permutation’, ‘list’</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> contains permutation vectors for 2-mode data</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   vector length   seriation method</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1           136 OLO_ward (Heatmap)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2             6 OLO_ward (Heatmap)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   vector length seriation method</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1            50         OLO_ward</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2             6         OLO_ward</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="pimage.html">pimage</a></span><span class="op">(</span><span class="va">Wood</span>, <span class="va">o</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="hmap-9.png" alt="" width="700" height="433"></span>

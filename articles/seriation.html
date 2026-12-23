@@ -41,17 +41,7 @@
       <ul class="navbar-nav me-auto">
 <li class="active nav-item"><a class="nav-link" href="../articles/seriation.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
-    <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item" href="../articles/index.html">More articles...</a></li>
-  </ul>
-</li>
+<li class="nav-item"><a class="nav-link" href="../articles/index.html">Articles</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
@@ -192,9 +182,12 @@ performs well for one goal need not be best for another. Use
 <code><a href="../reference/criterion.html">criterion()</a></code> to compare orders using measures that match the
 purpose of the analysis.</p>
 <p>An order can also be inspected visually with <code><a href="../reference/pimage.html">pimage()</a></code>
-and <code><a href="../reference/dissplot.html">dissplot()</a></code>. Package <strong>VAT</strong> adds order
-plots and profile plots that show the order in 1D and 2D, and additional
-plots for the visual assessment of clustering tendency.</p>
+and <code><a href="../reference/dissplot.html">dissplot()</a></code>. <code><a href="../reference/order_plot.html">order_plot()</a></code> shows the order
+as a path through a 2D projection of the data, and
+<code><a href="../reference/profile_plot.html">profile_plot()</a></code> shows its seriation profile in 1D.
+<code><a href="../reference/VAT.html">VAT()</a></code> and <code><a href="../reference/VAT.html">iVAT()</a></code> show the reordered
+dissimilarity matrix for the visual assessment of clustering
+tendency.</p>
 </div>
 <div class="section level2">
 <h2 id="visualize-large-data-sets-and-different-notions-of-distance">Visualize large data sets and different notions of distance<a class="anchor" aria-label="anchor" href="#visualize-large-data-sets-and-different-notions-of-distance"></a>
@@ -219,9 +212,11 @@ they represent.</p>
 <span><span class="co">#&gt;   method         from     </span></span>
 <span><span class="co">#&gt;   reorder.hclust seriation</span></span></code></pre></div>
 <p><img src="seriation_files/figure-html/sampling-1.png" class="r-plt" alt="" width="480" style="display: block; margin: auto;"></p>
-<p>Package <strong>VAT</strong> provides versions of these plots for
-large data sets that use sampling and weights, and allow distance
-transformations via the argument <code>dist_measure</code>.</p>
+<p><code><a href="../reference/order_plot.html">order_plot()</a></code> and <code><a href="../reference/profile_plot.html">profile_plot()</a></code> also have
+the argument <code>sample</code>, and all three plots use the argument
+<code>dist_measure</code> to change the notion of distance. See the
+vignette <a href="sampling.html">Seriation of Large Data Sets Using
+Sampling</a> for more on sampling.</p>
 </div>
 <div class="section level2">
 <h2 id="seriate-a-data-matrix">Seriate a data matrix<a class="anchor" aria-label="anchor" href="#seriate-a-data-matrix"></a>
@@ -229,19 +224,22 @@ transformations via the argument <code>dist_measure</code>.</p>
 <p>For a rectangular matrix, rows and columns can be seriated
 separately. The <code>Wood</code> data contains expression measurements
 for 136 genes at six locations.</p>
+<p>For a matrix, a vector with two seriation methods for distance
+matrices gives the method for the rows and the method for the columns. A
+single method name uses the same method for both.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"Wood"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">Wood</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 136   6</span></span>
 <span></span>
-<span><span class="va">o_matrix</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/seriate.html">seriate</a></span><span class="op">(</span><span class="va">Wood</span>, method <span class="op">=</span> <span class="st">"Heatmap"</span><span class="op">)</span></span>
+<span><span class="va">o_matrix</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/seriate.html">seriate</a></span><span class="op">(</span><span class="va">Wood</span>, method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"OLO"</span>, <span class="st">"GW"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">o_matrix</span></span>
 <span><span class="co">#&gt; object of class 'ser_permutation', 'list'</span></span>
 <span><span class="co">#&gt; contains permutation vectors for 2-mode data</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;   vector length       seriation method</span></span>
-<span><span class="co">#&gt; 1           136 OLO_complete (Heatmap)</span></span>
-<span><span class="co">#&gt; 2             6 OLO_complete (Heatmap)</span></span></code></pre></div>
+<span><span class="co">#&gt;   vector length seriation method</span></span>
+<span><span class="co">#&gt; 1           136              OLO</span></span>
+<span><span class="co">#&gt; 2             6               GW</span></span></code></pre></div>
 <p>This order contains one permutation for each matrix dimension. Use
 <code>dim = 1</code> for rows and <code>dim = 2</code> for columns.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
@@ -290,6 +288,15 @@ names.</p>
 <span><span class="co">#&gt;  [5] "CA"               "Heatmap"          "Identity"         "LLE"             </span></span>
 <span><span class="co">#&gt;  [9] "Mean"             "PCA"              "PCA_angle"        "Random"          </span></span>
 <span><span class="co">#&gt; [13] "Reverse"</span></span></code></pre></div>
+<p>Finding an optimal order is NP-hard for most seriation criteria. For
+example, fitting a Robinson structure to a dissimilarity matrix is
+NP-hard <span class="citation">(<a href="#ref-seriation:Chepoi:2009">Chepoi et al. 2009</a>)</span>, and
+many criteria can be formulated as a traveling salesperson problem (TSP)
+or a quadratic assignment problem (QAP), which are both NP-hard <span class="citation">(<a href="#ref-seriation:Garey:1979">Garey and Johnson
+1979</a>; <a href="#ref-seriation:Sahni:1976">Sahni and Gonzalez
+1976</a>)</span>. Therefore, most methods are heuristics that find a
+good, but not necessarily optimal, order, and no single method is best
+for every purpose.</p>
 <p>A comprehensive comparison of different seriation methods can be
 found in the paper <a href="http://dx.doi.org/10.1016/j.ejor.2016.08.066" class="external-link">An experimental
 comparison of seriation methods for one-mode two-way data</a> (<a href="http://michael.hahsler.net/research/paper/EJOR_seriation_2016.pdf" class="external-link">open-access
@@ -303,9 +310,10 @@ dissimilarity data,</li>
 ordering,</li>
 <li>
 <code>"TSP"</code> for a short path through the objects, and</li>
-<li>
-<code>"Heatmap"</code> for ordering the rows and columns of a data
-matrix using separate dissimilarities.</li>
+<li>two methods (e.g., <code>c("OLO", "GW")</code>) for ordering the
+rows and columns of a data matrix using separate dissimilarities (this
+uses the <code>"Heatmap"</code> method internally, which also offers
+more control options).</li>
 </ul>
 <p>Detailed method descriptions, what measure is optimized, and a list
 with available control parameters can be obtained with
@@ -322,7 +330,8 @@ with available control parameters can be obtained with
 <span><span class="co">#&gt;              1993). It uses the order of the Fiedler vector of the</span></span>
 <span><span class="co">#&gt;              similarity matrix's Laplacian.</span></span>
 <span><span class="co">#&gt; control:</span></span>
-<span><span class="co">#&gt; no parameters</span></span></code></pre></div>
+<span><span class="co">#&gt;   start = NULL</span></span>
+<span><span class="co">#&gt;   end = NULL</span></span></code></pre></div>
 <p>Some methods are randomized. For those methods, set a seed for
 reproducibility and use the <code>rep</code> argument to keep the best
 result from several restarts. Method-specific arguments can be supplied
@@ -335,11 +344,14 @@ to <code><a href="../reference/seriate.html">seriate()</a></code> in <code>contr
 <p>The package includes more focused guides:</p>
 <ul>
 <li>
-<a href="seriation_methods.html">Seriation methods</a> lists the
-available algorithms and their control parameters.</li>
+<a href="seriation_methods_dist.html">Seriation methods for
+dissimilarity data</a> and <a href="seriation_methods_array.html">Seriation methods for data
+matrices</a> list the available algorithms and their control
+parameters.</li>
 <li>
-<a href="seriation_criteria.html">Seriation criteria</a> describes
-measures for evaluating an order.</li>
+<a href="seriation_criteria_dist.html">Seriation criteria for
+dissimilarity data</a> and <a href="seriation_criteria_array.html">Seriation criteria for data
+matrices</a> describe measures for evaluating an order.</li>
 <li>
 <a href="heatmaps.html">Heatmaps</a> covers <code><a href="../reference/pimage.html">pimage()</a></code>,
 <code><a href="../reference/hmap.html">hmap()</a></code>, and <code><a href="../reference/hmap.html">gghmap()</a></code>.</li>
@@ -361,6 +373,18 @@ and Jean-Daniel Fekete. 2016. <span>“Matrix Reordering Methods for Table
 and Network Visualization.”</span> <em>Computer Graphics Forum</em> 35
 (3): 693–716. <a href="https://doi.org/10.1111/cgf.12935" class="external-link">https://doi.org/10.1111/cgf.12935</a>.
 </div>
+<div id="ref-seriation:Chepoi:2009" class="csl-entry">
+Chepoi, Victor, Bernard Fichet, and Morgan Seston. 2009.
+<span>“Seriation in the Presence of Errors: <span>NP</span>-Hardness of
+<span class="math inline">\(\ell_\infty\)</span>-Fitting
+<span>R</span>obinson Structures to Dissimilarity Matrices.”</span>
+<em>Journal of Classification</em> 26 (3): 279–96. <a href="https://doi.org/10.1007/s00357-009-9041-0" class="external-link">https://doi.org/10.1007/s00357-009-9041-0</a>.
+</div>
+<div id="ref-seriation:Garey:1979" class="csl-entry">
+Garey, Michael R., and David S. Johnson. 1979. <em>Computers and
+Intractability: A Guide to the Theory of
+<span>NP</span>-Completeness</em>. W. H. Freeman.
+</div>
 <div id="ref-seriation:Hahsler+Hornik:2008" class="csl-entry">
 Hahsler, Michael, Kurt Hornik, and Christian Buchta. 2008.
 <span>“Getting Things in Order: An Introduction to the <span>R</span>
@@ -371,6 +395,11 @@ Package Seriation.”</span> <em>Journal of Statistical Software</em> 25
 Liiv, Innar. 2010. <span>“Seriation and Matrix Reordering Methods: An
 Historical Overview.”</span> <em>Statistical Analysis and Data
 Mining</em> 3 (2): 70–91. <a href="https://doi.org/10.1002/sam.10071" class="external-link">https://doi.org/10.1002/sam.10071</a>.
+</div>
+<div id="ref-seriation:Sahni:1976" class="csl-entry">
+Sahni, Sartaj, and Teofilo Gonzalez. 1976.
+<span>“<span>P</span>-Complete Approximation Problems.”</span>
+<em>Journal of the ACM</em> 23 (3): 555–65. <a href="https://doi.org/10.1145/321958.321975" class="external-link">https://doi.org/10.1145/321958.321975</a>.
 </div>
 </div>
 </div>

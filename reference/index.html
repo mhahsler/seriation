@@ -23,15 +23,7 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/seriation.html">Get started</a></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>How-to Guides</h6></li>
-    <li><a class="dropdown-item" href="../articles/heatmaps.html">Heatmaps with Package Seriation</a></li>
-    <li><a class="dropdown-item" href="../articles/correlation_matrix.html">Correlation Matrix Visualization with Package Seriation</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item" href="../articles/index.html">More articles...</a></li>
-  </ul></li>
+<li class="nav-item"><a class="nav-link" href="../articles/index.html">Articles</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -69,6 +61,13 @@
 
         </dt>
         <dd>Best Seriation</dd>
+
+        <dt>
+
+          <code><a href="registry_for_seriation_methods.html">registry_seriate</a></code> <code><a href="registry_for_seriation_methods.html">list_seriation_methods()</a></code> <code><a href="registry_for_seriation_methods.html">get_seriation_method()</a></code> <code><a href="registry_for_seriation_methods.html">set_seriation_method()</a></code> <code><a href="registry_for_seriation_methods.html">print(<i>&lt;seriation_method&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Registry for Seriation Methods</dd>
 
         <dt>
 
@@ -118,13 +117,6 @@
 
         </dt>
         <dd>Register Seriation Methods from Package vegan</dd>
-
-        <dt>
-
-          <code><a href="registry_for_seriation_methods.html">registry_seriate</a></code> <code><a href="registry_for_seriation_methods.html">list_seriation_methods()</a></code> <code><a href="registry_for_seriation_methods.html">get_seriation_method()</a></code> <code><a href="registry_for_seriation_methods.html">set_seriation_method()</a></code> <code><a href="registry_for_seriation_methods.html">print(<i>&lt;seriation_method&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Registry for Seriation Methods</dd>
       </dl></div><div class="section level2">
       <h2 id="seriation-criterion">Seriation Criterion<a class="anchor" aria-label="anchor" href="#seriation-criterion"></a></h2>
 
@@ -174,6 +166,13 @@
 
         <dt>
 
+          <code><a href="as_hclust.html">as.hclust(<i>&lt;ser_permutation_vector&gt;</i>)</a></code> <code><a href="as_hclust.html">as.hclust(<i>&lt;ser_permutation&gt;</i>)</a></code> <code><a href="as_hclust.html">as.hclust(<i>&lt;plot_order&gt;</i>)</a></code> <code><a href="as_hclust.html">as.hclust(<i>&lt;reordered_cluster_dissimilarity_matrix&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Get the Dendrogram of a Seriation Order as an hclust Object</dd>
+
+        <dt>
+
           <code><a href="find_order.html">find_order()</a></code>
 
         </dt>
@@ -213,6 +212,29 @@
 
         </dt>
         <dd>Class ser_permutation_vector – A Single Permutation Vector for Seriation</dd>
+      </dl></div><div class="section level2">
+      <h2 id="sampling">Sampling<a class="anchor" aria-label="anchor" href="#sampling"></a></h2>
+
+      <div class="section-desc"><p>Reduce the number of objects for large data sets.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="extend_order.html">extend_order()</a></code>
+
+        </dt>
+        <dd>Extend the Order of a Sample to All Objects</dd>
+
+        <dt>
+
+          <code><a href="sample_methods.html">sample_random()</a></code> <code><a href="sample_methods.html">sample_mmrs()</a></code> <code><a href="sample_methods.html">sample_kmeans()</a></code> <code><a href="sample_methods.html">sample_d2()</a></code> <code><a href="sample_methods.html">sample_leader()</a></code>
+
+        </dt>
+        <dd>Sampling Methods to Reduce the Number of Objects</dd>
       </dl></div><div class="section level2">
       <h2 id="visualizations">Visualizations<a class="anchor" aria-label="anchor" href="#visualizations"></a></h2>
 
@@ -278,22 +300,13 @@
 
         </dt>
         <dd>Results of Plots that Order Objects</dd>
-      </dl></div><div class="section level2">
-      <h2 id="sampling">Sampling<a class="anchor" aria-label="anchor" href="#sampling"></a></h2>
 
-      <div class="section-desc"><p>Reduce the number of objects for large data sets.</p></div>
+        <dt>
 
-      <dl></dl></div><div class="section level2">
-
-
-
-
-      <dl><dt>
-
-          <code><a href="sample_methods.html">sample_random()</a></code> <code><a href="sample_methods.html">sample_mmrs()</a></code> <code><a href="sample_methods.html">sample_kmeans()</a></code> <code><a href="sample_methods.html">sample_d2()</a></code> <code><a href="sample_methods.html">sample_leader()</a></code>
+          <code><a href="profile_plot.html">profile_plot()</a></code> <code><a href="profile_plot.html">ggprofile_plot()</a></code> <code><a href="profile_plot.html">profile_values()</a></code>
 
         </dt>
-        <dd>Sampling Methods to Reduce the Number of Objects</dd>
+        <dd>Profile Plot: Profile of a Seriation Order</dd>
       </dl></div><div class="section level2">
       <h2 id="data-sets">Data Sets<a class="anchor" aria-label="anchor" href="#data-sets"></a></h2>
 
@@ -362,7 +375,7 @@
 
         <dt>
 
-          <code><a href="create_lines_data.html">create_lines_data()</a></code> <code><a href="create_lines_data.html">create_ordered_data()</a></code>
+          <code><a href="create_lines_data.html">create_lines_data()</a></code> <code><a href="create_lines_data.html">create_ordered_data()</a></code> <code><a href="create_lines_data.html">create_mixture_data()</a></code>
 
         </dt>
         <dd>Create Simulated Data for Seriation Evaluation</dd>

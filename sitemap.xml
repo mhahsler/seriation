@@ -1,14 +1,19 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>https://michael.hahsler.net/seriation/404.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/LICENSE-text.html</loc></url>
-<url><loc>https://michael.hahsler.net/seriation/articles/comparison.html</loc></url>
+<url><loc>https://michael.hahsler.net/seriation/articles/comparison_array.html</loc></url>
+<url><loc>https://michael.hahsler.net/seriation/articles/comparison_dist.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/articles/correlation_matrix.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/articles/heatmaps.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/articles/index.html</loc></url>
+<url><loc>https://michael.hahsler.net/seriation/articles/sampling.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/articles/seriation.html</loc></url>
-<url><loc>https://michael.hahsler.net/seriation/articles/seriation_criteria.html</loc></url>
-<url><loc>https://michael.hahsler.net/seriation/articles/seriation_methods.html</loc></url>
+<url><loc>https://michael.hahsler.net/seriation/articles/seriation_criteria_array.html</loc></url>
+<url><loc>https://michael.hahsler.net/seriation/articles/seriation_criteria_dist.html</loc></url>
+<url><loc>https://michael.hahsler.net/seriation/articles/seriation_methods_array.html</loc></url>
+<url><loc>https://michael.hahsler.net/seriation/articles/seriation_methods_dist.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/articles/tpPL.html</loc></url>
+<url><loc>https://michael.hahsler.net/seriation/articles/visual_patterns.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/authors.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/index.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/news/index.html</loc></url>
@@ -22,10 +27,12 @@
 <url><loc>https://michael.hahsler.net/seriation/reference/VAT.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/reference/Wood.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/reference/Zoo.html</loc></url>
+<url><loc>https://michael.hahsler.net/seriation/reference/as_hclust.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/reference/bertinplot.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/reference/create_lines_data.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/reference/criterion.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/reference/dissplot.html</loc></url>
+<url><loc>https://michael.hahsler.net/seriation/reference/extend_order.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/reference/find_order.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/reference/get_order.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/reference/hmap.html</loc></url>
@@ -39,6 +46,7 @@
 <url><loc>https://michael.hahsler.net/seriation/reference/pimage.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/reference/plot_order.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/reference/plot_params.html</loc></url>
+<url><loc>https://michael.hahsler.net/seriation/reference/profile_plot.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/reference/register_DendSer.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/reference/register_GA.html</loc></url>
 <url><loc>https://michael.hahsler.net/seriation/reference/register_optics.html</loc></url>

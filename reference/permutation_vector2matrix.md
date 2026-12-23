@@ -28,6 +28,7 @@ permutation_matrix2vector(x)
 ## See also
 
 Other permutation:
+[`as_hclust`](https://michael.hahsler.net/seriation/reference/as_hclust.md),
 [`find_order()`](https://michael.hahsler.net/seriation/reference/find_order.md),
 [`get_order()`](https://michael.hahsler.net/seriation/reference/get_order.md),
 [`permute()`](https://michael.hahsler.net/seriation/reference/permute.md),
@@ -47,20 +48,20 @@ Michael Hahsler
 pv <- structure(sample(5), names = paste0("X", 1:5))
 pv
 #> X1 X2 X3 X4 X5 
-#>  4  5  2  3  1 
+#>  2  5  3  4  1 
 
 ## convert into a permutation matrix
 pm <- permutation_vector2matrix(pv)
 pm
 #>    X1 X2 X3 X4 X5
-#> X1  0  0  0  1  0
+#> X1  0  1  0  0  0
 #> X2  0  0  0  0  1
-#> X3  0  1  0  0  0
-#> X4  0  0  1  0  0
+#> X3  0  0  1  0  0
+#> X4  0  0  0  1  0
 #> X5  1  0  0  0  0
 
 ## convert back
 permutation_matrix2vector(pm)
 #> X1 X2 X3 X4 X5 
-#>  4  5  2  3  1 
+#>  2  5  3  4  1 
 ```

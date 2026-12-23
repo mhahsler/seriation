@@ -104,9 +104,7 @@ hmap(
   `"maximum"`, `"manhattan"`, `"canberra"`, `"binary"` or `"minkowski"`)
   or a function that takes a matrix (objects are rows) and returns a
   [dist](https://rdrr.io/r/stats/dist.html) object. The measure is used
-  for the rows and the columns (the transposed data). Transformations
-  from package VAT (e.g., `VAT::dist_cor`, see `VAT::dist_transform`)
-  can be used.
+  for the rows and the columns (the transposed data).
 
 - scale:
 
@@ -250,7 +248,8 @@ Other plots:
 [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
 [`palette`](https://michael.hahsler.net/seriation/reference/palette.md),
 [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
-[`plot_order`](https://michael.hahsler.net/seriation/reference/plot_order.md)
+[`plot_order`](https://michael.hahsler.net/seriation/reference/plot_order.md),
+[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
 
 ## Author
 
@@ -259,7 +258,10 @@ Michael Hahsler
 ## Examples
 
 ``` r
+# we will use a sampe of 50 trees from the Wood dataset
 data("Wood")
+set.seed(1234)
+Wood <- Wood[sample(nrow(Wood), 50), ]
 
 # Default heatmap does Euclidean distance, hierarchical clustering with
 # complete-link and optimal leaf ordering. Note that the rows are
@@ -278,7 +280,7 @@ hmap_dendrogram(Wood, dist_measure = dist_cor, col = greenred(100),
 
 # large matrices: a random sample of the rows is shown (default: 1000)
 hmap_dist(Wood, sample = 10)
-#> Using a random sample of 10 of 136 objects. Use 'sample = NULL' to plot all objects.
+#> Using a random sample of 10 of 50 objects. Use 'sample = NULL' to plot all objects.
 
 
 # a different distance measure for rows and columns
@@ -301,14 +303,14 @@ hmap_dist(Wood, order = c("OLO_complete", "Identity"))
 
 
 # Manually create a simple heatmap with pimage.
-o <- seriate(Wood, method = "Heatmap", seriation_method = "OLO_ward")
+o <- seriate(Wood, method = "OLO_ward")
 o
 #> object of class ‘ser_permutation’, ‘list’
 #> contains permutation vectors for 2-mode data
 #> 
-#>   vector length   seriation method
-#> 1           136 OLO_ward (Heatmap)
-#> 2             6 OLO_ward (Heatmap)
+#>   vector length seriation method
+#> 1            50         OLO_ward
+#> 2             6         OLO_ward
 
 pimage(Wood, o)
 

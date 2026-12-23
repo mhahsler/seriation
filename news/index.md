@@ -4,21 +4,8 @@
 
 ### New Features
 
-- **Seriation methods:** New method `"MST"` (the order used by VAT; the
-  order of OPTICS with `minPts = 2` is available with
-  `control = list(start = 1L, ties = "lower_id")`). `"optics"` returns
-  the complete hierarchy as an `hclust` object. Methods have a new field
-  `complexity` with the worst-case time complexity.
-- **Heatmap seriation:**
-  [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)
-  for matrices and the argument `order` of
-  [`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md),
-  [`hmap_dendrogram()`](https://michael.hahsler.net/seriation/reference/hmap.md),
-  [`hmap_dist()`](https://michael.hahsler.net/seriation/reference/hmap.md)
-  and
-  [`gghmap()`](https://michael.hahsler.net/seriation/reference/hmap.md)
-  accept a vector with two methods (rows, columns). The result reports
-  the methods used, e.g., `"OLO_complete (Heatmap)"`.
+- **Seriation methods:** New method `"MST"` (the order used by VAT and
+  OPTICS)
 - **Sampling:** New
   [`sample_random()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
   (supports stratification by a clustering, `outliers` and
@@ -30,52 +17,66 @@
   [`sample_leader()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
   (see
   [`?sample_methods`](https://michael.hahsler.net/seriation/reference/sample_methods.md)).
-  The result has the attribute `sample_method`. A warning is given if
-  `size` is larger than the number of objects.
-- **Order plot:** New
+  Sampling is now used by default in
+  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+  and
+  [`ggdissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+  for data with \>1000 objects. New
+  [`extend_order()`](https://michael.hahsler.net/seriation/reference/extend_order.md)
+  extends the order of a sample to all objects (methods distance and
+  seriate; TSP fixes the end points of each group).
+- **Seriation methods:** `"TSP"` and `"Spectral"` can fix the first and
+  last object of the order with the new control arguments `start` and
+  `end`.
+- **Data:** New data creation function
+  [`create_mixture_data()`](https://michael.hahsler.net/seriation/reference/create_lines_data.md)
+  (Gaussian mixture with different cluster sizes and outliers).
+- **Order plots:** New
   [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
   and
   [`ggorder_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
   show an order on the data projected to 2D (symbol areas are
-  proportional to the sample weights). The plot functions return the
-  order as a `plot_order` object with a
-  [`print()`](https://rdrr.io/r/base/print.html) method.
-- **Deprecated functions:**
-  [`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
-  [`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
-  [`ggVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
-  [`ggiVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md),
-  [`path_dist()`](https://michael.hahsler.net/seriation/reference/VAT.md)
+  proportional to the sample weights). New
+  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md),
+  [`ggprofile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
   and
-  [`create_lines_data()`](https://michael.hahsler.net/seriation/reference/create_lines_data.md)
-  moved to the new package **VAT** and give a deprecation warning.
-  **VAT** also provides extended versions (e.g., sampling for large data
-  sets) and further tools for assessing clustering tendency.
-- [`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md) is
-  now deprecated, use
+  [`profile_values()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+  show the seriation profile (1D) of an order.
+- New [`as.hclust()`](https://rdrr.io/r/stats/as.hclust.html) methods
+  extract the dendrogram from a seriation (`ser_permutation`,
+  `ser_permutation_vector`) and from the results of
+  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
+  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+  and
+  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+  (error if none is available).
+  [`get_order()`](https://michael.hahsler.net/seriation/reference/get_order.md)
+  also works for the results of these plot functions.
+- [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+  returns the order as a `ser_permutation` (like
+  [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)),
+  which contains the dendrogram if the matrix is reordered by a
+  hierarchical method.
+- **Heatmap seriation:**
+  [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)
+  for matrices and the argument `order` of
+  [`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md),
+  [`hmap_dendrogram()`](https://michael.hahsler.net/seriation/reference/hmap.md),
   [`hmap_dist()`](https://michael.hahsler.net/seriation/reference/hmap.md)
-  or
-  [`hmap_dendrogram()`](https://michael.hahsler.net/seriation/reference/hmap.md).
-- [`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md),
-  [`hmap_dist()`](https://michael.hahsler.net/seriation/reference/hmap.md),
+  and
+  [`gghmap()`](https://michael.hahsler.net/seriation/reference/hmap.md)
+  accept now also a vector with two methods (rows, columns) and create a
+  heatmap order.
+
+### Changes
+
+- [`hmap_dist()`](https://michael.hahsler.net/seriation/reference/hmap.md),
   [`hmap_dendrogram()`](https://michael.hahsler.net/seriation/reference/hmap.md)
   and
   [`gghmap()`](https://michael.hahsler.net/seriation/reference/hmap.md):
   the argument `method` was renamed to `order`. It can now also be a
   seriation result (e.g., from
   [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)).
-
-### Changes
-
-- **Sampling:**
-  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
-  and
-  [`ggdissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
-  gained the argument `sample` (default 1000 for larger inputs): a
-  sample size, a vector of object indices (e.g., from
-  [`sample_mmrs()`](https://michael.hahsler.net/seriation/reference/sample_methods.md))
-  or a function of the data. They also accept data matrices and
-  data.frames via `dist_measure`.
 - **[`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
   and
   [`ggdissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md):**
@@ -84,41 +85,29 @@
   stratified by `cluster`; new arguments `outliers` and
   `remove_small_clusters` control the handling of outliers (cluster 0)
   and small clusters.
-- **Return values:**
-  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
-  returns the order as a `ser_permutation_vector`;
-  [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
-  invisibly returns the order (a `ser_permutation`) used to arrange the
-  image.
 - **Plot appearance:**
   [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
   [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
   the VAT plots and
   [`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md)
-  now draw with base R instead of grid
-  ([`pimage_grid()`](https://michael.hahsler.net/seriation/reference/pimage.md)
-  is the grid version) and use faster color mapping.
-  [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
-  and
-  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
-  have a subtitle (argument `sub`) that shows the distance measure and
-  seriation method.
+  now draw with base R instead of grid.
 - **Speed:**
   [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)
-  is faster (no garbage collection for timing), as are `"SPIN_NH"` and
-  `"SPIN_STS"`.
-- [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)
-  for matrices accepts the name of a distance seriation method (e.g.,
-  `"OLO"`) and then uses the `"Heatmap"` method with it for rows and
-  columns.
+  is faster (no garbage collection for timing). `"SPIN_NH"` and
+  `"SPIN_STS"` algorithms were reimplemented to increase speed.
 
-### Documentation
+### Deprecation Notices
 
-- The seriation and criterion man pages and vignettes are built from the
-  registry.
+- [`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md) is
+  now deprecated, use
+  [`hmap_dist()`](https://michael.hahsler.net/seriation/reference/hmap.md)
+  or
+  [`hmap_dendrogram()`](https://michael.hahsler.net/seriation/reference/hmap.md).
 
 ### Bug Fixes
 
+- stress.c: Use `R_xlen_t` to prevent integer overflows in large
+  distance matrices.
 - [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md):
   The space on the right adapts to the width of the row labels
   (`axes = "y"`), so long labels are no longer cut off.
@@ -126,8 +115,11 @@
   leaves enough space right of the color key for the key label.
 - [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)
   with method `"GSA"` no longer warns for very small problems.
-- stress.c: Use `R_xlen_t` to prevent integer overflows in large
-  distance matrices.
+
+### Documentation
+
+- The seriation and criterion man pages and vignettes are built from the
+  registry.
 
 ## seriation 1.6.0 (10/06/2026)
 

@@ -68,14 +68,7 @@ ggdissplot(
 
   a `dist` object or a data set (a data matrix or a data.frame with
   objects as rows). For a data set, the distances between objects are
-  calculated internally using `dist_measure` (after sampling, see
-  `sample`). Note that only objects of class
-  [dist](https://rdrr.io/r/stats/dist.html) are interpreted as
-  distances. For data with mixed numeric and categorical columns,
-  calculate a [dist](https://rdrr.io/r/stats/dist.html) object first
-  (e.g., with
-  [`cluster::daisy()`](https://rdrr.io/pkg/cluster/man/daisy.html); see
-  Foss et al., 2019, for an overview of distances for mixed-type data).
+  calculated using `dist_measure` after sampling).
 
 - cluster:
 
@@ -120,43 +113,20 @@ ggdissplot(
 
 - sample:
 
-  `NULL`, a single integer, a vector of object indices or a function. If
-  `x` contains more than `sample` objects (rows for data), then a random
-  sample of `sample` objects is drawn using
-  [`sample_random()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
-  and used instead of all objects. This keeps the runtime and the size
-  of the plot manageable for large data sets. A message is shown when a
-  sample is used. Use [`set.seed()`](https://rdrr.io/r/base/Random.html)
-  for reproducible samples or `NULL` to always use all objects. For
+  a single integer for the random sample size (default: 1000), a vector
+  of object indices, a sampling function or `NULL` (no sampling). For
   other sampling methods, use a function that is called with `x` and
-  returns a take vector, e.g., `\(x) sample_kmeans(x, size = 1000)`, or
-  a vector of at least 2 object indices (a take vector, e.g., the result
-  of `sample_mmrs(x, 500)`). See
+  returns a take vector, e.g., `\(x) sample_mmrs(x, size = 1000)`. See
   [sample_methods](https://michael.hahsler.net/seriation/reference/sample_methods.md)
-  for the available sampling methods. If the sample has different
-  weights (attribute `weight` of the sample, e.g., the sizes of the
-  k-means clusters or the MMRS partitions), then the sampled objects are
-  drawn with a size proportional to their weight (see
-  `use_sample_weights`), so the sizes of the clusters in the plot
-  reflect the data.
+  for the available sampling methods.
 
 - dist_measure:
 
   used only if `x` is a data matrix or a data.frame. Either the name of
   a distance measure supported by
-  [`stats::dist()`](https://rdrr.io/r/stats/dist.html) (`"euclidean"`,
-  `"maximum"`, `"manhattan"`, `"canberra"`, `"binary"` or `"minkowski"`;
-  the data needs to be numeric) or a function that takes the (sampled)
-  data (matrix or data.frame, objects are rows) and returns a
-  [dist](https://rdrr.io/r/stats/dist.html) object, or a
-  [dist](https://rdrr.io/r/stats/dist.html) object for all rows of `x`.
-  The sample is always taken from the data first (see `sample`) and a
-  given [dist](https://rdrr.io/r/stats/dist.html) object is subsetted to
-  the sample. Use a function to calculate the dissimilarities only for
-  the sample. Distance transformations that make clusters easier to see
-  (e.g., `VAT::dist_snn(k = 5)`, `VAT::dist_path()` or the kernel
-  dissimilarities in `VAT::dist_transform`) from package VAT can be used
-  here. Default is `"euclidean"`. See `dissplot()` for examples.
+  [`stats::dist()`](https://rdrr.io/r/stats/dist.html) or a distance
+  function that returns a [dist](https://rdrr.io/r/stats/dist.html)
+  object. Default is `"euclidean"`.
 
 - outliers:
 
@@ -198,21 +168,10 @@ ggdissplot(
 
   if the sample has weights (see
   [sample_methods](https://michael.hahsler.net/seriation/reference/sample_methods.md)),
-  draw sampled objects with a size proportional to their weight (the
-  size of the cells in `VAT::VAT()`, `dissplot()` and
-  `VAT::copheneticVAT()`, the symbol area in
-  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
-  and the bar width in `VAT::profile_plot()`)? `TRUE`, `FALSE` (equal
-  sizes) or, for the plots with an image (`VAT::VAT()`, `dissplot()` and
-  `VAT::copheneticVAT()`), a number (default 500) that is the maximal
-  number of objects for which weights are used. Drawing cells of
-  different sizes is slow for many objects and the sizes make little
-  visible difference for large samples, so above the number the fast
-  image with equal sizes is drawn and a message is shown. The default
-  for
-  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
-  and `VAT::profile_plot()` is `TRUE`. The ggplot2 versions do not use
-  weights.
+  draw sampled objects with a size proportional to their weight. Since
+  this is only fast and useful for small plots, a number (default: 500)
+  can be specified for the maximal number of objects for which weights
+  are used for drawing. The ggplot2 versions do not use weights.
 
 - options:
 
@@ -234,8 +193,9 @@ ggdissplot(
     the argument `use_sample_weights`.
 
   - `threshold` a numeric. If used, only plot distances below the
-    threshold are displayed. Consider also using `zlim` for this
-    purpose.
+    threshold are displayed. `zlim` (default: the range of the whole
+    matrix before the threshold is applied) and the color key are not
+    changed, but the part of the key above the threshold is white.
 
   - `col` colors used for the image plot.
 
@@ -276,10 +236,17 @@ ggdissplot(
 - order:
 
   `NULL` or a
-  [ser_permutation_vector](https://michael.hahsler.net/seriation/reference/ser_permutation_vector.md)
-  giving the order used to plot `x`. The object labels are its names and
-  [`get_method()`](https://michael.hahsler.net/seriation/reference/ser_permutation_vector.md)
-  gives the seriation method.
+  [ser_permutation](https://michael.hahsler.net/seriation/reference/ser_permutation.md)
+  (the same type as the result of
+  [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md))
+  giving the order used to plot `x`. Use
+  [`get_order()`](https://michael.hahsler.net/seriation/reference/get_order.md)
+  to get the order as an integer vector (the object labels are its
+  names). If the whole matrix is reordered by a hierarchical seriation
+  method (no clusters are given), then the permutation also contains the
+  dendrogram (an `hclust` object, see `order[[1]]`). With clusters, the
+  order is a combination of the order of the clusters and the order
+  within clusters, and no dendrogram is available.
 
 - cluster_order:
 
@@ -348,7 +315,8 @@ relative cluster sizes. Some patterns are less clear-cut:
   cluster structure, or the chosen dissimilarity measure or ordering
   method may not suit it.
 
-The vignette "Visual Patterns in Dissimilarity Plots" in package VAT
+The vignette [Visual Inspection of Seriation
+Patterns](https://michael.hahsler.net/seriation/articles/visual_patterns.html)
 shows examples of these patterns.
 
 ### Assessing clustering tendency
@@ -433,7 +401,8 @@ translated to base graphics.
 A `ggplot` version is available as `ggdissplot()`.
 
 A 1D view of the seriation order is available with
-`VAT::profile_plot()`, and
+[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md),
+and
 [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
 shows the order as a path through a 2D projection of the data.
 
@@ -472,7 +441,8 @@ Other plots:
 [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
 [`palette`](https://michael.hahsler.net/seriation/reference/palette.md),
 [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
-[`plot_order`](https://michael.hahsler.net/seriation/reference/plot_order.md)
+[`plot_order`](https://michael.hahsler.net/seriation/reference/plot_order.md),
+[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
 
 ## Author
 

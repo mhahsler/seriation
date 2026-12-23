@@ -7,15 +7,15 @@ Assessment (iVAT; Wang et al, 2010).
 ## Usage
 
 ``` r
-VAT(x, upper_tri = TRUE, lower_tri = TRUE, ...)
+VAT(x, ...)
 
-iVAT(x, upper_tri = TRUE, lower_tri = TRUE, ...)
+iVAT(x, ...)
 
 path_dist(x)
 
-ggVAT(x, upper_tri = TRUE, lower_tri = TRUE, ...)
+ggVAT(x, ...)
 
-ggiVAT(x, upper_tri = TRUE, lower_tri = TRUE, ...)
+ggiVAT(x, ...)
 ```
 
 ## Arguments
@@ -23,11 +23,6 @@ ggiVAT(x, upper_tri = TRUE, lower_tri = TRUE, ...)
 - x:
 
   a `dist` object.
-
-- upper_tri, lower_tri:
-
-  a logical indicating whether to show the upper or lower triangle of
-  the VAT matrix.
 
 - ...:
 
@@ -39,21 +34,14 @@ ggiVAT(x, upper_tri = TRUE, lower_tri = TRUE, ...)
 
 ## Value
 
-Nothing.
+Invisibly returns the order as a `set_permutation` object.
 
 ## Details
 
-`path_dist()` redefines the distance between two objects as the minimum
-over the largest distances in all possible paths between the objects as
-used for iVAT.
-
-## Deprecated
-
-These functions were moved to package VAT (`VAT::VAT()`, `VAT::iVAT()`,
-`VAT::ggVAT()`, `VAT::ggiVAT()` and `VAT::dist_path()` for
-`path_dist()`), which provides extended versions (e.g., sampling for
-large data sets). They are deprecated here and will be removed from
-seriation.
+VAT uses the original distances. iVAT uses `path_dist()` to redefine the
+distance between two objects as the minimum over the largest distances
+in all possible paths between the objects leading to a more visible
+cluster structure.
 
 ## References
 
@@ -78,7 +66,8 @@ Other plots:
 [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
 [`palette`](https://michael.hahsler.net/seriation/reference/palette.md),
 [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
-[`plot_order`](https://michael.hahsler.net/seriation/reference/plot_order.md)
+[`plot_order`](https://michael.hahsler.net/seriation/reference/plot_order.md),
+[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
 
 ## Author
 
@@ -88,47 +77,32 @@ Michael Hahsler
 
 ``` r
 ## lines data set from Havens and Bezdek (2011)
-x <- create_lines_data(250)
-#> Warning: create_lines_data() was moved to package VAT and will be removed from seriation. Use VAT::create_lines_data() instead.
-plot(x, xlim=c(-5,5), ylim=c(-3,3), cex=.2)
+set.seed(1234) 
+x <- create_lines_data(100)
+plot(x, xlim=c(-5,5), ylim=c(-3,3), cex=.2, col = attr(x, "id"))
 
 d <- dist(x)
 
 ## create regular VAT
 VAT(d, main = "VAT for Lines")
-#> Warning: VAT() was moved to package VAT and will be removed from seriation. Use VAT::VAT() instead.
 
-## same as: pimage(d, seriate(d, "VAT"))
+## same with pimage (the seed is used to choose the same starting object)
+pimage(d, order = "VAT", main = "VAT for Lines")
 
 ## ggplot2 version
 if (require("ggplot2")) {
-  ggVAT(d) + labs(title = "VAT")
+library("ggplot2")
+ggVAT(d) + labs(title = "VAT")
 }
 #> Loading required package: ggplot2
-#> Warning: ggVAT() was moved to package VAT and will be removed from seriation. Use VAT::ggVAT() instead.
 
 
 ## create iVAT which shows visually the three lines
 iVAT(d, main = "iVAT for Lines")
-#> Warning: iVAT() was moved to package VAT and will be removed from seriation. Use VAT::iVAT() instead.
 
-## same as:
-## d_path <- path_dist(d)
-## pimage(d_path, order = "VAT", main = "VAT for Lines")
 
 ## ggplot2 version
 if (require("ggplot2")) {
-  ggiVAT(d) + labs(title = "iVAT for Lines")
+ggiVAT(d) + labs(title = "iVAT for Lines")
 }
-#> Warning: ggiVAT() was moved to package VAT and will be removed from seriation. Use VAT::ggiVAT() instead.
-
-
-## compare with dissplot (shows banded structures and relationship between
-## center line and the two outer lines)
-dissplot(d, method = "OLO_single", main = "Dissplot for Lines", col = bluered(100, bias = .5))
-
-
-## compare with optimally reordered heatmap
-hmap_dist(d, order = "OLO_single", main = "Heatmap for Lines (opt. leaf ordering)",
-  col = bluered(100, bias = .5))
 ```

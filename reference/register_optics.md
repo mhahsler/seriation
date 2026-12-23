@@ -42,7 +42,9 @@ infinite reachability distances for a finite `eps`), only the order is
 returned.
 
 The distance of each object to the closest earlier object in the order
-can be shown with `VAT::profile_plot()`. For the `"MST"` order with
+can be shown with
+[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md).
+For the `"MST"` order with
 `control = list(start = 1L, ties = "lower_id")` it is the same as the
 OPTICS reachability plot with `minPts = 2`.
 

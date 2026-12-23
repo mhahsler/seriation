@@ -152,8 +152,13 @@ An order can also be inspected visually with
 [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
 and
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md).
-Package **VAT** adds order plots and profile plots that show the order
-in 1D and 2D, and additional plots for the visual assessment of
+[`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+shows the order as a path through a 2D projection of the data, and
+[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+shows its seriation profile in 1D.
+[`VAT()`](https://michael.hahsler.net/seriation/reference/VAT.md) and
+[`iVAT()`](https://michael.hahsler.net/seriation/reference/VAT.md) show
+the reordered dissimilarity matrix for the visual assessment of
 clustering tendency.
 
 ## Visualize large data sets and different notions of distance
@@ -189,9 +194,14 @@ dissplot(x, sample = \(x) sample_mmrs(x, 500))
 
 ![](seriation_files/figure-html/sampling-1.png)
 
-Package **VAT** provides versions of these plots for large data sets
-that use sampling and weights, and allow distance transformations via
-the argument `dist_measure`.
+[`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+and
+[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+also have the argument `sample`, and all three plots use the argument
+`dist_measure` to change the notion of distance. See the vignette
+[Seriation of Large Data Sets Using
+Sampling](https://michael.hahsler.net/seriation/articles/sampling.md)
+for more on sampling.
 
 ## Seriate a data matrix
 
@@ -199,20 +209,24 @@ For a rectangular matrix, rows and columns can be seriated separately.
 The `Wood` data contains expression measurements for 136 genes at six
 locations.
 
+For a matrix, a vector with two seriation methods for distance matrices
+gives the method for the rows and the method for the columns. A single
+method name uses the same method for both.
+
 ``` r
 
 data("Wood")
 dim(Wood)
 #> [1] 136   6
 
-o_matrix <- seriate(Wood, method = "Heatmap")
+o_matrix <- seriate(Wood, method = c("OLO", "GW"))
 o_matrix
 #> object of class 'ser_permutation', 'list'
 #> contains permutation vectors for 2-mode data
 #> 
-#>   vector length       seriation method
-#> 1           136 OLO_complete (Heatmap)
-#> 2             6 OLO_complete (Heatmap)
+#>   vector length seriation method
+#> 1           136              OLO
+#> 2             6               GW
 ```
 
 This order contains one permutation for each matrix dimension. Use
@@ -279,6 +293,16 @@ list_seriation_methods("matrix")
 #> [13] "Reverse"
 ```
 
+Finding an optimal order is NP-hard for most seriation criteria. For
+example, fitting a Robinson structure to a dissimilarity matrix is
+NP-hard ([Chepoi et al. 2009](#ref-seriation:Chepoi:2009)), and many
+criteria can be formulated as a traveling salesperson problem (TSP) or a
+quadratic assignment problem (QAP), which are both NP-hard ([Garey and
+Johnson 1979](#ref-seriation:Garey:1979); [Sahni and Gonzalez
+1976](#ref-seriation:Sahni:1976)). Therefore, most methods are
+heuristics that find a good, but not necessarily optimal, order, and no
+single method is best for every purpose.
+
 A comprehensive comparison of different seriation methods can be found
 in the paper [An experimental comparison of seriation methods for
 one-mode two-way data](http://dx.doi.org/10.1016/j.ejor.2016.08.066)
@@ -289,8 +313,10 @@ Useful starting points are:
 - `"Spectral"` and `"QAP_2SUM"` for general dissimilarity data,
 - `"OLO"` for a hierarchical clustering with optimal leaf ordering,
 - `"TSP"` for a short path through the objects, and
-- `"Heatmap"` for ordering the rows and columns of a data matrix using
-  separate dissimilarities.
+- two methods (e.g., `c("OLO", "GW")`) for ordering the rows and columns
+  of a data matrix using separate dissimilarities (this uses the
+  `"Heatmap"` method internally, which also offers more control
+  options).
 
 Detailed method descriptions, what measure is optimized, and a list with
 available control parameters can be obtained with
@@ -309,7 +335,8 @@ get_seriation_method("dist", "Spectral")
 #>              1993). It uses the order of the Fiedler vector of the
 #>              similarity matrix's Laplacian.
 #> control:
-#> no parameters
+#>   start = NULL
+#>   end = NULL
 ```
 
 Some methods are randomized. For those methods, set a seed for
@@ -322,12 +349,16 @@ in `control` or directly through `...`.
 
 The package includes more focused guides:
 
-- [Seriation
-  methods](https://michael.hahsler.net/seriation/articles/seriation_methods.md)
-  lists the available algorithms and their control parameters.
-- [Seriation
-  criteria](https://michael.hahsler.net/seriation/articles/seriation_criteria.md)
-  describes measures for evaluating an order.
+- [Seriation methods for dissimilarity
+  data](https://michael.hahsler.net/seriation/articles/seriation_methods_dist.md)
+  and [Seriation methods for data
+  matrices](https://michael.hahsler.net/seriation/articles/seriation_methods_array.md)
+  list the available algorithms and their control parameters.
+- [Seriation criteria for dissimilarity
+  data](https://michael.hahsler.net/seriation/articles/seriation_criteria_dist.md)
+  and [Seriation criteria for data
+  matrices](https://michael.hahsler.net/seriation/articles/seriation_criteria_array.md)
+  describe measures for evaluating an order.
 - [Heatmaps](https://michael.hahsler.net/seriation/articles/heatmaps.md)
   covers
   [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
@@ -353,6 +384,15 @@ and Jean-Daniel Fekete. 2016. “Matrix Reordering Methods for Table and
 Network Visualization.” *Computer Graphics Forum* 35 (3): 693–716.
 <https://doi.org/10.1111/cgf.12935>.
 
+Chepoi, Victor, Bernard Fichet, and Morgan Seston. 2009. “Seriation in
+the Presence of Errors: NP-Hardness of \\\ell\_\infty\\-Fitting Robinson
+Structures to Dissimilarity Matrices.” *Journal of Classification* 26
+(3): 279–96. <https://doi.org/10.1007/s00357-009-9041-0>.
+
+Garey, Michael R., and David S. Johnson. 1979. *Computers and
+Intractability: A Guide to the Theory of NP-Completeness*. W. H.
+Freeman.
+
 Hahsler, Michael, Kurt Hornik, and Christian Buchta. 2008. “Getting
 Things in Order: An Introduction to the R Package Seriation.” *Journal
 of Statistical Software* 25 (3): 1–34.
@@ -361,3 +401,7 @@ of Statistical Software* 25 (3): 1–34.
 Liiv, Innar. 2010. “Seriation and Matrix Reordering Methods: An
 Historical Overview.” *Statistical Analysis and Data Mining* 3 (2):
 70–91. <https://doi.org/10.1002/sam.10071>.
+
+Sahni, Sartaj, and Teofilo Gonzalez. 1976. “P-Complete Approximation
+Problems.” *Journal of the ACM* 23 (3): 555–65.
+<https://doi.org/10.1145/321958.321975>.

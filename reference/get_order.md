@@ -21,6 +21,12 @@ get_order(x, dim = 1, ...)
 # S3 method for class 'list'
 get_order(x, dim = 1, ...)
 
+# S3 method for class 'plot_order'
+get_order(x, dim = 1, ...)
+
+# S3 method for class 'reordered_cluster_dissimilarity_matrix'
+get_order(x, dim = 1, ...)
+
 # S3 method for class 'hclust'
 get_order(x, ...)
 
@@ -46,6 +52,12 @@ get_permutation_matrix(x, ...)
   [ser_permutation](https://michael.hahsler.net/seriation/reference/ser_permutation.md)
   or
   [ser_permutation_vector](https://michael.hahsler.net/seriation/reference/ser_permutation_vector.md).
+  `get_order()` also works for the results of the plot functions
+  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
+  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+  and
+  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+  and returns the order that was used.
 
 - ...:
 
@@ -87,6 +99,7 @@ an order.
 ## See also
 
 Other permutation:
+[`as_hclust`](https://michael.hahsler.net/seriation/reference/as_hclust.md),
 [`find_order()`](https://michael.hahsler.net/seriation/reference/find_order.md),
 [`permutation_vector2matrix()`](https://michael.hahsler.net/seriation/reference/permutation_vector2matrix.md),
 [`permute()`](https://michael.hahsler.net/seriation/reference/permute.md),
