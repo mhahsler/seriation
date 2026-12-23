@@ -18,8 +18,8 @@ extern SEXP reorder_dist(SEXP, SEXP);
 extern SEXP rgar(SEXP, SEXP, SEXP, SEXP);
 extern SEXP stress(SEXP, SEXP, SEXP, SEXP);
 extern SEXP MST_prim(SEXP, SEXP, SEXP, SEXP);
-extern void isMon(void *, void *, void *, void *);
-extern void permNext(void *, void *);
+extern void isMon(double *x, double *y, int *nn, int *what);
+extern void permNext(double *x, int *nn);
 
 
 /* .Fortran calls */
