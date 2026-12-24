@@ -153,7 +153,7 @@ orders <- ser_align(orders)
 names_ordered <- names(orders)[order(criterion$AR_deviations)]
 
 for (n in names_ordered) {
-  pimage(d, orders[[n]], main = n, key = FALSE)
+  dissplot(d, order = orders[[n]], options = list(main = n, key = FALSE))
   order_plot(d, orders[[n]], main = n)
   profile_plot(d, orders[[n]], main = n)
   

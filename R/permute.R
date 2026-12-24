@@ -355,7 +355,7 @@ permute.hclust <- function(x, order, dist = NULL, ...) {
   attr(x, "Size") <- as.integer(attr(x, "Size"))
   mode(order) <- "integer"
 
-  d <- .Call("reorder_dist", x, order)
+  d <- .Call(C_reorder_dist, x, order)
 
   labels <- if (is.null(labels(x)))
     NULL

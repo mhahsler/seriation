@@ -171,7 +171,7 @@
 .grid_image <- function(x,
   zlim,
   col = grDevices::gray.colors(12),
-  prop = FALSE,
+  asp = NA,
   interpolate = FALSE,
   name = "image",
   gp = gpar()) {
@@ -184,7 +184,7 @@
   }
 
   ## create a viewport
-  if (!prop) {
+  if (is.na(asp)) {
     vp <- viewport(
       #xscale = c(0,ncol(x)), yscale = c(nrow(x),0),
       xscale = c(0.5, ncol(x) + .5),
@@ -194,18 +194,14 @@
     )
     pushViewport(vp)
   } else{
-    ## ratio
-    if (nrow(x) > ncol(x)) {
-      w <- ncol(x) / nrow(x)
+    ## ratio of the height and the width of the image
+    hw <- nrow(x) * asp / ncol(x)
+    if (hw > 1) {
+      w <- 1 / hw
       h <- 1
-    }
-    else if (nrow(x) < ncol(x)) {
-      h <- nrow(x) / ncol(x)
+    } else {
       w <- 1
-    }
-    else {
-      w <- 1
-      h <- 1
+      h <- hw
     }
     vp <- viewport(
       xscale = c(0.5, ncol(x) + .5),

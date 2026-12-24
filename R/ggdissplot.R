@@ -26,12 +26,7 @@ ggdissplot <- function(x,
                        dist_measure = "euclidean",
                        outliers = c("sample", "keep", "remove"),
                        remove_small_clusters = NULL,
-                       lower_tri = TRUE,
-                       upper_tri = "average",
-                       diag = TRUE,
-                       cluster_labels = TRUE,
-                       cluster_lines = TRUE,
-                       reverse_columns = FALSE,
+                       options = NULL,
                        ...) {
   check_installed("ggplot2")
 
@@ -41,6 +36,27 @@ ggdissplot <- function(x,
   d <- .deprecated_method(order, missing(order), d$dots, "ggdissplot")
   order <- d$order
   dots <- d$dots
+
+  # the former arguments are options (they are still accepted in ...)
+  gg_options <- c("lower_tri", "upper_tri", "diag", "cluster_labels",
+                  "cluster_lines", "reverse_columns")
+  .deprecated_dissplot_args(names(dots), "ggdissplot", gg_options)
+  in_dots <- names(dots) %in% gg_options
+  options <- c(options, dots[in_dots])
+  dots <- dots[!in_dots]
+  options <- .get_parameters(options, list(
+    lower_tri = TRUE,
+    upper_tri = "average",
+    diag = TRUE,
+    cluster_labels = TRUE,
+    cluster_lines = TRUE,
+    reverse_columns = FALSE))
+  lower_tri <- options$lower_tri
+  upper_tri <- options$upper_tri
+  diag <- options$diag
+  cluster_labels <- options$cluster_labels
+  cluster_lines <- options$cluster_lines
+  reverse_columns <- options$reverse_columns
 
   # make x a (sampled) dist object
   p <- .dissplot_order_arg(order, x, sample)
@@ -70,7 +86,7 @@ ggdissplot <- function(x,
     colnames(m) <- seq(ncol(m))
 
   g <-
-    do.call(ggpimage, c(list(m, reverse_columns = reverse_columns, prop = TRUE), dots))
+    do.call(ggpimage, c(list(m, reverse_columns = reverse_columns, asp = 1), dots))
 
   # add cluster lines and labels
   if (!is.null(labels)) {

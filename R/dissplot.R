@@ -18,14 +18,18 @@
 
 #' Dissimilarity Plot
 #'
-#' Visualizes a dissimilarity matrix using seriation and matrix shading using
-#' the method developed by Hahsler and Hornik (2011). Entries with lower
-#' dissimilarities (higher similarity) are plotted darker. Dissimilarity plots
+#' Visualizes a dissimilarity matrix using matrix shading, reordering,
+#' grouping and sampling. Dissimilarity plots
 #' can be used to uncover hidden structure in the data and visually judge
 #' clustering tendency of data as well as cluster quality.
 #'
-#' `dissplot()` can be used to visually judge the data's clustering tendency
-#' and the quality of a clustering. 
+#' `dissplot()` provides a convenient interface to [`pimage()`] for visualizing 
+#' pairwise distances between objects. It allows to visualize patterns in 
+#' data, assess clustering tendency, and assess cluster quality 
+#' (implementing the method from Hahsler and Hornik, 2011).
+#' 
+#' `dissplot()` can be used along with [`order_plot()`] and [`profile_plot()`]
+#' to inspect patterns in data.
 #' 
 #' ## Interpretation of visual patterns
 #' 
@@ -71,29 +75,22 @@
 #' ## Assessing clustering quality
 #' 
 #' If clusters are provided as a cluster vector in `cluster`, then 
-#' Objects belonging to the same cluster are displayed in consecutive order.
-#' The placement of clusters and the within cluster order is obtained by a
+#' objects belonging to the same cluster are displayed in consecutive order.
+#' The placement of clusters (inter cluster order) and the within cluster 
+#' (intra cluster) order is obtained by a
 #' seriation algorithm which tries to place large similarities/small
 #' dissimilarities close to the diagonal. Compact clusters are visible as dark
 #' squares (low dissimilarity) on the diagonal of the plot. The plot can 
-#' also be used to visualize cluster quality (see Ling 1973).
-#' 
-#' The default method for intra-cluster seriation is `"GW_single"`, a fast
-#' method based on single-link hierarchical clustering with a fast leaf-reordering
-#' heuristic. For intra-cluster reordering, the special method 
-#' `"silhouette_width"` is available to order objects in clusters 
-#' by their silhouette width.
-#' 
-#' Clusters are by default reordered using `"QAP_LS"`, a heuristic that optimizes
-#' the linear seriation problem criterion and moves similar clusters closer 
-#' together.
-#' 
-#' The silhouette panel (Rousseeuw 1987) that could be added with the option
-#' `silhouettes` in earlier versions was removed since the plot now uses base
-#' graphics. The option is ignored with a warning. The silhouette width can
-#' still be used to order objects within clusters (see `order`).
+#' also be used to visualize cluster quality (see Ling 1973). 
 #'
-#' See [seriate()] for other available seriation methods for distance matrices.
+#' `cluster` can be an integer vector with cluster assignments for each object
+#' or the result of a clustering function can also be
+#' used: a list with an element `cluster` (e.g., from [stats::kmeans()] or
+#' `dbscan::dbscan()`) or `clustering` (e.g., from `cluster::pam()`) is unpacked.
+#' 
+#' For intra-cluster reordering, the special method 
+#' `"silhouette_width"` is available to order objects in clusters 
+#' by their silhouette width (Rousseeuw 1987).
 #' 
 #' ## Runtime and sampling
 #' 
@@ -120,30 +117,37 @@
 #' to always plot all objects (this can be very slow and memory intensive
 #' for large data sets).
 #' 
-#' ## More plotting options
-#' 
-#' `dissplot()` draws now with base graphics (using the same code as [pimage()]),
-#' The grid options `gp`, `newpage` and `pop` of
-#' earlier versions are not used anymore (a warning is shown), while `gp_lines`
-#' and `gp_labels` are still accepted: the elements `col`, `lwd`, `lty`, `cex`
-#' and `fontsize` of the [grid::gpar()] objects are translated to base graphics.
+#' ## ggdissplot()
 #'
-#' A `ggplot` version is available as `ggdissplot()`.
+#' `ggdissplot()`
+#' returns a ggplot2 object that can be modified with the usual
+#' ggplot2 functions (e.g., `labs()` and `scale_fill_*()`). It uses the arguments
+#' for the order, the clustering and the sampling of `dissplot()` and supports
+#' the following `options` (a list; same mechanism as for `dissplot()`):
 #'
-#' A 1D view of the seriation order is available with [profile_plot()], and
-#' [order_plot()] shows the order as a path through a 2D projection of the data.
+#' - `lower_tri`, `upper_tri` show the lower or the upper triangle
+#'   (default: `TRUE` and `"average"`).
+#' - `diag` show the diagonal (default `TRUE`).
+#' - `cluster_labels` show the cluster labels at the top (default `TRUE`).
+#' - `cluster_lines` draw lines between the clusters (default `TRUE`).
+#' - `reverse_columns` show the clusters on the diagonal from north-east to
+#'   south-west (default `FALSE`).
+#'
+#' See the options of `dissplot()` below for their description. The other
+#' options of `dissplot()` (`plot`, `use_sample_weights`, `threshold`, `col`,
+#' `key`, `zlim`, `axes`, `main`, `sub`, `gp_lines` and `gp_labels`) are not
+#' available for `ggdissplot()`: use ggplot2 functions to change the colors, the
+#' labels and the title. Further arguments in `...` are passed on to
+#' [ggpimage()] (e.g., `zlim`). Sample weights are not used.
 #'
 #' @family plots
 #'
 #' @inheritParams plot_params
 #' @inheritParams pimage
 #' @param cluster `NULL` or an integer vector of the same length as
-#' rows/columns in `x` indicating the cluster membership for each object
-#' in `x` as consecutive integers starting with one. The cluster labels are used
-#' to reorder the matrix. The result of a clustering function can also be
-#' used: a list with an element `cluster` (e.g., from [stats::kmeans()] or
-#' `dbscan::dbscan()`) or `clustering` (e.g., from `cluster::pam()`) is unpacked.
-#' The former name of this argument, `labels`, is deprecated and still accepted via `...`.
+#' the number of objects in `x` indicating the cluster membership for each object.
+#' The return values of popular clustering algorithms (e.g., [stats::kmeans())
+#' can also be used. 
 #' @param outliers how to handle outliers (objects with cluster 0, e.g.,
 #' from `dbscan::dbscan()`). `"sample"` (default) samples them like any other
 #' cluster, `"keep"` always includes all outliers in a random sample
@@ -153,14 +157,19 @@
 #' clusters with fewer than this number of members before sampling and plotting
 #' (counted after outliers are removed). Needs `cluster`. The remaining clusters
 #' are renumbered consecutively.
-#' @param order how the matrix is ordered. It can be a list with three named
-#'   elements that specify the seriation methods (default),
+#' @param order 
+#' If no clustering is specified then a single seriation method or an
+#'  existing order can used see ([find_order()]). If a list is passed,
+#'  then the intra cluster method is used.  
+#'  
+#' If a clustering is specified, then a list with three named
+#'   elements can be used to specify the seriation methods. The elements are:
 #'   * `inter_cluster`: seriation method for reordering the clusters when `cluster`
 #'      is specified (default: `"QAP_LS"`).
 #'   * `intra_cluster`: seriation method for the objects within clusters, or for
 #'      all objects if there are no clusters (default: `"GW_single"`).
 #'   * `aggregation`: controls how
-#'      inter cluster dissimilarities are computed from from the given dissimilarity
+#'      inter cluster dissimilarities are computed from the given dissimilarity
 #'      matrix. The choices are `"avg"` (average pairwise dissimilarities;
 #'      average-link), `"min"` (minimal pairwise dissimilarities; single-link),
 #'      `"max"` (maximal pairwise dissimilarities; complete-link), and
@@ -173,35 +182,37 @@
 #'   the clusters are put together), `TRUE` (the default
 #'   list), or an existing order returned by `seriate()` or another plot 
 #'   function (see [find_order()]).
-#'
-#'   The former name of this argument, `method`, is deprecated and still
-#'   accepted via `...`.
-#'
 #' @param control a list of control options passed on to the seriation
 #' algorithm.  In case of two different seriation algorithms, `control`
 #' can contain a list of two named elements (`inter_cluster` and
 #' `intra_cluster`) containing each a list with the control options for
 #' the respective algorithm.
-#' @param cluster_labels a logical indicating whether to display cluster labels
-#' in the plot.
-#' @param cluster_lines a logical indicating whether to draw lines to separate
-#' clusters.
-#' @param reverse_columns a logical indicating if the clusters are displayed on
-#' the diagonal from north-west to south-east (`FALSE`; default) or from
-#' north-east to south-west (`TRUE`).
-#' @param options a list with options for plotting the matrix (`dissplot`
-#' only).
+#' @param options a list with options for plotting the matrix. For `dissplot()`,
+#' options in `...` are added to this list. `ggdissplot()` supports only the
+#' options `lower_tri`, `upper_tri`, `diag`, `cluster_labels`, `cluster_lines` and
+#' `reverse_columns` (see the section on `ggdissplot()`).
 #' - `plot` a logical indicating if a plot should
 #'   be produced.  if `FALSE`, the returned object can be plotted later
 #'   using the function `plot` which takes as the second argument a list of
 #'   plotting options (see `options` below).
-#' - `silhouettes` removed (a warning is shown if `TRUE`).
 #' - `use_sample_weights` `TRUE`, `FALSE` or a number (default 500) indicating whether
 #'   to draw the objects with a size proportional to the weights of the sampled
 #'   objects (see `sample`). A number is the maximal number of objects for which
 #'   weights are used. Above it, the fast image with equal sizes is drawn and a
 #'   message is shown. Use `FALSE` for equal sizes.
-#'   For `dissplot()` this is also available as the argument `use_sample_weights`.
+#' - `lower_tri`, `upper_tri` a logical indicating whether to show the lower
+#'   or the upper triangle of the matrix. The default for `lower_tri` is `TRUE`
+#'   and for `upper_tri` it is `"average"`, which shows the average
+#'   dissimilarity of each cluster pair (if there are no clusters, the
+#'   dissimilarities are shown).
+#' - `diag` a logical indicating whether to show the diagonal (default `TRUE`).
+#' - `cluster_labels` a logical indicating whether to display cluster labels
+#'   in the plot (default `TRUE`).
+#' - `cluster_lines` a logical indicating whether to draw lines to separate
+#'   clusters (default `TRUE`).
+#' - `reverse_columns` a logical indicating if the clusters are displayed on
+#'   the diagonal from north-west to south-east (`FALSE`; default) or from
+#'   north-east to south-west (`TRUE`).
 #' - `threshold` a numeric. If used, only plot distances
 #'   below the threshold are displayed. `zlim` (default: the range of the whole
 #'   matrix before the threshold is applied) and the color key are not changed,
@@ -215,14 +226,10 @@
 #' - `main` title for the plot.
 #' - `sub` subtitle shown right below the title in a smaller, non-bold font. The default `NULL`
 #'   shows the distance measure and the seriation methods
-#'   (e.g., "Euclidean distance · QAP_LS cluster order · GW_single within clusters").
+#'   (e.g., "Euclidean distance · QAP_LS/GW_single order": the method for the order of
+#'   the clusters and the method within the clusters).
 #'   Use `""` to show no subtitle.
-#' - `gp_lines`, `gp_labels` objects of class `gpar` (see [grid::gpar()])
-#'   containing graphical parameters for the cluster lines and cluster labels
-#'   (only `col`, `lwd`, `lty`, `cex` and `fontsize` are used).
-#' - `newpage`, `pop`, `gp` are not used anymore.
-#' @param ... `dissplot()`: further arguments are added to `options`.
-#'   `ggdissplot()` further arguments are passed on to [ggpimage()].
+#' @param ... further arguments are added to `options`.
 #' @return `dissplot()` returns an invisible object of class
 #' `reordered_cluster_dissimilarity_matrix` with the following elements
 #' (`print()` shows a summary and the names of the available elements):
@@ -308,6 +315,10 @@
 #' dissplot(x_iris, 
 #'   dist_measure = \(x) structure(as.dist(1 - cor(t(x))), method = "correlation"))
 #'
+#' # Sample
+#' dissplot(x_iris, sample = 10)
+#' dissplot(x_iris, sample = \(x) sample_mmrs(x, size = 10))
+#'
 #' # Assess the a k-means clustering and 3 clusters (which does not work well!)
 #' l <- kmeans(x_iris, centers = 3)$cluster
 #' dissplot(x_iris, cluster = l, main = "k-means")
@@ -352,19 +363,9 @@
 #'   labs(title = "Dissimilarity Plot")
 #'
 #' # Assess cluster quality of k-means clustering and 3 clusters
-#' l <- kmeans(x_iris, centers = 3)$cluster
-#' ggdissplot(x_iris, cluster = l) +
+#' cl <- kmeans(x_iris, centers = 3)
+#' ggdissplot(x_iris, cluster = cl) +
 #'   labs(title = "Clustering Quality (K-means)", fill = "Distances\n(Euclidean)")
-#'
-#' # show only lower triangle
-#' ggdissplot(x_iris, cluster = l, lower_tri = TRUE, upper_tri = FALSE) +
-#'   labs(title = "Clustering Quality (K-means)")
-#'
-#' # Diverging color palette with manual set midpoint and different seriation methods
-#' ggdissplot(x_iris, l, order = list(inter_cluster = "ARSA", 
-#'                                intra_cluster = "Spectral")) +
-#'   labs(title = "Clustering Quality (K-means)", subtitle = "biased color scale") +
-#'   scale_fill_gradient2(midpoint = 2)
 #'
 #' # Use manipulate scale using package scales
 #' library("scales")
@@ -377,7 +378,7 @@
 #'   inverse = function(x) x^3
 #' )
 #'
-#' ggdissplot(x_iris, l) +
+#' ggdissplot(x_iris, cl) +
 #'   labs(title = "Clustering Quality (K-means)", subtitle = "cubic + biased color scale") +
 #'   scale_fill_gradient(low = "black", high = "white",
 #'     limits = c(0,2), na.value = "white",
@@ -406,13 +407,6 @@ dissplot <- function(x,
   dist_measure = "euclidean",
   outliers = c("sample", "keep", "remove"),
   remove_small_clusters = NULL,
-  lower_tri = TRUE,
-  upper_tri = "average",
-  diag = TRUE,
-  cluster_labels = TRUE,
-  cluster_lines = TRUE,
-  reverse_columns = FALSE,
-  use_sample_weights = 500,
   options = NULL,
   ...) {
   outliers <- match.arg(outliers)
@@ -422,11 +416,8 @@ dissplot <- function(x,
   d <- .deprecated_method(order, missing(order), d$dots, "dissplot")
   order <- d$order
   ## add ... to options
+  .deprecated_dissplot_args(names(d$dots))
   options <- c(options, d$dots)
-  options$cluster_labels <- cluster_labels
-  options$cluster_lines <- cluster_lines
-  options$reverse_columns <- reverse_columns
-  options$use_sample_weights <- use_sample_weights
 
   ## make x a (sampled) dist object
   x_in <- x
@@ -451,11 +442,26 @@ dissplot <- function(x,
     if (is.null(a$order)) s$weight else s$weight[as.integer(get_order(a$order))]
 
   if (is.null(options$plot) || options$plot)
-    plot(a, lower_tri, upper_tri, diag, options)
+    plot(a, options = options)
 
   invisible(a)
 }
 
+
+## These arguments of dissplot() were moved to options. They are still accepted
+## in ... (and added to the options) with a warning.
+.deprecated_dissplot_args <- function(nms, fun = "dissplot",
+  moved = c("lower_tri", "upper_tri", "diag", "cluster_labels", "cluster_lines",
+    "reverse_columns", "use_sample_weights")) {
+  old <- intersect(nms, moved)
+  if (length(old))
+    warning("The argument", if (length(old) > 1L) "s", " ",
+      paste0("'", old, "'", collapse = ", "), " of ", fun, "() ",
+      if (length(old) > 1L) "were" else "was",
+      " moved to 'options'. Use options = list(",
+      paste0(old, " = ...", collapse = ", "), ").", call. = FALSE)
+  invisible(NULL)
+}
 
 ## 'labels' was renamed to 'cluster'. It is still accepted via ... with a
 ## deprecation warning. Returns the cluster vector and the remaining ... list.
@@ -481,6 +487,13 @@ dissplot <- function(x,
     dots[["method"]] <- NULL
   }
   list(order = order, dots = dots)
+}
+
+## message() that is silenced by options(seriation.quiet = TRUE) (used by the
+## tests)
+.message <- function(...) {
+  if (!isTRUE(getOption("seriation.quiet")))
+    message(...)
 }
 
 ## Interprets the argument order of dissplot() and ggdissplot(). It is either
@@ -568,7 +581,7 @@ dissplot <- function(x,
       stop("Fewer than 2 objects are left after removing outliers and small clusters.",
         call. = FALSE)
     if (length(keep) < n) {
-      message("Removed ", n - length(keep), " of ", n,
+      .message("Removed ", n - length(keep), " of ", n,
         " objects (outliers or members of small clusters).")
       x <- if (is_dist) .rearrange_dist(x, keep) else x[keep, , drop = FALSE]
       if (given) dist_measure <- .rearrange_dist(dist_measure, keep)
@@ -701,7 +714,7 @@ dissplot <- function(x,
     take <- .check_take(take, n, weight, method)
     if (is.null(take))
       return(NULL)
-    message("Using a ", .sample_method_label(method), " sample of ",
+    .message("Using a ", .sample_method_label(method), " sample of ",
       length(take), " of ", n,
       " objects. Use 'sample = NULL' to plot all objects.")
     return(take)
@@ -717,7 +730,7 @@ dissplot <- function(x,
   if (n <= sample)
     return(NULL)
 
-  message("Using a random sample of ", sample, " of ", n,
+  .message("Using a random sample of ", sample, " of ", n,
     " objects. Use 'sample = NULL' to plot all objects.")
 
   sample_random(x, sample, cluster = cluster, outliers = outliers)
@@ -1096,16 +1109,14 @@ dissplot <- function(x,
   else
     NULL
 
+  # one entry: the method for the order of the clusters (only if there are more
+  # than two) and the method within the clusters (or for all objects)
   m <- a$seriation_methods
-  if (is.null(a$labels)) {
-    if (!is.null(i <- name(m$intra_cluster)))
-      parts <- c(parts, paste(i, "order"))
-  } else {
-    if (!is.null(a$k) && a$k > 2L && !is.null(i <- name(m$inter_cluster)))
-      parts <- c(parts, paste(i, "cluster order"))
-    if (!is.null(i <- name(m$intra_cluster)))
-      parts <- c(parts, paste(i, "within clusters"))
-  }
+  inter <- if (!is.null(a$labels) && !is.null(a$k) && a$k > 2L)
+    name(m$inter_cluster) else NULL
+  methods <- c(inter, name(m$intra_cluster))
+  if (length(methods))
+    parts <- c(parts, paste(paste(methods, collapse = "/"), "order"))
 
   paste(parts, collapse = " \u00b7 ")
 }
@@ -1199,9 +1210,6 @@ dissplot <- function(x,
 #' @export
 plot.reordered_cluster_dissimilarity_matrix <-
   function(x,
-    lower_tri = TRUE,
-    upper_tri = "average",
-    diag = TRUE,
     options = NULL,
     ...) {
     ## add ... to options
@@ -1212,15 +1220,13 @@ plot.reordered_cluster_dissimilarity_matrix <-
     labels  <- x$labels
     labels_unique <- x$cluster_order
 
-    m  <- .average_tri(x,
-      lower_tri = lower_tri,
-      upper_tri = upper_tri,
-      diag = diag)
-
     ## default plot options
     options <- .get_parameters(
       options,
       list(
+        lower_tri      = TRUE,
+        upper_tri      = "average",
+        diag           = TRUE,
         cluster_labels = TRUE,
         cluster_lines  = TRUE,
         reverse_columns	= FALSE,
@@ -1241,6 +1247,11 @@ plot.reordered_cluster_dissimilarity_matrix <-
         pop            = NULL
       )
     )
+
+    m  <- .average_tri(x,
+      lower_tri = options$lower_tri,
+      upper_tri = options$upper_tri,
+      diag = options$diag)
 
     if (isTRUE(options$silhouettes))
       warning("The silhouette panel was removed from dissplot(). ",
@@ -1358,7 +1369,7 @@ plot.reordered_cluster_dissimilarity_matrix <-
       key = options$key,
       row_labels = options$axes != "none",
       col_labels = options$axes %in% c("x", "both"),
-      prop = TRUE,
+      asp = 1,
       weight = if (is.null(wt)) NULL else list(wt, wt_x),
       .key_threshold = options$threshold,
       .add = add,
@@ -1500,7 +1511,7 @@ print.reordered_cluster_dissimilarity_matrix <-
   if (is.logical(use_sample_weights))
     return(use_sample_weights)
   if (n > use_sample_weights) {
-    message("Sample weights are not used to speed up plotting. ",
+    .message("Sample weights are not used to speed up plotting. ",
       "Use 'use_sample_weights = TRUE' to use proportional cell sizes.")
     return(FALSE)
   }

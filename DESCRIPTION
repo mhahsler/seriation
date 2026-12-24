@@ -75,6 +75,7 @@ Collate:
     'AAA_defaults.R'
     'AAA_doc_criterion_methods.R'
     'AAA_doc_seriation_methods.R'
+    'AAA_dots.R'
     'AAA_map.R'
     'AAA_parameters.R'
     'AAA_registry_criterion.R'

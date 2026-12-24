@@ -129,7 +129,7 @@ test_that("profile_plot() returns the sample", {
   pdf(NULL)
   on.exit(dev.off())
 
-  expect_message(r <- profile_plot(x, sample = 30), "random sample")
+  expect_msg(r <- profile_plot(x, sample = 30), "random sample")
   expect_length(r$sample, 30L)
   expect_true(all(r$sample %in% 1:100))
   expect_false(anyDuplicated(r$sample) > 0)

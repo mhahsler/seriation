@@ -129,6 +129,6 @@ path_dist <- function(x) {
   if (any(m < 0))
     stop("Negative values not allowed in x.")
 
-  m <- .Call("pathdist_floyd", m, PACKAGE = "seriation")
+  m <- .Call(C_pathdist_floyd, m)
   as.dist(m)
 }

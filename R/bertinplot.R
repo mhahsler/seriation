@@ -73,8 +73,10 @@
 #' @param flip_axes logical indicating whether to swap cases and variables in
 #' the plot. The default (`TRUE`) is to plot cases as columns and
 #' variables as rows.
-#' @param prop logical; change the aspect ratio so cells in the image have a
-#' equal width and height.
+#' @param asp the aspect ratio of the cells (height divided by width). `1` gives
+#' square cells and the default `NA` fills the plot region.
+#' @param prop deprecated; use `asp = 1` instead of `prop = TRUE` and
+#' `asp = NA` instead of `prop = FALSE`.
 #' @param col,y and x in `bertin_cut_line()` are for adding a line to a `bertinplot()` (not ggplot2-based).
 #' @param value,spacing,hl are used internally for the panel functions.
 #' @param ...
@@ -148,18 +150,18 @@
 #'   # Use different geoms. "none" lets the user specify their own geom.
 #'   # Variables set are row, col and x (for the value).
 #'
-#'   ggbertinplot(x, order, geom = "tile", prop = TRUE)
+#'   ggbertinplot(x, order, geom = "tile", asp = 1)
 #'   ggbertinplot(x, order, geom = "rectangle")
-#'   ggbertinplot(x, order, geom = "rectangle", prop = TRUE)
+#'   ggbertinplot(x, order, geom = "rectangle", asp = 1)
 #'   ggbertinplot(x, order, geom = "circle")
 #'   ggbertinplot(x, order, geom = "line")
 #'
 #'   # Tiles with diverging color scale
-#'   ggbertinplot(x, order, geom = "tile", prop = TRUE) +
+#'   ggbertinplot(x, order, geom = "tile", asp = 1) +
 #'     scale_fill_gradient2(midpoint = mean(x))
 #'
 #'   # Custom geom (geom = "none"). Defined variables are row, col, and x for the value
-#'   ggbertinplot(x, order, geom = "none", prop = FALSE) +
+#'   ggbertinplot(x, order, geom = "none", asp = NA) +
 #'     geom_point(aes(x = col, y = row, size = x, color = x > 30), pch = 15) +
 #'     scale_size(range = c(1, 10))
 #'

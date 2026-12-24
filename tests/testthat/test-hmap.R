@@ -2,14 +2,14 @@
 .orders <- function(o) lapply(o, function(v) as.integer(get_order(v)))
 
 test_that("hmap() with distance margins works with par(mfrow)", {
-  data("Wood")
+  Wood <- small_wood()
   op <- par(mfrow = c(1, 2), mar = c(5, 4, 4, 2) + .1, xpd = FALSE)
   on.exit(par(op))
   mar <- par("mar")
 
   expect_no_error(r <- hmap(Wood, plot_margins = "distances", main = "A"))
   expect_equal(par("mfg")[1:2], c(1L, 1L))
-  expect_no_error(hmap(Wood, plot_margins = "distances", prop = TRUE,
+  expect_no_error(hmap(Wood, plot_margins = "distances", asp = 1,
     showdist = "row", order = "MDS_angle"))
   expect_equal(par("mfg")[1:2], c(1L, 2L))
 
@@ -20,7 +20,7 @@ test_that("hmap() with distance margins works with par(mfrow)", {
 })
 
 test_that("hmap() options for distance margins", {
-  data("Wood")
+  Wood <- small_wood()
   for (sd in c("none", "row", "column", "both"))
     expect_no_error(hmap(Wood, plot_margins = "distances", showdist = sd))
   expect_error(hmap(Wood, plot_margins = "distances", showdist = "x"), "showdist")
@@ -28,11 +28,11 @@ test_that("hmap() options for distance margins", {
     keylab = "z", key = FALSE))
   expect_no_error(hmap(Wood, plot_margins = "none"))
   d <- dist(Wood[1:30, ])
-  expect_no_error(hmap(d, plot_margins = "distances", prop = TRUE))
+  expect_no_error(hmap(d, plot_margins = "distances", asp = 1))
 })
 
 test_that("hmap() key options", {
-  data("Wood")
+  Wood <- small_wood()
   # key is passed on to pimage() (key of the image); margin_parameter$key
   # controls the keys of the distance matrices
   for (k in c(FALSE, TRUE)) {
@@ -63,7 +63,7 @@ test_that("hmap() key options", {
 })
 
 test_that("margin_parameter and arguments passed on to pimage()", {
-  data("Wood")
+  Wood <- small_wood()
   grDevices::pdf(NULL)
   on.exit(grDevices::dev.off())
 
@@ -87,7 +87,7 @@ test_that("margin_parameter and arguments passed on to pimage()", {
 })
 
 test_that("hmap_dist() and hmap_dendrogram() match hmap()", {
-  data("Wood")
+  Wood <- small_wood()
   grDevices::pdf(NULL)
   on.exit(grDevices::dev.off())
 
@@ -104,7 +104,7 @@ test_that("hmap_dist() and hmap_dendrogram() match hmap()", {
 
   # options are passed on
   expect_no_error(hmap_dist(Wood, order = "MDS_angle", showdist = "row",
-    prop = TRUE, keylab = "z"))
+    asp = 1, keylab = "z"))
   expect_no_error(hmap_dendrogram(Wood, order = "OLO_ward", scale = "row",
     main = "A"))
 
@@ -115,7 +115,7 @@ test_that("hmap_dist() and hmap_dendrogram() match hmap()", {
 })
 
 test_that("hmap_dendrogram() needs a method that produces dendrograms", {
-  data("Wood")
+  Wood <- small_wood()
   grDevices::pdf(NULL)
   on.exit(grDevices::dev.off())
 
@@ -129,7 +129,7 @@ test_that("hmap_dendrogram() needs a method that produces dendrograms", {
 })
 
 test_that("hmap_dist() uses a symmetric zlim for negative data", {
-  data("Wood")
+  Wood <- small_wood()
   grDevices::pdf(NULL)
   on.exit(grDevices::dev.off())
 
@@ -153,7 +153,7 @@ test_that("hmap_dist() uses a symmetric zlim for negative data", {
 })
 
 test_that("hmap_dist() shows the distance and the seriation method as subtitle", {
-  data("Wood")
+  Wood <- small_wood()
   grDevices::pdf(NULL)
   on.exit(grDevices::dev.off())
 
@@ -200,7 +200,7 @@ test_that("hmap_dist() shows the distance and the seriation method as subtitle",
 })
 
 test_that("order can be a seriation result and method is deprecated", {
-  data("Wood")
+  Wood <- small_wood()
   grDevices::pdf(NULL)
   on.exit(grDevices::dev.off())
 
@@ -258,7 +258,7 @@ test_that("order can be a seriation result and method is deprecated", {
 
 test_that("gghmap() accepts a method name or an order like hmap()", {
   skip_if_not_installed("ggplot2")
-  data("Wood")
+  Wood <- small_wood()
 
   g <- gghmap(Wood)
   expect_s3_class(g, "ggplot")
@@ -272,8 +272,8 @@ test_that("gghmap() accepts a method name or an order like hmap()", {
 
   # positional use is the same as for hmap(): x, distfun, order
   expect_identical(gghmap(Wood, stats::dist, o)$data, g_name$data)
-  expect_identical(gghmap(Wood, stats::dist, "OLO_ward", NULL, "none", TRUE)$data,
-    gghmap(Wood, order = "OLO_ward", prop = TRUE)$data)
+  expect_identical(gghmap(Wood, stats::dist, "OLO_ward", NULL, "none", 1)$data,
+    gghmap(Wood, order = "OLO_ward", asp = 1)$data)
 
   # dist objects (one permutation) and functions
   d <- dist(Wood[1:30, ])
@@ -289,7 +289,7 @@ test_that("gghmap() accepts a method name or an order like hmap()", {
 })
 
 test_that("hmap_dendrogram() shows the distance and the seriation method as subtitle", {
-  data("Wood")
+  Wood <- small_wood()
   grDevices::pdf(NULL)
   on.exit(grDevices::dev.off())
   sub_default <- "Euclidean distance · OLO_complete order"
@@ -335,19 +335,19 @@ test_that("hmap_dist() and hmap_dendrogram() use sample and dist_measure like or
     expect_equal(names(formals(f))[1:4], c("x", "order", "sample", "dist_measure"))
 
   # a sample of the rows is shown
-  expect_message(r <- hmap_dist(x, sample = 50), "sample")
+  expect_msg(r <- hmap_dist(x, sample = 50), "sample")
   expect_equal(length(r$o[[1]]), 50)
   expect_equal(length(r$o[[2]]), 5)
-  expect_message(r <- hmap_dendrogram(x, sample = 40), "sample")
+  expect_msg(r <- hmap_dendrogram(x, sample = 40), "sample")
   expect_equal(length(r$o[[1]]), 40)
 
   # no sampling for small data, NULL, and for an existing order
-  expect_no_message(r <- hmap_dist(x, sample = 1000))
+  expect_no_msg(r <- hmap_dist(x, sample = 1000))
   expect_equal(length(r$o[[1]]), 300)
-  expect_no_message(r <- hmap_dist(x, sample = NULL))
+  expect_no_msg(r <- hmap_dist(x, sample = NULL))
   expect_equal(length(r$o[[1]]), 300)
   o <- seriate(x, "Heatmap", seriation_method = "OLO_ward")
-  expect_no_message(r <- hmap_dist(x, o, sample = 50))
+  expect_no_msg(r <- hmap_dist(x, o, sample = 50))
   expect_equal(length(r$o[[1]]), 300)
 
   # take vector and function
@@ -380,7 +380,7 @@ test_that("hmap_dist() and hmap_dendrogram() use sample and dist_measure like or
 })
 
 test_that("distfun was replaced by dist_measure in hmap_dist() and hmap_dendrogram()", {
-  data("Wood")
+  Wood <- small_wood()
   expect_error(hmap_dist(Wood, distfun = dist), "dist_measure")
   expect_error(hmap_dendrogram(Wood, distfun = dist), "dist_measure")
 
@@ -394,7 +394,7 @@ test_that("distfun was replaced by dist_measure in hmap_dist() and hmap_dendrogr
 })
 
 test_that("order can be a vector with two method names for rows and columns", {
-  data("Wood")
+  Wood <- small_wood()
 
   expect_no_error(r <- hmap_dendrogram(Wood, order = c("OLO_complete", "GW_average")))
   expect_identical(get_method(r$o[[1]]), "OLO_complete")

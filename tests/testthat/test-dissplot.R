@@ -11,7 +11,7 @@ test_that("dissplot() shows a subtitle with the distance measure and methods", {
 
   a <- dissplot(x, l, plot = FALSE)
   expect_equal(seriation:::.dissplot_sub(a),
-    "Euclidean distance · QAP_LS cluster order · GW_single within clusters")
+    "Euclidean distance · QAP_LS/GW_single order")
 
   a <- dissplot(dist(x, method = "manhattan"), l, order = list(inter_cluster = "Identity", intra_cluster = NA),
     plot = FALSE)
@@ -190,4 +190,46 @@ test_that("print() of dissplot() results lists the elements", {
   x <- create_mixture_data(300, k = 3)
   a <- suppressMessages(dissplot(x, sample = 60, options = list(plot = FALSE)))
   expect_true(any(grepl("60 of 300", capture.output(print(a)))))
+})
+
+test_that("dissplot() triangle, cluster and weight arguments are options", {
+  set.seed(1)
+  x <- create_mixture_data(60, k = 2)
+  l <- rep(1:2, each = 30)
+  pdf(NULL)
+  on.exit(dev.off(), add = TRUE)
+  f <- function(...) suppressMessages(dissplot(x, l, sample = NULL, ...))
+
+  expect_no_error(f(options = list(upper_tri = FALSE, lower_tri = TRUE, diag = FALSE)))
+  expect_no_error(f(options = list(cluster_labels = FALSE, cluster_lines = FALSE,
+    reverse_columns = TRUE, use_sample_weights = FALSE)))
+  a <- f(options = list(plot = FALSE))
+  expect_no_error(plot(a, options = list(upper_tri = "average", lower_tri = FALSE)))
+  expect_no_error(plot(a, upper_tri = FALSE))
+
+  # the former arguments are still accepted with a warning
+  expect_warning(f(upper_tri = FALSE), "moved to 'options'")
+  expect_warning(f(cluster_labels = FALSE, reverse_columns = TRUE), "were moved")
+  # and are not arguments anymore
+  expect_false(any(c("upper_tri", "lower_tri", "diag", "cluster_labels",
+    "cluster_lines", "reverse_columns", "use_sample_weights") %in%
+      names(formals(dissplot))))
+  # ggdissplot() has the same options mechanism
+  expect_false(any(c("upper_tri", "lower_tri", "diag", "cluster_labels",
+    "cluster_lines", "reverse_columns") %in% names(formals(ggdissplot))))
+  g <- function(...) suppressMessages(ggdissplot(x, l, sample = NULL, ...))
+  expect_s3_class(g(options = list(upper_tri = FALSE, lower_tri = TRUE, diag = FALSE,
+    cluster_labels = FALSE, cluster_lines = FALSE, reverse_columns = TRUE)),
+    "ggplot")
+  # triangles are shown or blanked out
+  d_all <- g()$data
+  d_lower <- g(options = list(upper_tri = FALSE))$data
+  expect_gt(sum(is.na(d_lower$x)), sum(is.na(d_all$x)))
+  # no cluster lines and labels
+  expect_length(g(options = list(cluster_lines = FALSE))$layers,
+    length(g()$layers) - 2L)
+  # still accepted in ... with a warning
+  expect_warning(g(upper_tri = FALSE), "moved to 'options'")
+  # other arguments are passed on to ggpimage()
+  expect_s3_class(g(zlim = c(0, 5)), "ggplot")
 })

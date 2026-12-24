@@ -46,6 +46,10 @@
 #' @family plots
 #'
 #' @inheritParams pimage
+#' @param asp the aspect ratio of the cells in the image (height divided by
+#' width). `1` gives square cells and the default `NA` fills the available space.
+#' @param prop deprecated; use `asp = 1` instead of `prop = TRUE` and
+#' `asp = NA` instead of `prop = FALSE`.
 #' @param x a matrix or a dissimilarity matrix of class dist. If a
 #' dissimilarity matrix is used, then `distfun`/`dist_measure` is ignored.
 #' @param distfun function used to compute the distance (dissimilarity) between
@@ -253,12 +257,14 @@ hmap_dist <- function(x,
                       col = NULL,
                       main = "",
                       sub = NULL,
-                      prop = FALSE,
+                      asp = NA,
                       zlim = NULL,
                       showdist = "both",
                       margins = NULL,
                       margin_parameter = list(),
+                      prop = NULL,
                       ...) {
+  asp <- .deprecated_asp(asp, missing(asp), prop, "hmap_dist")
   if ("method" %in% ...names())
     return(.hmap_method_deprecated(match.call(), parent.frame()))
   if ("distfun" %in% ...names())
@@ -267,7 +273,7 @@ hmap_dist <- function(x,
   inp <- .hmap_input(x, order, sample, dist_measure)
   p <- .hmap_prepare(inp$x, inp$distfun, order, NULL, scale, col, inp$dist_label)
 
-  .hmap_dist(p, inp$distfun, main = main, sub = sub, prop = prop,
+  .hmap_dist(p, inp$distfun, main = main, sub = sub, asp = asp,
              zlim = zlim, showdist = showdist, margins = margins,
              margin_parameter = margin_parameter, ...)
   invisible(list(o = p$o, seriation_method = p$method))
@@ -390,7 +396,9 @@ hmap_dist <- function(x,
     on.exit(par(op))
   }
 
-  r <- stats::heatmap(
+  dots <- .check_dots(list(...), unique(c(names(formals(stats::heatmap)),
+    names(formals(graphics::image.default)), names(graphics::par()))))
+  r <- do.call(stats::heatmap, c(list(
     p$x,
     Rowv = stats::as.dendrogram(rev(p$o[[1]])),
     Colv = stats::as.dendrogram(p$o[[2]]),
@@ -398,9 +406,8 @@ hmap_dist <- function(x,
     col = p$col,
     labRow = row_labels,
     labCol = col_labels,
-    main = if (has_sub) NULL else main,
-    ...
-  )
+    main = if (has_sub) NULL else main
+  ), dots))
 
   if (has_sub) {
     if (has_main)
@@ -420,7 +427,7 @@ hmap_dist <- function(x,
                        distfun,
                        main = "",
                        sub = NULL,
-                       prop = FALSE,
+                       asp = NA,
                        zlim = NULL,
                        showdist = "both",
                        margins = NULL,
@@ -449,7 +456,7 @@ hmap_dist <- function(x,
 
   if (showdist == "none")
     return(invisible(pimage(x, order = NULL, col = p$col, main = main, sub = sub,
-      prop = prop, zlim = zlim, .mar_labels = mar_labels, ...)))
+      asp = asp, zlim = zlim, .mar_labels = mar_labels, ...)))
 
   dist_row <- distfun(p$x)
   dist_col <- distfun(t(p$x))
@@ -479,15 +486,15 @@ hmap_dist <- function(x,
   ## The size of the image depends on the size of the figure, so the extra
   ## margins (in lines) are calculated by pimage() when the plot is started.
   ## The image and the panels together are a square that is centered in the
-  ## figure. With prop = TRUE the cells of the image are squares, otherwise
+  ## figure. With a fixed aspect ratio (asp) the cells of the image have this ratio, otherwise
   ## the image is a square.
   extra <- function(fin, lh, mar) {
     w <- max(fin[1] - (mar[2] + mar[4] + gap) * lh, 0)
     h <- max(fin[2] - (mar[1] + mar[3] + gap) * lh, 0)
     side <- min(w, h)
-    if (prop) {
-      w_img <- side * nc / (nr + nc)
-      h_img <- side * nr / (nr + nc)
+    if (!is.na(asp)) {
+      w_img <- side * nc / (nr * asp + nc)
+      h_img <- side * nr * asp / (nr * asp + nc)
     } else
       w_img <- h_img <- side / 2
     # center the plot in the figure
@@ -535,7 +542,7 @@ hmap_dist <- function(x,
         main, font = 2, cex = 1.2, adj = c(.5, 0))
   }
 
-  pimage(x, order = NULL, col = p$col, main = "", prop = prop,
+  pimage(x, order = NULL, col = p$col, main = "", asp = asp,
          zlim = zlim, .add = add, .mar_extra = extra, .row_labels_side = 4L,
          .mar_labels = mar_labels,
          .key_lines = if (show_col && margin_key) key_lines else NULL,

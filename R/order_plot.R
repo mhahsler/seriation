@@ -161,7 +161,8 @@ order_plot <- function(x,
   coords <- r$coordinates
   o <- r$order
 
-  args <- c(list(main = main), list(...))
+  args <- c(list(main = main),
+    .check_dots(list(...), .known_plot_args()))
   defaults <- list(xlab = r$xlab, ylab = r$ylab, pch = 19, col = "gray40", asp = 1)
   # sampled objects that represent several objects are drawn larger
   if (!is.null(r$weight))
@@ -244,7 +245,7 @@ ggorder_plot <- function(x,
   pts <- data.frame(x = r$coordinates[, 1L], y = r$coordinates[, 2L])
   path <- pts[r$order, , drop = FALSE]
 
-  pargs <- list(...)
+  pargs <- .check_dots(list(...), .known_geom_args(ggplot2::GeomPoint))
   pargs <- c(pargs, list(color = "gray40")[setdiff("color", names(pargs))])
   largs <- c(line_args, list(color = "red")[setdiff("color", names(line_args))])
 

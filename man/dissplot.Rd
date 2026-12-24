@@ -16,25 +16,11 @@ dissplot(
   dist_measure = "euclidean",
   outliers = c("sample", "keep", "remove"),
   remove_small_clusters = NULL,
-  lower_tri = TRUE,
-  upper_tri = "average",
-  diag = TRUE,
-  cluster_labels = TRUE,
-  cluster_lines = TRUE,
-  reverse_columns = FALSE,
-  use_sample_weights = 500,
   options = NULL,
   ...
 )
 
-\method{plot}{reordered_cluster_dissimilarity_matrix}(
-  x,
-  lower_tri = TRUE,
-  upper_tri = "average",
-  diag = TRUE,
-  options = NULL,
-  ...
-)
+\method{plot}{reordered_cluster_dissimilarity_matrix}(x, options = NULL, ...)
 
 \method{print}{reordered_cluster_dissimilarity_matrix}(x, ...)
 
@@ -47,12 +33,7 @@ ggdissplot(
   dist_measure = "euclidean",
   outliers = c("sample", "keep", "remove"),
   remove_small_clusters = NULL,
-  lower_tri = TRUE,
-  upper_tri = "average",
-  diag = TRUE,
-  cluster_labels = TRUE,
-  cluster_lines = TRUE,
-  reverse_columns = FALSE,
+  options = NULL,
   ...
 )
 }
@@ -62,22 +43,23 @@ with objects as rows). For a data set, the distances between objects are
 calculated using \code{dist_measure} after sampling).}
 
 \item{cluster}{\code{NULL} or an integer vector of the same length as
-rows/columns in \code{x} indicating the cluster membership for each object
-in \code{x} as consecutive integers starting with one. The cluster labels are used
-to reorder the matrix. The result of a clustering function can also be
-used: a list with an element \code{cluster} (e.g., from \code{\link[stats:kmeans]{stats::kmeans()}} or
-\code{dbscan::dbscan()}) or \code{clustering} (e.g., from \code{cluster::pam()}) is unpacked.
-The former name of this argument, \code{labels}, is deprecated and still accepted via \code{...}.}
+the number of objects in \code{x} indicating the cluster membership for each object.
+The return values of popular clustering algorithms (e.g., [stats::kmeans())
+can also be used.}
 
-\item{order}{how the matrix is ordered. It can be a list with three named
-elements that specify the seriation methods (default),
+\item{order}{If no clustering is specified then a single seriation method or an
+existing order can used see (\code{\link[=find_order]{find_order()}}). If a list is passed,
+then the intra cluster method is used.
+
+If a clustering is specified, then a list with three named
+elements can be used to specify the seriation methods. The elements are:
 \itemize{
 \item \code{inter_cluster}: seriation method for reordering the clusters when \code{cluster}
 is specified (default: \code{"QAP_LS"}).
 \item \code{intra_cluster}: seriation method for the objects within clusters, or for
 all objects if there are no clusters (default: \code{"GW_single"}).
 \item \code{aggregation}: controls how
-inter cluster dissimilarities are computed from from the given dissimilarity
+inter cluster dissimilarities are computed from the given dissimilarity
 matrix. The choices are \code{"avg"} (average pairwise dissimilarities;
 average-link), \code{"min"} (minimal pairwise dissimilarities; single-link),
 \code{"max"} (maximal pairwise dissimilarities; complete-link), and
@@ -90,10 +72,7 @@ For convenience, \code{order} can also be a single seriation method name (used f
 clusters and within clusters), \code{FALSE} or \code{NA} (no reordering; with \code{cluster}, only
 the clusters are put together), \code{TRUE} (the default
 list), or an existing order returned by \code{seriate()} or another plot
-function (see \code{\link[=find_order]{find_order()}}).
-
-The former name of this argument, \code{method}, is deprecated and still
-accepted via \code{...}.}
+function (see \code{\link[=find_order]{find_order()}}).}
 
 \item{control}{a list of control options passed on to the seriation
 algorithm.  In case of two different seriation algorithms, \code{control}
@@ -123,40 +102,33 @@ clusters with fewer than this number of members before sampling and plotting
 (counted after outliers are removed). Needs \code{cluster}. The remaining clusters
 are renumbered consecutively.}
 
-\item{upper_tri, lower_tri, diag}{a logical indicating whether to show the
-upper triangle, the lower triangle or the diagonal of the (distance) matrix.}
-
-\item{cluster_labels}{a logical indicating whether to display cluster labels
-in the plot.}
-
-\item{cluster_lines}{a logical indicating whether to draw lines to separate
-clusters.}
-
-\item{reverse_columns}{a logical indicating if the clusters are displayed on
-the diagonal from north-west to south-east (\code{FALSE}; default) or from
-north-east to south-west (\code{TRUE}).}
-
-\item{use_sample_weights}{if the sample has weights (see \link{sample_methods}),
-draw sampled objects with a size proportional to their weight.
-Since this is only fast and useful for small plots, a number (default: 500)
-can be specified for the maximal number of
-objects for which weights are used for drawing.
-The ggplot2 versions do not use weights.}
-
-\item{options}{a list with options for plotting the matrix (\code{dissplot}
-only).
+\item{options}{a list with options for plotting the matrix. For \code{dissplot()},
+options in \code{...} are added to this list. \code{ggdissplot()} supports only the
+options \code{lower_tri}, \code{upper_tri}, \code{diag}, \code{cluster_labels}, \code{cluster_lines} and
+\code{reverse_columns} (see the section on \code{ggdissplot()}).
 \itemize{
 \item \code{plot} a logical indicating if a plot should
 be produced.  if \code{FALSE}, the returned object can be plotted later
 using the function \code{plot} which takes as the second argument a list of
 plotting options (see \code{options} below).
-\item \code{silhouettes} removed (a warning is shown if \code{TRUE}).
 \item \code{use_sample_weights} \code{TRUE}, \code{FALSE} or a number (default 500) indicating whether
 to draw the objects with a size proportional to the weights of the sampled
 objects (see \code{sample}). A number is the maximal number of objects for which
 weights are used. Above it, the fast image with equal sizes is drawn and a
 message is shown. Use \code{FALSE} for equal sizes.
-For \code{dissplot()} this is also available as the argument \code{use_sample_weights}.
+\item \code{lower_tri}, \code{upper_tri} a logical indicating whether to show the lower
+or the upper triangle of the matrix. The default for \code{lower_tri} is \code{TRUE}
+and for \code{upper_tri} it is \code{"average"}, which shows the average
+dissimilarity of each cluster pair (if there are no clusters, the
+dissimilarities are shown).
+\item \code{diag} a logical indicating whether to show the diagonal (default \code{TRUE}).
+\item \code{cluster_labels} a logical indicating whether to display cluster labels
+in the plot (default \code{TRUE}).
+\item \code{cluster_lines} a logical indicating whether to draw lines to separate
+clusters (default \code{TRUE}).
+\item \code{reverse_columns} a logical indicating if the clusters are displayed on
+the diagonal from north-west to south-east (\code{FALSE}; default) or from
+north-east to south-west (\code{TRUE}).
 \item \code{threshold} a numeric. If used, only plot distances
 below the threshold are displayed. \code{zlim} (default: the range of the whole
 matrix before the threshold is applied) and the color key are not changed,
@@ -170,16 +142,12 @@ shown left of the plot.
 \item \code{main} title for the plot.
 \item \code{sub} subtitle shown right below the title in a smaller, non-bold font. The default \code{NULL}
 shows the distance measure and the seriation methods
-(e.g., "Euclidean distance · QAP_LS cluster order · GW_single within clusters").
+(e.g., "Euclidean distance · QAP_LS/GW_single order": the method for the order of
+the clusters and the method within the clusters).
 Use \code{""} to show no subtitle.
-\item \code{gp_lines}, \code{gp_labels} objects of class \code{gpar} (see \code{\link[grid:gpar]{grid::gpar()}})
-containing graphical parameters for the cluster lines and cluster labels
-(only \code{col}, \code{lwd}, \code{lty}, \code{cex} and \code{fontsize} are used).
-\item \code{newpage}, \code{pop}, \code{gp} are not used anymore.
 }}
 
-\item{...}{\code{dissplot()}: further arguments are added to \code{options}.
-\code{ggdissplot()} further arguments are passed on to \code{\link[=ggpimage]{ggpimage()}}.}
+\item{...}{further arguments are added to \code{options}.}
 }
 \value{
 \code{dissplot()} returns an invisible object of class
@@ -221,15 +189,19 @@ plotting options (see above).
 The plot description as an object of class \code{reordered_cluster_dissimilarity_matrix}.
 }
 \description{
-Visualizes a dissimilarity matrix using seriation and matrix shading using
-the method developed by Hahsler and Hornik (2011). Entries with lower
-dissimilarities (higher similarity) are plotted darker. Dissimilarity plots
+Visualizes a dissimilarity matrix using matrix shading, reordering,
+grouping and sampling. Dissimilarity plots
 can be used to uncover hidden structure in the data and visually judge
 clustering tendency of data as well as cluster quality.
 }
 \details{
-\code{dissplot()} can be used to visually judge the data's clustering tendency
-and the quality of a clustering.
+\code{dissplot()} provides a convenient interface to \code{\link[=pimage]{pimage()}} for visualizing
+pairwise distances between objects. It allows to visualize patterns in
+data, assess clustering tendency, and assess cluster quality
+(implementing the method from Hahsler and Hornik, 2011).
+
+\code{dissplot()} can be used along with \code{\link[=order_plot]{order_plot()}} and \code{\link[=profile_plot]{profile_plot()}}
+to inspect patterns in data.
 \subsection{Interpretation of visual patterns}{
 
 A reordered dissimilarity matrix makes the structure of the data visible as patterns of dark and light regions.
@@ -276,29 +248,22 @@ similar to visualizations like \code{\link[=VAT]{VAT()}} and \code{\link[=iVAT]{
 \subsection{Assessing clustering quality}{
 
 If clusters are provided as a cluster vector in \code{cluster}, then
-Objects belonging to the same cluster are displayed in consecutive order.
-The placement of clusters and the within cluster order is obtained by a
+objects belonging to the same cluster are displayed in consecutive order.
+The placement of clusters (inter cluster order) and the within cluster
+(intra cluster) order is obtained by a
 seriation algorithm which tries to place large similarities/small
 dissimilarities close to the diagonal. Compact clusters are visible as dark
 squares (low dissimilarity) on the diagonal of the plot. The plot can
 also be used to visualize cluster quality (see Ling 1973).
 
-The default method for intra-cluster seriation is \code{"GW_single"}, a fast
-method based on single-link hierarchical clustering with a fast leaf-reordering
-heuristic. For intra-cluster reordering, the special method
+\code{cluster} can be an integer vector with cluster assignments for each object
+or the result of a clustering function can also be
+used: a list with an element \code{cluster} (e.g., from \code{\link[stats:kmeans]{stats::kmeans()}} or
+\code{dbscan::dbscan()}) or \code{clustering} (e.g., from \code{cluster::pam()}) is unpacked.
+
+For intra-cluster reordering, the special method
 \code{"silhouette_width"} is available to order objects in clusters
-by their silhouette width.
-
-Clusters are by default reordered using \code{"QAP_LS"}, a heuristic that optimizes
-the linear seriation problem criterion and moves similar clusters closer
-together.
-
-The silhouette panel (Rousseeuw 1987) that could be added with the option
-\code{silhouettes} in earlier versions was removed since the plot now uses base
-graphics. The option is ignored with a warning. The silhouette width can
-still be used to order objects within clusters (see \code{order}).
-
-See \code{\link[=seriate]{seriate()}} for other available seriation methods for distance matrices.
+by their silhouette width (Rousseeuw 1987).
 }
 
 \subsection{Runtime and sampling}{
@@ -327,18 +292,29 @@ to always plot all objects (this can be very slow and memory intensive
 for large data sets).
 }
 
-\subsection{More plotting options}{
+\subsection{ggdissplot()}{
 
-\code{dissplot()} draws now with base graphics (using the same code as \code{\link[=pimage]{pimage()}}),
-The grid options \code{gp}, \code{newpage} and \code{pop} of
-earlier versions are not used anymore (a warning is shown), while \code{gp_lines}
-and \code{gp_labels} are still accepted: the elements \code{col}, \code{lwd}, \code{lty}, \code{cex}
-and \code{fontsize} of the \code{\link[grid:gpar]{grid::gpar()}} objects are translated to base graphics.
+\code{ggdissplot()}
+returns a ggplot2 object that can be modified with the usual
+ggplot2 functions (e.g., \code{labs()} and \verb{scale_fill_*()}). It uses the arguments
+for the order, the clustering and the sampling of \code{dissplot()} and supports
+the following \code{options} (a list; same mechanism as for \code{dissplot()}):
+\itemize{
+\item \code{lower_tri}, \code{upper_tri} show the lower or the upper triangle
+(default: \code{TRUE} and \code{"average"}).
+\item \code{diag} show the diagonal (default \code{TRUE}).
+\item \code{cluster_labels} show the cluster labels at the top (default \code{TRUE}).
+\item \code{cluster_lines} draw lines between the clusters (default \code{TRUE}).
+\item \code{reverse_columns} show the clusters on the diagonal from north-east to
+south-west (default \code{FALSE}).
+}
 
-A \code{ggplot} version is available as \code{ggdissplot()}.
-
-A 1D view of the seriation order is available with \code{\link[=profile_plot]{profile_plot()}}, and
-\code{\link[=order_plot]{order_plot()}} shows the order as a path through a 2D projection of the data.
+See the options of \code{dissplot()} below for their description. The other
+options of \code{dissplot()} (\code{plot}, \code{use_sample_weights}, \code{threshold}, \code{col},
+\code{key}, \code{zlim}, \code{axes}, \code{main}, \code{sub}, \code{gp_lines} and \code{gp_labels}) are not
+available for \code{ggdissplot()}: use ggplot2 functions to change the colors, the
+labels and the title. Further arguments in \code{...} are passed on to
+\code{\link[=ggpimage]{ggpimage()}} (e.g., \code{zlim}). Sample weights are not used.
 }
 }
 \examples{
@@ -362,6 +338,10 @@ dissplot(d)
 # Correlation distance
 dissplot(x_iris, 
   dist_measure = \(x) structure(as.dist(1 - cor(t(x))), method = "correlation"))
+
+# Sample
+dissplot(x_iris, sample = 10)
+dissplot(x_iris, sample = \(x) sample_mmrs(x, size = 10))
 
 # Assess the a k-means clustering and 3 clusters (which does not work well!)
 l <- kmeans(x_iris, centers = 3)$cluster
@@ -407,19 +387,9 @@ ggdissplot(x_iris) +
   labs(title = "Dissimilarity Plot")
 
 # Assess cluster quality of k-means clustering and 3 clusters
-l <- kmeans(x_iris, centers = 3)$cluster
-ggdissplot(x_iris, cluster = l) +
+cl <- kmeans(x_iris, centers = 3)
+ggdissplot(x_iris, cluster = cl) +
   labs(title = "Clustering Quality (K-means)", fill = "Distances\n(Euclidean)")
-
-# show only lower triangle
-ggdissplot(x_iris, cluster = l, lower_tri = TRUE, upper_tri = FALSE) +
-  labs(title = "Clustering Quality (K-means)")
-
-# Diverging color palette with manual set midpoint and different seriation methods
-ggdissplot(x_iris, l, order = list(inter_cluster = "ARSA", 
-                               intra_cluster = "Spectral")) +
-  labs(title = "Clustering Quality (K-means)", subtitle = "biased color scale") +
-  scale_fill_gradient2(midpoint = 2)
 
 # Use manipulate scale using package scales
 library("scales")
@@ -432,7 +402,7 @@ cubic_dist_trans <- trans_new(
   inverse = function(x) x^3
 )
 
-ggdissplot(x_iris, l) +
+ggdissplot(x_iris, cl) +
   labs(title = "Clustering Quality (K-means)", subtitle = "cubic + biased color scale") +
   scale_fill_gradient(low = "black", high = "white",
     limits = c(0,2), na.value = "white",

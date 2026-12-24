@@ -23,10 +23,11 @@ pimage(
   diag = TRUE,
   row_labels = NULL,
   col_labels = NULL,
-  prop = NULL,
+  asp = NULL,
   flip_axes = FALSE,
   reverse_columns = FALSE,
   weight = NULL,
+  prop = NULL,
   ...
 )
 
@@ -39,9 +40,10 @@ ggpimage(
   diag = TRUE,
   row_labels = NULL,
   col_labels = NULL,
-  prop = NULL,
+  asp = NULL,
   flip_axes = FALSE,
   reverse_columns = FALSE,
+  prop = NULL,
   ...
 )
 
@@ -62,10 +64,11 @@ pimage_grid(
   diag = TRUE,
   row_labels = NULL,
   col_labels = NULL,
-  prop = NULL,
+  asp = NULL,
   flip_axes = FALSE,
   reverse_columns = FALSE,
   weight = NULL,
+  prop = NULL,
   ...,
   newpage = TRUE,
   pop = TRUE,
@@ -76,8 +79,10 @@ pimage_grid(
 \item{x}{a matrix, a data.frame, a table (e.g., a contingency table created
 with \code{\link[=table]{table()}}), or an object of class \code{dist}.}
 
-\item{order}{a logical where \code{FALSE} means no reordering and \code{TRUE} applies
-a permutation using the default seriation method for the type of \code{x}. Alternatively,
+\item{order}{a logical where \code{FALSE} (the default) means no reordering
+and \code{TRUE} applies
+a permutation using the default seriation method for the type of \code{x}.
+Alternatively,
 the name of a seriation method, a function that creates the order, or
 any object that can be coerced to class \code{ser_permutation}
 can be supplied. See \code{\link[=find_order]{find_order()}}.}
@@ -90,7 +95,7 @@ palette is used.}
 
 \item{main}{plot title.}
 
-\item{sub}{plot subtitle shown right below the title in a smaller, non-bold font.
+\item{sub}{plot subtitle shown right below the title.
 \code{NULL} (default) shows no subtitle.}
 
 \item{xlab, ylab}{labels for the x and y axes.}
@@ -115,8 +120,10 @@ if the \code{x} contains the appropriate dimname and the number of labels is
 25 or less. A character vector of the appropriate length with labels can
 also be supplied.}
 
-\item{prop}{logical; change the aspect ratio so cells in the image have a
-equal width and height.}
+\item{asp}{the aspect ratio of the cells (height divided by width, see
+\code{\link[graphics:plot.window]{graphics::plot.window()}}). \code{asp = 1} gives square cells and \code{NA} fills the
+plot region. The default \code{NULL} uses \code{1} for distance matrices and symmetric
+matrices and \code{NA} for other matrices.}
 
 \item{flip_axes}{logical; exchange rows and columns for plotting.}
 
@@ -124,18 +131,16 @@ equal width and height.}
 displayed.}
 
 \item{weight}{\code{NULL} (default) or a vector with a positive weight for each
-row of \code{x}. If a weight vector is given, then the width (and height) of a
-cell is proportional to the weight of its object, so objects that
-represent several objects (e.g., from sampling, see \link{sample_methods}) take
-up more space. For distance matrices the weights are used for rows and
+row of \code{x}. For distance matrices the weights are used for rows and
 columns. For other matrices, the weights are used for rows and a list with
 the two elements (weights for rows, weights for columns; \code{NULL} means equal
 weights) can be used to also weight the columns. Weights are given in the
-original order of the objects and are reordered with \code{order}. If \code{weight} is
-\code{NULL} and \code{order} is the result of a plot function that returns weights
-(e.g., \code{\link[=VAT]{VAT()}} on a sample; see \code{\link[=find_order]{find_order()}}), then these weights are used.
-The default uses cells of equal size. Weighted images draw every cell as a rectangle
+original order of the objects and are reordered with \code{order}.
+Weighted images draw every cell as a rectangle
 and are slower for large matrices.}
+
+\item{prop}{deprecated; use \code{asp = 1} instead of \code{prop = TRUE} and
+\code{asp = NA} instead of \code{prop = FALSE}.}
 
 \item{\dots}{if \code{order} is the name of a seriation method then further arguments are passed
 on to the seriation method, otherwise they are ignored.}
@@ -150,29 +155,33 @@ Invisibly returns the \link{ser_permutation} that was used to order the image
 \description{
 Provides methods for matrix shading, i.e., displaying a color image for
 matrix (including correlation matrices and data frames) and \code{dist} objects given an
-optional permutation. The plot arranges colored rectangles to represent the
-values in the matrix. This visualization is also know as a heatmap.
+optional permutation. Compared with \link{image} in \pkg{graphics}, it represents
+rows and columns in the same order as in the provided matrix and it includes
+a color key.
+}
+\details{
+The permutation image plot arranges colored rectangles (pixels) to represent the
+values in the matrix. The rectangles represent
+a matrix in its original row and column orientation (\code{\link[graphics:image]{graphics::image()}}
+reverses the rows). This makes visual inspection of matrices easier.
+Rows and columns can be permuted resulting in a simple heatmap display.
+
+The \code{dissplot()} provides a convenient interface for plotting
+distance date including, sampling, ordering and grouping with clustering.
+
 Three implementations are provided: \code{pimage()} uses base graphics,
 \code{pimage_grid()} uses the \pkg{grid} graphics engine and \code{ggpimage()} uses
 \pkg{ggplot2}.
-}
-\details{
-Plots a matrix in its original row and column orientation (\link{image} in \pkg{stats}
-reverses the rows). This means, in a
-plot the columns become the x-coordinates and the rows the y-coordinates (in
-reverse order).
 
 \strong{Base graphics plot:} \code{pimage()} draws with \code{\link[graphics:image]{graphics::image()}} using
-\code{useRaster = TRUE}, which is fast for large matrices. It
-can be used with
-\code{par(mfrow)}, \code{par(mfcol)},
-\code{\link[graphics:layout]{graphics::layout()}} or \code{\link[graphics:split.screen]{graphics::split.screen()}} to put several plots on a
-page. The graphics parameters \code{mar}, \code{pty} and \code{xpd} are restored on exit.
+\code{useRaster = TRUE}, which is fast for large matrices. If weights are
+provided then the rectangles are sized proportional to the weights.
+Note that this makes the plot slow for larger matrices.
 
 \strong{Grid-based plot:} \code{pimage_grid()} has the same interface as \code{pimage()}
 with the additional arguments \code{newpage}, \code{pop} and \code{gp}. The viewports used for
-plotting are called: \code{"plot"}, \code{"image"} and \code{"colorkey"}. Use \pkg{grid}
-functions to manipulate the plots (see Examples section).
+plotting are called: \code{"plot"}, \code{"image"} and \code{"colorkey"}. You can
+use \pkg{grid} functions to manipulate the plots.
 
 \strong{ggplot2-based plot:} A ggplot2 object is returned. Colors, axis limits
 and other visual aspects can be added using standard ggplot2 functions
@@ -183,22 +192,20 @@ set.seed(1234)
 data(iris)
 x <- as.matrix(iris[sample(nrow(iris), 20) , -5])
 
-pimage(x, prop = TRUE)
+pimage(x)
+pimage(x, asp = 1)
 
-# default ordering is PCA
-pimage(x, order = TRUE, prop = TRUE)
+# default ordering for matrix is PCA
+pimage(x, order = TRUE)
 
-# use heatmap with OLO for both margins instead
-pimage(x, order = "OLO", prop = TRUE)
+# use heatmap with OLO_single reordering for both margins instead
+pimage(x, order = "OLO_single")
 
 # A matrix with positive and negative values
 x_scaled <- scale(x)
-pimage(x_scaled, order = TRUE, prop = TRUE)
+pimage(x_scaled, order = TRUE)
 
 ## Example: Distance Matrix
-# Show a reordered distance matrix (distances between rows).
-# Dark means low distance. The aspect ratio is automatically fixed to 1:1
-# using prop = TRUE
 d <- dist(x)
 pimage(d)
 o <- pimage(d, order = TRUE)
@@ -210,20 +217,10 @@ pimage(d, order = TRUE, upper_tri = FALSE, diag = FALSE)
 # Show only distances that are smaller than 2 using limits on z.
 pimage(d, order = TRUE, zlim = c(0, 3))
 
-## Example: Correlation Matrix
-# we calculate correlation between rows and seriate the matrix
-# and seriate by converting the correlations into distances.
-# pimage reorders then rows and columns with c(o, o).
-r <- cor(t(x))
-o <- seriate(as.dist(sqrt(1 - r)))
-pimage(r, order = c(o, o),
-  upper_tri = FALSE, diag = FALSE,
-  zlim = c(-1, 1),
-  reverse_columns = TRUE,
-  main = "Correlation matrix")
-
 # Add a subtitle below the title
-pimage(d, order = TRUE, main = "Distances", sub = "seriated with the default method")
+pimage(d, order = TRUE, 
+       main = "Iris Distance Matrix", 
+       sub = "Seriated with the default method")
 
 ## the base graphics version can be used with par(mfrow) or layout()
 op <- par(mfrow = c(1, 2))
@@ -231,65 +228,17 @@ pimage(x, main = "Data")
 pimage(d, order = TRUE, main = "Distances")
 par(op)
 
-##-------------------------------------------------------------
-## grid version: pimage_grid()
-# Add to the plot using functions in package grid
-# Note: pop = FALSE allows us to manipulate viewports
-library("grid")
-pimage_grid(x, order = TRUE, pop = FALSE)
-
-# available viewports are: "main", "colorkey", "plot", "image"
-current.vpTree()
-
-# Highlight cell 2/2 with a red arrow
-# Note: columns are x and rows are y.
-downViewport(name = "image")
-grid.lines(x = c(1, 2), y = c(-1, 2), arrow = arrow(),
-  default.units = "native", gp = gpar(col = "red", lwd = 3))
-
-# add a red box around the first 4 rows of the 2nd column
-grid.rect(x = 1 + .5 , y = 4 + .5, width = 1, height = 4,
-  hjust = 0, vjust = 1,
-  default.units = "native", gp = gpar(col = "red", lwd = 3, fill = NA))
-
-## remove the viewports
-popViewport(0)
-
-## weighted images: the size of a cell is proportional to the number of
-## objects it represents (here, the size of the k-means clusters)
-x_large <- rbind(matrix(rnorm(1000), ncol = 2), matrix(rnorm(1000, 8), ncol = 2),
-  matrix(rnorm(20, 4), ncol = 2))
-take <- sample_kmeans(x_large, 60)
-d_sample <- dist(x_large[take, ])
-o <- seriate(d_sample, "MST")
-pimage(d_sample, o, main = "Equal cell sizes")
-pimage(d_sample, o, weight = attr(take, "weight"), main = "Weighted by cluster size")
-
-## put several pimage_grid() plots on a page (use grid viewports and newpage = FALSE)
-# set up grid layout
-library(grid)
-grid.newpage()
-top_vp <- viewport(layout = grid.layout(nrow = 1, ncol = 2,
-  widths = unit(c(.4, .6), units = "npc")))
-col1_vp <- viewport(layout.pos.row = 1, layout.pos.col = 1, name = "col1_vp")
-col2_vp <- viewport(layout.pos.row = 1, layout.pos.col = 2, name = "col2_vp")
-splot <- vpTree(top_vp, vpList(col1_vp, col2_vp))
-pushViewport(splot)
-
-seekViewport("col1_vp")
-o <- seriate(d)
-pimage_grid(x, c(o, NA), col_labels = FALSE, main = "Data",
-  newpage = FALSE)
-
-seekViewport("col2_vp")
-## add the reordered dissimilarity matrix for rows
-pimage_grid(d, o, main = "Distances",
-  newpage = FALSE)
-
-popViewport(0)
+## weighted images: We take as sample using mmrs and
+## plot the rectangles proportional to the number of points represented by
+## each sampled point.
+set.seed(1234)
+take <- sample_mmrs(x, 10)
+d_sample <- dist(x[take, ])
+pimage(d_sample, order = TRUE, 
+       weight = attr(take, "weight"), 
+       main = "Weighted by cluster size")
 
 
-##-------------------------------------------------------------
 ## ggplot2 Examples
 if (require("ggplot2")) {
 
@@ -299,31 +248,19 @@ set.seed(1234)
 data(iris)
 x <- as.matrix(iris[sample(nrow(iris), 20) , -5])
 
-ggpimage(x, prop = TRUE)
+ggpimage(x)
+ggpimage(x, asp = 1)
 
 
 # A matrix with positive and negative values
 x_scaled <- scale(x)
-ggpimage(x_scaled, order = TRUE, prop = TRUE)
+ggpimage(x_scaled, order = TRUE)
 
 ## Example: Distance Matrix
-# Show a reordered distance matrix (distances between rows).
-# Dark means low distance. The aspect ratio is automatically fixed to 1:1
-# using prop = TRUE
-d <- dist(x)
 ggpimage(d, order = TRUE)
 
 # Show only distances that are smaller than 2 using limits on z.
 ggpimage(d, order = TRUE, zlim = c(0, 2))
-
-## Example: Correlation Matrix
-# we calculate correlation between rows and seriate the matrix
-r <- cor(t(x))
-o <- seriate(as.dist(sqrt(1 - cor(t(x)))))
-ggpimage(r, order = c(o, o),
-  upper_tri = FALSE, diag = FALSE,
-  zlim = c(-1, 1),
-  reverse_columns = TRUE) + labs(title = "Correlation matrix")
 
 ## Example: Custom themes and colors
 # Reorder matrix, use custom colors, add a title,

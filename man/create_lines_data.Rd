@@ -105,16 +105,17 @@ plots that show an order.
 ## lines data set from Havens and Bezdek (2011)
 x <- create_lines_data(250)
 plot(x, asp = 1, col = attr(x, "id"))
-d <- dist(x)
-pimage(d, order = "GW_single")
+
+dissplot(x, order = "Identity")
+dissplot(x)
 
 ## create_ordered_data can produce many types of "orderable" data
 
 ## perfect pre-Anti-Robinson matrix (with a single components)
 x <- create_ordered_data(100, k = 1)
 plot(x, col = attr(x, "id"))
-d <- dist(x)
-pimage(d, order = "Spectral")
+
+dissplot(x, order = "Spectral")
 
 ## separated components
 x <- create_ordered_data(100, k = 5)

@@ -92,7 +92,7 @@ reorder.hclust <- function(x, dist, method = "OLO", ...) {
     stop("Argument 'dist' and component 'merge' of argument 'hclust' do not conform.")
   mode(merge) <- "integer"
 
-  obj <- .Call("order_optimal", dist, merge)
+  obj <- .Call(C_order_optimal, dist, merge)
 
   names(obj) <- c("merge", "order", "length")
   ##names(obj$order) <- attr(dist,"Labels")

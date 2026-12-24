@@ -607,7 +607,7 @@ test_that("dissplot samples large distance matrices", {
 
   # sampling
   # no warning if all clusters are in the sample
-  expect_no_warning(expect_message(
+  expect_no_warning(expect_msg(
     a <- dissplot(d, cluster = l, sample = 30, options = list(plot = FALSE)),
     "random sample of 30 of 100"
   ))
@@ -644,12 +644,12 @@ test_that("dissplot samples large distance matrices", {
   # remove outliers and small clusters
   set.seed(1)
   lo <- c(rep(0L, 5), rep(1L, 55), rep(2L, 38), 3L, 3L)
-  expect_message(
+  expect_msg(
     a <- dissplot(d, cluster = lo, outliers = "remove", sample = NULL,
       options = list(plot = FALSE)), "Removed 5 of 100")
   expect_equal(attr(a$x_reordered, "Size"), 95L)
   expect_equal(a$k, 3L)
-  expect_message(
+  expect_msg(
     a <- dissplot(x, cluster = lo, outliers = "remove", remove_small_clusters = 3,
       sample = NULL, options = list(plot = FALSE)), "Removed 7 of 100")
   expect_equal(attr(a$x_reordered, "Size"), 93L)
@@ -657,7 +657,7 @@ test_that("dissplot samples large distance matrices", {
   expect_setequal(a$labels, 1:2)
   expect_error(dissplot(d, remove_small_clusters = 3), "need a clustering")
   skip_if_not_installed("ggplot2")
-  expect_message(g <- ggdissplot(d, cluster = lo, remove_small_clusters = 3, sample = NULL),
+  expect_msg(g <- ggdissplot(d, cluster = lo, remove_small_clusters = 3, sample = NULL),
     "Removed 2 of 100")
 
   # deprecated argument 'labels'
@@ -676,7 +676,7 @@ test_that("ggdissplot samples large distance matrices", {
   d <- dist(x)
   l <- kmeans(x, centers = 3)$cluster
 
-  expect_message(g <- ggdissplot(d, cluster = l, sample = 30),
+  expect_msg(g <- ggdissplot(d, cluster = l, sample = 30),
     "random sample of 30 of 100")
   expect_s3_class(g, "ggplot")
   expect_equal(nlevels(g$data$row), 30L)
@@ -730,7 +730,7 @@ test_that("dissplot and ggdissplot accept data sets", {
 
   # sampling happens before the distances are calculated
   set.seed(5)
-  expect_message(
+  expect_msg(
     a_s <- dissplot(x, cluster = l, sample = 30, options = list(plot = FALSE)),
     "random sample of 30 of 100"
   )

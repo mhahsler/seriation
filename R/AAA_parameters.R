@@ -38,16 +38,8 @@
     o <- pmatch(names(parameter), names(defaults))
 
     ## unknown parameter
-    if (any(is.na(o))) {
-      warning(sprintf(
-        "%s: Unknown control parameter(s) %s are ignored. Rerun with verbose = TRUE.",
-        deparse(sys.calls()[[sys.nframe()-3]]),
-        paste(sQuote(names(parameter)[is.na(o)]),
-              collapse = ", ")
-      ),
-        call. = FALSE)
-
-    }
+    if (any(is.na(o)))
+      .warn_unknown(names(parameter)[is.na(o)])
 
     ### defaults are now the actual parameters
     defaults[o[!is.na(o)]] <- parameter[!is.na(o)]

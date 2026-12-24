@@ -291,7 +291,7 @@ set_seriation_method <- function(kind,
   }
 
   if (verbose)
-    message("Registering new seriation method ",
+    .message("Registering new seriation method ",
         sQuote(name),
         " for ",
         sQuote(kind), " requested by ",

@@ -6,7 +6,7 @@
 #' the joint probability for disagreement between judges.
 #'
 #' @name SupremeCourt
-#' @aliases SupremeCourt
+#' @aliases SupremeCourt SupremeCourt_dist
 #' @docType data
 #' @family data
 #' @format

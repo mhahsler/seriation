@@ -59,8 +59,7 @@
 #'
 #' ## create and plot order
 #' order <- ser_permutation(tour, 1:ncol(x))
-#' bertinplot(x, order, options= list(panel=panel.circles,
-#'     rev = TRUE))
+#' bertinplot(x, order, panel.function = panel.circles)
 #'
 #' ## compare criterion values
 #' rbind(

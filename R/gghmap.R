@@ -25,7 +25,8 @@ gghmap <- function(x,
   order = "OLO_complete",
   control = NULL,
   scale = c("none", "row", "column"),
-  prop = FALSE,
+  asp = NA,
+  prop = NULL,
   ...) {
   if ("method" %in% ...names())
     return(.hmap_method_deprecated(match.call(), parent.frame()))
@@ -36,5 +37,5 @@ gghmap <- function(x,
     x <- as.matrix(x)
   o <- .hmap_order(x, distfun, order, control, scale)
 
-  ggpimage(x, o, prop = prop, ...)
+  ggpimage(x, o, asp = .deprecated_asp(asp, missing(asp), prop, "gghmap"), ...)
 }

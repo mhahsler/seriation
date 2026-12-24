@@ -77,8 +77,7 @@ seriate_dist_arsa <- function(x, control = NULL) {
   try_multiplier <- as.numeric(param$try_multiplier)
   verbose <- as.integer(param$verbose)
 
-  ret <- .Fortran(
-    "arsa",
+  ret <- .Fortran(C_arsa,
     N,
     A,
     cool,
@@ -93,8 +92,7 @@ seriate_dist_arsa <- function(x, control = NULL) {
     ZBEST,
     swap_to_inversion,
     try_multiplier,
-    verbose,
-    PACKAGE = "seriation"
+    verbose
   )
 
   o <- ret[[6]]
@@ -144,7 +142,7 @@ seriate_dist_bburcg <- function(x, control = NULL) {
   eps <- as.numeric(param$eps)
   verbose <- as.integer(param$verbose)
 
-  ret <- .Fortran("bburcg", N, A, eps, X, Q, D, DD, S, UNSEL, verbose)
+  ret <- .Fortran(C_bburcg, N, A, eps, X, Q, D, DD, S, UNSEL, verbose)
 
   o <- ret[[4]]
   o
@@ -176,7 +174,7 @@ seriate_dist_bbwrcg <- function(x, control = NULL) {
   verbose <- as.integer(param$verbose)
 
   ### eps is unused!
-  ret <- .Fortran("bbwrcg", N, A, 0.0, X, Q, D, DD, S, UNSEL, verbose)
+  ret <- .Fortran(C_bbwrcg, N, A, 0.0, X, Q, D, DD, S, UNSEL, verbose)
 
   o <- ret[[4]]
   o

@@ -25,9 +25,13 @@ ggbertinplot <- function(x,
   row_labels = TRUE,
   col_labels = TRUE,
   flip_axes = TRUE,
-  prop = FALSE,
+  asp = NA,
+  prop = NULL,
   ...) {
   check_installed("ggplot2")
+  # there are no further arguments
+  .check_dots(list(...), character())
+  asp <- .deprecated_asp(asp, missing(asp), prop, "ggbertinplot")
 
   if (!is.matrix(x))
     stop("Argument 'x' must be a matrix.")
@@ -56,7 +60,7 @@ ggbertinplot <- function(x,
       x,
       row_labels = row_labels,
       col_labels = col_labels,
-      prop = prop,
+      asp = asp,
       expand = geom != "raster"
     )
 

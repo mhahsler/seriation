@@ -240,7 +240,7 @@ set_criterion_method <- function(kind,
   }
 
   if (verbose)
-    message("Registering new seriation criterion ",
+    .message("Registering new seriation criterion ",
         sQuote(name),
         " for ",
         sQuote(kind),

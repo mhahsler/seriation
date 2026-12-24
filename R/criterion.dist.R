@@ -47,6 +47,10 @@ criterion.dist <- function(x,
     lapply(method, function(m)
       get_criterion_method("dist", m))
 
+  # arguments that are not used by any of the criteria
+  .check_dots(list(...), unique(c(
+    unlist(lapply(method, function(m) names(formals(m$fun)))), "")))
+
   crit <- sapply(method,
     function(m)
       structure(m$fun(x, order, ...), names = m$name))
@@ -77,7 +81,7 @@ criterion_path_length <- function(x, order = NULL, ...) {
     order <- 1:attr(x, "Size")
   else
     order <- get_order(order)
-  .Call("order_length", x, order, PACKAGE = "seriation")
+  .Call(C_order_length, x, order)
 }
 
 criterion_lazy_path_length <- function(x, order = NULL, ...) {
@@ -85,7 +89,7 @@ criterion_lazy_path_length <- function(x, order = NULL, ...) {
     order <- 1:attr(x, "Size")
   else
     order <- get_order(order)
-  .Call("lazy_path_length", x, order, PACKAGE = "seriation")
+  .Call(C_lazy_path_length, x, order)
 }
 
 ## Least squares criterion. measures the difference between the
@@ -97,7 +101,7 @@ criterion_least_squares <- function(x, order = NULL, ...) {
     order <- 1:attr(x, "Size")
   else
     order <- get_order(order)
-  .Call("least_squares_criterion", x, order, PACKAGE = "seriation")
+  .Call(C_least_squares_criterion, x, order)
 }
 
 ## inertia around the diagonal (see PermutMatrix)
@@ -106,7 +110,7 @@ criterion_inertia <- function(x, order = NULL, ...) {
     order <- 1:attr(x, "Size")
   else
     order <- get_order(order)
-  .Call("inertia_criterion", x, order, PACKAGE = "seriation")
+  .Call(C_inertia_criterion, x, order)
 }
 
 ## anti-Robinson loss functions (Streng and Schoenfelder 1978, Chen
@@ -117,7 +121,7 @@ criterion_inertia <- function(x, order = NULL, ...) {
     order <- 1:attr(x, "Size")
   else
     order <- get_order(order)
-  .Call("ar", x, order, as.integer(method), PACKAGE = "seriation")
+  .Call(C_ar, x, order, as.integer(method))
 }
 
 criterion_ar_events <- function(x, order, ...)
@@ -166,12 +170,11 @@ criterion_rgar <-
     if (w < 2 ||
         w >= length(order))
       stop("Window w needs to be 2 <= w < length(order) or pct needs to be 0 < pct <= 100!")
-    .Call("rgar",
+    .Call(C_rgar,
       x,
       order,
       as.integer(w),
-      as.integer(relative),
-      PACKAGE = "seriation")
+      as.integer(relative))
   }
 
 .bar_contr <- structure(
@@ -195,7 +198,7 @@ criterion_bar <- function(x, order, b = NULL, ...) {
 
   if (b < 1 || b >= length(order))
     stop("Band size needs to be 1 <= b < length(order)!")
-  .Call("bar", x, order, as.integer(b), PACKAGE = "seriation")
+  .Call(C_bar, x, order, as.integer(b))
 }
 
 criterion_gradient_raw <- function(x, order, ...) {
@@ -203,7 +206,7 @@ criterion_gradient_raw <- function(x, order, ...) {
     order <- 1:attr(x, "Size")
   else
     order <- get_order(order)
-  .Call("gradient", x, order, 1L, PACKAGE = "seriation")
+  .Call(C_gradient, x, order, 1L)
 }
 
 criterion_gradient_weighted <- function(x, order, ...) {
@@ -211,7 +214,7 @@ criterion_gradient_weighted <- function(x, order, ...) {
     order <- 1:attr(x, "Size")
   else
     order <- get_order(order)
-  .Call("gradient", x, order, 2L, PACKAGE = "seriation")
+  .Call(C_gradient, x, order, 2L)
 }
 
 .A_2SUM <- function(n)

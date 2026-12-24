@@ -94,7 +94,7 @@ test_that("order_plot() returns the sample and order", {
   expect_named(r, c("order", "coordinates", "sample", "explained", "dist_measure"))
   expect_equal(r$sample, 1:100)
 
-  expect_message(r <- order_plot(x, sample = 30), "random sample")
+  expect_msg(r <- order_plot(x, sample = 30), "random sample")
   expect_length(r$sample, 30L)
   expect_equal(r$coordinates, unname(x[r$sample, ]))
   expect_equal(nrow(r$coordinates), 30L)
@@ -102,7 +102,7 @@ test_that("order_plot() returns the sample and order", {
   expect_length(r$sample[get_order(r$order)], 30L)
 
   d <- dist(x)
-  expect_message(r <- order_plot(d, sample = 20), "random sample")
+  expect_msg(r <- order_plot(d, sample = 20), "random sample")
   expect_length(r$sample, 20L)
 })
 

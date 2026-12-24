@@ -371,7 +371,7 @@ test_that("dissplot uses the weights of the sample", {
     options = list(key = FALSE))))
   expect_equal(usr[1:2], c(0, 500))
   usr <- image_usr(suppressMessages(dissplot(x, cluster = cl4, sample = 50,
-    use_sample_weights = FALSE, options = list(key = FALSE))))
+    options = list(use_sample_weights = FALSE, key = FALSE))))
   expect_equal(usr[1:2], c(.5, 50.5))
   w_take <- attr(sample_random(x, 50, cluster = cl4), "weight")
   expect_equal(sort(a$weight), sort(w_take))
@@ -482,6 +482,8 @@ test_that("dissplot() only uses weights for images with up to use_sample_weights
 
   # evaluate expr and return its value and the messages about the weights
   run <- function(expr) {
+    old <- options(seriation.quiet = FALSE)
+    on.exit(options(old))
     msg <- character()
     r <- withCallingHandlers(expr, message = function(m) {
       if (grepl("Sample weights are not used", conditionMessage(m)))
@@ -503,13 +505,13 @@ test_that("dissplot() only uses weights for images with up to use_sample_weights
   expect_length(o$msg, 1)
 
   # TRUE always uses weights, a larger number moves the limit
-  o <- ds(\(x) sample_mmrs(x, 600), use_sample_weights = TRUE)
+  o <- ds(\(x) sample_mmrs(x, 600), options = list(use_sample_weights = TRUE))
   expect_length(o$msg, 0)
   expect_false(is.null(o$r$weight))
-  o <- ds(\(x) sample_mmrs(x, 600), use_sample_weights = 1000)
+  o <- ds(\(x) sample_mmrs(x, 600), options = list(use_sample_weights = 1000))
   expect_length(o$msg, 0)
   expect_false(is.null(o$r$weight))
-  o <- ds(\(x) sample_mmrs(x, 100), use_sample_weights = FALSE)
+  o <- ds(\(x) sample_mmrs(x, 100), options = list(use_sample_weights = FALSE))
   expect_length(o$msg, 0)
 
   expect_length(run(dissplot(x, sample = \(x) sample_mmrs(x, 600)))$msg, 1)

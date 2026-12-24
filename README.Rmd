@@ -174,10 +174,9 @@ and then use the default seriation method to reorder the objects.
 library(seriation)
 data("SupremeCourt")
 
-d <- as.dist(SupremeCourt)
-d
+SupremeCourt_dist
 
-order <- seriate(d)
+order <- seriate(SupremeCourt_dist)
 order
 ```
 
@@ -189,8 +188,10 @@ get_order(order)
 Next, we visualize the original and permuted distance matrix.
 
 ```{r seriation, fig.show="hold", out.width="50%"}
-pimage(d, main = "Judges (original alphabetical order)")
-pimage(d, order, main = "Judges (reordered by seriation)")
+dissplot(SupremeCourt_dist, order = "Identity", 
+         main = "Judges (original alphabetical order)")
+dissplot(SupremeCourt_dist, order = order,
+         main = "Judges (reordered by seriation)")
 ```
 
 Darker squares around the main diagonal indicate groups of similar objects.
@@ -200,9 +201,9 @@ We can compare the available seriation criteria. Seriation improves all measures
 Note that some measures are merit measures while others represent cost. 
 See the manual page for details.
 ```{r}
-rbind(
- alphabetical = criterion(d),
- seriated = criterion(d, order)
+cbind(
+ alphabetical = criterion(SupremeCourt_dist),
+ seriated = criterion(SupremeCourt_dist, order)
 )
 ```
 

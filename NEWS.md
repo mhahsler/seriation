@@ -2,20 +2,19 @@
 
 ## New Features
 * __Seriation methods:__ New method `"MST"` (the order used by VAT and OPTICS)
+* __Seriation methods:__ `"TSP"` and `"Spectral"` can fix the first and last object of the order with the new control arguments `start` and `end`.
 * __Sampling:__ New `sample_random()` (supports stratification by a clustering, `outliers`
   and `remove_small_clusters`), `sample_mmrs()`, `sample_kmeans()`, `sample_d2()` and
   `sample_leader()` (see `?sample_methods`). Sampling is now used by default in 
   `dissplot()` and `ggdissplot()` for data with >1000 objects.
   New `extend_order()` extends the order of a sample to all objects
   (methods distance and seriate; TSP fixes the end points of each group).
-* __Seriation methods:__ `"TSP"` and `"Spectral"` can fix the first and last object of the order with the new control arguments `start` and `end`.
 * __Data:__ New data creation function `create_mixture_data()` (Gaussian mixture with different
   cluster sizes and outliers).
 * __Order plots:__ New `order_plot()` and `ggorder_plot()` show an order on the data projected
   to 2D (symbol areas are proportional to the sample weights). New `profile_plot()`,
   `ggprofile_plot()` and `profile_values()` show the seriation profile (1D) of an order.
-* New `as.hclust()` methods extract the dendrogram from a seriation (`ser_permutation`, `ser_permutation_vector`)
-  and from the results of `order_plot()`, `profile_plot()` and `dissplot()` (error if none is available).
+* New `as.hclust()` methods extract the dendrogram from a seriation (`ser_permutation`, `ser_permutation_vector`).
   `get_order()` also works for the results of these plot functions.
 * `dissplot()` returns the order as a `ser_permutation` (like `seriate()`), which contains the
   dendrogram if the matrix is reordered by a hierarchical method.
@@ -29,7 +28,19 @@
 * __`dissplot()` and `ggdissplot()`:__ default to the faster `"GW_single"` method. The
   argument `labels` was renamed to `cluster` (`labels` is deprecated). Random sampling is
   stratified by `cluster`; new arguments `outliers` and `remove_small_clusters` control the
-  handling of outliers (cluster 0) and small clusters.
+  handling of outliers (cluster 0) and small clusters. The argument `method` was renamed
+  to `order` (`method` is deprecated). `order` accepts now also the same existing orders
+  as the other plot functions (e.g., a `ser_permutation` or the result of a plot function).
+  The arguments `lower_tri`, `upper_tri`, `diag`, `cluster_labels`, `cluster_lines`,
+  `reverse_columns` and `use_sample_weights` of `dissplot()` were moved to `options`
+  `ggdissplot()` has gained `options`.
+* __Unknown arguments:__ Plot, seriation and criterion functions now ignore unknown arguments
+  in `...` (and in `options` and `control` lists) with a consistent warning that names the function and
+  the arguments.
+* __Aspect ratio:__ The argument `prop` of `pimage()`, `pimage_grid()`, `ggpimage()`,
+  `hmap_dist()`, `gghmap()` and `ggbertinplot()` was replaced by `asp` (`asp = 1` instead of
+  `prop = TRUE`, `asp = NA` instead of `prop = FALSE`; other ratios are now possible).
+  `prop` is deprecated. `order_plot()` uses `asp = 1` by default.
 * __Plot appearance:__ `pimage()`, `dissplot()`, the VAT plots and `hmap()` now draw with
   base R instead of grid.
 * __Speed:__ `seriate()` is faster (no garbage collection for timing). `"SPIN_NH"` and

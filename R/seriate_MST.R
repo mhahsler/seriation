@@ -79,8 +79,7 @@ attr(.mst_control, "help") <- .mst_help
       closest_to_last = "closest_to_last", VAT = "closest_to_last"), "ties")
 
   # Prim's algorithm in C (O(N^2), works directly on the dist vector)
-  .Call("MST_prim", x, n, ties == "closest_to_last", start,
-    PACKAGE = "seriation")
+  .Call(C_MST_prim, x, n, ties == "closest_to_last", start)
 }
 
 seriate_dist_MST <- function(x, control = NULL)

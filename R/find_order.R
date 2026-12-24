@@ -90,6 +90,10 @@ find_order <- function(x, order, ...) {
       !is.null(order[["order"]]))
     order <- order[["order"]]
 
+  # additional arguments are only used to create an order by seriation
+  if (!.order_needs_seriation(order) || is.function(order))
+    .check_dots(list(...), "margin")
+
   if (is.function(order))
     order <- order(x)
   else if (is.logical(order)) {

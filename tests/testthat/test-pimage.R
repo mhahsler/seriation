@@ -62,7 +62,7 @@ test_that("pimage() has the interface of pimage_grid() and returns the order", {
   expect_error(pimage(m, diag = FALSE), "square")
 })
 
-test_that("pimage() prop = TRUE gives square cells for non-square matrices", {
+test_that("pimage() asp = 1 gives square cells for non-square matrices", {
   m <- matrix(rnorm(40 * 4), 40, 4)
   pdf(NULL, width = 7, height = 7); on.exit(dev.off())
   options(pb_geom = list())
@@ -71,7 +71,7 @@ test_that("pimage() prop = TRUE gives square cells for non-square matrices", {
   suppressMessages(trace(graphics::image, print = FALSE, where = asNamespace("seriation"),
     exit = quote(options(pb_geom = c(getOption("pb_geom"), list(c(par("pin"), par("usr"))))))))
   on.exit(suppressMessages(untrace(graphics::image, where = asNamespace("seriation"))), add = TRUE)
-  for (key in c(TRUE, FALSE)) pimage(m, prop = TRUE, key = key)
+  for (key in c(TRUE, FALSE)) pimage(m, asp = 1, key = key)
   res <- getOption("pb_geom")
   # image() is called once for each plot (the key is drawn in the margin)
   expect_length(res, 2)
@@ -84,12 +84,12 @@ test_that("pimage() can be used with mfrow, layout and split.screen", {
   d <- dist(m)
   pdf(NULL, width = 8, height = 6); on.exit(dev.off())
 
-  for (key in c(TRUE, FALSE)) for (prop in c(TRUE, FALSE)) {
+  for (key in c(TRUE, FALSE)) for (asp in c(1, NA)) {
     # mfrow: the layout is not changed and each plot uses the next figure
     par(mfrow = c(2, 2))
     figs <- list()
     for (i in 1:4) {
-      pimage(if (i %% 2) m else d, key = key, prop = prop, main = i,
+      pimage(if (i %% 2) m else d, key = key, asp = asp, main = i,
         weight = if (i == 4) 1:10)
       figs[[i]] <- par("fig")
     }
@@ -103,9 +103,9 @@ test_that("pimage() can be used with mfrow, layout and split.screen", {
 
     # unequal figures from layout()
     layout(matrix(1:2, 1), widths = c(2, 1))
-    pimage(m, key = key, prop = prop)
+    pimage(m, key = key, asp = asp)
     f1 <- par("fig")
-    pimage(m, key = key, prop = prop)
+    pimage(m, key = key, asp = asp)
     f2 <- par("fig")
     expect_equal(f1, c(0, 2 / 3, 0, 1))
     expect_equal(f2, c(2 / 3, 1, 0, 1))
@@ -115,12 +115,12 @@ test_that("pimage() can be used with mfrow, layout and split.screen", {
   # split.screen
   s <- split.screen(c(1, 2))
   screen(s[1]); expect_no_error(pimage(m))
-  screen(s[2]); expect_no_error(pimage(d, prop = TRUE))
+  screen(s[2]); expect_no_error(pimage(d, asp = 1))
   close.screen(all.screens = TRUE)
 
   # the graphics parameters are restored
   op <- par(c("mar", "pty", "xpd"))
-  pimage(m, prop = TRUE)
+  pimage(m, asp = 1)
   expect_equal(par(c("mar", "pty", "xpd")), op)
 })
 
@@ -139,7 +139,7 @@ test_that("pimage_grid() and pimage() support weights", {
 
   # grid: scale of the image viewport is the total weight
   scale <- function(...) {
-    pimage_grid(..., pop = FALSE, key = FALSE, prop = FALSE)
+    pimage_grid(..., pop = FALSE, key = FALSE, asp = NA)
     on.exit(grid::grid.newpage())
     grid::downViewport("image")
     c(grid::current.viewport()$xscale, grid::current.viewport()$yscale)
@@ -151,12 +151,12 @@ test_that("pimage_grid() and pimage() support weights", {
 
   for (key in c(TRUE, FALSE)) {
     expect_no_error(pimage_grid(m, weight = list(wr, wc), key = key))
-    expect_no_error(pimage_grid(m, weight = wr, order = "PCA", key = key, prop = TRUE))
+    expect_no_error(pimage_grid(m, weight = wr, order = "PCA", key = key, asp = 1))
     expect_no_error(pimage_grid(d, weight = 1:4, order = "OLO", upper_tri = FALSE, key = key))
     expect_no_error(pimage_grid(m, weight = list(wr, wc), flip_axes = TRUE,
       reverse_columns = TRUE, key = key))
     expect_no_error(pimage(m, weight = list(wr, wc), key = key))
-    expect_no_error(pimage(d, weight = 1:4, order = "OLO", key = key, prop = TRUE))
+    expect_no_error(pimage(d, weight = 1:4, order = "OLO", key = key, asp = 1))
     expect_no_error(pimage(m > 0, weight = wr, flip_axes = TRUE, key = key))
   }
 
@@ -236,7 +236,7 @@ test_that("sample_* results have weights", {
   expect_true(all(attr(s, "weight")[cl[s] == 0] == 1))
 })
 
-test_that("pimage() draws a box around the image also for prop = TRUE", {
+test_that("pimage() draws a box around the image also for asp = 1", {
   m <- matrix(rnorm(40 * 4), 40, 4)
   pdf(NULL); on.exit(dev.off())
   n_box <- function(...) {
@@ -250,7 +250,49 @@ test_that("pimage() draws a box around the image also for prop = TRUE", {
     force(...)
     getOption("seriation_test_box")
   }
-  for (prop in c(TRUE, FALSE))
+  for (asp in c(1, NA))
     for (key in c(TRUE, FALSE))
-      expect_equal(n_box(pimage(m, prop = prop, key = key)), 1)
+      expect_equal(n_box(pimage(m, asp = asp, key = key)), 1)
+})
+
+test_that("asp sets the aspect ratio of the cells and prop is deprecated", {
+  m <- matrix(rnorm(40 * 4), 40, 4)
+  d <- dist(m)
+  pdf(NULL, width = 7, height = 7); on.exit(dev.off())
+
+  # the ratio of the plot region (height / width) is asp * rows / columns
+  ratio <- function(asp) {
+    suppressMessages(trace(graphics::box, print = FALSE,
+      where = asNamespace("seriation"), exit = quote(options(pb_pin = par("pin")))))
+    on.exit(suppressMessages(untrace(graphics::box, where = asNamespace("seriation"))))
+    pimage(m, asp = asp, key = FALSE)
+    pin <- getOption("pb_pin")
+    pin[2] / pin[1]
+  }
+  expect_equal(ratio(1), 40 / 4, tolerance = 1e-3)
+  expect_equal(ratio(0.5), 40 / 4 * 0.5, tolerance = 1e-3)
+  options(pb_pin = NULL)
+
+  # defaults and checks
+  expect_no_error(pimage(d))
+  expect_no_error(pimage(m, asp = 2))
+  expect_no_error(pimage_grid(m, asp = 2))
+  expect_error(pimage(m, asp = -1), "asp")
+  expect_error(pimage(m, asp = c(1, 2)), "asp")
+  expect_error(pimage(m, asp = "a"), "asp")
+
+  # prop is deprecated
+  expect_warning(pimage(m, prop = TRUE), "deprecated")
+  expect_warning(pimage(m, prop = FALSE), "asp = NA")
+  expect_warning(pimage_grid(m, prop = TRUE), "deprecated")
+  expect_warning(hmap_dist(m[1:20, ], prop = TRUE), "deprecated")
+  expect_warning(g <- ggpimage(m, prop = TRUE), "deprecated")
+  expect_equal(g$theme$aspect.ratio, 10)
+  # a number in prop is used as asp
+  expect_warning(g <- ggpimage(m, prop = 1), "deprecated")
+  expect_equal(g$theme$aspect.ratio, 10)
+  # asp has precedence
+  expect_equal(suppressWarnings(ggpimage(m, prop = TRUE, asp = 2))$theme$aspect.ratio, 20)
+  expect_equal(ggpimage(m, asp = 0.5)$theme$aspect.ratio, 5)
+  expect_null(ggpimage(m, asp = NA)$theme$aspect.ratio)
 })

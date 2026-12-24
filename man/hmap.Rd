@@ -16,11 +16,12 @@ hmap_dist(
   col = NULL,
   main = "",
   sub = NULL,
-  prop = FALSE,
+  asp = NA,
   zlim = NULL,
   showdist = "both",
   margins = NULL,
   margin_parameter = list(),
+  prop = NULL,
   ...
 )
 
@@ -43,7 +44,8 @@ gghmap(
   order = "OLO_complete",
   control = NULL,
   scale = c("none", "row", "column"),
-  prop = FALSE,
+  asp = NA,
+  prop = NULL,
   ...
 )
 
@@ -101,8 +103,8 @@ is none.}
 distance measure and the seriation method (e.g., "Euclidean distance ·
 OLO_complete order"). Use \code{""} to show no subtitle.}
 
-\item{prop}{logical; change the aspect ratio so cells in the image have a
-equal width and height.}
+\item{asp}{the aspect ratio of the cells in the image (height divided by
+width). \code{1} gives square cells and the default \code{NA} fills the available space.}
 
 \item{zlim}{vector with two elements giving the range (min, max) for
 representing the values in the matrix.}
@@ -116,6 +118,9 @@ representing the values in the matrix.}
 \item{margin_parameter}{a list with options for the two distance matrices in
 the margins: \code{col} (colors, default \code{grays(power = 2)}) and
 \code{key} (logical; show a color key for each distance matrix? default \code{TRUE}).}
+
+\item{prop}{deprecated; use \code{asp = 1} instead of \code{prop = TRUE} and
+\code{asp = NA} instead of \code{prop = FALSE}.}
 
 \item{\dots}{further arguments. For \code{hmap_dist()} they are passed on to
 \code{\link[=pimage]{pimage()}}. Otherwise they are passed on to \code{\link[stats:heatmap]{stats::heatmap()}}.}

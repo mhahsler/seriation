@@ -3,6 +3,7 @@
 \docType{data}
 \name{SupremeCourt}
 \alias{SupremeCourt}
+\alias{SupremeCourt_dist}
 \title{Voting Patterns in the Second Rehnquist U.S. Supreme Court}
 \format{
 \code{SupremeCourt} is  square, symmetric 9-by-9 matrix with the joint probability for disagreement.
@@ -37,8 +38,13 @@ o
 
 plot(as.hclust(o))
 
-# Use multi-dimensional scaling and show the configuration
-o <- dissplot(SupremeCourt_dist, order = "sammon")
+# Use multi-dimensional scaling 
+o <- seriate(SupremeCourt_dist, method = "sammon")
+o
+
+dissplot(SupremeCourt_dist, order = o)
+
+# scaling also provides a configuration
 plot_config(o)
 }
 \references{

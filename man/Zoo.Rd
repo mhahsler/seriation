@@ -42,12 +42,10 @@ Machine Learning Repository (Newman et al, 1998).
 data("Zoo")
 x <- scale(Zoo[, -17])
 
+dissplot(x, order = "Identity")
 
-d <- dist(x)
-pimage(d)
-
-order <- seriate(d, method = "tsp")
-pimage(d, order)
+# Reorder
+dissplot(x, order = "TSP")
 }
 \seealso{
 Other data:

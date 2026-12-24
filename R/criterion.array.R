@@ -64,4 +64,7 @@ criterion.array <-
     method = NULL,
     force_loss = FALSE,
     ...)
+  {
+    .check_dots(list(...), character())
     .criterion_array_helper(x, order, method, "array", force_loss)
+  }

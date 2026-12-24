@@ -39,10 +39,8 @@
 #' data("Zoo")
 #' x <- scale(Zoo[, -17])
 #'
-#'
-#' d <- dist(x)
-#' pimage(d)
-#'
-#' order <- seriate(d, method = "tsp")
-#' pimage(d, order)
+#' dissplot(x, order = "Identity")
+#' 
+#' # Reorder
+#' dissplot(x, order = "TSP")
 NULL

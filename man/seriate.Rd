@@ -1359,24 +1359,23 @@ get_seriation_method("dist", name = "ARSA")
 
 ### Seriate as distance matrix (for 50 flowers from the iris dataset)
 data("iris")
-x <- as.matrix(iris[-5])
-x <- x[sample(nrow(x), size = 50), ]
+x <- as.matrix(iris[sample(nrow(iris), size = 50), -5])
 d <- dist(x)
 
-order <- seriate(d)
-order
+o <- seriate(d)
+o
 
-pimage(d, main = "Distances (Random Order)")
-pimage(d, order, main = "Distances (Reordered)")
+dissplot(d, order = "Identity", main = "Distances (Random Order)")
+dissplot(d, order = o, main = "Distances (Reordered)")
 
 # Compare seriation quality
 rbind(
         random = criterion(d),
-        reordered = criterion(d, order)
+        reordered = criterion(d, o)
      )
 
 # Reorder the distance matrix
-d_reordered <-  permute(d, order)
+d_reordered <-  permute(d, o)
 pimage(d_reordered, main = "Distances (Reordered)")
 
 
@@ -1386,32 +1385,33 @@ pimage(d_reordered, main = "Distances (Reordered)")
 x <- scale(x, center = FALSE)
 
 # The iris flowers are ordered by species in the data set
-pimage(x, main = "original data", prop = FALSE)
+pimage(x, main = "Original data")
 criterion(x)
 
 # Apply some methods
 order <- seriate(x, method = "BEA_TSP")
-pimage(x, order, main = "TSP to optimize ME", prop = FALSE)
+pimage(x, order, main = "TSP to optimize ME")
 criterion(x, order)
 
 order <- seriate(x, method = "PCA")
-pimage(x, order, main = "First principal component", prop = FALSE)
+pimage(x, order, main = "First principal component")
 criterion(x, order)
 
 # Two methods: OLO for the rows and GW for the columns. This creates a
 # heatmap seriation (see method "Heatmap").
 order <- seriate(x, method = c("OLO", "GW"))
 order
-pimage(x, order, main = "Heatmap seriation (OLO, GW)", prop = FALSE)
+pimage(x, order, main = "Heatmap seriation (OLO, GW)")
 criterion(x, order)
 
-# One method for rows and columns
-order <- seriate(x, method = "OLO")
+# One method for rows only
+order <- seriate(x, method = c("OLO_single", "Identity"))
+order
 
 # Method "Heatmap" gives more control (e.g., scaling and different control
 # options for rows and columns)
 order <- seriate(x, method = "Heatmap",
-  control = list(seriation_method = list(row = "OLO", col = "GW"),
+  control = list(seriation_method = list(row = "OLO_single", col = "GW_single"),
                  scale = "rows"))
 
 # reorder the matrix
@@ -1420,10 +1420,12 @@ x_reordered <- permute(x, order)
 # create a heatmap seriation manually by calculating
 # distances between rows and between columns
 order <- c(
-    seriate(dist(x), method = "OLO"),
-    seriate(dist(t(x)), method = "OLO")
+    seriate(dist(x), method = "OLO_single"),
+    seriate(dist(t(x)), method = "OLO_single")
 )
-pimage(x, order, main = "Heatmap seriation", prop = FALSE)
+order
+
+pimage(x, order, main = "Heatmap seriation")
 criterion(x, order)
 
 ### Seriate a correlation matrix

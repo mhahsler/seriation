@@ -55,7 +55,11 @@ seriate.dist <-
     if (N < 2L)
       return(ser_permutation(ser_permutation_vector(1L, method = method$name)))
 
-    tm <- system.time(order <- method$fun(x, control = control), gcFirst = FALSE)
+    # proc.time() instead of system.time() so that nothing is printed if the
+    # method fails
+    t0 <- proc.time()
+    order <- method$fun(x, control = control)
+    tm <- proc.time() - t0
     if (is.integer(order)) names(order) <- labels(x)[order]
 
     if (!is.null(control$verbose) &&

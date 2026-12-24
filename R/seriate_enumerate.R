@@ -20,17 +20,15 @@
 # utilities from package smacof
 next.perm <-
   function(x)
-    .C("permNext", as.double(x), as.integer(length(x)), PACKAGE = "seriation")[[1]]
+    .C(C_permNext, as.double(x), as.integer(length(x)))[[1]]
 
 are.monotone <-
   function(x, y)
-    as.logical(.C(
-      "isMon",
+    as.logical(.C(C_isMon,
       as.double(x),
       as.double(y),
       as.integer(length(x)),
-      as.integer(1),
-      PACKAGE = "seriation"
+      as.integer(1)
     )[[4]])
 
 .control_enumerate <- list(criterion = "Gradient_weighted",

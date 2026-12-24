@@ -86,7 +86,7 @@
   zlim,
   w,
   col = grDevices::gray.colors(12),
-  prop = FALSE,
+  asp = NA,
   name = "image",
   gp = gpar()) {
   if (missing(zlim))
@@ -99,7 +99,7 @@
   cx <- .weight_cells(w$col, ncol(x))
   cy <- .weight_cells(w$row, nrow(x))
 
-  if (!prop) {
+  if (is.na(asp)) {
     vp <- viewport(
       xscale = c(0, cx$total),
       yscale = c(cy$total, 0),
@@ -108,11 +108,12 @@
     )
   } else {
     # the aspect ratio of the total widths and heights
-    if (cy$total > cx$total) {
-      wd <- cx$total / cy$total
+    hw <- cy$total * asp / cx$total
+    if (hw > 1) {
+      wd <- 1 / hw
       ht <- 1
     } else {
-      ht <- cy$total / cx$total
+      ht <- hw
       wd <- 1
     }
     vp <- viewport(

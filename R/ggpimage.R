@@ -35,12 +35,15 @@ ggpimage <- function(x,
   diag = TRUE,
   row_labels = NULL,
   col_labels = NULL,
-  prop = NULL,
+  asp = NULL,
   flip_axes = FALSE,
   reverse_columns = FALSE,
+  prop = NULL,
   ...)
 {
   check_installed("ggplot2")
+  # there are no further arguments
+  .check_dots(list(...), character())
 
   is_dist <- inherits(x, "dist")
 
@@ -49,8 +52,7 @@ ggpimage <- function(x,
   else if (!is_dist)
     x <- as.matrix(x)
 
-  if (is.null(prop))
-    prop <- if (is_dist) TRUE else isSymmetric(x)
+  asp <- .check_asp(.deprecated_prop(asp, prop, "ggpimage"), is_dist, x)
 
   # reorder (for dist we have only a single permutation)
   if (!is.null(order))
@@ -101,7 +103,7 @@ ggpimage <- function(x,
       zlim = zlim,
       row_labels = row_labels,
       col_labels = col_labels,
-      prop = prop,
+      asp = asp,
       expand = FALSE
     )
 
@@ -119,7 +121,7 @@ ggpimage <- function(x,
   zlim = NULL,
   row_labels = NULL,
   col_labels = NULL,
-  prop = TRUE,
+  asp = 1,
   expand = TRUE) {
   check_installed("ggplot2")
 
@@ -217,8 +219,8 @@ ggpimage <- function(x,
       vjust = .5
     ))
 
-  if (prop)
-    g <- g + ggplot2::theme(aspect.ratio = nrow(x) / ncol(x))
+  if (!is.na(asp))
+    g <- g + ggplot2::theme(aspect.ratio = nrow(x) / ncol(x) * asp)
 
   # colors scales
   if (is.logical(x)) {

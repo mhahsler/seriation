@@ -24,7 +24,10 @@ criterion.matrix <-
     method = NULL,
     force_loss = FALSE,
     ...)
+  {
+    .check_dots(list(...), character())
     .criterion_array_helper(as.matrix(x), order, method, "matrix", force_loss)
+  }
 
 #' @rdname criterion
 #' @export
@@ -56,7 +59,7 @@ criterion_ME <- function(x, order = NULL, ...) {
     cols <- get_order(order, 2)
   }
 
-  .Call("measure_of_effectiveness", x, rows, cols)
+  .Call(C_measure_of_effectiveness, x, rows, cols)
 
   ### The R version needs lots of memory
   #if (!is.null(order)) x <- permute(x, order)
@@ -91,7 +94,7 @@ criterion_ME <- function(x, order = NULL, ...) {
 
   type <- as.integer(TYPE[type])
 
-  x <- .Call("stress", x, rows, cols, type)
+  x <- .Call(C_stress, x, rows, cols, type)
 
   ## does only half of the matrix!
   2 * x

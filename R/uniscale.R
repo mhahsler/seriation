@@ -268,6 +268,7 @@ plot_config <- function (x,
                         ...) {
   if (missing(main))
     main <- "Configuration"
+  dots <- .check_dots(list(...), .known_plot_args())
 
   o <- get_order(x)
   x <- get_config(x)
@@ -280,7 +281,7 @@ plot_config <- function (x,
 
   # 2D
   if (is.matrix(x)) {
-    graphics::plot(x, pch = pch, main = main, ...)
+    do.call(graphics::plot, c(list(x, pch = pch, main = main), dots))
 
     if (labels)
       graphics::text(x = x,
@@ -293,16 +294,15 @@ plot_config <- function (x,
     # 1D
     x <- drop(x)
     n <- length(x)
-    plot(
+    do.call(graphics::plot, c(list(
       x,
       rep(0, n),
       axes = FALSE,
       ann = FALSE,
       pch = pch,
       type = "o",
-      ylim = c(-0.2, 0.8),
-      ...
-    )
+      ylim = c(-0.2, 0.8)
+    ), dots))
     title(main)
 
     labs <- names(x)

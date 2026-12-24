@@ -286,7 +286,7 @@ profile_plot <- function(x,
   p <- r$profile
   jump <- .profile_jump(p, mark_jumps)
 
-  args <- list(...)
+  args <- .check_dots(list(...), .known_plot_args())
   defaults <- list(
     xlab = "Position in the order",
     ylab = ylab,
@@ -363,12 +363,14 @@ ggprofile_plot <- function(x,
   df <- df[!is.na(df$profile), , drop = FALSE]
   jump <- .profile_jump(df$profile, mark_jumps)
 
+  dots <- .check_dots(list(...), .known_geom_args(
+    if (type == "h") ggplot2::GeomLinerange else ggplot2::GeomLine))
   g <- ggplot2::ggplot(df, ggplot2::aes(x = position, y = profile))
   g <- if (type == "h") {
     g + do.call(ggplot2::geom_linerange,
-      c(list(ggplot2::aes(ymin = 0, ymax = profile)), list(...)))
+      c(list(ggplot2::aes(ymin = 0, ymax = profile)), dots))
   } else {
-    g + do.call(ggplot2::geom_line, list(...))
+    g + do.call(ggplot2::geom_line, dots)
   }
   if (any(jump))
     g <- g + if (type == "h")

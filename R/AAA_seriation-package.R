@@ -28,7 +28,7 @@
 #' @importFrom ca ca
 #' @importFrom utils head tail
 #' @importFrom stats reorder as.dist hclust runif rnorm dist order.dendrogram prcomp
-#' @useDynLib seriation, .registration=TRUE
+#' @useDynLib seriation, .registration = TRUE, .fixes = "C_"
 "_PACKAGE"
 
 # variables used in ggplot2::aes()

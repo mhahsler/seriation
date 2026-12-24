@@ -20,35 +20,41 @@
 #'
 #' Provides methods for matrix shading, i.e., displaying a color image for
 #' matrix (including correlation matrices and data frames) and `dist` objects given an
-#' optional permutation. The plot arranges colored rectangles to represent the
-#' values in the matrix. This visualization is also know as a heatmap.
+#' optional permutation. Compared with [image] in \pkg{graphics}, it represents
+#' rows and columns in the same order as in the provided matrix and it includes
+#' a color key. 
+#' 
+#' The permutation image plot arranges colored rectangles (pixels) to represent the
+#' values in the matrix. The rectangles represent  
+#' a matrix in its original row and column orientation ([graphics::image()]
+#' reverses the rows). This makes visual inspection of matrices easier.
+#' Rows and columns can be permuted resulting in a simple heatmap display.
+#'
+#' The `dissplot()` provides a convenient interface for plotting 
+#' distance date including, sampling, ordering and grouping with clustering.
+#' 
 #' Three implementations are provided: `pimage()` uses base graphics,
 #' `pimage_grid()` uses the \pkg{grid} graphics engine and `ggpimage()` uses
 #' \pkg{ggplot2}.
 #'
-#' Plots a matrix in its original row and column orientation ([image] in \pkg{stats}
-#' reverses the rows). This means, in a
-#' plot the columns become the x-coordinates and the rows the y-coordinates (in
-#' reverse order).
-#'
 #' **Base graphics plot:** `pimage()` draws with [graphics::image()] using
-#' `useRaster = TRUE`, which is fast for large matrices. It 
-#' can be used with 
-#' `par(mfrow)`, `par(mfcol)`,
-#' [graphics::layout()] or [graphics::split.screen()] to put several plots on a
-#' page. The graphics parameters `mar`, `pty` and `xpd` are restored on exit.
+#' `useRaster = TRUE`, which is fast for large matrices. If weights are 
+#' provided then the rectangles are sized proportional to the weights. 
+#' Note that this makes the plot slow for larger matrices. 
 #'
 #' **Grid-based plot:** `pimage_grid()` has the same interface as `pimage()`
 #' with the additional arguments `newpage`, `pop` and `gp`. The viewports used for
-#' plotting are called: `"plot"`, `"image"` and `"colorkey"`. Use \pkg{grid}
-#' functions to manipulate the plots (see Examples section).
+#' plotting are called: `"plot"`, `"image"` and `"colorkey"`. You can 
+#' use \pkg{grid} functions to manipulate the plots.
 #'
 #' @family plots
 #'
 #' @param x a matrix, a data.frame, a table (e.g., a contingency table created
 #'  with [table()]), or an object of class `dist`.
-#' @param order a logical where `FALSE` means no reordering and `TRUE` applies
-#'  a permutation using the default seriation method for the type of `x`. Alternatively,
+#' @param order a logical where `FALSE` (the default) means no reordering 
+#'  and `TRUE` applies
+#'  a permutation using the default seriation method for the type of `x`. 
+#'  Alternatively,
 #'  the name of a seriation method, a function that creates the order, or
 #'  any object that can be coerced to class `ser_permutation`
 #'  can be supplied. See [find_order()].
@@ -58,7 +64,7 @@
 #' is used. For matrices containing negative values a symmetric diverging color
 #' palette is used.
 #' @param main plot title.
-#' @param sub plot subtitle shown right below the title in a smaller, non-bold font.
+#' @param sub plot subtitle shown right below the title.
 #' `NULL` (default) shows no subtitle.
 #' @param xlab,ylab labels for the x and y axes.
 #' @param zlim vector with two elements giving the range (min, max) for
@@ -75,23 +81,22 @@
 #' if the `x` contains the appropriate dimname and the number of labels is
 #' 25 or less. A character vector of the appropriate length with labels can
 #' also be supplied.
-#' @param prop logical; change the aspect ratio so cells in the image have a
-#' equal width and height.
+#' @param asp the aspect ratio of the cells (height divided by width, see
+#' [graphics::plot.window()]). `asp = 1` gives square cells and `NA` fills the
+#' plot region. The default `NULL` uses `1` for distance matrices and symmetric
+#' matrices and `NA` for other matrices.
+#' @param prop deprecated; use `asp = 1` instead of `prop = TRUE` and
+#' `asp = NA` instead of `prop = FALSE`.
 #' @param flip_axes logical; exchange rows and columns for plotting.
 #' @param reverse_columns logical; revers the order of how the columns are
 #' displayed.
 #' @param weight `NULL` (default) or a vector with a positive weight for each
-#' row of `x`. If a weight vector is given, then the width (and height) of a
-#' cell is proportional to the weight of its object, so objects that
-#' represent several objects (e.g., from sampling, see [sample_methods]) take
-#' up more space. For distance matrices the weights are used for rows and
+#' row of `x`. For distance matrices the weights are used for rows and
 #' columns. For other matrices, the weights are used for rows and a list with
 #' the two elements (weights for rows, weights for columns; `NULL` means equal
 #' weights) can be used to also weight the columns. Weights are given in the
-#' original order of the objects and are reordered with `order`. If `weight` is
-#' `NULL` and `order` is the result of a plot function that returns weights
-#' (e.g., [VAT()] on a sample; see [find_order()]), then these weights are used.
-#' The default uses cells of equal size. Weighted images draw every cell as a rectangle
+#' original order of the objects and are reordered with `order`.  
+#' Weighted images draw every cell as a rectangle
 #' and are slower for large matrices.
 #' @param \dots if `order` is the name of a seriation method then further arguments are passed
 #'   on to the seriation method, otherwise they are ignored.
@@ -107,22 +112,20 @@
 #' data(iris)
 #' x <- as.matrix(iris[sample(nrow(iris), 20) , -5])
 #'
-#' pimage(x, prop = TRUE)
+#' pimage(x)
+#' pimage(x, asp = 1)
 #' 
-#' # default ordering is PCA
-#' pimage(x, order = TRUE, prop = TRUE)
+#' # default ordering for matrix is PCA
+#' pimage(x, order = TRUE)
 #' 
-#' # use heatmap with OLO for both margins instead
-#' pimage(x, order = "OLO", prop = TRUE)
+#' # use heatmap with OLO_single reordering for both margins instead
+#' pimage(x, order = "OLO_single")
 #'
 #' # A matrix with positive and negative values
 #' x_scaled <- scale(x)
-#' pimage(x_scaled, order = TRUE, prop = TRUE)
+#' pimage(x_scaled, order = TRUE)
 #'
 #' ## Example: Distance Matrix
-#' # Show a reordered distance matrix (distances between rows).
-#' # Dark means low distance. The aspect ratio is automatically fixed to 1:1
-#' # using prop = TRUE
 #' d <- dist(x)
 #' pimage(d)
 #' o <- pimage(d, order = TRUE)
@@ -134,20 +137,10 @@
 #' # Show only distances that are smaller than 2 using limits on z.
 #' pimage(d, order = TRUE, zlim = c(0, 3))
 #'
-#' ## Example: Correlation Matrix
-#' # we calculate correlation between rows and seriate the matrix
-#' # and seriate by converting the correlations into distances.
-#' # pimage reorders then rows and columns with c(o, o).
-#' r <- cor(t(x))
-#' o <- seriate(as.dist(sqrt(1 - r)))
-#' pimage(r, order = c(o, o),
-#'   upper_tri = FALSE, diag = FALSE,
-#'   zlim = c(-1, 1),
-#'   reverse_columns = TRUE,
-#'   main = "Correlation matrix")
-#'
 #' # Add a subtitle below the title
-#' pimage(d, order = TRUE, main = "Distances", sub = "seriated with the default method")
+#' pimage(d, order = TRUE, 
+#'        main = "Iris Distance Matrix", 
+#'        sub = "Seriated with the default method")
 #'
 #' ## the base graphics version can be used with par(mfrow) or layout()
 #' op <- par(mfrow = c(1, 2))
@@ -155,65 +148,17 @@
 #' pimage(d, order = TRUE, main = "Distances")
 #' par(op)
 #'
-#' ##-------------------------------------------------------------
-#' ## grid version: pimage_grid()
-#' # Add to the plot using functions in package grid
-#' # Note: pop = FALSE allows us to manipulate viewports
-#' library("grid")
-#' pimage_grid(x, order = TRUE, pop = FALSE)
-#'
-#' # available viewports are: "main", "colorkey", "plot", "image"
-#' current.vpTree()
-#'
-#' # Highlight cell 2/2 with a red arrow
-#' # Note: columns are x and rows are y.
-#' downViewport(name = "image")
-#' grid.lines(x = c(1, 2), y = c(-1, 2), arrow = arrow(),
-#'   default.units = "native", gp = gpar(col = "red", lwd = 3))
-#'
-#' # add a red box around the first 4 rows of the 2nd column
-#' grid.rect(x = 1 + .5 , y = 4 + .5, width = 1, height = 4,
-#'   hjust = 0, vjust = 1,
-#'   default.units = "native", gp = gpar(col = "red", lwd = 3, fill = NA))
-#'
-#' ## remove the viewports
-#' popViewport(0)
-#'
-#' ## weighted images: the size of a cell is proportional to the number of
-#' ## objects it represents (here, the size of the k-means clusters)
-#' x_large <- rbind(matrix(rnorm(1000), ncol = 2), matrix(rnorm(1000, 8), ncol = 2),
-#'   matrix(rnorm(20, 4), ncol = 2))
-#' take <- sample_kmeans(x_large, 60)
-#' d_sample <- dist(x_large[take, ])
-#' o <- seriate(d_sample, "MST")
-#' pimage(d_sample, o, main = "Equal cell sizes")
-#' pimage(d_sample, o, weight = attr(take, "weight"), main = "Weighted by cluster size")
-#'
-#' ## put several pimage_grid() plots on a page (use grid viewports and newpage = FALSE)
-#' # set up grid layout
-#' library(grid)
-#' grid.newpage()
-#' top_vp <- viewport(layout = grid.layout(nrow = 1, ncol = 2,
-#'   widths = unit(c(.4, .6), units = "npc")))
-#' col1_vp <- viewport(layout.pos.row = 1, layout.pos.col = 1, name = "col1_vp")
-#' col2_vp <- viewport(layout.pos.row = 1, layout.pos.col = 2, name = "col2_vp")
-#' splot <- vpTree(top_vp, vpList(col1_vp, col2_vp))
-#' pushViewport(splot)
-#'
-#' seekViewport("col1_vp")
-#' o <- seriate(d)
-#' pimage_grid(x, c(o, NA), col_labels = FALSE, main = "Data",
-#'   newpage = FALSE)
-#'
-#' seekViewport("col2_vp")
-#' ## add the reordered dissimilarity matrix for rows
-#' pimage_grid(d, o, main = "Distances",
-#'   newpage = FALSE)
-#'
-#' popViewport(0)
+#' ## weighted images: We take as sample using mmrs and
+#' ## plot the rectangles proportional to the number of points represented by
+#' ## each sampled point.
+#' set.seed(1234)
+#' take <- sample_mmrs(x, 10)
+#' d_sample <- dist(x[take, ])
+#' pimage(d_sample, order = TRUE, 
+#'        weight = attr(take, "weight"), 
+#'        main = "Weighted by cluster size")
 #'
 #'
-#' ##-------------------------------------------------------------
 #' ## ggplot2 Examples
 #' if (require("ggplot2")) {
 #'
@@ -223,31 +168,19 @@
 #' data(iris)
 #' x <- as.matrix(iris[sample(nrow(iris), 20) , -5])
 #'
-#' ggpimage(x, prop = TRUE)
+#' ggpimage(x)
+#' ggpimage(x, asp = 1)
 #'
 #'
 #' # A matrix with positive and negative values
 #' x_scaled <- scale(x)
-#' ggpimage(x_scaled, order = TRUE, prop = TRUE)
+#' ggpimage(x_scaled, order = TRUE)
 #'
 #' ## Example: Distance Matrix
-#' # Show a reordered distance matrix (distances between rows).
-#' # Dark means low distance. The aspect ratio is automatically fixed to 1:1
-#' # using prop = TRUE
-#' d <- dist(x)
 #' ggpimage(d, order = TRUE)
 #'
 #' # Show only distances that are smaller than 2 using limits on z.
 #' ggpimage(d, order = TRUE, zlim = c(0, 2))
-#'
-#' ## Example: Correlation Matrix
-#' # we calculate correlation between rows and seriate the matrix
-#' r <- cor(t(x))
-#' o <- seriate(as.dist(sqrt(1 - cor(t(x)))))
-#' ggpimage(r, order = c(o, o),
-#'   upper_tri = FALSE, diag = FALSE,
-#'   zlim = c(-1, 1),
-#'   reverse_columns = TRUE) + labs(title = "Correlation matrix")
 #'
 #' ## Example: Custom themes and colors
 #' # Reorder matrix, use custom colors, add a title,
@@ -286,17 +219,49 @@ pimage <- function(x,
   diag = TRUE,
   row_labels = NULL,
   col_labels = NULL,
-  prop = NULL,
+  asp = NULL,
   flip_axes = FALSE,
   reverse_columns = FALSE,
   weight = NULL,
+  prop = NULL,
   ...) {
+  asp <- .deprecated_prop(asp, prop, "pimage")
   .pimage_impl(x, order = order, col = col, main = main, sub = sub,
     xlab = xlab, ylab = ylab, zlim = zlim, key = key, keylab = keylab,
     symkey = symkey, upper_tri = upper_tri, lower_tri = lower_tri, diag = diag,
-    row_labels = row_labels, col_labels = col_labels, prop = prop,
+    row_labels = row_labels, col_labels = col_labels, asp = asp,
     flip_axes = flip_axes, reverse_columns = reverse_columns, weight = weight,
     ...)
+}
+
+## prop was replaced by asp. prop = TRUE is asp = 1 and prop = FALSE is asp = NA.
+## A numeric prop is used as asp. An asp that is given has precedence.
+.deprecated_prop <- function(asp, prop, fun) {
+  if (is.null(prop))
+    return(asp)
+  warning("The argument 'prop' of ", fun, "() is deprecated. Use 'asp = 1' ",
+    "(instead of 'prop = TRUE') or 'asp = NA' (instead of 'prop = FALSE').",
+    call. = FALSE)
+  if (is.null(asp))
+    asp <- if (is.numeric(prop)) prop else if (isTRUE(prop)) 1 else NA_real_
+  asp
+}
+
+## For functions with the default asp = NA: prop is only used if asp is missing.
+.deprecated_asp <- function(asp, asp_missing, prop, fun) {
+  if (is.null(prop))
+    return(asp)
+  .deprecated_prop(if (asp_missing) NULL else asp, prop, fun)
+}
+
+## Check asp. NULL is 1 for distance matrices and symmetric matrices and NA
+## otherwise. Returns a positive number or NA.
+.check_asp <- function(asp, is_dist, x) {
+  if (is.null(asp))
+    asp <- if (is_dist || isSymmetric(x)) 1 else NA_real_
+  if (length(asp) != 1L || !(is.na(asp) || (is.numeric(asp) && asp > 0)))
+    stop("'asp' needs to be NA or a positive number.", call. = FALSE)
+  as.numeric(asp)
 }
 
 ## Implementation of pimage(). The additional arguments are used by
@@ -328,7 +293,7 @@ pimage <- function(x,
   diag = TRUE,
   row_labels = NULL,
   col_labels = NULL,
-  prop = NULL,
+  asp = NULL,
   flip_axes = FALSE,
   reverse_columns = FALSE,
   weight = NULL,
@@ -346,8 +311,7 @@ pimage <- function(x,
   else if (!is_dist)
     x <- as.matrix(x)
 
-  if (is.null(prop))
-    prop <- if (is_dist) TRUE else isSymmetric(x)
+  asp <- .check_asp(asp, is_dist, x)
 
   # weights (reordered with x); the weights of an order that is the result of a
   # plot function (e.g., VAT()) are used if weight is NULL
@@ -359,9 +323,11 @@ pimage <- function(x,
     .weight_vectors(weight, FALSE, nrow(x), ncol(x))
 
   # reorder
-  if (is.null(order))
+  if (is.null(order)) {
+    # there is no order that could use additional arguments
+    .check_dots(list(...), character())
     order <- seriate(x, method = "identity")
-  else {
+  } else {
     order <- if (is_dist)
       find_order(x, order, ...)
     else
@@ -542,14 +508,14 @@ pimage <- function(x,
     par(mar = c(mar_bottom, mar_left, mar_top, mar_right))
   }
 
-  if (prop) {
-    # cells are square: make the plot region fit the image and center the image
+  if (!is.na(asp)) {
+    # cells have the aspect ratio asp (square for asp = 1): make the plot region fit the image and center the image
     # and the key in the figure
     mai <- par("mai")
     fin <- par("fin")
     avail_w <- fin[1] - mai[2] - mai[4]
     avail_h <- fin[2] - mai[1] - mai[3]
-    ratio <- diff(xl) / diff(yl)
+    ratio <- diff(xl) / diff(yl) / asp
     if (avail_w / avail_h > ratio) {
       extra <- avail_w - avail_h * ratio
       mai[c(2, 4)] <- mai[c(2, 4)] + extra / 2
@@ -559,7 +525,7 @@ pimage <- function(x,
     }
     par(mai = mai)
   }
-  plot.window(xl, yl, xaxs = "i", yaxs = "i", asp = if (prop) 1 else NA)
+  plot.window(xl, yl, xaxs = "i", yaxs = "i", asp = asp)
 
   zt <- t(z)[, nr:1, drop = FALSE]
   if (raster) {
@@ -579,7 +545,7 @@ pimage <- function(x,
       lwd = 0.5
     )
   }
-  # the plot region fits the image (also for prop = TRUE)
+  # the plot region fits the image (also for a fixed aspect ratio)
   box()
 
   # mtext() draws all labels (axis() would drop overlapping ones)

@@ -1107,12 +1107,12 @@ for displaying the reordered scaled data. The two plots are shown in
 Figure~\ref{fig:pimage2}.
 
 <<label=pimage2, fig=TRUE, include=FALSE, width=7.5>>=
-pimage(scale(x), main = "Random", prop = FALSE)
+pimage(scale(x), main = "Random", asp = NA)
 @
 
 <<label=pimage2-2, fig=TRUE, include=FALSE, width=7.5>>=
 o_2mode <- c(o, NA)
-pimage(scale(x), o_2mode, main = "Reordered", prop = FALSE)
+pimage(scale(x), o_2mode, main = "Reordered", asp = NA)
 @
 
 \begin{figure}

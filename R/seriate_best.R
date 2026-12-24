@@ -89,20 +89,20 @@
 #'
 #' @examples
 #' data(SupremeCourt)
-#' d_supreme <- as.dist(SupremeCourt)
 #'
 #' # find best seriation order (tries by by default several fast methods)
-#' o <- seriate_best(d_supreme, criterion = "AR_events", rep = 5)
+#' o <- seriate_best(SupremeCourt_dist, criterion = "AR_events", rep = 5)
 #' o
-#' pimage(d_supreme, o)
+#' 
+#' dissplot(SupremeCourt_dist, order = o)
 #'
 #' # run a randomized algorithms several times. It automatically chooses the
 #' # LS criterion. Repetition information is returned as attributes
-#' o <- seriate_rep(d_supreme, "QAP_LS", rep = 5)
+#' o <- seriate_rep(SupremeCourt_dist, "QAP_LS", rep = 5)
 #'
 #' attr(o, "criterion")
 #' hist(attr(o, "criterion_distribution"))
-#' pimage(d_supreme, o)
+#' dissplot(SupremeCourt_dist, order = o)
 #'
 #' \dontrun{
 #' # Using parallel execution on a larger dataset
@@ -117,11 +117,11 @@
 #' o <- seriate_best(d_iris, criterion = "LS")
 #' o
 #'
-#' pimage(d_iris, o)
+#' dissplot(d_iris, order = o)
 #'
-#' # improve the order to minimize RGAR instead of LS
+#' # improve the order to minimize RGAR instead of LS using GSA
 #' o_improved <- seriate_improve(d_iris, o, criterion = "RGAR")
-#' pimage(d_iris, o_improved)
+#' dissplot(d_iris, order = o_improved)
 #'
 #' # available control parameters for seriate_improve()
 #' get_seriation_method(name = "GSA")

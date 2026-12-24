@@ -63,4 +63,6 @@ void R_init_seriation(DllInfo *dll)
 {
     R_registerRoutines(dll, CEntries, CallEntries, FortranEntries, NULL);
     R_useDynamicSymbols(dll, FALSE);
+    R_forceSymbols(dll, TRUE);
 }
+

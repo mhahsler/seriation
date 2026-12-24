@@ -48,7 +48,8 @@ ggbertinplot(
   row_labels = TRUE,
   col_labels = TRUE,
   flip_axes = TRUE,
-  prop = FALSE,
+  asp = NA,
+  prop = NULL,
   ...
 )
 }
@@ -108,8 +109,11 @@ the plot on a new page (see \code{\link[=grid.newpage]{grid.newpage()}}).
 \item{geom}{visualization type. Available ggplot2 geometries are: \code{"tile"},
 \code{"rectangle"}, \code{"circle"}, \code{"line"}, \code{"bar"}, \code{"none"}.}
 
-\item{prop}{logical; change the aspect ratio so cells in the image have a
-equal width and height.}
+\item{asp}{the aspect ratio of the cells (height divided by width). \code{1} gives
+square cells and the default \code{NA} fills the plot region.}
+
+\item{prop}{deprecated; use \code{asp = 1} instead of \code{prop = TRUE} and
+\code{asp = NA} instead of \code{prop = FALSE}.}
 }
 \value{
 Nothing.
@@ -191,18 +195,18 @@ if (require("ggplot2")) {
   # Use different geoms. "none" lets the user specify their own geom.
   # Variables set are row, col and x (for the value).
 
-  ggbertinplot(x, order, geom = "tile", prop = TRUE)
+  ggbertinplot(x, order, geom = "tile", asp = 1)
   ggbertinplot(x, order, geom = "rectangle")
-  ggbertinplot(x, order, geom = "rectangle", prop = TRUE)
+  ggbertinplot(x, order, geom = "rectangle", asp = 1)
   ggbertinplot(x, order, geom = "circle")
   ggbertinplot(x, order, geom = "line")
 
   # Tiles with diverging color scale
-  ggbertinplot(x, order, geom = "tile", prop = TRUE) +
+  ggbertinplot(x, order, geom = "tile", asp = 1) +
     scale_fill_gradient2(midpoint = mean(x))
 
   # Custom geom (geom = "none"). Defined variables are row, col, and x for the value
-  ggbertinplot(x, order, geom = "none", prop = FALSE) +
+  ggbertinplot(x, order, geom = "none", asp = NA) +
     geom_point(aes(x = col, y = row, size = x, color = x > 30), pch = 15) +
     scale_size(range = c(1, 10))
 

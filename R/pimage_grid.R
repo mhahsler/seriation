@@ -42,10 +42,11 @@ pimage_grid <-
     diag = TRUE,
     row_labels = NULL,
     col_labels = NULL,
-    prop = NULL,
+    asp = NULL,
     flip_axes = FALSE,
     reverse_columns = FALSE,
     weight = NULL,
+    prop = NULL,
     ...,
     newpage = TRUE,
     pop = TRUE,
@@ -57,8 +58,7 @@ pimage_grid <-
     else if (!is_dist)
       x <- as.matrix(x)
 
-    if (is.null(prop))
-      prop <- if (is_dist) TRUE else isSymmetric(x)
+    asp <- .check_asp(.deprecated_prop(asp, prop, "pimage_grid"), is_dist, x)
 
     # weights (reordered with x), also from an order that is a plot result
     if (is.null(weight))
@@ -244,7 +244,7 @@ pimage_grid <-
         x,
         col = col,
         zlim = zlim,
-        prop = prop
+        asp = asp
       ) #, gp=gp)
     else
       .grid_image_weighted(
@@ -252,7 +252,7 @@ pimage_grid <-
         w = w,
         col = col,
         zlim = zlim,
-        prop = prop
+        asp = asp
       )
     upViewport(down)
 

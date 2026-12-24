@@ -180,4 +180,4 @@ importFrom(utils,
   head,
   tail
 )
-useDynLib(seriation, .registration=TRUE)
+useDynLib(seriation, .registration = TRUE, .fixes = "C_")
