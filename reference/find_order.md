@@ -4,9 +4,10 @@ Converts the `order` argument used by plotting and permutation functions
 (e.g.,
 [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
 [`permute()`](https://michael.hahsler.net/seriation/reference/permute.md),
-[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md),
+[`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
 and
-[`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md))
+[`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md))
 into a
 [ser_permutation](https://michael.hahsler.net/seriation/reference/ser_permutation.md)
 object. The argument can be a ready-made order or a specification of how
@@ -135,12 +136,12 @@ find_order(d, TRUE)
 #> 
 #>   vector length seriation method
 #> 1            20         Spectral
-find_order(d, "OLO")
+find_order(d, "OLO_single")
 #> object of class ‘ser_permutation’, ‘list’
 #> contains permutation vectors for 1-mode data
 #> 
 #>   vector length seriation method
-#> 1            20              OLO
+#> 1            20       OLO_single
 
 # a method with parameters passed on to seriate()
 find_order(d, "MST", control = list(start = 1))

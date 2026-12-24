@@ -49,5 +49,5 @@ pimage(Townships, order)
 
 criterion(Townships, order)
 #>          Cor_R             ME   Moore_stress Neumann_stress 
-#>       0.493889      63.000000     226.000000      90.000000 
+#>      0.8383035     65.0000000    212.0000000     82.0000000 
 ```

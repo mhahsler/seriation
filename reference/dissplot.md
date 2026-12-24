@@ -1,11 +1,9 @@
 # Dissimilarity Plot
 
-Visualizes a dissimilarity matrix using seriation and matrix shading
-using the method developed by Hahsler and Hornik (2011). Entries with
-lower dissimilarities (higher similarity) are plotted darker.
-Dissimilarity plots can be used to uncover hidden structure in the data
-and visually judge clustering tendency of data as well as cluster
-quality.
+Visualizes a dissimilarity matrix using matrix shading, reordering,
+grouping and sampling. Dissimilarity plots can be used to uncover hidden
+structure in the data and visually judge clustering tendency of data as
+well as cluster quality.
 
 ## Usage
 
@@ -13,32 +11,18 @@ quality.
 dissplot(
   x,
   cluster = NULL,
-  method = list(inter_cluster = "QAP_LS", intra_cluster = "GW_single"),
+  order = list(inter_cluster = "QAP_LS", intra_cluster = "GW_single"),
   control = NULL,
   sample = 1000,
   dist_measure = "euclidean",
   outliers = c("sample", "keep", "remove"),
   remove_small_clusters = NULL,
-  lower_tri = TRUE,
-  upper_tri = "average",
-  diag = TRUE,
-  cluster_labels = TRUE,
-  cluster_lines = TRUE,
-  reverse_columns = FALSE,
-  use_sample_weights = 500,
   options = NULL,
   ...
 )
 
 # S3 method for class 'reordered_cluster_dissimilarity_matrix'
-plot(
-  x,
-  lower_tri = TRUE,
-  upper_tri = "average",
-  diag = TRUE,
-  options = NULL,
-  ...
-)
+plot(x, options = NULL, ...)
 
 # S3 method for class 'reordered_cluster_dissimilarity_matrix'
 print(x, ...)
@@ -46,18 +30,13 @@ print(x, ...)
 ggdissplot(
   x,
   cluster = NULL,
-  method = list(inter_cluster = "QAP_LS", intra_cluster = "GW_single"),
+  order = list(inter_cluster = "QAP_LS", intra_cluster = "GW_single"),
   control = NULL,
   sample = 1000,
   dist_measure = "euclidean",
   outliers = c("sample", "keep", "remove"),
   remove_small_clusters = NULL,
-  lower_tri = TRUE,
-  upper_tri = "average",
-  diag = TRUE,
-  cluster_labels = TRUE,
-  cluster_lines = TRUE,
-  reverse_columns = FALSE,
+  options = NULL,
   ...
 )
 ```
@@ -72,36 +51,44 @@ ggdissplot(
 
 - cluster:
 
-  `NULL` or an integer vector of the same length as rows/columns in `x`
-  indicating the cluster membership for each object in `x` as
-  consecutive integers starting with one. The cluster labels are used to
-  reorder the matrix. The result of a clustering function can also be
-  used: a list with an element `cluster` (e.g., from
-  [`stats::kmeans()`](https://rdrr.io/r/stats/kmeans.html) or
-  [`dbscan::dbscan()`](https://michael.hahsler.net/dbscan/reference/dbscan.html))
-  or `clustering` (e.g., from
-  [`cluster::pam()`](https://rdrr.io/pkg/cluster/man/pam.html)) is
-  unpacked. The former name of this argument, `labels`, is deprecated
-  and still accepted via `...`.
+  `NULL` or an integer vector of the same length as the number of
+  objects in `x` indicating the cluster membership for each object. The
+  return values of popular clustering algorithms (e.g.,
+  \[stats::kmeans()) can also be used.
 
-- method:
+- order:
 
-  a list with three named elements
+  If no clustering is specified then a single seriation method or an
+  existing order can used see
+  ([`find_order()`](https://michael.hahsler.net/seriation/reference/find_order.md)).
+  If a list is passed, then the intra cluster method is used.
 
-  - `inter_cluster`: seriation method for objects within clusters
-    (default: `"GW_single"`)
+  If a clustering is specified, then a list with three named elements
+  can be used to specify the seriation methods. The elements are:
 
-  - `intra_cluster`: seriation method for reordering clusters when
-    `cluster` are specified (default: `"spectral"`).
+  - `inter_cluster`: seriation method for reordering the clusters when
+    `cluster` is specified (default: `"QAP_LS"`).
+
+  - `intra_cluster`: seriation method for the objects within clusters,
+    or for all objects if there are no clusters (default:
+    `"GW_single"`).
 
   - `aggregation`: controls how inter cluster dissimilarities are
-    computed from from the given dissimilarity matrix. The choices are
+    computed from the given dissimilarity matrix. The choices are
     `"avg"` (average pairwise dissimilarities; average-link), `"min"`
     (minimal pairwise dissimilarities; single-link), `"max"` (maximal
     pairwise dissimilarities; complete-link), and `"Hausdorff"` (pairs
     up each point from one cluster with the most similar point from the
     other cluster and then uses the largest dissimilarity of paired up
     points). (default: `"avg"`).
+
+  For convenience, `order` can also be a single seriation method name
+  (used for clusters and within clusters), `FALSE` or `NA` (no
+  reordering; with `cluster`, only the clusters are put together),
+  `TRUE` (the default list), or an existing order returned by
+  [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)
+  or another plot function (see
+  [`find_order()`](https://michael.hahsler.net/seriation/reference/find_order.md)).
 
 - control:
 
@@ -145,52 +132,44 @@ ggdissplot(
   outliers are removed). Needs `cluster`. The remaining clusters are
   renumbered consecutively.
 
-- upper_tri, lower_tri, diag:
-
-  a logical indicating whether to show the upper triangle, the lower
-  triangle or the diagonal of the (distance) matrix.
-
-- cluster_labels:
-
-  a logical indicating whether to display cluster labels in the plot.
-
-- cluster_lines:
-
-  a logical indicating whether to draw lines to separate clusters.
-
-- reverse_columns:
-
-  a logical indicating if the clusters are displayed on the diagonal
-  from north-west to south-east (`FALSE`; default) or from north-east to
-  south-west (`TRUE`).
-
-- use_sample_weights:
-
-  if the sample has weights (see
-  [sample_methods](https://michael.hahsler.net/seriation/reference/sample_methods.md)),
-  draw sampled objects with a size proportional to their weight. Since
-  this is only fast and useful for small plots, a number (default: 500)
-  can be specified for the maximal number of objects for which weights
-  are used for drawing. The ggplot2 versions do not use weights.
-
 - options:
 
-  a list with options for plotting the matrix (`dissplot` only).
+  a list with options for plotting the matrix. For `dissplot()`, options
+  in `...` are added to this list. `ggdissplot()` supports only the
+  options `lower_tri`, `upper_tri`, `diag`, `cluster_labels`,
+  `cluster_lines` and `reverse_columns` (see the section on
+  `ggdissplot()`).
 
   - `plot` a logical indicating if a plot should be produced. if
     `FALSE`, the returned object can be plotted later using the function
     `plot` which takes as the second argument a list of plotting options
     (see `options` below).
 
-  - `silhouettes` removed (a warning is shown if `TRUE`).
-
   - `use_sample_weights` `TRUE`, `FALSE` or a number (default 500)
     indicating whether to draw the objects with a size proportional to
     the weights of the sampled objects (see `sample`). A number is the
     maximal number of objects for which weights are used. Above it, the
     fast image with equal sizes is drawn and a message is shown. Use
-    `FALSE` for equal sizes. For `dissplot()` this is also available as
-    the argument `use_sample_weights`.
+    `FALSE` for equal sizes.
+
+  - `lower_tri`, `upper_tri` a logical indicating whether to show the
+    lower or the upper triangle of the matrix. The default for
+    `lower_tri` is `TRUE` and for `upper_tri` it is `"average"`, which
+    shows the average dissimilarity of each cluster pair (if there are
+    no clusters, the dissimilarities are shown).
+
+  - `diag` a logical indicating whether to show the diagonal (default
+    `TRUE`).
+
+  - `cluster_labels` a logical indicating whether to display cluster
+    labels in the plot (default `TRUE`).
+
+  - `cluster_lines` a logical indicating whether to draw lines to
+    separate clusters (default `TRUE`).
+
+  - `reverse_columns` a logical indicating if the clusters are displayed
+    on the diagonal from north-west to south-east (`FALSE`; default) or
+    from north-east to south-west (`TRUE`).
 
   - `threshold` a numeric. If used, only plot distances below the
     threshold are displayed. `zlim` (default: the range of the whole
@@ -212,26 +191,28 @@ ggdissplot(
 
   - `sub` subtitle shown right below the title in a smaller, non-bold
     font. The default `NULL` shows the distance measure and the
-    seriation methods (e.g., "Euclidean distance · QAP_LS cluster order
-    · GW_single within clusters"). Use `""` to show no subtitle.
-
-  - `gp_lines`, `gp_labels` objects of class `gpar` (see
-    [`grid::gpar()`](https://rdrr.io/r/grid/gpar.html)) containing
-    graphical parameters for the cluster lines and cluster labels (only
-    `col`, `lwd`, `lty`, `cex` and `fontsize` are used).
-
-  - `newpage`, `pop`, `gp` are not used anymore.
+    seriation methods (e.g., "Euclidean distance · QAP_LS/GW_single
+    order": the method for the order of the clusters and the method
+    within the clusters). Use `""` to show no subtitle.
 
 - ...:
 
-  `dissplot()`: further arguments are added to `options`. `ggdissplot()`
-  further arguments are passed on to
-  [`ggpimage()`](https://michael.hahsler.net/seriation/reference/pimage.md).
+  further arguments are added to `options`.
 
 ## Value
 
 `dissplot()` returns an invisible object of class
-`cluster_proximity_matrix` with the following elements:
+`reordered_cluster_dissimilarity_matrix` with the following elements
+([`print()`](https://rdrr.io/r/base/print.html) shows a summary and the
+names of the available elements):
+
+- x_reordered:
+
+  the reordered (and sampled) `dist` object that is plotted.
+
+- labels:
+
+  `NULL` or the cluster labels in the plotted order.
 
 - order:
 
@@ -252,10 +233,32 @@ ggdissplot(
 
   `NULL` or integer vector giving the order of the clusters as plotted.
 
-- method:
+- seriation_methods:
 
-  vector of character strings indicating the seriation methods used for
-  plotting `x`.
+  list with the seriation methods used between (`inter_cluster`) and
+  within (`intra_cluster`) clusters.
+
+- aggregation_method:
+
+  how the dissimilarities between clusters were aggregated.
+
+- cluster_dissimilarities:
+
+  `NULL` or the matrix of aggregated dissimilarities between the
+  clusters (in plotted order).
+
+- sil:
+
+  `NULL` or the silhouette information of the objects.
+
+- diss_measure:
+
+  the `method` attribute of the dissimilarity matrix.
+
+- weight:
+
+  the weights of the sampled objects in the plotted order (only if a
+  sample with weights was used).
 
 - dist_measure:
 
@@ -282,8 +285,17 @@ The plot description as an object of class
 
 ## Details
 
-`dissplot()` can be used to visually judge the data's clustering
-tendency and the quality of a clustering.
+`dissplot()` provides a convenient interface to
+[`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
+for visualizing pairwise distances between objects. It allows to
+visualize patterns in data, assess clustering tendency, and assess
+cluster quality (implementing the method from Hahsler and Hornik, 2011).
+
+`dissplot()` can be used along with
+[`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+and
+[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+to inspect patterns in data.
 
 ### Interpretation of visual patterns
 
@@ -335,32 +347,27 @@ similar to visualizations like
 
 ### Assessing clustering quality
 
-If clusters are provided as a cluster vector in `cluster`, then Objects
+If clusters are provided as a cluster vector in `cluster`, then objects
 belonging to the same cluster are displayed in consecutive order. The
-placement of clusters and the within cluster order is obtained by a
-seriation algorithm which tries to place large similarities/small
-dissimilarities close to the diagonal. Compact clusters are visible as
-dark squares (low dissimilarity) on the diagonal of the plot. The plot
-can also be used to visualize cluster quality (see Ling 1973).
+placement of clusters (inter cluster order) and the within cluster
+(intra cluster) order is obtained by a seriation algorithm which tries
+to place large similarities/small dissimilarities close to the diagonal.
+Compact clusters are visible as dark squares (low dissimilarity) on the
+diagonal of the plot. The plot can also be used to visualize cluster
+quality (see Ling 1973).
 
-The default method for intra-cluster seriation is `"GW_single"`, a fast
-method based on single-link hierarchical clustering with a fast
-leaf-reordering heuristic. For intra-cluster reordering, the special
-method `"silhouette_width"` is available to order objects in clusters by
-their silhouette width.
+`cluster` can be an integer vector with cluster assignments for each
+object or the result of a clustering function can also be used: a list
+with an element `cluster` (e.g., from
+[`stats::kmeans()`](https://rdrr.io/r/stats/kmeans.html) or
+[`dbscan::dbscan()`](https://michael.hahsler.net/dbscan/reference/dbscan.html))
+or `clustering` (e.g., from
+[`cluster::pam()`](https://rdrr.io/pkg/cluster/man/pam.html)) is
+unpacked.
 
-Clusters are by default reordered using `"QAP_LS"`, a heuristic that
-optimizes the linear seriation problem criterion and moves similar
-clusters closer together.
-
-The silhouette panel (Rousseeuw 1987) that could be added with the
-option `silhouettes` in earlier versions was removed since the plot now
-uses base graphics. The option is ignored with a warning. The silhouette
-width can still be used to order objects within clusters (see `method`).
-
-See
-[`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)
-for other available seriation methods for distance matrices.
+For intra-cluster reordering, the special method `"silhouette_width"` is
+available to order objects in clusters by their silhouette width
+(Rousseeuw 1987).
 
 ### Runtime and sampling
 
@@ -388,23 +395,35 @@ Use [`set.seed()`](https://rdrr.io/r/base/Random.html) to make the plot
 reproducible or set `sample = NULL` to always plot all objects (this can
 be very slow and memory intensive for large data sets).
 
-### More plotting options
+### ggdissplot()
 
-`dissplot()` draws now with base graphics (using the same code as
-[`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)),
-The grid options `gp`, `newpage` and `pop` of earlier versions are not
-used anymore (a warning is shown), while `gp_lines` and `gp_labels` are
-still accepted: the elements `col`, `lwd`, `lty`, `cex` and `fontsize`
-of the [`grid::gpar()`](https://rdrr.io/r/grid/gpar.html) objects are
-translated to base graphics.
+`ggdissplot()` returns a ggplot2 object that can be modified with the
+usual ggplot2 functions (e.g.,
+[`labs()`](https://ggplot2.tidyverse.org/reference/labs.html) and
+`scale_fill_*()`). It uses the arguments for the order, the clustering
+and the sampling of `dissplot()` and supports the following `options` (a
+list; same mechanism as for `dissplot()`):
 
-A `ggplot` version is available as `ggdissplot()`.
+- `lower_tri`, `upper_tri` show the lower or the upper triangle
+  (default: `TRUE` and `"average"`).
 
-A 1D view of the seriation order is available with
-[`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md),
-and
-[`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
-shows the order as a path through a 2D projection of the data.
+- `diag` show the diagonal (default `TRUE`).
+
+- `cluster_labels` show the cluster labels at the top (default `TRUE`).
+
+- `cluster_lines` draw lines between the clusters (default `TRUE`).
+
+- `reverse_columns` show the clusters on the diagonal from north-east to
+  south-west (default `FALSE`).
+
+See the options of `dissplot()` below for their description. The other
+options of `dissplot()` (`plot`, `use_sample_weights`, `threshold`,
+`col`, `key`, `zlim`, `axes`, `main`, `sub`, `gp_lines` and `gp_labels`)
+are not available for `ggdissplot()`: use ggplot2 functions to change
+the colors, the labels and the title. Further arguments in `...` are
+passed on to
+[`ggpimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
+(e.g., `zlim`). Sample weights are not used.
 
 ## References
 
@@ -459,7 +478,7 @@ x_iris <- iris[sample(seq(nrow(iris))), -5]
 d <- dist(x_iris)
 
 # Plot original matrix
-dissplot(x_iris, method = "Identity", main = "Original Distance Matrix")
+dissplot(x_iris, order = "Identity", main = "Original Distance Matrix")
 
 
 # Plot reordered matrix to assess clustering tendency
@@ -472,8 +491,15 @@ dissplot(d)
 # Use a function to calculate other dissimilarities
 # Correlation distance
 dissplot(x_iris, 
-  dist_measure = function(x) as.dist(1 - cor(t(x))),
-  main = "Data (correlation distance)")
+  dist_measure = \(x) structure(as.dist(1 - cor(t(x))), method = "correlation"))
+
+
+# Sample
+dissplot(x_iris, sample = 10)
+#> Using a random sample of 10 of 150 objects. Use 'sample = NULL' to plot all objects.
+
+dissplot(x_iris, sample = \(x) sample_mmrs(x, size = 10))
+#> Using a maximin random (MMRS) sample of 10 of 150 objects. Use 'sample = NULL' to plot all objects.
 
 
 # Assess the a k-means clustering and 3 clusters (which does not work well!)
@@ -481,16 +507,11 @@ l <- kmeans(x_iris, centers = 3)$cluster
 dissplot(x_iris, cluster = l, main = "k-means")
 
 
-# Order the objects in the clusters by their silhouette width
-dissplot(x_iris, cluster = l,
-  method = list(inter_cluster = "QAP_LS", intra_cluster = "silhouette"))
-
-
 # Use par(mfrow) to place several plots on a page
 op <- par(mfrow = c(2, 2))
 
 # Visualize the clustering (using Spectral between clusters and MDS within)
-res <- dissplot(d, l, method = list(inter_cluster = "Spectral",
+res <- dissplot(d, l, order = list(inter_cluster = "Spectral",
                                     intra_cluster = "MDS"),
     main = "K-Means + Seriation")
 
@@ -515,29 +536,21 @@ par(op)
 
 # The reordered_cluster_dissimilarity_matrix object
 res
-#> object of class 'reordered_cluster_dissimilarity_matrix'
-#> matrix dimensions: 150 x 150 
-#> dissimilarity measure: 'euclidean'
-#> number of clusters k: 3 
+#> dissplot(): Reordered dissimilarity matrix
+#>   objects in the matrix: 150
+#>   distance measure:      euclidean
+#>   clusters:              3
+#>   cluster order method:  Spectral
+#>   within clusters:       MDS
+#>   cluster aggregation:   avg
+#>   sample:                none (all objects are used)
+#>   elements:              x_reordered, labels, seriation_methods, aggregation_method, k, cluster_dissimilarities, sil, order, cluster_order, diss_measure, description, dist_measure
 #> 
 #> cluster description
 #>   position label size aggregated_dissimilarity avg_silhouette_width
-#> 1        1     3   38                0.6968169            0.4511051
-#> 2        2     2   62                1.0338691            0.4173199
-#> 3        3     1   50                1.0229060            0.7981405
-#> 
-#> used seriation methods
-#> inter-cluster: 'Spectral'
-#> intra-cluster: 'MDS'
-#> 
-#> dissimilarity aggregation method: 'avg'
-names(res)
-#>  [1] "x_reordered"             "labels"                 
-#>  [3] "seriation_methods"       "aggregation_method"     
-#>  [5] "k"                       "cluster_dissimilarities"
-#>  [7] "sil"                     "order"                  
-#>  [9] "cluster_order"           "diss_measure"           
-#> [11] "description"             "dist_measure"           
+#> 1        1     2   96                 1.019014           0.62148628
+#> 2        2     1   21                 1.391158           0.07624005
+#> 3        3     3   33                 0.574240           0.49471909
 
 ## --------------------------------------------------------------------
 ## ggplot-based dissplot
@@ -550,19 +563,9 @@ ggdissplot(x_iris) +
   labs(title = "Dissimilarity Plot")
 
 # Assess cluster quality of k-means clustering and 3 clusters
-l <- kmeans(x_iris, centers = 3)$cluster
-ggdissplot(x_iris, cluster = l) +
+cl <- kmeans(x_iris, centers = 3)
+ggdissplot(x_iris, cluster = cl) +
   labs(title = "Clustering Quality (K-means)", fill = "Distances\n(Euclidean)")
-
-# show only lower triangle
-ggdissplot(x_iris, cluster = l, lower_tri = TRUE, upper_tri = FALSE) +
-  labs(title = "Clustering Quality (K-means)")
-
-# Diverging color palette with manual set midpoint and different seriation methods
-ggdissplot(x_iris, l, method = list(inter_cluster = "ARSA", 
-                               intra_cluster = "Spectral")) +
-  labs(title = "Clustering Quality (K-means)", subtitle = "biased color scale") +
-  scale_fill_gradient2(midpoint = 2)
 
 # Use manipulate scale using package scales
 library("scales")
@@ -575,7 +578,7 @@ cubic_dist_trans <- trans_new(
   inverse = function(x) x^3
 )
 
-ggdissplot(x_iris, l) +
+ggdissplot(x_iris, cl) +
   labs(title = "Clustering Quality (K-means)", subtitle = "cubic + biased color scale") +
   scale_fill_gradient(low = "black", high = "white",
     limits = c(0,2), na.value = "white",
@@ -595,8 +598,6 @@ ggdissplot(x_iris, l) +
     transform = logis_2_.5_dist_trans,
     breaks = c(0, 1, 2, 3, 4))
 }
-#> Scale for fill is already present.
-#> Adding another scale for fill, which will replace the existing scale.
 #> Scale for fill is already present.
 #> Adding another scale for fill, which will replace the existing scale.
 #> Scale for fill is already present.

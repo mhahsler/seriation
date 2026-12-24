@@ -16,11 +16,12 @@ hmap_dist(
   col = NULL,
   main = "",
   sub = NULL,
-  prop = FALSE,
+  asp = NA,
   zlim = NULL,
   showdist = "both",
   margins = NULL,
   margin_parameter = list(),
+  prop = NULL,
   ...
 )
 
@@ -43,7 +44,8 @@ gghmap(
   order = "OLO_complete",
   control = NULL,
   scale = c("none", "row", "column"),
-  prop = FALSE,
+  asp = NA,
+  prop = NULL,
   ...
 )
 
@@ -127,10 +129,10 @@ hmap(
   "Euclidean distance · OLO_complete order"). Use `""` to show no
   subtitle.
 
-- prop:
+- asp:
 
-  logical; change the aspect ratio so cells in the image have a equal
-  width and height.
+  the aspect ratio of the cells in the image (height divided by width).
+  `1` gives square cells and the default `NA` fills the available space.
 
 - zlim:
 
@@ -152,6 +154,11 @@ hmap(
   a list with options for the two distance matrices in the margins:
   `col` (colors, default `grays(power = 2)`) and `key` (logical; show a
   color key for each distance matrix? default `TRUE`).
+
+- prop:
+
+  deprecated; use `asp = 1` instead of `prop = TRUE` and `asp = NA`
+  instead of `prop = FALSE`.
 
 - ...:
 

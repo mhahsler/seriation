@@ -88,8 +88,12 @@ even if <code>order</code> contains a configuration.</p></dd>
 
 
 <dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>a scaling returned by <code>uniscale()</code> or a
-<code>ser_permutation</code> with a configuration attribute.</p></dd>
+<dd><p>a scaling returned by <code>uniscale()</code>, a <code>ser_permutation</code> or
+<code>ser_permutation_vector</code> with a configuration attribute, or the result of a
+plot function that contains an order (see <a href="plot_order.html">plot_order</a>; e.g., from
+<code><a href="order_plot.html">order_plot()</a></code>, <code><a href="profile_plot.html">profile_plot()</a></code> or <code><a href="dissplot.html">dissplot()</a></code>). For the result of
+<code><a href="order_plot.html">order_plot()</a></code> without a configuration, the 2D coordinates of the plot
+are used.</p></dd>
 
 
 <dt id="arg-dim">dim<a class="anchor" aria-label="anchor" href="#arg-dim"></a></dt>
@@ -142,6 +146,20 @@ retrieved the configuration attribute from the <code>ser_permutation_vector</cod
 is returned if the seriation did not produce a configuration.</p>
 <p><code>plot_config()</code> plots 1D and 2D configurations. <code>...</code> is passed on
 to <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot.default</a></code> and accepts <code>col</code>, <code>labels</code>, etc.</p>
+<p>The following seriation methods return a configuration:</p><ul><li><p>Dissimilarity data (see <code><a href="seriate.html">seriate()</a></code>): <code>"MDS"</code>, <code>"isoMDS"</code> and
+<code>"Sammon_mapping"</code> (1D MDS configuration), <code>"MDS_angle"</code> (2D
+configuration; the order is the angle in this space), <code>"Spectral"</code> and
+<code>"Spectral_norm"</code> (1D, the eigenvector used for the order).</p></li>
+<li><p>Matrix data (see <code><a href="seriate.html">seriate()</a></code>): <code>"PCA"</code> (scores of the first principal
+component) and <code>"LLE"</code> (first LLE score).</p></li>
+<li><p>Methods that need to be registered first: <code>"MDS_smacof"</code>
+(<code><a href="register_smacof.html">register_smacof()</a></code>), <code>"tsne"</code> (<code><a href="register_tsne.html">register_tsne()</a></code>) and <code>"umap"</code>
+(<code><a href="register_umap.html">register_umap()</a></code>), which return the 1D embedding (for dissimilarities,
+and for <code>tsne</code> and <code>umap</code> also for matrix data).</p></li>
+</ul><p>All other methods do not return a configuration, and <code>get_config()</code> returns
+<code>NULL</code>. Use <code>uniscale()</code> to calculate a 1D configuration for any order.
+The results of plot functions (see <a href="plot_order.html">plot_order</a>) can also be used. For the
+result of <code><a href="order_plot.html">order_plot()</a></code> the 2D coordinates of the plot are used.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>

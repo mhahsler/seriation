@@ -170,6 +170,7 @@ Visualize seriated data to discover patterns.
 - [`Psych24`](https://michael.hahsler.net/seriation/reference/Psych24.md)
   : Results of 24 Psychological Test for 8th Grade Students
 - [`SupremeCourt`](https://michael.hahsler.net/seriation/reference/SupremeCourt.md)
+  [`SupremeCourt_dist`](https://michael.hahsler.net/seriation/reference/SupremeCourt.md)
   : Voting Patterns in the Second Rehnquist U.S. Supreme Court
 - [`Townships`](https://michael.hahsler.net/seriation/reference/Townships.md)
   : Bertin's Characteristics of Townships

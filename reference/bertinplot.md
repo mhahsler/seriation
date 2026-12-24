@@ -44,7 +44,8 @@ ggbertinplot(
   row_labels = TRUE,
   col_labels = TRUE,
   flip_axes = TRUE,
-  prop = FALSE,
+  asp = NA,
+  prop = NULL,
   ...
 )
 ```
@@ -138,10 +139,15 @@ ggbertinplot(
   visualization type. Available ggplot2 geometries are: `"tile"`,
   `"rectangle"`, `"circle"`, `"line"`, `"bar"`, `"none"`.
 
+- asp:
+
+  the aspect ratio of the cells (height divided by width). `1` gives
+  square cells and the default `NA` fills the plot region.
+
 - prop:
 
-  logical; change the aspect ratio so cells in the image have a equal
-  width and height.
+  deprecated; use `asp = 1` instead of `prop = TRUE` and `asp = NA`
+  instead of `prop = FALSE`.
 
 ## Value
 
@@ -248,18 +254,18 @@ if (require("ggplot2")) {
   # Use different geoms. "none" lets the user specify their own geom.
   # Variables set are row, col and x (for the value).
 
-  ggbertinplot(x, order, geom = "tile", prop = TRUE)
+  ggbertinplot(x, order, geom = "tile", asp = 1)
   ggbertinplot(x, order, geom = "rectangle")
-  ggbertinplot(x, order, geom = "rectangle", prop = TRUE)
+  ggbertinplot(x, order, geom = "rectangle", asp = 1)
   ggbertinplot(x, order, geom = "circle")
   ggbertinplot(x, order, geom = "line")
 
   # Tiles with diverging color scale
-  ggbertinplot(x, order, geom = "tile", prop = TRUE) +
+  ggbertinplot(x, order, geom = "tile", asp = 1) +
     scale_fill_gradient2(midpoint = mean(x))
 
   # Custom geom (geom = "none"). Defined variables are row, col, and x for the value
-  ggbertinplot(x, order, geom = "none", prop = FALSE) +
+  ggbertinplot(x, order, geom = "none", asp = NA) +
     geom_point(aes(x = col, y = row, size = x, color = x > 30), pch = 15) +
     scale_size(range = c(1, 10))
 

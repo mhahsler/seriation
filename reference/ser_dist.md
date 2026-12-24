@@ -165,14 +165,14 @@ os <- sapply(methods, function(m) {
   o
 })
 #> Doing HC_complete ... took 0.002 s.
-#> Doing OLO ... took 0.002 s.
+#> Doing OLO ... took 0.001 s.
 #> Doing GW ... took 0.002 s.
 #> Doing MST ... took 0.002 s.
-#> Doing TSP ... took 0.003 s.
+#> Doing TSP ... took 0.002 s.
 #> Doing Spectral ... took 0.002 s.
 #> Doing MDS ... took 0.002 s.
 #> Doing Identity ... took 0.001 s.
-#> Doing Random ... took 0.001 s.
+#> Doing Random ... took 0.002 s.
 
 ## Compare the methods using distances. Default is based on
 ## Spearman's rank correlation coefficient where reverse orders are

@@ -61,11 +61,12 @@ For hierarchical clustering-based, dendrograms can be shown.</p>
 <span>  col <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  main <span class="op">=</span> <span class="st">""</span>,</span>
 <span>  sub <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  prop <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  asp <span class="op">=</span> <span class="cn">NA</span>,</span>
 <span>  zlim <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  showdist <span class="op">=</span> <span class="st">"both"</span>,</span>
 <span>  margins <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  margin_parameter <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  prop <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -88,7 +89,8 @@ For hierarchical clustering-based, dendrograms can be shown.</p>
 <span>  order <span class="op">=</span> <span class="st">"OLO_complete"</span>,</span>
 <span>  control <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  scale <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"none"</span>, <span class="st">"row"</span>, <span class="st">"column"</span><span class="op">)</span>,</span>
-<span>  prop <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  asp <span class="op">=</span> <span class="cn">NA</span>,</span>
+<span>  prop <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -166,9 +168,9 @@ distance measure and the seriation method (e.g., "Euclidean distance ·
 OLO_complete order"). Use <code>""</code> to show no subtitle.</p></dd>
 
 
-<dt id="arg-prop">prop<a class="anchor" aria-label="anchor" href="#arg-prop"></a></dt>
-<dd><p>logical; change the aspect ratio so cells in the image have a
-equal width and height.</p></dd>
+<dt id="arg-asp">asp<a class="anchor" aria-label="anchor" href="#arg-asp"></a></dt>
+<dd><p>the aspect ratio of the cells in the image (height divided by
+width). <code>1</code> gives square cells and the default <code>NA</code> fills the available space.</p></dd>
 
 
 <dt id="arg-zlim">zlim<a class="anchor" aria-label="anchor" href="#arg-zlim"></a></dt>
@@ -190,6 +192,11 @@ representing the values in the matrix.</p></dd>
 <dd><p>a list with options for the two distance matrices in
 the margins: <code>col</code> (colors, default <code>grays(power = 2)</code>) and
 <code>key</code> (logical; show a color key for each distance matrix? default <code>TRUE</code>).</p></dd>
+
+
+<dt id="arg-prop">prop<a class="anchor" aria-label="anchor" href="#arg-prop"></a></dt>
+<dd><p>deprecated; use <code>asp = 1</code> instead of <code>prop = TRUE</code> and
+<code>asp = NA</code> instead of <code>prop = FALSE</code>.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>

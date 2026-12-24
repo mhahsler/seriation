@@ -170,15 +170,14 @@ Michael Hahsler
 
 ``` r
 data(SupremeCourt)
-d_supreme <- as.dist(SupremeCourt)
 
 # find best seriation order (tries by by default several fast methods)
-o <- seriate_best(d_supreme, criterion = "AR_events", rep = 5)
+o <- seriate_best(SupremeCourt_dist, criterion = "AR_events", rep = 5)
 #> Criterion: AR_events 
 #> Performing: 
-#> spectral - Method not randomized. Running once.
+#> spectral - Method is not randomized. Running once.
 #> 
-#> MDS - Method not randomized. Running once.
+#> MDS - Method is not randomized. Running once.
 #> 
 #> QAP_2SUM - Replications 5  .....
 #> Found orders with ‘AR_events’ in the range 5 to 5 - returning best
@@ -195,18 +194,18 @@ o <- seriate_best(d_supreme, criterion = "AR_events", rep = 5)
 #> TSP - Replications 5  .....
 #> Found orders with ‘AR_events’ in the range 7 to 7 - returning best
 #> 
-#> OLO_average - Method not randomized. Running once.
+#> OLO_average - Method is not randomized. Running once.
 #> 
 #> Results (first was chosen):
 #>        method criterion  secs
-#> 1    spectral         5 0.006
-#> 3    QAP_2SUM         5 0.015
-#> 5      QAP_LS         5 0.016
-#> 6 QAP_Inertia         5 0.015
-#> 4     QAP_BAR         7 0.015
-#> 7         TSP         7 0.018
-#> 8 OLO_average         7 0.006
-#> 2         MDS        10 0.006
+#> 1    spectral         5 0.005
+#> 3    QAP_2SUM         5 0.010
+#> 5      QAP_LS         5 0.010
+#> 6 QAP_Inertia         5 0.010
+#> 4     QAP_BAR         7 0.010
+#> 7         TSP         7 0.011
+#> 8 OLO_average         7 0.003
+#> 2         MDS        10 0.004
 #> 
 o
 #> object of class ‘ser_permutation’, ‘list’
@@ -214,12 +213,13 @@ o
 #> 
 #>   vector length seriation method
 #> 1             9         Spectral
-pimage(d_supreme, o)
+
+dissplot(SupremeCourt_dist, order = o)
 
 
 # run a randomized algorithms several times. It automatically chooses the
 # LS criterion. Repetition information is returned as attributes
-o <- seriate_rep(d_supreme, "QAP_LS", rep = 5)
+o <- seriate_rep(SupremeCourt_dist, "QAP_LS", rep = 5)
 #> Replications 5  .....
 #> Found orders with ‘LS’ in the range -71.63244 to -71.63244 - returning best
 
@@ -227,7 +227,7 @@ attr(o, "criterion")
 #> [1] -71.63244
 hist(attr(o, "criterion_distribution"))
 
-pimage(d_supreme, o)
+dissplot(SupremeCourt_dist, order = o)
 
 
 if (FALSE) { # \dontrun{
@@ -243,11 +243,11 @@ registerDoParallel(cores = detectCores() - 1L)
 o <- seriate_best(d_iris, criterion = "LS")
 o
 
-pimage(d_iris, o)
+dissplot(d_iris, order = o)
 
-# improve the order to minimize RGAR instead of LS
+# improve the order to minimize RGAR instead of LS using GSA
 o_improved <- seriate_improve(d_iris, o, criterion = "RGAR")
-pimage(d_iris, o_improved)
+dissplot(d_iris, order = o_improved)
 
 # available control parameters for seriate_improve()
 get_seriation_method(name = "GSA")

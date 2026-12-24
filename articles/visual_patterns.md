@@ -280,7 +280,7 @@ chosen dissimilarity measure does not capture the groups (for example,
 the clusters differ in only a few of many variables) or if the seriation
 method fails to find a good order. It is useful to try another
 dissimilarity measure or seriation method (see the arguments
-`dist_measure` and `method` in
+`dist_measure` and `order` in
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md))
 before concluding that there is no structure.
 

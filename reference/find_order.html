@@ -6,10 +6,12 @@
     }
   };
 </script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Find or Create a Seriation Order — find_order"><meta name="description" content="Converts the order argument used by plotting and permutation functions
-(e.g., pimage(), permute(), profile_plot() and order_plot()) into a
+(e.g., pimage(), permute(), profile_plot(), order_plot(),
+and dissplot()) into a
 ser_permutation object. The argument can be a ready-made order or a
 specification of how to create one by seriation."><meta property="og:description" content="Converts the order argument used by plotting and permutation functions
-(e.g., pimage(), permute(), profile_plot() and order_plot()) into a
+(e.g., pimage(), permute(), profile_plot(), order_plot(),
+and dissplot()) into a
 ser_permutation object. The argument can be a ready-made order or a
 specification of how to create one by seriation."><meta property="og:image" content="https://michael.hahsler.net/seriation/logo.svg"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -48,7 +50,8 @@ specification of how to create one by seriation."><meta property="og:image" cont
 
     <div class="ref-description section level2">
     <p>Converts the <code>order</code> argument used by plotting and permutation functions
-(e.g., <code><a href="pimage.html">pimage()</a></code>, <code><a href="permute.html">permute()</a></code>, <code><a href="profile_plot.html">profile_plot()</a></code> and <code><a href="order_plot.html">order_plot()</a></code>) into a
+(e.g., <code><a href="pimage.html">pimage()</a></code>, <code><a href="permute.html">permute()</a></code>, <code><a href="profile_plot.html">profile_plot()</a></code>, <code><a href="order_plot.html">order_plot()</a></code>,
+and <code><a href="dissplot.html">dissplot()</a></code>) into a
 <a href="ser_permutation.html">ser_permutation</a> object. The argument can be a ready-made order or a
 specification of how to create one by seriation.</p>
     </div>
@@ -142,12 +145,12 @@ shows the sampled objects. <code>find_order()</code> itself only returns the ord
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   vector length seriation method</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1            20         Spectral</span>
-<span class="r-in"><span><span class="fu">find_order</span><span class="op">(</span><span class="va">d</span>, <span class="st">"OLO"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">find_order</span><span class="op">(</span><span class="va">d</span>, <span class="st">"OLO_single"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> object of class ‘ser_permutation’, ‘list’</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> contains permutation vectors for 1-mode data</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   vector length seriation method</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1            20              OLO</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1            20       OLO_single</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># a method with parameters passed on to seriate()</span></span></span>
 <span class="r-in"><span><span class="fu">find_order</span><span class="op">(</span><span class="va">d</span>, <span class="st">"MST"</span>, control <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>start <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></span>

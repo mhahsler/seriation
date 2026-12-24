@@ -154,7 +154,7 @@ exhaustive search or a heuristic approach.
 - **SPIN** - Sorting points into neighborhoods (neighborhood algorithm,
   side-to-side algorithm)
 
-### No order
+### Identity, Reverse and Random
 
 - **Identity** permutation
 - **Random** permutation
@@ -210,7 +210,7 @@ to reorder objects (rows). The same approach can be applied to columns.
 - **UMAP** - Order along the 1D embedding produced by uniform manifold
   approximation and projection
 
-### No order
+### Identity, Reverse and Random
 
 - **Identity** permutation
 - **Reverse** order
@@ -238,7 +238,7 @@ install.packages("seriation")
 ```
 
 **Current development version:** Install from
-[r-universe.](https://mhahsler.r-universe.dev/seriation)
+[r-universe](https://mhahsler.r-universe.dev/seriation) with
 
 ``` r
 
@@ -260,8 +260,7 @@ seriation method to reorder the objects.
 library(seriation)
 data("SupremeCourt")
 
-d <- as.dist(SupremeCourt)
-d
+SupremeCourt_dist
 ```
 
 ``` R
@@ -278,7 +277,7 @@ d
 
 ``` r
 
-order <- seriate(d)
+order <- seriate(SupremeCourt_dist)
 order
 ```
 
@@ -308,8 +307,8 @@ Next, we visualize the original and permuted distance matrix.
 
 ``` r
 
-pimage(d, main = "Judges (original alphabetical order)")
-pimage(d, order, main = "Judges (reordered by seriation)")
+dissplot(SupremeCourt_dist, order = "Identity", main = "Judges (original alphabetical order)")
+dissplot(SupremeCourt_dist, order = order, main = "Judges (reordered by seriation)")
 ```
 
 ![](reference/figures/README-seriation-1.png)![](reference/figures/README-seriation-2.png)
@@ -323,19 +322,29 @@ represent cost. See the manual page for details.
 
 ``` r
 
-rbind(alphabetical = criterion(d), seriated = criterion(d, order))
+cbind(alphabetical = criterion(SupremeCourt_dist), seriated = criterion(SupremeCourt_dist,
+    order))
 ```
 
 ``` R
-##              2SUM AR_deviations AR_events BAR Gradient_raw Gradient_weighted
-## alphabetical  872        10.304        80 1.8            8              0.54
-## seriated      811         0.064         5 1.1          158             19.76
-##              Inertia Lazy_path_length Least_squares LS MDS_stress  ME
-## alphabetical     267              6.9           967 59       0.62  99
-## seriated         364              4.6           942 72       0.17 101
-##              Moore_stress Neumann_stress Path_length RGAR   Rho
-## alphabetical          7.0            3.9         1.8 0.48 0.028
-## seriated              2.5            1.3         1.1 0.03 0.913
+##                   alphabetical seriated
+## 2SUM                   871.974  810.835
+## AR_deviations           10.304    0.064
+## AR_events               80.000    5.000
+## BAR                      1.791    1.083
+## Gradient_raw             8.000  158.000
+## Gradient_weighted        0.545   19.756
+## Inertia                266.654  364.401
+## Lazy_path_length         6.934    4.615
+## Least_squares          967.355  941.740
+## LS                      58.825   71.632
+## MDS_stress               0.624    0.174
+## ME                      99.435  100.612
+## Moore_stress             6.995    2.457
+## Neumann_stress           3.914    1.299
+## Path_length              1.791    1.083
+## RGAR                     0.476    0.030
+## Rho                      0.028    0.913
 ```
 
 Some seriation methods also return a linear configuration where more
@@ -574,6 +583,7 @@ Visualize seriated data to discover patterns.
 - [`Psych24`](https://michael.hahsler.net/seriation/reference/Psych24.md)
   : Results of 24 Psychological Test for 8th Grade Students
 - [`SupremeCourt`](https://michael.hahsler.net/seriation/reference/SupremeCourt.md)
+  [`SupremeCourt_dist`](https://michael.hahsler.net/seriation/reference/SupremeCourt.md)
   : Voting Patterns in the Second Rehnquist U.S. Supreme Court
 - [`Townships`](https://michael.hahsler.net/seriation/reference/Townships.md)
   : Bertin's Characteristics of Townships

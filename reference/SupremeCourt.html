@@ -56,13 +56,14 @@ the joint probability for disagreement between judges.</p>
 
     <div class="section level2">
     <h2 id="format">Format<a class="anchor" aria-label="anchor" href="#format"></a></h2>
-    <p>A square, symmetric 9-by-9 matrix with the joint probability for disagreement.</p>
+    <p><code>SupremeCourt</code> is  square, symmetric 9-by-9 matrix with the joint probability for disagreement.</p>
+<p><code>SupremeCourt_dist</code> is the same data as a <code>dist</code> object.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
-    <p></p><div class="sourceCode"><pre><code><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>Sirovich, <span class="fu">L.</span> (<span class="dv">2003</span>). A pattern analysis of the second Rehnquist</span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>U.S. Supreme Court. _Proceedings of the National Academy of Sciences of the United</span>
-<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>States of America,_ <span class="sc">**</span><span class="dv">100</span><span class="sc">**</span>, <span class="dv">7432</span><span class="fl">-7437.</span> \doi{<span class="fl">10.1073</span><span class="sc">/</span>pnas<span class="fl">.1132164100</span>}</span></code></pre><p></p></div>
+    <p>Sirovich, L. (2003). A pattern analysis of the second Rehnquist
+U.S. Supreme Court. <em>Proceedings of the National Academy of Sciences of the United
+States of America,</em> <strong>100</strong>, 7432-7437. <a href="https://doi.org/10.1073/pnas.1132164100" class="external-link">doi:10.1073/pnas.1132164100</a></p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -87,35 +88,23 @@ the joint probability for disagreement between judges.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"SupremeCourt"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># a matrix with joint probability of disagreement</span></span></span>
-<span class="r-in"><span><span class="va">SupremeCourt</span></span></span>
+<span class="r-in"><span><span class="va">SupremeCourt_dist</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            Breyer Ginsburg Kennedy OConnor Rehnquist  Scalia  Souter Stevens</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Breyer    0.00000  0.11966 0.25000 0.20940   0.29915 0.35256 0.11752 0.16239</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Ginsburg  0.11966  0.00000 0.26790 0.25214   0.30769 0.36966 0.09615 0.14530</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Kennedy   0.25000  0.26709 0.00000 0.15598   0.12179 0.18803 0.24786 0.32692</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> OConnor   0.20940  0.25214 0.15598 0.00000   0.16239 0.20726 0.22009 0.32906</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Rehnquist 0.29915  0.30769 0.12179 0.16239   0.00000 0.14316 0.29274 0.40171</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Scalia    0.35256  0.36966 0.18803 0.20726   0.14316 0.00000 0.33761 0.43803</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Souter    0.11752  0.09615 0.24790 0.22009   0.29274 0.33761 0.00000 0.16880</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Stevens   0.16239  0.14530 0.32692 0.32906   0.40171 0.43803 0.16880 0.00000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Ginsburg  0.11966                                                           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Kennedy   0.25000  0.26709                                                  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> OConnor   0.20940  0.25214 0.15598                                          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Rehnquist 0.29915  0.30769 0.12179 0.16239                                  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Scalia    0.35256  0.36966 0.18803 0.20726   0.14316                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Souter    0.11752  0.09615 0.24790 0.22009   0.29274 0.33761                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Stevens   0.16239  0.14530 0.32692 0.32906   0.40171 0.43803 0.16880        </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Thomas    0.35897  0.36752 0.17735 0.20513   0.13675 0.06624 0.33120 0.43590</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            Thomas</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Breyer    0.35897</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Ginsburg  0.36752</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Kennedy   0.17735</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> OConnor   0.20513</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Rehnquist 0.13675</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Scalia    0.06624</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Souter    0.33120</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Stevens   0.43590</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Thomas    0.00000</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># show judges in original alphabetical order</span></span></span>
-<span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">as.dist</a></span><span class="op">(</span><span class="va">SupremeCourt</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="pimage.html">pimage</a></span><span class="op">(</span><span class="va">d</span>, diag <span class="op">=</span> <span class="cn">TRUE</span>, upper_tri <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">SupremeCourt_dist</span>, order <span class="op">=</span> <span class="st">"Identity"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="SupremeCourt-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># reorder judges using seriation based on similar decisions</span></span></span>
-<span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu"><a href="seriate.html">seriate</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu"><a href="seriate.html">seriate</a></span><span class="op">(</span><span class="va">SupremeCourt_dist</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">o</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> object of class ‘ser_permutation’, ‘list’</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> contains permutation vectors for 1-mode data</span>
@@ -123,24 +112,24 @@ the joint probability for disagreement between judges.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   vector length seriation method</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1             9         Spectral</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu"><a href="pimage.html">pimage</a></span><span class="op">(</span><span class="va">d</span>, <span class="va">o</span>, diag <span class="op">=</span> <span class="cn">TRUE</span>, upper_tri <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">SupremeCourt_dist</span>, order <span class="op">=</span> <span class="va">o</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="SupremeCourt-2.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Use optimal leaf ordering (hierarchical clustering with reordering)</span></span></span>
 <span class="r-in"><span><span class="co"># which uses a dendrogram</span></span></span>
-<span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu"><a href="seriate.html">seriate</a></span><span class="op">(</span><span class="va">d</span>, method <span class="op">=</span> <span class="st">"OLO"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu"><a href="seriate.html">seriate</a></span><span class="op">(</span><span class="va">SupremeCourt_dist</span>, method <span class="op">=</span> <span class="st">"OLO_single"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">o</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> object of class ‘ser_permutation’, ‘list’</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> contains permutation vectors for 1-mode data</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   vector length seriation method</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1             9              OLO</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1             9       OLO_single</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">o</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/as.hclust.html" class="external-link">as.hclust</a></span><span class="op">(</span><span class="va">o</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="SupremeCourt-3.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Use multi-dimensional scaling and show the configuration</span></span></span>
-<span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu"><a href="seriate.html">seriate</a></span><span class="op">(</span><span class="va">d</span>, method <span class="op">=</span> <span class="st">"sammon"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># Use multi-dimensional scaling </span></span></span>
+<span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu"><a href="seriate.html">seriate</a></span><span class="op">(</span><span class="va">SupremeCourt_dist</span>, method <span class="op">=</span> <span class="st">"sammon"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">o</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> object of class ‘ser_permutation’, ‘list’</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> contains permutation vectors for 1-mode data</span>
@@ -148,9 +137,11 @@ the joint probability for disagreement between judges.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   vector length seriation method</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1             9   Sammon_mapping</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu"><a href="pimage.html">pimage</a></span><span class="op">(</span><span class="va">d</span>, <span class="va">o</span>, diag <span class="op">=</span> <span class="cn">TRUE</span>, upper_tri <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">SupremeCourt_dist</span>, order <span class="op">=</span> <span class="va">o</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="SupremeCourt-4.png" alt="" width="700" height="433"></span>
-<span class="r-in"><span><span class="fu"><a href="uniscale.html">plot_config</a></span><span class="op">(</span><span class="va">o</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># scaling also provides a configuration</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="uniscale.html">plot_config</a></span><span class="op">(</span><span class="va">o</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="SupremeCourt-5.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>

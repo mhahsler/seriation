@@ -39,21 +39,11 @@ data("Psych24")
 
 ## create a dist object and also get rid of the one negative entry in the
 ## correlation matrix
-d <- as.dist(1 - abs(Psych24))
+d <- structure(as.dist(1 - abs(Psych24)), method = "Correlation")
 
-pimage(d)
+dissplot(d, order = "Identity")
 
 
 ## do hclust as in Ling (1973)
-hc <- hclust(d, method = "complete")
-plot(hc)
-
-
-pimage(d, hc)
-
-
-## use seriation
-order <- seriate(d, method = "tsp")
-#order <- seriate(d, method = "tsp", control = list(method = "concorde"))
-pimage(d, order)
+dissplot(d, order = "HC_complete")
 ```

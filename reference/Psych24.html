@@ -94,24 +94,14 @@ Chicago: University of Chicago Press.</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## create a dist object and also get rid of the one negative entry in the</span></span></span>
 <span class="r-in"><span><span class="co">## correlation matrix</span></span></span>
-<span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">as.dist</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="va">Psych24</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/structure.html" class="external-link">structure</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">as.dist</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="va">Psych24</span><span class="op">)</span><span class="op">)</span>, method <span class="op">=</span> <span class="st">"Correlation"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu"><a href="pimage.html">pimage</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">d</span>, order <span class="op">=</span> <span class="st">"Identity"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="Psych24-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## do hclust as in Ling (1973)</span></span></span>
-<span class="r-in"><span><span class="va">hc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/hclust.html" class="external-link">hclust</a></span><span class="op">(</span><span class="va">d</span>, method <span class="op">=</span> <span class="st">"complete"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">hc</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">d</span>, order <span class="op">=</span> <span class="st">"HC_complete"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="Psych24-2.png" alt="" width="700" height="433"></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu"><a href="pimage.html">pimage</a></span><span class="op">(</span><span class="va">d</span>, <span class="va">hc</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="Psych24-3.png" alt="" width="700" height="433"></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co">## use seriation</span></span></span>
-<span class="r-in"><span><span class="va">order</span> <span class="op">&lt;-</span> <span class="fu"><a href="seriate.html">seriate</a></span><span class="op">(</span><span class="va">d</span>, method <span class="op">=</span> <span class="st">"tsp"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="co">#order &lt;- seriate(d, method = "tsp", control = list(method = "concorde"))</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="pimage.html">pimage</a></span><span class="op">(</span><span class="va">d</span>, <span class="va">order</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="Psych24-4.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -64,11 +64,8 @@ sigma <- SoS(x)
 library("MASS")
 mds <- isoMDS(1/(1+sigma))$points
 #> initial  value 21.862779 
-#> iter   5 value 15.919052
-#> iter  10 value 15.609413
-#> iter  10 value 15.600742
-#> iter  10 value 15.597425
-#> final  value 15.597425 
+#> iter   5 value 15.941716
+#> final  value 15.596555 
 #> converged
 
 ## plot Kendall's horse shoe
@@ -85,9 +82,7 @@ lines(mds[tour,], col = "red", lwd = 2)
 
 ## create and plot order
 order <- ser_permutation(tour, 1:ncol(x))
-bertinplot(x, order, options= list(panel=panel.circles,
-    rev = TRUE))
-#> Warning: eval(expr, envir): Unknown control parameter(s) ‘options’ are ignored. Rerun with verbose = TRUE.
+bertinplot(x, order, panel.function = panel.circles)
 
 
 ## compare criterion values
@@ -98,6 +93,6 @@ rbind(
    )
 #>                 Cor_R  ME Moore_stress Neumann_stress
 #> random    -0.01319356 143         3484           1556
-#> reordered  0.92935135 221         2764           1278
+#> reordered -0.42388085 226         2726           1258
 #> Hodson     0.94236369 239         2574           1206
 ```

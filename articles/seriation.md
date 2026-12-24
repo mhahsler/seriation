@@ -44,6 +44,7 @@ object.
 
 data("SupremeCourt")
 d <- as.dist(SupremeCourt)
+attr(d, "method") <-  "joint probability for disagreement"
 d
 #>            Breyer Ginsburg Kennedy OConnor Rehnquist  Scalia  Souter Stevens
 #> Ginsburg  0.11966                                                           
@@ -62,7 +63,7 @@ dissimilarities.
 
 ``` r
 
-pimage(d, main = "Original alphabetical order")
+dissplot(d, order = "Identity")
 ```
 
 ![](seriation_files/figure-html/original-distance-1.png)
@@ -117,7 +118,7 @@ visualization.
 
 ``` r
 
-pimage(d, order = o, main = "Spectral seriation")
+dissplot(d, order = o)
 ```
 
 ![](seriation_files/figure-html/reordered-distance-1.png)
@@ -161,24 +162,73 @@ shows its seriation profile in 1D.
 the reordered dissimilarity matrix for the visual assessment of
 clustering tendency.
 
+## Finding a suitable seriation method
+
+Often it is not clear what heuristic method creates a good seriation.
+The user can fist pick a seriation criterion and then use
+[`seriate_best()`](https://michael.hahsler.net/seriation/reference/seriate_best.md)
+to find a good method. Here we want a good seriation for anti-Robinson
+deviations.
+[`seriate_best()`](https://michael.hahsler.net/seriation/reference/seriate_best.md)
+will try several promising methods and pick the best. Randomized methods
+will be run several times. Replications can executed in parallel by
+registering a parallel backend for `foreach`.
+
+``` r
+
+o <- seriate_best(d, criterion = "AR_deviations")
+#> Criterion: AR_deviations 
+#> Performing: 
+#> spectral - Method is not randomized. Running once.
+#> 
+#> MDS - Method is not randomized. Running once.
+#> 
+#> QAP_2SUM - Replications 10  ..........
+#> Found orders with 'AR_deviations' in the range 0.06412 to 0.38887 - returning best
+#> 
+#> QAP_BAR - Replications 10  ..........
+#> Found orders with 'AR_deviations' in the range 0.06619 to 7.37192 - returning best
+#> 
+#> QAP_LS - Replications 10  ..........
+#> Found orders with 'AR_deviations' in the range 0.06412 to 0.08761 - returning best
+#> 
+#> QAP_Inertia - Replications 10  ..........
+#> Found orders with 'AR_deviations' in the range 0.06412 to 0.62181 - returning best
+#> 
+#> TSP - Replications 10  ..........
+#> Found orders with 'AR_deviations' in the range 0.06619 to 1.2306 - returning best
+#> 
+#> OLO_average - Method is not randomized. Running once.
+#> 
+#> Results (first was chosen):
+#>        method criterion  secs
+#> 1    spectral   0.06412 0.014
+#> 3    QAP_2SUM   0.06412 0.016
+#> 5      QAP_LS   0.06412 0.016
+#> 6 QAP_Inertia   0.06412 0.019
+#> 4     QAP_BAR   0.06619 0.015
+#> 7         TSP   0.06619 0.020
+#> 8 OLO_average   0.06619 0.004
+#> 2         MDS   0.08761 0.004
+o
+#> object of class 'ser_permutation', 'list'
+#> contains permutation vectors for 1-mode data
+#> 
+#>   vector length seriation method
+#> 1             9         Spectral
+```
+
 ## Visualize large data sets and different notions of distance
 
-The plot
+Reordering and visualizing distance matrices requires memory that grows
+with the square of the number of objects. For large data sets, the
+argument `sample` for several plots including
 [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
-needs all pairwise distances, so its cost grows with the square of the
-number of objects. For large data sets, the argument `sample` draws a
-sample of the objects first. The default is a simple random sample,
-which can miss small clusters and outliers. Other samplers
-([`sample_mmrs()`](https://michael.hahsler.net/seriation/reference/sample_methods.md),
-[`sample_kmeans()`](https://michael.hahsler.net/seriation/reference/sample_methods.md),
-[`sample_d2()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
-and
-[`sample_leader()`](https://michael.hahsler.net/seriation/reference/sample_methods.md),
-see
-[`?sample_methods`](https://michael.hahsler.net/seriation/reference/sample_methods.md))
-can be used with `sample = \(x) sample_mmrs(x, 500)`, and the sampled
-objects are drawn with a size that reflects how many objects they
-represent.
+draws a sample of the objects first. The default is a simple random
+sample, which can miss small clusters and outliers. Other samplers
+(e.g.,
+[`sample_mmrs()`](https://michael.hahsler.net/seriation/reference/sample_methods.md))
+can be used by providing a function as the `sample` argument.
 
 ``` r
 
@@ -267,15 +317,35 @@ head(get_order(o_rows, dim = 1))
 #>       40       53       36       25      122       89
 ```
 
-## Choose a method
+## Choose a seriation criterion and a seriaiton method
 
-Available methods depend on the input type. Use
+Available criteria and methods depend on the input type. Use
+[`list_criterion_methods()`](https://michael.hahsler.net/seriation/reference/registry_for_criterion_methods.md)
 [`list_seriation_methods()`](https://michael.hahsler.net/seriation/reference/registry_for_seriation_methods.md)
-to discover valid method names.
+to discover valid criterion and method names.
 
 ``` r
 
-list_seriation_methods("dist")
+list_criterion_methods()
+#> $dist
+#>  [1] "2SUM"              "AR_deviations"     "AR_events"        
+#>  [4] "BAR"               "Gradient_raw"      "Gradient_weighted"
+#>  [7] "Inertia"           "Lazy_path_length"  "Least_squares"    
+#> [10] "LS"                "MDS_stress"        "ME"               
+#> [13] "Moore_stress"      "Neumann_stress"    "Path_length"      
+#> [16] "RGAR"              "Rho"              
+#> 
+#> $matrix
+#> [1] "Cor_R"          "ME"             "Moore_stress"   "Neumann_stress"
+```
+
+``` r
+
+list_seriation_methods()
+#> $array
+#> [1] "Identity" "Random"   "Reverse" 
+#> 
+#> $dist
 #>  [1] "ARSA"           "BBURCG"         "BBWRCG"         "Enumerate"     
 #>  [5] "GSA"            "GW"             "GW_average"     "GW_complete"   
 #>  [9] "GW_single"      "GW_ward"        "HC"             "HC_average"    
@@ -285,8 +355,9 @@ list_seriation_methods("dist")
 #> [25] "OLO_ward"       "QAP_2SUM"       "QAP_BAR"        "QAP_Inertia"   
 #> [29] "QAP_LS"         "R2E"            "Random"         "Reverse"       
 #> [33] "Sammon_mapping" "SGD"            "SGLS"           "Spectral"      
-#> [37] "Spectral_norm"  "SPIN_NH"        "SPIN_STS"       "TSP"
-list_seriation_methods("matrix")
+#> [37] "Spectral_norm"  "SPIN_NH"        "SPIN_STS"       "TSP"           
+#> 
+#> $matrix
 #>  [1] "AOE"              "BEA"              "BEA_TSP"          "BK_unconstrained"
 #>  [5] "CA"               "Heatmap"          "Identity"         "LLE"             
 #>  [9] "Mean"             "PCA"              "PCA_angle"        "Random"          
@@ -303,19 +374,23 @@ Johnson 1979](#ref-seriation:Garey:1979); [Sahni and Gonzalez
 heuristics that find a good, but not necessarily optimal, order, and no
 single method is best for every purpose.
 
-A comprehensive comparison of different seriation methods can be found
-in the paper [An experimental comparison of seriation methods for
+To choose a suitable criterion and seriation method, consult [vignettes
+supplied with the seriation
+package.](https://michael.hahsler.net/seriation/articles/index.html) A
+comprehensive comparison of different seriation methods can also be
+found in the paper [An experimental comparison of seriation methods for
 one-mode two-way data](http://dx.doi.org/10.1016/j.ejor.2016.08.066)
 ([open-access
 preprint](http://michael.hahsler.net/research/paper/EJOR_seriation_2016.pdf)).
 Useful starting points are:
 
 - `"Spectral"` and `"QAP_2SUM"` for general dissimilarity data,
-- `"OLO"` for a hierarchical clustering with optimal leaf ordering,
+- `"OLO_single"` or `"OLO_complete"` for a hierarchical clustering with
+  optimal leaf ordering,
 - `"TSP"` for a short path through the objects, and
-- two methods (e.g., `c("OLO", "GW")`) for ordering the rows and columns
-  of a data matrix using separate dissimilarities (this uses the
-  `"Heatmap"` method internally, which also offers more control
+- two methods (e.g., `c("OLO_single", "GW_single")`) for ordering the
+  rows and columns of a data matrix using separate dissimilarities (this
+  uses the `"Heatmap"` method internally, which also offers more control
   options).
 
 Detailed method descriptions, what measure is optimized, and a list with

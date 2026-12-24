@@ -94,7 +94,7 @@ label <- rownames(x)
 x <- as.matrix(x[,-17])
 
 o <- seriate(x, method = "tsne", eta = 10, verbose = TRUE)
-pimage(x, o, prop = FALSE, row_labels = TRUE, col_labels = TRUE)
+pimage(x, o, asp = NA, row_labels = TRUE, col_labels = TRUE)
 
 # look at the row embedding
 plot_config(o[[1]], col = class)

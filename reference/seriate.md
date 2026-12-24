@@ -2268,27 +2268,26 @@ get_seriation_method("dist", name = "ARSA")
 
 ### Seriate as distance matrix (for 50 flowers from the iris dataset)
 data("iris")
-x <- as.matrix(iris[-5])
-x <- x[sample(nrow(x), size = 50), ]
+x <- as.matrix(iris[sample(nrow(iris), size = 50), -5])
 d <- dist(x)
 
-order <- seriate(d)
-order
+o <- seriate(d)
+o
 #> object of class ‘ser_permutation’, ‘list’
 #> contains permutation vectors for 1-mode data
 #> 
 #>   vector length seriation method
 #> 1            50         Spectral
 
-pimage(d, main = "Distances (Random Order)")
+dissplot(d, order = "Identity", main = "Distances (Random Order)")
 
-pimage(d, order, main = "Distances (Reordered)")
+dissplot(d, order = o, main = "Distances (Reordered)")
 
 
 # Compare seriation quality
 rbind(
         random = criterion(d),
-        reordered = criterion(d, order)
+        reordered = criterion(d, o)
      )
 #>               2SUM AR_deviations AR_events      BAR Gradient_raw
 #> random    407543.9    33193.9801     20965 5883.512        -2750
@@ -2304,8 +2303,9 @@ rbind(
 #> reordered 0.06997449 0.8826470
 
 # Reorder the distance matrix
-d_reordered <-  permute(d, order)
+d_reordered <-  permute(d, o)
 pimage(d_reordered, main = "Distances (Reordered)")
+
 
 
 ### Seriate a matrix (50 flowers from iris)
@@ -2314,7 +2314,7 @@ pimage(d_reordered, main = "Distances (Reordered)")
 x <- scale(x, center = FALSE)
 
 # The iris flowers are ordered by species in the data set
-pimage(x, main = "original data", prop = FALSE)
+pimage(x, main = "Original data")
 
 criterion(x)
 #>          Cor_R        DiagSum             ME   Moore_stress Neumann_stress 
@@ -2322,14 +2322,14 @@ criterion(x)
 
 # Apply some methods
 order <- seriate(x, method = "BEA_TSP")
-pimage(x, order, main = "TSP to optimize ME", prop = FALSE)
+pimage(x, order, main = "TSP to optimize ME")
 
 criterion(x, order)
 #>          Cor_R        DiagSum             ME   Moore_stress Neumann_stress 
 #>      -0.242765       3.410857     334.919513      70.131874      26.119724 
 
 order <- seriate(x, method = "PCA")
-pimage(x, order, main = "First principal component", prop = FALSE)
+pimage(x, order, main = "First principal component")
 
 criterion(x, order)
 #>          Cor_R        DiagSum             ME   Moore_stress Neumann_stress 
@@ -2345,19 +2345,26 @@ order
 #>   vector length seriation method
 #> 1            50              OLO
 #> 2             4               GW
-pimage(x, order, main = "Heatmap seriation (OLO, GW)", prop = FALSE)
+pimage(x, order, main = "Heatmap seriation (OLO, GW)")
 
 criterion(x, order)
 #>          Cor_R        DiagSum             ME   Moore_stress Neumann_stress 
 #>     -0.2758385      2.4399829    331.4898548     64.6917229     23.7732305 
 
-# One method for rows and columns
-order <- seriate(x, method = "OLO")
+# One method for rows only
+order <- seriate(x, method = c("OLO_single", "Identity"))
+order
+#> object of class ‘ser_permutation’, ‘list’
+#> contains permutation vectors for 2-mode data
+#> 
+#>   vector length seriation method
+#> 1            50       OLO_single
+#> 2             4         Identity
 
 # Method "Heatmap" gives more control (e.g., scaling and different control
 # options for rows and columns)
 order <- seriate(x, method = "Heatmap",
-  control = list(seriation_method = list(row = "OLO", col = "GW"),
+  control = list(seriation_method = list(row = "OLO_single", col = "GW_single"),
                  scale = "rows"))
 
 # reorder the matrix
@@ -2366,14 +2373,22 @@ x_reordered <- permute(x, order)
 # create a heatmap seriation manually by calculating
 # distances between rows and between columns
 order <- c(
-    seriate(dist(x), method = "OLO"),
-    seriate(dist(t(x)), method = "OLO")
+    seriate(dist(x), method = "OLO_single"),
+    seriate(dist(t(x)), method = "OLO_single")
 )
-pimage(x, order, main = "Heatmap seriation", prop = FALSE)
+order
+#> object of class ‘ser_permutation’, ‘list’
+#> contains permutation vectors for 2-mode data
+#> 
+#>   vector length seriation method
+#> 1            50       OLO_single
+#> 2             4       OLO_single
+
+pimage(x, order, main = "Heatmap seriation")
 
 criterion(x, order)
 #>          Cor_R        DiagSum             ME   Moore_stress Neumann_stress 
-#>     -0.2758385      2.4399829    331.4898548     64.6917229     23.7732305 
+#>     -0.2760976      2.5391916    331.2519479     66.8341502     24.7248580 
 
 ### Seriate a correlation matrix
 corr <- cor(x)

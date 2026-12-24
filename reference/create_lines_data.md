@@ -162,8 +162,10 @@ Michael Hahsler
 x <- create_lines_data(250)
 plot(x, asp = 1, col = attr(x, "id"))
 
-d <- dist(x)
-pimage(d, order = "GW_single")
+
+dissplot(x, order = "Identity")
+
+dissplot(x)
 
 
 ## create_ordered_data can produce many types of "orderable" data
@@ -172,8 +174,8 @@ pimage(d, order = "GW_single")
 x <- create_ordered_data(100, k = 1)
 plot(x, col = attr(x, "id"))
 
-d <- dist(x)
-pimage(d, order = "Spectral")
+
+dissplot(x, order = "Spectral")
 
 
 ## separated components

@@ -47,8 +47,18 @@ plot_config(x, main, pch = 19, labels = TRUE, pos = 1, cex = 1, ...)
 
 - x:
 
-  a scaling returned by `uniscale()` or a `ser_permutation` with a
-  configuration attribute.
+  a scaling returned by `uniscale()`, a `ser_permutation` or
+  `ser_permutation_vector` with a configuration attribute, or the result
+  of a plot function that contains an order (see
+  [plot_order](https://michael.hahsler.net/seriation/reference/plot_order.md);
+  e.g., from
+  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
+  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
+  or
+  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)).
+  For the result of
+  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+  without a configuration, the 2D coordinates of the plot are used.
 
 - dim:
 
@@ -111,6 +121,37 @@ not produce a configuration.
 `plot_config()` plots 1D and 2D configurations. `...` is passed on to
 [`plot.default`](https://rdrr.io/r/graphics/plot.default.html) and
 accepts `col`, `labels`, etc.
+
+The following seriation methods return a configuration:
+
+- Dissimilarity data (see
+  [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)):
+  `"MDS"`, `"isoMDS"` and `"Sammon_mapping"` (1D MDS configuration),
+  `"MDS_angle"` (2D configuration; the order is the angle in this
+  space), `"Spectral"` and `"Spectral_norm"` (1D, the eigenvector used
+  for the order).
+
+- Matrix data (see
+  [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)):
+  `"PCA"` (scores of the first principal component) and `"LLE"` (first
+  LLE score).
+
+- Methods that need to be registered first: `"MDS_smacof"`
+  ([`register_smacof()`](https://michael.hahsler.net/seriation/reference/register_smacof.md)),
+  `"tsne"`
+  ([`register_tsne()`](https://michael.hahsler.net/seriation/reference/register_tsne.md))
+  and `"umap"`
+  ([`register_umap()`](https://michael.hahsler.net/seriation/reference/register_umap.md)),
+  which return the 1D embedding (for dissimilarities, and for `tsne` and
+  `umap` also for matrix data).
+
+All other methods do not return a configuration, and `get_config()`
+returns `NULL`. Use `uniscale()` to calculate a 1D configuration for any
+order. The results of plot functions (see
+[plot_order](https://michael.hahsler.net/seriation/reference/plot_order.md))
+can also be used. For the result of
+[`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+the 2D coordinates of the plot are used.
 
 ## References
 

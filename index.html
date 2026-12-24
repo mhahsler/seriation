@@ -187,7 +187,7 @@
 </ul>
 </div>
 <div class="section level3">
-<h3 id="no-order">No order<a class="anchor" aria-label="anchor" href="#no-order"></a>
+<h3 id="identity-reverse-and-random">Identity, Reverse and Random<a class="anchor" aria-label="anchor" href="#identity-reverse-and-random"></a>
 </h3>
 <ul>
 <li>
@@ -249,7 +249,7 @@
 </ul>
 </div>
 <div class="section level3">
-<h3 id="no-order-1">No order<a class="anchor" aria-label="anchor" href="#no-order-1"></a>
+<h3 id="identity-reverse-and-random-1">Identity, Reverse and Random<a class="anchor" aria-label="anchor" href="#identity-reverse-and-random-1"></a>
 </h3>
 <ul>
 <li>
@@ -272,7 +272,7 @@
 <p><strong>Stable CRAN version:</strong> Install from within R with</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"seriation"</span><span class="op">)</span></span></code></pre></div>
-<p><strong>Current development version:</strong> Install from <a href="https://mhahsler.r-universe.dev/seriation" class="external-link">r-universe.</a></p>
+<p><strong>Current development version:</strong> Install from <a href="https://mhahsler.r-universe.dev/seriation" class="external-link">r-universe</a> with</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"seriation"</span>,</span>
 <span>    repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"https://mhahsler.r-universe.dev"</span>,</span>
@@ -286,8 +286,7 @@
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/mhahsler/seriation" class="external-link">seriation</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"SupremeCourt"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">as.dist</a></span><span class="op">(</span><span class="va">SupremeCourt</span><span class="op">)</span></span>
-<span><span class="va">d</span></span></code></pre></div>
+<span><span class="va">SupremeCourt_dist</span></span></code></pre></div>
 <div class="sourceCode" id="cb4"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="do">##           Breyer Ginsburg Kennedy OConnor Rehnquist Scalia Souter Stevens</span></span>
 <span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="do">## Ginsburg   0.120                                                         </span></span>
 <span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="do">## Kennedy    0.250    0.267                                                </span></span>
@@ -298,7 +297,7 @@
 <span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="do">## Stevens    0.162    0.145   0.327   0.329     0.402  0.438  0.169        </span></span>
 <span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="do">## Thomas     0.359    0.368   0.177   0.205     0.137  0.066  0.331   0.436</span></span></code></pre></div>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">order</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/seriate.html">seriate</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">order</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/seriate.html">seriate</a></span><span class="op">(</span><span class="va">SupremeCourt_dist</span><span class="op">)</span></span>
 <span><span class="va">order</span></span></code></pre></div>
 <div class="sourceCode" id="cb6"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="do">## object of class 'ser_permutation', 'list'</span></span>
 <span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="do">## contains permutation vectors for 1-mode data</span></span>
@@ -314,22 +313,32 @@
 <span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="do">##         8</span></span></code></pre></div>
 <p>Next, we visualize the original and permuted distance matrix.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="reference/pimage.html">pimage</a></span><span class="op">(</span><span class="va">d</span>, main <span class="op">=</span> <span class="st">"Judges (original alphabetical order)"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/pimage.html">pimage</a></span><span class="op">(</span><span class="va">d</span>, <span class="va">order</span>, main <span class="op">=</span> <span class="st">"Judges (reordered by seriation)"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="reference/dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">SupremeCourt_dist</span>, order <span class="op">=</span> <span class="st">"Identity"</span>, main <span class="op">=</span> <span class="st">"Judges (original alphabetical order)"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">SupremeCourt_dist</span>, order <span class="op">=</span> <span class="va">order</span>, main <span class="op">=</span> <span class="st">"Judges (reordered by seriation)"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/README-seriation-1.png" alt="" width="50%"><img src="reference/figures/README-seriation-2.png" alt="" width="50%"></p>
 <p>Darker squares around the main diagonal indicate groups of similar objects. After seriation, two groups are visible.</p>
 <p>We can compare the available seriation criteria. Seriation improves all measures. Note that some measures are merit measures while others represent cost. See the manual page for details.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span>alphabetical <span class="op">=</span> <span class="fu"><a href="reference/criterion.html">criterion</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span>, seriated <span class="op">=</span> <span class="fu"><a href="reference/criterion.html">criterion</a></span><span class="op">(</span><span class="va">d</span>, <span class="va">order</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb11"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="do">##              2SUM AR_deviations AR_events BAR Gradient_raw Gradient_weighted</span></span>
-<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="do">## alphabetical  872        10.304        80 1.8            8              0.54</span></span>
-<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="do">## seriated      811         0.064         5 1.1          158             19.76</span></span>
-<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="do">##              Inertia Lazy_path_length Least_squares LS MDS_stress  ME</span></span>
-<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="do">## alphabetical     267              6.9           967 59       0.62  99</span></span>
-<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="do">## seriated         364              4.6           942 72       0.17 101</span></span>
-<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="do">##              Moore_stress Neumann_stress Path_length RGAR   Rho</span></span>
-<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a><span class="do">## alphabetical          7.0            3.9         1.8 0.48 0.028</span></span>
-<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a><span class="do">## seriated              2.5            1.3         1.1 0.03 0.913</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span>alphabetical <span class="op">=</span> <span class="fu"><a href="reference/criterion.html">criterion</a></span><span class="op">(</span><span class="va">SupremeCourt_dist</span><span class="op">)</span>, seriated <span class="op">=</span> <span class="fu"><a href="reference/criterion.html">criterion</a></span><span class="op">(</span><span class="va">SupremeCourt_dist</span>,</span>
+<span>    <span class="va">order</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="do">##                   alphabetical seriated</span></span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="do">## 2SUM                   871.974  810.835</span></span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="do">## AR_deviations           10.304    0.064</span></span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="do">## AR_events               80.000    5.000</span></span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="do">## BAR                      1.791    1.083</span></span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="do">## Gradient_raw             8.000  158.000</span></span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="do">## Gradient_weighted        0.545   19.756</span></span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a><span class="do">## Inertia                266.654  364.401</span></span>
+<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a><span class="do">## Lazy_path_length         6.934    4.615</span></span>
+<span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a><span class="do">## Least_squares          967.355  941.740</span></span>
+<span id="cb11-11"><a href="#cb11-11" tabindex="-1"></a><span class="do">## LS                      58.825   71.632</span></span>
+<span id="cb11-12"><a href="#cb11-12" tabindex="-1"></a><span class="do">## MDS_stress               0.624    0.174</span></span>
+<span id="cb11-13"><a href="#cb11-13" tabindex="-1"></a><span class="do">## ME                      99.435  100.612</span></span>
+<span id="cb11-14"><a href="#cb11-14" tabindex="-1"></a><span class="do">## Moore_stress             6.995    2.457</span></span>
+<span id="cb11-15"><a href="#cb11-15" tabindex="-1"></a><span class="do">## Neumann_stress           3.914    1.299</span></span>
+<span id="cb11-16"><a href="#cb11-16" tabindex="-1"></a><span class="do">## Path_length              1.791    1.083</span></span>
+<span id="cb11-17"><a href="#cb11-17" tabindex="-1"></a><span class="do">## RGAR                     0.476    0.030</span></span>
+<span id="cb11-18"><a href="#cb11-18" tabindex="-1"></a><span class="do">## Rho                      0.028    0.913</span></span></code></pre></div>
 <p>Some seriation methods also return a linear configuration where more similar objects are located closer to each other.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/uniscale.html">get_config</a></span><span class="op">(</span><span class="va">order</span><span class="op">)</span></span></code></pre></div>

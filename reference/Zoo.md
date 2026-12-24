@@ -103,11 +103,9 @@ Other data:
 data("Zoo")
 x <- scale(Zoo[, -17])
 
-
-d <- dist(x)
-pimage(d)
+dissplot(x, order = "Identity")
 
 
-order <- seriate(d, method = "tsp")
-pimage(d, order)
+# Reorder
+dissplot(x, order = "TSP")
 ```

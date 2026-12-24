@@ -6,6 +6,9 @@
 
 - **Seriation methods:** New method `"MST"` (the order used by VAT and
   OPTICS)
+- **Seriation methods:** `"TSP"` and `"Spectral"` can fix the first and
+  last object of the order with the new control arguments `start` and
+  `end`.
 - **Sampling:** New
   [`sample_random()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
   (supports stratification by a clustering, `outliers` and
@@ -25,9 +28,6 @@
   [`extend_order()`](https://michael.hahsler.net/seriation/reference/extend_order.md)
   extends the order of a sample to all objects (methods distance and
   seriate; TSP fixes the end points of each group).
-- **Seriation methods:** `"TSP"` and `"Spectral"` can fix the first and
-  last object of the order with the new control arguments `start` and
-  `end`.
 - **Data:** New data creation function
   [`create_mixture_data()`](https://michael.hahsler.net/seriation/reference/create_lines_data.md)
   (Gaussian mixture with different cluster sizes and outliers).
@@ -44,12 +44,7 @@
   show the seriation profile (1D) of an order.
 - New [`as.hclust()`](https://rdrr.io/r/stats/as.hclust.html) methods
   extract the dendrogram from a seriation (`ser_permutation`,
-  `ser_permutation_vector`) and from the results of
-  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md),
-  [`profile_plot()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
-  and
-  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
-  (error if none is available).
+  `ser_permutation_vector`).
   [`get_order()`](https://michael.hahsler.net/seriation/reference/get_order.md)
   also works for the results of these plot functions.
 - [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
@@ -84,7 +79,33 @@
   renamed to `cluster` (`labels` is deprecated). Random sampling is
   stratified by `cluster`; new arguments `outliers` and
   `remove_small_clusters` control the handling of outliers (cluster 0)
-  and small clusters.
+  and small clusters. The argument `method` was renamed to `order`
+  (`method` is deprecated). `order` accepts now also the same existing
+  orders as the other plot functions (e.g., a `ser_permutation` or the
+  result of a plot function). The arguments `lower_tri`, `upper_tri`,
+  `diag`, `cluster_labels`, `cluster_lines`, `reverse_columns` and
+  `use_sample_weights` of
+  [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+  were moved to `options`
+  [`ggdissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+  has gained `options`.
+- **Unknown arguments:** Plot, seriation and criterion functions now
+  ignore unknown arguments in `...` (and in `options` and `control`
+  lists) with a consistent warning that names the function and the
+  arguments.
+- **Aspect ratio:** The argument `prop` of
+  [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
+  [`pimage_grid()`](https://michael.hahsler.net/seriation/reference/pimage.md),
+  [`ggpimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
+  [`hmap_dist()`](https://michael.hahsler.net/seriation/reference/hmap.md),
+  [`gghmap()`](https://michael.hahsler.net/seriation/reference/hmap.md)
+  and
+  [`ggbertinplot()`](https://michael.hahsler.net/seriation/reference/bertinplot.md)
+  was replaced by `asp` (`asp = 1` instead of `prop = TRUE`, `asp = NA`
+  instead of `prop = FALSE`; other ratios are now possible). `prop` is
+  deprecated.
+  [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
+  uses `asp = 1` by default.
 - **Plot appearance:**
   [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
   [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
@@ -95,6 +116,7 @@
   [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)
   is faster (no garbage collection for timing). `"SPIN_NH"` and
   `"SPIN_STS"` algorithms were reimplemented to increase speed.
+- The Supreme Court data is now also available as a dist object.
 
 ### Deprecation Notices
 

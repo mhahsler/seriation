@@ -7,17 +7,13 @@
   };
 </script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Permutation Image Plot — pimage"><meta name="description" content="Provides methods for matrix shading, i.e., displaying a color image for
 matrix (including correlation matrices and data frames) and dist objects given an
-optional permutation. The plot arranges colored rectangles to represent the
-values in the matrix. This visualization is also know as a heatmap.
-Three implementations are provided: pimage() uses base graphics,
-pimage_grid() uses the grid graphics engine and ggpimage() uses
-ggplot2."><meta property="og:description" content="Provides methods for matrix shading, i.e., displaying a color image for
+optional permutation. Compared with image in graphics, it represents
+rows and columns in the same order as in the provided matrix and it includes
+a color key."><meta property="og:description" content="Provides methods for matrix shading, i.e., displaying a color image for
 matrix (including correlation matrices and data frames) and dist objects given an
-optional permutation. The plot arranges colored rectangles to represent the
-values in the matrix. This visualization is also know as a heatmap.
-Three implementations are provided: pimage() uses base graphics,
-pimage_grid() uses the grid graphics engine and ggpimage() uses
-ggplot2."><meta property="og:image" content="https://michael.hahsler.net/seriation/logo.svg"></head><body>
+optional permutation. Compared with image in graphics, it represents
+rows and columns in the same order as in the provided matrix and it includes
+a color key."><meta property="og:image" content="https://michael.hahsler.net/seriation/logo.svg"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -55,11 +51,9 @@ ggplot2."><meta property="og:image" content="https://michael.hahsler.net/seriati
     <div class="ref-description section level2">
     <p>Provides methods for matrix shading, i.e., displaying a color image for
 matrix (including correlation matrices and data frames) and <code>dist</code> objects given an
-optional permutation. The plot arranges colored rectangles to represent the
-values in the matrix. This visualization is also know as a heatmap.
-Three implementations are provided: <code>pimage()</code> uses base graphics,
-<code>pimage_grid()</code> uses the <span class="pkg">grid</span> graphics engine and <code>ggpimage()</code> uses
-<span class="pkg">ggplot2</span>.</p>
+optional permutation. Compared with <a href="https://rdrr.io/r/graphics/image.html" class="external-link">image</a> in <span class="pkg">graphics</span>, it represents
+rows and columns in the same order as in the provided matrix and it includes
+a color key.</p>
     </div>
 
     <div class="section level2">
@@ -81,10 +75,11 @@ Three implementations are provided: <code>pimage()</code> uses base graphics,
 <span>  diag <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  row_labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  col_labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  prop <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  asp <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  flip_axes <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  reverse_columns <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  weight <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  prop <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -97,9 +92,10 @@ Three implementations are provided: <code>pimage()</code> uses base graphics,
 <span>  diag <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  row_labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  col_labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  prop <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  asp <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  flip_axes <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  reverse_columns <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  prop <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -120,10 +116,11 @@ Three implementations are provided: <code>pimage()</code> uses base graphics,
 <span>  diag <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  row_labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  col_labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  prop <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  asp <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  flip_axes <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  reverse_columns <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  weight <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  prop <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span>,</span>
 <span>  newpage <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  pop <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -141,8 +138,10 @@ with <code><a href="https://rdrr.io/r/base/table.html" class="external-link">tab
 
 
 <dt id="arg-order">order<a class="anchor" aria-label="anchor" href="#arg-order"></a></dt>
-<dd><p>a logical where <code>FALSE</code> means no reordering and <code>TRUE</code> applies
-a permutation using the default seriation method for the type of <code>x</code>. Alternatively,
+<dd><p>a logical where <code>FALSE</code> (the default) means no reordering
+and <code>TRUE</code> applies
+a permutation using the default seriation method for the type of <code>x</code>.
+Alternatively,
 the name of a seriation method, a function that creates the order, or
 any object that can be coerced to class <code>ser_permutation</code>
 can be supplied. See <code><a href="find_order.html">find_order()</a></code>.</p></dd>
@@ -161,7 +160,7 @@ palette is used.</p></dd>
 
 
 <dt id="arg-sub">sub<a class="anchor" aria-label="anchor" href="#arg-sub"></a></dt>
-<dd><p>plot subtitle shown right below the title in a smaller, non-bold font.
+<dd><p>plot subtitle shown right below the title.
 <code>NULL</code> (default) shows no subtitle.</p></dd>
 
 
@@ -201,9 +200,11 @@ if the <code>x</code> contains the appropriate dimname and the number of labels 
 also be supplied.</p></dd>
 
 
-<dt id="arg-prop">prop<a class="anchor" aria-label="anchor" href="#arg-prop"></a></dt>
-<dd><p>logical; change the aspect ratio so cells in the image have a
-equal width and height.</p></dd>
+<dt id="arg-asp">asp<a class="anchor" aria-label="anchor" href="#arg-asp"></a></dt>
+<dd><p>the aspect ratio of the cells (height divided by width, see
+<code><a href="https://rdrr.io/r/graphics/plot.window.html" class="external-link">graphics::plot.window()</a></code>). <code>asp = 1</code> gives square cells and <code>NA</code> fills the
+plot region. The default <code>NULL</code> uses <code>1</code> for distance matrices and symmetric
+matrices and <code>NA</code> for other matrices.</p></dd>
 
 
 <dt id="arg-flip-axes">flip_axes<a class="anchor" aria-label="anchor" href="#arg-flip-axes"></a></dt>
@@ -217,18 +218,18 @@ displayed.</p></dd>
 
 <dt id="arg-weight">weight<a class="anchor" aria-label="anchor" href="#arg-weight"></a></dt>
 <dd><p><code>NULL</code> (default) or a vector with a positive weight for each
-row of <code>x</code>. If a weight vector is given, then the width (and height) of a
-cell is proportional to the weight of its object, so objects that
-represent several objects (e.g., from sampling, see <a href="sample_methods.html">sample_methods</a>) take
-up more space. For distance matrices the weights are used for rows and
+row of <code>x</code>. For distance matrices the weights are used for rows and
 columns. For other matrices, the weights are used for rows and a list with
 the two elements (weights for rows, weights for columns; <code>NULL</code> means equal
 weights) can be used to also weight the columns. Weights are given in the
-original order of the objects and are reordered with <code>order</code>. If <code>weight</code> is
-<code>NULL</code> and <code>order</code> is the result of a plot function that returns weights
-(e.g., <code><a href="VAT.html">VAT()</a></code> on a sample; see <code><a href="find_order.html">find_order()</a></code>), then these weights are used.
-The default uses cells of equal size. Weighted images draw every cell as a rectangle
+original order of the objects and are reordered with <code>order</code>.
+Weighted images draw every cell as a rectangle
 and are slower for large matrices.</p></dd>
+
+
+<dt id="arg-prop">prop<a class="anchor" aria-label="anchor" href="#arg-prop"></a></dt>
+<dd><p>deprecated; use <code>asp = 1</code> instead of <code>prop = TRUE</code> and
+<code>asp = NA</code> instead of <code>prop = FALSE</code>.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -248,20 +249,24 @@ plotting, and use the supplied <code>gpar</code> object (see <span class="pkg">g
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Plots a matrix in its original row and column orientation (<a href="https://rdrr.io/r/graphics/image.html" class="external-link">image</a> in <span class="pkg">stats</span>
-reverses the rows). This means, in a
-plot the columns become the x-coordinates and the rows the y-coordinates (in
-reverse order).</p>
+    <p>The permutation image plot arranges colored rectangles (pixels) to represent the
+values in the matrix. The rectangles represent
+a matrix in its original row and column orientation (<code><a href="https://rdrr.io/r/graphics/image.html" class="external-link">graphics::image()</a></code>
+reverses the rows). This makes visual inspection of matrices easier.
+Rows and columns can be permuted resulting in a simple heatmap display.</p>
+<p>The <code><a href="dissplot.html">dissplot()</a></code> provides a convenient interface for plotting
+distance date including, sampling, ordering and grouping with clustering.</p>
+<p>Three implementations are provided: <code>pimage()</code> uses base graphics,
+<code>pimage_grid()</code> uses the <span class="pkg">grid</span> graphics engine and <code>ggpimage()</code> uses
+<span class="pkg">ggplot2</span>.</p>
 <p><strong>Base graphics plot:</strong> <code>pimage()</code> draws with <code><a href="https://rdrr.io/r/graphics/image.html" class="external-link">graphics::image()</a></code> using
-<code>useRaster = TRUE</code>, which is fast for large matrices. It
-can be used with
-<code>par(mfrow)</code>, <code>par(mfcol)</code>,
-<code><a href="https://rdrr.io/r/graphics/layout.html" class="external-link">graphics::layout()</a></code> or <code><a href="https://rdrr.io/r/graphics/screen.html" class="external-link">graphics::split.screen()</a></code> to put several plots on a
-page. The graphics parameters <code>mar</code>, <code>pty</code> and <code>xpd</code> are restored on exit.</p>
+<code>useRaster = TRUE</code>, which is fast for large matrices. If weights are
+provided then the rectangles are sized proportional to the weights.
+Note that this makes the plot slow for larger matrices.</p>
 <p><strong>Grid-based plot:</strong> <code>pimage_grid()</code> has the same interface as <code>pimage()</code>
 with the additional arguments <code>newpage</code>, <code>pop</code> and <code>gp</code>. The viewports used for
-plotting are called: <code>"plot"</code>, <code>"image"</code> and <code>"colorkey"</code>. Use <span class="pkg">grid</span>
-functions to manipulate the plots (see Examples section).</p>
+plotting are called: <code>"plot"</code>, <code>"image"</code> and <code>"colorkey"</code>. You can
+use <span class="pkg">grid</span> functions to manipulate the plots.</p>
 <p><strong>ggplot2-based plot:</strong> A ggplot2 object is returned. Colors, axis limits
 and other visual aspects can be added using standard ggplot2 functions
 (<code>labs</code>, <code>scale_fill_continuous</code>, <code>labs</code>, etc.).</p>
@@ -289,31 +294,30 @@ and other visual aspects can be added using standard ggplot2 functions
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">iris</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="va">iris</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">iris</span><span class="op">)</span>, <span class="fl">20</span><span class="op">)</span> , <span class="op">-</span><span class="fl">5</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">x</span>, prop <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="pimage-1.png" alt="" width="700" height="433"></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># default ordering is PCA</span></span></span>
-<span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="cn">TRUE</span>, prop <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">x</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="pimage-2.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># use heatmap with OLO for both margins instead</span></span></span>
-<span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="st">"OLO"</span>, prop <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># default ordering for matrix is PCA</span></span></span>
+<span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="pimage-3.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># use heatmap with OLO_single reordering for both margins instead</span></span></span>
+<span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="st">"OLO_single"</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="pimage-4.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># A matrix with positive and negative values</span></span></span>
 <span class="r-in"><span><span class="va">x_scaled</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/scale.html" class="external-link">scale</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">x_scaled</span>, order <span class="op">=</span> <span class="cn">TRUE</span>, prop <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="pimage-4.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">x_scaled</span>, order <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="pimage-5.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Example: Distance Matrix</span></span></span>
-<span class="r-in"><span><span class="co"># Show a reordered distance matrix (distances between rows).</span></span></span>
-<span class="r-in"><span><span class="co"># Dark means low distance. The aspect ratio is automatically fixed to 1:1</span></span></span>
-<span class="r-in"><span><span class="co"># using prop = TRUE</span></span></span>
 <span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="pimage-5.png" alt="" width="700" height="433"></span>
-<span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu">pimage</span><span class="op">(</span><span class="va">d</span>, order <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="pimage-6.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu">pimage</span><span class="op">(</span><span class="va">d</span>, order <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="pimage-7.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="va">o</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> object of class ‘ser_permutation’, ‘list’</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> contains permutation vectors for 1-mode data</span>
@@ -323,27 +327,16 @@ and other visual aspects can be added using standard ggplot2 functions
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Suppress the upper triangle and diagonal</span></span></span>
 <span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">d</span>, order <span class="op">=</span> <span class="cn">TRUE</span>, upper_tri <span class="op">=</span> <span class="cn">FALSE</span>, diag <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="pimage-7.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="pimage-8.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Show only distances that are smaller than 2 using limits on z.</span></span></span>
 <span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">d</span>, order <span class="op">=</span> <span class="cn">TRUE</span>, zlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="pimage-8.png" alt="" width="700" height="433"></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co">## Example: Correlation Matrix</span></span></span>
-<span class="r-in"><span><span class="co"># we calculate correlation between rows and seriate the matrix</span></span></span>
-<span class="r-in"><span><span class="co"># and seriate by converting the correlations into distances.</span></span></span>
-<span class="r-in"><span><span class="co"># pimage reorders then rows and columns with c(o, o).</span></span></span>
-<span class="r-in"><span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu"><a href="seriate.html">seriate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">as.dist</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">r</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">r</span>, order <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">o</span>, <span class="va">o</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  upper_tri <span class="op">=</span> <span class="cn">FALSE</span>, diag <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
-<span class="r-in"><span>  zlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  reverse_columns <span class="op">=</span> <span class="cn">TRUE</span>,</span></span>
-<span class="r-in"><span>  main <span class="op">=</span> <span class="st">"Correlation matrix"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="pimage-9.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Add a subtitle below the title</span></span></span>
-<span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">d</span>, order <span class="op">=</span> <span class="cn">TRUE</span>, main <span class="op">=</span> <span class="st">"Distances"</span>, sub <span class="op">=</span> <span class="st">"seriated with the default method"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">d</span>, order <span class="op">=</span> <span class="cn">TRUE</span>, </span></span>
+<span class="r-in"><span>       main <span class="op">=</span> <span class="st">"Iris Distance Matrix"</span>, </span></span>
+<span class="r-in"><span>       sub <span class="op">=</span> <span class="st">"Seriated with the default method"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="pimage-10.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## the base graphics version can be used with par(mfrow) or layout()</span></span></span>
@@ -353,70 +346,18 @@ and other visual aspects can be added using standard ggplot2 functions
 <span class="r-plt img"><img src="pimage-11.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span><span class="va">op</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co">##-------------------------------------------------------------</span></span></span>
-<span class="r-in"><span><span class="co">## grid version: pimage_grid()</span></span></span>
-<span class="r-in"><span><span class="co"># Add to the plot using functions in package grid</span></span></span>
-<span class="r-in"><span><span class="co"># Note: pop = FALSE allows us to manipulate viewports</span></span></span>
-<span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st">"grid"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">pimage_grid</span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="cn">TRUE</span>, pop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># available viewports are: "main", "colorkey", "plot", "image"</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/current.viewport.html" class="external-link">current.vpTree</a></span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> viewport[ROOT]-&gt;(viewport[GRID.VP.133]-&gt;(viewport[main], viewport[GRID.VP.134]-&gt;(viewport[GRID.VP.135]-&gt;(viewport[colorkey]-&gt;(viewport[colorkey]), viewport[plot]-&gt;(viewport[image]))))) </span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Highlight cell 2/2 with a red arrow</span></span></span>
-<span class="r-in"><span><span class="co"># Note: columns are x and rows are y.</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/viewports.html" class="external-link">downViewport</a></span><span class="op">(</span>name <span class="op">=</span> <span class="st">"image"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/grid.lines.html" class="external-link">grid.lines</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span>, arrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/arrow.html" class="external-link">arrow</a></span><span class="op">(</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  default.units <span class="op">=</span> <span class="st">"native"</span>, gp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/gpar.html" class="external-link">gpar</a></span><span class="op">(</span>col <span class="op">=</span> <span class="st">"red"</span>, lwd <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># add a red box around the first 4 rows of the 2nd column</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/grid.rect.html" class="external-link">grid.rect</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fl">1</span> <span class="op">+</span> <span class="fl">.5</span> , y <span class="op">=</span> <span class="fl">4</span> <span class="op">+</span> <span class="fl">.5</span>, width <span class="op">=</span> <span class="fl">1</span>, height <span class="op">=</span> <span class="fl">4</span>,</span></span>
-<span class="r-in"><span>  hjust <span class="op">=</span> <span class="fl">0</span>, vjust <span class="op">=</span> <span class="fl">1</span>,</span></span>
-<span class="r-in"><span>  default.units <span class="op">=</span> <span class="st">"native"</span>, gp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/gpar.html" class="external-link">gpar</a></span><span class="op">(</span>col <span class="op">=</span> <span class="st">"red"</span>, lwd <span class="op">=</span> <span class="fl">3</span>, fill <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co">## remove the viewports</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/viewports.html" class="external-link">popViewport</a></span><span class="op">(</span><span class="fl">0</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co">## weighted images: We take as sample using mmrs and</span></span></span>
+<span class="r-in"><span><span class="co">## plot the rectangles proportional to the number of points represented by</span></span></span>
+<span class="r-in"><span><span class="co">## each sampled point.</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1234</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">take</span> <span class="op">&lt;-</span> <span class="fu"><a href="sample_methods.html">sample_mmrs</a></span><span class="op">(</span><span class="va">x</span>, <span class="fl">10</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">d_sample</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a></span><span class="op">(</span><span class="va">x</span><span class="op">[</span><span class="va">take</span>, <span class="op">]</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">d_sample</span>, order <span class="op">=</span> <span class="cn">TRUE</span>, </span></span>
+<span class="r-in"><span>       weight <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">take</span>, <span class="st">"weight"</span><span class="op">)</span>, </span></span>
+<span class="r-in"><span>       main <span class="op">=</span> <span class="st">"Weighted by cluster size"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="pimage-12.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co">## weighted images: the size of a cell is proportional to the number of</span></span></span>
-<span class="r-in"><span><span class="co">## objects it represents (here, the size of the k-means clusters)</span></span></span>
-<span class="r-in"><span><span class="va">x_large</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">1000</span><span class="op">)</span>, ncol <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">1000</span>, <span class="fl">8</span><span class="op">)</span>, ncol <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">4</span><span class="op">)</span>, ncol <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">take</span> <span class="op">&lt;-</span> <span class="fu"><a href="sample_methods.html">sample_kmeans</a></span><span class="op">(</span><span class="va">x_large</span>, <span class="fl">60</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">d_sample</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a></span><span class="op">(</span><span class="va">x_large</span><span class="op">[</span><span class="va">take</span>, <span class="op">]</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu"><a href="seriate.html">seriate</a></span><span class="op">(</span><span class="va">d_sample</span>, <span class="st">"MST"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">d_sample</span>, <span class="va">o</span>, main <span class="op">=</span> <span class="st">"Equal cell sizes"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="pimage-13.png" alt="" width="700" height="433"></span>
-<span class="r-in"><span><span class="fu">pimage</span><span class="op">(</span><span class="va">d_sample</span>, <span class="va">o</span>, weight <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">take</span>, <span class="st">"weight"</span><span class="op">)</span>, main <span class="op">=</span> <span class="st">"Weighted by cluster size"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="pimage-14.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co">## put several pimage_grid() plots on a page (use grid viewports and newpage = FALSE)</span></span></span>
-<span class="r-in"><span><span class="co"># set up grid layout</span></span></span>
-<span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">grid</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/grid.newpage.html" class="external-link">grid.newpage</a></span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">top_vp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/grid/viewport.html" class="external-link">viewport</a></span><span class="op">(</span>layout <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/grid.layout.html" class="external-link">grid.layout</a></span><span class="op">(</span>nrow <span class="op">=</span> <span class="fl">1</span>, ncol <span class="op">=</span> <span class="fl">2</span>,</span></span>
-<span class="r-in"><span>  widths <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/unit.html" class="external-link">unit</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">.4</span>, <span class="fl">.6</span><span class="op">)</span>, units <span class="op">=</span> <span class="st">"npc"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">col1_vp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/grid/viewport.html" class="external-link">viewport</a></span><span class="op">(</span>layout.pos.row <span class="op">=</span> <span class="fl">1</span>, layout.pos.col <span class="op">=</span> <span class="fl">1</span>, name <span class="op">=</span> <span class="st">"col1_vp"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">col2_vp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/grid/viewport.html" class="external-link">viewport</a></span><span class="op">(</span>layout.pos.row <span class="op">=</span> <span class="fl">1</span>, layout.pos.col <span class="op">=</span> <span class="fl">2</span>, name <span class="op">=</span> <span class="st">"col2_vp"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">splot</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/grid/viewport.html" class="external-link">vpTree</a></span><span class="op">(</span><span class="va">top_vp</span>, <span class="fu"><a href="https://rdrr.io/r/grid/viewport.html" class="external-link">vpList</a></span><span class="op">(</span><span class="va">col1_vp</span>, <span class="va">col2_vp</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/viewports.html" class="external-link">pushViewport</a></span><span class="op">(</span><span class="va">splot</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/viewports.html" class="external-link">seekViewport</a></span><span class="op">(</span><span class="st">"col1_vp"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu"><a href="seriate.html">seriate</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">pimage_grid</span><span class="op">(</span><span class="va">x</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">o</span>, <span class="cn">NA</span><span class="op">)</span>, col_labels <span class="op">=</span> <span class="cn">FALSE</span>, main <span class="op">=</span> <span class="st">"Data"</span>,</span></span>
-<span class="r-in"><span>  newpage <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/viewports.html" class="external-link">seekViewport</a></span><span class="op">(</span><span class="st">"col2_vp"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="co">## add the reordered dissimilarity matrix for rows</span></span></span>
-<span class="r-in"><span><span class="fu">pimage_grid</span><span class="op">(</span><span class="va">d</span>, <span class="va">o</span>, main <span class="op">=</span> <span class="st">"Distances"</span>,</span></span>
-<span class="r-in"><span>  newpage <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/grid/viewports.html" class="external-link">popViewport</a></span><span class="op">(</span><span class="fl">0</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="pimage-15.png" alt="" width="700" height="433"></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co">##-------------------------------------------------------------</span></span></span>
 <span class="r-in"><span><span class="co">## ggplot2 Examples</span></span></span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">require</a></span><span class="op">(</span><span class="st"><a href="https://ggplot2.tidyverse.org" class="external-link">"ggplot2"</a></span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
 <span class="r-in"><span></span></span>
@@ -426,31 +367,19 @@ and other visual aspects can be added using standard ggplot2 functions
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">iris</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="va">iris</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">iris</span><span class="op">)</span>, <span class="fl">20</span><span class="op">)</span> , <span class="op">-</span><span class="fl">5</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu">ggpimage</span><span class="op">(</span><span class="va">x</span>, prop <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">ggpimage</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">ggpimage</span><span class="op">(</span><span class="va">x</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># A matrix with positive and negative values</span></span></span>
 <span class="r-in"><span><span class="va">x_scaled</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/scale.html" class="external-link">scale</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">ggpimage</span><span class="op">(</span><span class="va">x_scaled</span>, order <span class="op">=</span> <span class="cn">TRUE</span>, prop <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">ggpimage</span><span class="op">(</span><span class="va">x_scaled</span>, order <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Example: Distance Matrix</span></span></span>
-<span class="r-in"><span><span class="co"># Show a reordered distance matrix (distances between rows).</span></span></span>
-<span class="r-in"><span><span class="co"># Dark means low distance. The aspect ratio is automatically fixed to 1:1</span></span></span>
-<span class="r-in"><span><span class="co"># using prop = TRUE</span></span></span>
-<span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">ggpimage</span><span class="op">(</span><span class="va">d</span>, order <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Show only distances that are smaller than 2 using limits on z.</span></span></span>
 <span class="r-in"><span><span class="fu">ggpimage</span><span class="op">(</span><span class="va">d</span>, order <span class="op">=</span> <span class="cn">TRUE</span>, zlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co">## Example: Correlation Matrix</span></span></span>
-<span class="r-in"><span><span class="co"># we calculate correlation between rows and seriate the matrix</span></span></span>
-<span class="r-in"><span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu"><a href="seriate.html">seriate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">as.dist</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">ggpimage</span><span class="op">(</span><span class="va">r</span>, order <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">o</span>, <span class="va">o</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  upper_tri <span class="op">=</span> <span class="cn">FALSE</span>, diag <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
-<span class="r-in"><span>  zlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  reverse_columns <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Correlation matrix"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Example: Custom themes and colors</span></span></span>
 <span class="r-in"><span><span class="co"># Reorder matrix, use custom colors, add a title,</span></span></span>
@@ -475,7 +404,7 @@ and other visual aspects can be added using standard ggplot2 functions
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Adding another scale for <span style="color: #00BB00;">fill</span>, which will replace the existing scale.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Scale for <span style="color: #00BB00;">fill</span> is already present.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Adding another scale for <span style="color: #00BB00;">fill</span>, which will replace the existing scale.</span>
-<span class="r-plt img"><img src="pimage-16.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="pimage-13.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

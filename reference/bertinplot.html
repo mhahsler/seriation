@@ -93,7 +93,8 @@ et al 1997).</p>
 <span>  row_labels <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  col_labels <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  flip_axes <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  prop <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  asp <span class="op">=</span> <span class="cn">NA</span>,</span>
+<span>  prop <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -174,9 +175,14 @@ the plot on a new page (see <code>grid.newpage()</code>).</p></li>
 <code>"rectangle"</code>, <code>"circle"</code>, <code>"line"</code>, <code>"bar"</code>, <code>"none"</code>.</p></dd>
 
 
+<dt id="arg-asp">asp<a class="anchor" aria-label="anchor" href="#arg-asp"></a></dt>
+<dd><p>the aspect ratio of the cells (height divided by width). <code>1</code> gives
+square cells and the default <code>NA</code> fills the plot region.</p></dd>
+
+
 <dt id="arg-prop">prop<a class="anchor" aria-label="anchor" href="#arg-prop"></a></dt>
-<dd><p>logical; change the aspect ratio so cells in the image have a
-equal width and height.</p></dd>
+<dd><p>deprecated; use <code>asp = 1</code> instead of <code>prop = TRUE</code> and
+<code>asp = NA</code> instead of <code>prop = FALSE</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -281,18 +287,18 @@ SoftStat '97 (Advances in Statistical Software 6), 11–20.</p>
 <span class="r-in"><span>  <span class="co"># Use different geoms. "none" lets the user specify their own geom.</span></span></span>
 <span class="r-in"><span>  <span class="co"># Variables set are row, col and x (for the value).</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span>  <span class="fu">ggbertinplot</span><span class="op">(</span><span class="va">x</span>, <span class="va">order</span>, geom <span class="op">=</span> <span class="st">"tile"</span>, prop <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="fu">ggbertinplot</span><span class="op">(</span><span class="va">x</span>, <span class="va">order</span>, geom <span class="op">=</span> <span class="st">"tile"</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="fu">ggbertinplot</span><span class="op">(</span><span class="va">x</span>, <span class="va">order</span>, geom <span class="op">=</span> <span class="st">"rectangle"</span><span class="op">)</span></span></span>
-<span class="r-in"><span>  <span class="fu">ggbertinplot</span><span class="op">(</span><span class="va">x</span>, <span class="va">order</span>, geom <span class="op">=</span> <span class="st">"rectangle"</span>, prop <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="fu">ggbertinplot</span><span class="op">(</span><span class="va">x</span>, <span class="va">order</span>, geom <span class="op">=</span> <span class="st">"rectangle"</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="fu">ggbertinplot</span><span class="op">(</span><span class="va">x</span>, <span class="va">order</span>, geom <span class="op">=</span> <span class="st">"circle"</span><span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="fu">ggbertinplot</span><span class="op">(</span><span class="va">x</span>, <span class="va">order</span>, geom <span class="op">=</span> <span class="st">"line"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span>  <span class="co"># Tiles with diverging color scale</span></span></span>
-<span class="r-in"><span>  <span class="fu">ggbertinplot</span><span class="op">(</span><span class="va">x</span>, <span class="va">order</span>, geom <span class="op">=</span> <span class="st">"tile"</span>, prop <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span></span></span>
+<span class="r-in"><span>  <span class="fu">ggbertinplot</span><span class="op">(</span><span class="va">x</span>, <span class="va">order</span>, geom <span class="op">=</span> <span class="st">"tile"</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span></span>
 <span class="r-in"><span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_gradient.html" class="external-link">scale_fill_gradient2</a></span><span class="op">(</span>midpoint <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span>  <span class="co"># Custom geom (geom = "none"). Defined variables are row, col, and x for the value</span></span></span>
-<span class="r-in"><span>  <span class="fu">ggbertinplot</span><span class="op">(</span><span class="va">x</span>, <span class="va">order</span>, geom <span class="op">=</span> <span class="st">"none"</span>, prop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span></span>
+<span class="r-in"><span>  <span class="fu">ggbertinplot</span><span class="op">(</span><span class="va">x</span>, <span class="va">order</span>, geom <span class="op">=</span> <span class="st">"none"</span>, asp <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span> <span class="op">+</span></span></span>
 <span class="r-in"><span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">col</span>, y <span class="op">=</span> <span class="va">row</span>, size <span class="op">=</span> <span class="va">x</span>, color <span class="op">=</span> <span class="va">x</span> <span class="op">&gt;</span> <span class="fl">30</span><span class="op">)</span>, pch <span class="op">=</span> <span class="fl">15</span><span class="op">)</span> <span class="op">+</span></span></span>
 <span class="r-in"><span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_size.html" class="external-link">scale_size</a></span><span class="op">(</span>range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>

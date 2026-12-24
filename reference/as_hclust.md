@@ -100,10 +100,12 @@ Michael Hahsler
 ``` r
 set.seed(1234)
 x <- create_mixture_data(100, k = 3)
+plot(x, col = attr(x, "id"))
+
 d <- dist(x)
 
 # seriation
-o <- seriate(d, "GW")
+o <- seriate(d, "GW_single")
 #> Registered S3 method overwritten by 'gclus':
 #>   method         from     
 #>   reorder.hclust seriation
@@ -111,9 +113,9 @@ hc <- as.hclust(o)
 hc
 #> 
 #> Call:
-#> seriate(x = d, method = "GW")
+#> seriate(x = d, method = "GW_single")
 #> 
-#> Cluster method   : GW 
+#> Cluster method   : GW_single 
 #> Distance         : euclidean 
 #> Number of objects: 100 
 #> 
@@ -121,20 +123,15 @@ plot(hc, labels = FALSE)
 
 
 # the result of a plot
-r <- profile_plot(d, order = "OLO")
+r <- profile_plot(d, order = "OLO_single")
 
 as.hclust(r)
 #> 
 #> Call:
 #> seriate(x = x, method = order)
 #> 
-#> Cluster method   : OLO 
+#> Cluster method   : OLO_single 
 #> Distance         : euclidean 
 #> Number of objects: 100 
 #> 
-
-# no dendrogram is available for methods that are not based on hierarchical
-# clustering
-try(as.hclust(seriate(d, "TSP")))
-#> Error : No dendrogram is available for this order (seriation method TSP). Only seriation methods based on hierarchical clustering create a dendrogram.
 ```

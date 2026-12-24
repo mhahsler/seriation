@@ -133,13 +133,11 @@ California, Irvine.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"Zoo"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/scale.html" class="external-link">scale</a></span><span class="op">(</span><span class="va">Zoo</span><span class="op">[</span>, <span class="op">-</span><span class="fl">17</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="pimage.html">pimage</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="st">"Identity"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="Zoo-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="va">order</span> <span class="op">&lt;-</span> <span class="fu"><a href="seriate.html">seriate</a></span><span class="op">(</span><span class="va">d</span>, method <span class="op">=</span> <span class="st">"tsp"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="pimage.html">pimage</a></span><span class="op">(</span><span class="va">d</span>, <span class="va">order</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># Reorder</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="st">"TSP"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="Zoo-2.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>

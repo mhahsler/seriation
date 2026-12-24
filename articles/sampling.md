@@ -221,7 +221,7 @@ calculated. The result of a sampling function can also be used.
 ``` r
 
 set.seed(1234)
-dissplot(x, method = "GW_single", sample = \(x) sample_mmrs(x, 100))
+dissplot(x, order = "GW_single", sample = \(x) sample_mmrs(x, 100))
 #> Using a maximin random (MMRS) sample of 100 of 10000 objects. Use 'sample = NULL' to plot all objects.
 ```
 
