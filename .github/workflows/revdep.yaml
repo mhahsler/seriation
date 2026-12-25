@@ -28,10 +28,27 @@ jobs:
         with:
           use-public-rspm: true
 
+      # System libraries needed by common reverse dependencies
+      # (igraph/GLPK, DirichletMultinomial/GSL, fonts/graphics, curl/ssl, xml).
+      - name: Install system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libglpk-dev libgsl-dev libxml2-dev \
+            libfontconfig1-dev libfreetype6-dev libharfbuzz-dev libfribidi-dev \
+            libcurl4-openssl-dev libssl-dev libpng-dev libtiff-dev libjpeg-dev
+
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::devtools, r-lib/revdepcheck
+          extra-packages: any::devtools, any::callr, r-lib/revdepcheck
           needs: check
+
+      # The public package manager serves binaries depending on the HTTP user
+      # agent. R CMD check needs source tarballs, so do not advertise the
+      # platform (this also builds dependencies from source, which is slower).
+      - name: Use source packages
+        run: |
+          echo 'options(HTTPUserAgent = "R")' > "$RUNNER_TEMP/source.Rprofile"
+          echo "R_PROFILE_USER=$RUNNER_TEMP/source.Rprofile" >> "$GITHUB_ENV"
 
       - name: Run reverse dependency checks
         run: revdepcheck::revdep_check(num_workers = ${{ inputs.num_workers }}, quiet = FALSE)
