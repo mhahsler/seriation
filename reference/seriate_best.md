@@ -204,7 +204,7 @@ o <- seriate_best(SupremeCourt_dist, criterion = "AR_events", rep = 5)
 #> 6 QAP_Inertia         5 0.010
 #> 4     QAP_BAR         7 0.010
 #> 7         TSP         7 0.011
-#> 8 OLO_average         7 0.003
+#> 8 OLO_average         7 0.004
 #> 2         MDS        10 0.004
 #> 
 o
