@@ -334,7 +334,7 @@ order_plot(x, order = o, mark_jumps = 5)
 str(get_order(o))
 #>  Named int [1:300] 217 26 84 229 149 170 103 56 293 43 ...
 #>  - attr(*, "names")= chr [1:300] "217" "26" "84" "229" ...
-plot(as.hclust(o), labels = FALSE)
+plot(get_hclust(o), labels = FALSE)
 
 
 # Smooth the profile: median distances to the previous 10 objects using lines

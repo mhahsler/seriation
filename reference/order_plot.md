@@ -255,7 +255,7 @@ o
 str(get_order(o))
 #>  Named int [1:50] 23 20 32 19 29 13 7 9 25 40 ...
 #>  - attr(*, "names")= chr [1:50] "23" "20" "32" "19" ...
-plot(as.hclust(o))
+plot(get_hclust(o))
 
 
 # Mark jumps (distance > 2) with dashed lines

@@ -53,7 +53,7 @@
 <strong>Data:</strong> New data creation function <code><a href="../reference/create_lines_data.html">create_mixture_data()</a></code> (Gaussian mixture with different cluster sizes and outliers).</li>
 <li>
 <strong>Order plots:</strong> New <code><a href="../reference/order_plot.html">order_plot()</a></code> and <code><a href="../reference/order_plot.html">ggorder_plot()</a></code> show an order on the data projected to 2D (symbol areas are proportional to the sample weights). New <code><a href="../reference/profile_plot.html">profile_plot()</a></code>, <code><a href="../reference/profile_plot.html">ggprofile_plot()</a></code> and <code><a href="../reference/profile_plot.html">profile_values()</a></code> show the seriation profile (1D) of an order.</li>
-<li>New <code><a href="https://rdrr.io/r/stats/as.hclust.html" class="external-link">as.hclust()</a></code> methods extract the dendrogram from a seriation (<code>ser_permutation</code>, <code>ser_permutation_vector</code>). <code><a href="../reference/get_order.html">get_order()</a></code> also works for the results of these plot functions.</li>
+<li>New <code><a href="../reference/get_hclust.html">get_hclust()</a></code> extracts the dendrogram from a seriation (<code>ser_permutation</code>, <code>ser_permutation_vector</code>; use <code>dim</code> for matrices). <code><a href="../reference/get_order.html">get_order()</a></code> also works for the results of these plot functions.</li>
 <li>
 <code><a href="../reference/dissplot.html">dissplot()</a></code> returns the order as a <code>ser_permutation</code> (like <code><a href="../reference/seriate.html">seriate()</a></code>), which contains the dendrogram if the matrix is reordered by a hierarchical method.</li>
 <li>

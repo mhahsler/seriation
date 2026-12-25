@@ -104,7 +104,7 @@ An object of class
 ## See also
 
 Other permutation:
-[`as_hclust`](https://michael.hahsler.net/seriation/reference/as_hclust.md),
+[`get_hclust()`](https://michael.hahsler.net/seriation/reference/get_hclust.md),
 [`get_order()`](https://michael.hahsler.net/seriation/reference/get_order.md),
 [`permutation_vector2matrix()`](https://michael.hahsler.net/seriation/reference/permutation_vector2matrix.md),
 [`permute()`](https://michael.hahsler.net/seriation/reference/permute.md),

@@ -55,13 +55,10 @@ Work with permutations returned by seriation methods.
   : Extracting Order Information from a Permutation Object
 - [`permute()`](https://michael.hahsler.net/seriation/reference/permute.md)
   : Permute the Order in Various Objects
-- [`as.hclust(`*`<ser_permutation_vector>`*`)`](https://michael.hahsler.net/seriation/reference/as_hclust.md)
-  [`as.hclust(`*`<ser_permutation>`*`)`](https://michael.hahsler.net/seriation/reference/as_hclust.md)
-  [`as.hclust(`*`<plot_order>`*`)`](https://michael.hahsler.net/seriation/reference/as_hclust.md)
-  [`as.hclust(`*`<reordered_cluster_dissimilarity_matrix>`*`)`](https://michael.hahsler.net/seriation/reference/as_hclust.md)
-  : Get the Dendrogram of a Seriation Order as an hclust Object
 - [`find_order()`](https://michael.hahsler.net/seriation/reference/find_order.md)
   : Find or Create a Seriation Order
+- [`get_hclust()`](https://michael.hahsler.net/seriation/reference/get_hclust.md)
+  : Get the Dendrogram of a Seriation Order as an hclust Object
 - [`permutation_vector2matrix()`](https://michael.hahsler.net/seriation/reference/permutation_vector2matrix.md)
   [`permutation_matrix2vector()`](https://michael.hahsler.net/seriation/reference/permutation_vector2matrix.md)
   : Conversion Between Permutation Vector and Permutation Matrix

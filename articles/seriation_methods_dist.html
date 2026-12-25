@@ -73,9 +73,9 @@
 <p>This document contains the seriation methods for dissimilarity data
 (<code>dist</code> objects) currently implemented in the R package
 <strong>seriation</strong> <span class="citation">(<a href="#ref-seriation:Hahsler+Hornik:2008">Hahsler et al.
-2008</a>)</span>. The methods for data matrices, tables and data.frames
-are listed in <a href="seriation_methods_array.html">Seriation Methods
-for Data Matrices</a>.</p>
+2008</a>)</span>. For seriation methods for data matrices, tables and
+data.frames, see <a href="seriation_methods_array.html">Seriation
+Methods for Data Matrices</a>.</p>
 <p>This list was created for the following version of seriation:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st"><a href="https://github.com/mhahsler/seriation" class="external-link">"seriation"</a></span><span class="op">)</span></span>
@@ -115,6 +115,9 @@ or a quadratic assignment problem (QAP), which are both NP-hard <span class="cit
 good, but not necessarily optimal, order. Exact methods (e.g.,
 <code>"Enumerate"</code>, branch-and-bound) are only feasible for very
 small problems.</p>
+<p>For an experimental comparison of seriation methods, see <span class="citation">Hahsler (<a href="#ref-hahsler:Hahsler2016d">2017</a>)</span> (read the <a href="https://michael.hahsler.net/research/paper/EJOR_seriation_2016.pdf" class="external-link">preprint</a>)
+and the vignette <a href="comparison_dist.html">A Comparison of
+Seriation Methods for Dissimilarity Data</a>.</p>
 <p>Seriation methods for dissimilarity data reorder the set of objects
 in the data. The methods fall into several groups based on the criteria
 they try to optimize, constraints (like dendrograms), and the

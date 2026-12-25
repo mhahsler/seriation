@@ -2,9 +2,9 @@
 
 This document contains the seriation methods for dissimilarity data
 (`dist` objects) currently implemented in the R package **seriation**
-([Hahsler et al. 2008](#ref-seriation:Hahsler+Hornik:2008)). The methods
-for data matrices, tables and data.frames are listed in [Seriation
-Methods for Data
+([Hahsler et al. 2008](#ref-seriation:Hahsler+Hornik:2008)). For
+seriation methods for data matrices, tables and data.frames, see
+[Seriation Methods for Data
 Matrices](https://michael.hahsler.net/seriation/articles/seriation_methods_array.md).
 
 This list was created for the following version of seriation:
@@ -63,6 +63,12 @@ Johnson 1979](#ref-seriation:Garey:1979); [Sahni and Gonzalez
 heuristics that find a good, but not necessarily optimal, order. Exact
 methods (e.g., `"Enumerate"`, branch-and-bound) are only feasible for
 very small problems.
+
+For an experimental comparison of seriation methods, see Hahsler
+([2017](#ref-hahsler:Hahsler2016d)) (read the
+[preprint](https://michael.hahsler.net/research/paper/EJOR_seriation_2016.pdf))
+and the vignette [A Comparison of Seriation Methods for Dissimilarity
+Data](https://michael.hahsler.net/seriation/articles/comparison_dist.md).
 
 Seriation methods for dissimilarity data reorder the set of objects in
 the data. The methods fall into several groups based on the criteria

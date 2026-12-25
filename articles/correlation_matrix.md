@@ -18,9 +18,6 @@ matrices:
 - [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
 - [`ggpimage()`](https://michael.hahsler.net/seriation/reference/pimage.md)
 
-To cite the **seriation** package, please use Hahsler et al.
-([2008](#ref-seriation:Hahsler+Hornik:2008)).
-
 ### Prepare the data
 
 As an example, we use the `mtcars` dataset which contains data about

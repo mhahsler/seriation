@@ -42,9 +42,10 @@
   and
   [`profile_values()`](https://michael.hahsler.net/seriation/reference/profile_plot.md)
   show the seriation profile (1D) of an order.
-- New [`as.hclust()`](https://rdrr.io/r/stats/as.hclust.html) methods
-  extract the dendrogram from a seriation (`ser_permutation`,
-  `ser_permutation_vector`).
+- New
+  [`get_hclust()`](https://michael.hahsler.net/seriation/reference/get_hclust.md)
+  extracts the dendrogram from a seriation (`ser_permutation`,
+  `ser_permutation_vector`; use `dim` for matrices).
   [`get_order()`](https://michael.hahsler.net/seriation/reference/get_order.md)
   also works for the results of these plot functions.
 - [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)

@@ -166,6 +166,9 @@ plot(x, asp = 1, col = attr(x, "id"))
 dissplot(x, order = "Identity")
 
 dissplot(x)
+#> Registered S3 method overwritten by 'gclus':
+#>   method         from     
+#>   reorder.hclust seriation
 
 
 ## create_ordered_data can produce many types of "orderable" data

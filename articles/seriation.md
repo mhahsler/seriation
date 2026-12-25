@@ -202,14 +202,14 @@ o <- seriate_best(d, criterion = "AR_deviations")
 #> 
 #> Results (first was chosen):
 #>        method criterion  secs
-#> 1    spectral   0.06412 0.010
-#> 3    QAP_2SUM   0.06412 0.015
-#> 5      QAP_LS   0.06412 0.014
-#> 6 QAP_Inertia   0.06412 0.015
-#> 4     QAP_BAR   0.06619 0.015
-#> 7         TSP   0.06619 0.019
-#> 8 OLO_average   0.06619 0.003
-#> 2         MDS   0.08761 0.004
+#> 1    spectral   0.06412 0.015
+#> 3    QAP_2SUM   0.06412 0.022
+#> 5      QAP_LS   0.06412 0.022
+#> 6 QAP_Inertia   0.06412 0.023
+#> 4     QAP_BAR   0.06619 0.022
+#> 7         TSP   0.06619 0.027
+#> 8 OLO_average   0.06619 0.004
+#> 2         MDS   0.08761 0.005
 o
 #> object of class 'ser_permutation', 'list'
 #> contains permutation vectors for 1-mode data

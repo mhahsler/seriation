@@ -78,7 +78,7 @@ o
 #>   vector length seriation method
 #> 1             9       OLO_single
 
-plot(as.hclust(o))
+plot(get_hclust(o))
 
 
 # Use multi-dimensional scaling 

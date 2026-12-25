@@ -9,10 +9,7 @@ and many seriation methods have a time complexity of \\O(n^2)\\ or
 large data sets directly. This vignette shows how the package
 **seriation** ([Hahsler et al.
 2008](#ref-seriation:Hahsler+Hornik:2008)) uses a *sample* of the
-objects to reduce the problem size. The idea was introduced for visual
-cluster tendency assessment of large data sets in scalable VAT
-([Hathaway et al. 2006](#ref-seriation:Hathaway:2006)) and clusiVAT
-([Kumar et al. 2013](#ref-seriation:Kumar:2013)). We will
+objects to reduce the problem size. The typical workflow is:
 
 1.  compare the sampling methods,
 2.  seriate a sample,

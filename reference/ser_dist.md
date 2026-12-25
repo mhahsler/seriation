@@ -130,8 +130,8 @@ Analysis and Machine Intelligence* **38**(5):833-48.
 ## See also
 
 Other permutation:
-[`as_hclust`](https://michael.hahsler.net/seriation/reference/as_hclust.md),
 [`find_order()`](https://michael.hahsler.net/seriation/reference/find_order.md),
+[`get_hclust()`](https://michael.hahsler.net/seriation/reference/get_hclust.md),
 [`get_order()`](https://michael.hahsler.net/seriation/reference/get_order.md),
 [`permutation_vector2matrix()`](https://michael.hahsler.net/seriation/reference/permutation_vector2matrix.md),
 [`permute()`](https://michael.hahsler.net/seriation/reference/permute.md),
@@ -164,11 +164,11 @@ os <- sapply(methods, function(m) {
   cat("took", tm[3],"s.\n")
   o
 })
-#> Doing HC_complete ... took 0.001 s.
+#> Doing HC_complete ... took 0.002 s.
 #> Doing OLO ... took 0.002 s.
 #> Doing GW ... took 0.001 s.
 #> Doing MST ... took 0.001 s.
-#> Doing TSP ... took 0.002 s.
+#> Doing TSP ... took 0.004 s.
 #> Doing Spectral ... took 0.002 s.
 #> Doing MDS ... took 0.002 s.
 #> Doing Identity ... took 0.001 s.
