@@ -112,8 +112,8 @@ get_permutation_matrix(p2, dim = 2)
 }
 \seealso{
 Other permutation:
-\code{\link{as_hclust}},
 \code{\link[=find_order]{find_order()}},
+\code{\link[=get_hclust]{get_hclust()}},
 \code{\link[=permutation_vector2matrix]{permutation_vector2matrix()}},
 \code{\link[=permute]{permute()}},
 \code{\link[=reorder.hclust]{reorder.hclust()}},

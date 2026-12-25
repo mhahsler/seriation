@@ -814,7 +814,7 @@ test_that("optics returns the complete hierarchy as an hclust object", {
 
   o <- seriate(d, "optics", control = list(minPts = 2))
   expect_s3_class(o[[1]], "hclust")
-  hc <- as.hclust(o[[1]])
+  hc <- get_hclust(o[[1]])
   expect_length(hc$height, nrow(x) - 1L)
   expect_equal(length(cutree(hc, k = 3)), nrow(x))
   # the leaf order of the hierarchy is the OPTICS order

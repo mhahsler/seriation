@@ -13,7 +13,9 @@ nocite: |
   @seriation:Arabie:1990, @seriation:Bar-Joseph:2001, @seriation:Barnard:1993, @seriation:Bezdek:2002, @seriation:Brusco:2007, @seriation:Brusco:2005, @seriation:Chen:2002, @seriation:Ding:2004, @seriation:Climer:2006, @seriation:Earle:2015, @seriation:Friendly:2002, @seriation:Gruvaeus:1972, @hahsler:Hahsler2016d, @seriation:Hubert:1976, @seriation:Hurley:2004, @seriation:Hahsler:2023, @seriation:Kruskal:1964, @seriation:Leeuw+Mair:2009, @seriation:Lenstra:1974, @seriation:Mair:2015, @seriation:McInnes:2018, @seriation:Sammon:1969, @seriation:Tenenbaum:2000, @seriation:Tsafrir:2005, @seriation:vanderMaaten:2008
 ---
 
-This document contains the seriation methods for dissimilarity data (`dist` objects) currently implemented in the R package **seriation** [@seriation:Hahsler+Hornik:2008]. The methods for data matrices, tables and data.frames are listed in [Seriation Methods for Data Matrices](seriation_methods_array.html).
+This document contains the seriation methods for dissimilarity data (`dist` objects) currently implemented in the R package **seriation** [@seriation:Hahsler+Hornik:2008]. 
+For seriation methods for data matrices, tables and data.frames, see [Seriation Methods for Data Matrices](seriation_methods_array.html).
+
 
 This list was created for the following version of seriation:
 
@@ -60,6 +62,11 @@ NP-hard [@seriation:Garey:1979; @seriation:Sahni:1976]. Therefore, most methods
 are heuristics that find a good, but not necessarily optimal, order. Exact
 methods (e.g., `"Enumerate"`, branch-and-bound) are only feasible for very small
 problems.
+
+For an experimental comparison of seriation methods, see @hahsler:Hahsler2016d 
+(read the [preprint](https://michael.hahsler.net/research/paper/EJOR_seriation_2016.pdf))
+and the vignette [A Comparison of Seriation Methods for Dissimilarity Data](comparison_dist.html).
+
 
 Seriation methods for dissimilarity data reorder the set of objects in the data. The methods fall into several groups based on the criteria they try to optimize, constraints (like dendrograms), and the algorithmic approach.
 

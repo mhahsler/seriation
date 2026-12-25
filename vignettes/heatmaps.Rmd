@@ -16,11 +16,11 @@ link-citations: yes
 A [Heatmap](https://en.wikipedia.org/wiki/Heat_map) uses colored tiles to represent the values in a data matrix. Patterns can be easily seen if the rows and columns are appropriately reordered. There are many ways to reorder a matrix, and the order has a significant impact on the visualization's usefulness. The package **seriation** [@seriation:Hahsler+Hornik:2008] implements a large number of reordering methods (see: the list with all implemented seriation methods for [dissimilarity data](https://michael.hahsler.net/seriation/articles/seriation_methods_dist.html) and [data matrices](https://michael.hahsler.net/seriation/articles/seriation_methods_array.html)). Reordering methods for matrix visualization are surveyed by @seriation:Behrisch:2016. `seriation` also provides a set of functions to display reordered heatmaps:
 
 - `pimage()`
-- `hmap()`, `hmap_dendrogram()` and `hmap_dist()`
-- `gghmap()`
+- `hmap_dendrogram()`
+- `hmap_dist()`
 
 
-## Prepare the data
+# Prepare the data
 
 As an example, we use the `Wood` dataset with the normalized gene expression data (a sample of 136 genes) for wood formation in poplar trees in 6 locations. In case the data already has some order, we randomly reorder rows and columns for this example.
 
@@ -42,16 +42,16 @@ Here is a simple heatmap without reordering. No structure is visible.
 pimage(Wood)
 ```
 
-## Reordering in seriation
+# Reordering in seriation
 
-Many seriation methods are available. The [manual page for seriate()](https://mhahsler.r-universe.dev/seriation/doc/manual.html#seriate) describes the methods available in package `seriation`. For visualization purposes it is important to distinguish between ordering 
+Many seriation methods are available in package `seriation`. For visualization purposes it is important to distinguish between ordering 
 based on hierarchical clustering which generate dendrograms and other methods that do not.
-Also, since heatmaps are created for data matrices, we need to simultaneously orde rows and columns.
+Also, since heatmaps are created for data matrices, we need to simultaneously reorder rows and columns.
 
 We will first cover dendrogram-based methods and then look at methods that 
 do not create dendrograms.
 
-### Heatmaps with dendrogram-based seriation
+# Heatmaps with dendrogram-based seriation
 
 The function `hmap_dendrogram()` automatically calculates distances and 
 dendrograms for rows and columns and then plots the heatmap. The order method can
@@ -100,14 +100,14 @@ get_order(o, 2)
 #| fig-show: hold
 #| out-width: 50%
 #| layout-ncol: 2 
-plot(o[[2]])
+plot(get_hclust(o, 2))
 
 hmap_dendrogram(Wood, order = o, main = "Wood")
 ```
 
 
 
-Package `DendSer` offers more dendrogram seriation methods. These methods can be registered using \`register_DendSer()\`\`
+Package `DendSer` offers more dendrogram seriation methods. These methods can be registered using `register_DendSer()`.
 
 ```{r}
 #| fig-asp: 1
@@ -118,7 +118,7 @@ register_DendSer()
 hmap_dendrogram(Wood, order = "DendSer_BAR", main = "Wood (Banded anti-Robinson)")
 ```
 
-## Heatmaps with distance matrices
+# Heatmaps with distance matrices
 
 Instead of dendrograms, also reordered distance matrices can be displayed in the margins. This follows the matrix visualization approach of @seriation:Legat:2005, which shows the data matrix together with the proximity matrices of the rows and the columns, all permuted by the same seriation orders.
 
@@ -142,7 +142,7 @@ hmap_dist(Wood, order = "R2E", main = "Wood")
 hmap_dist(Wood, order = "TSP", main = "Wood")
 ```
 
-### Colors with pimage and hmap
+## Colors with pimage and hmap
 
 Colors can be specified consistently for heatmaps.
 
@@ -163,7 +163,7 @@ hmap_dist(Wood, col = viridis::viridis(100),
 
 There are many other packages to create color palettes in R like `RColorBrewer` or `colorspaces`.
 
-## ggplot2
+# ggplot2
 
 `gghmap()` currently does not support dendrograms or distances.
 

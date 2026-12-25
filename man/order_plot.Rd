@@ -171,7 +171,7 @@ o <- order_plot(x)
 o
 
 str(get_order(o))
-plot(as.hclust(o))
+plot(get_hclust(o))
 
 # Mark jumps (distance > 2) with dashed lines
 order_plot(x, o, mark_jumps = 2)

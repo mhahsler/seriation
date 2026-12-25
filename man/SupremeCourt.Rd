@@ -36,7 +36,7 @@ dissplot(SupremeCourt_dist, order = o)
 o <- seriate(SupremeCourt_dist, method = "OLO_single")
 o
 
-plot(as.hclust(o))
+plot(get_hclust(o))
 
 # Use multi-dimensional scaling 
 o <- seriate(SupremeCourt_dist, method = "sammon")

@@ -246,7 +246,7 @@ order_plot(x, order = o, mark_jumps = 5)
 
 # The order also contains the order as a vector and a reordered dendrogram
 str(get_order(o))
-plot(as.hclust(o), labels = FALSE)
+plot(get_hclust(o), labels = FALSE)
 
 # Smooth the profile: median distances to the previous 10 objects using lines
 profile_plot(x, order = o, type = "l", bandwidth = 10)

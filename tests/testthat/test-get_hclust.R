@@ -1,4 +1,4 @@
-test_that("as.hclust() returns the dendrogram of an order", {
+test_that("get_hclust() returns the dendrogram of an order", {
   set.seed(1234)
   x <- matrix(rnorm(80), ncol = 2, dimnames = list(paste0("o", 1:40), NULL))
   d <- dist(x)
@@ -7,34 +7,34 @@ test_that("as.hclust() returns the dendrogram of an order", {
 
   # seriation results
   o <- seriate(d, "GW")
-  hc <- as.hclust(o)
+  hc <- get_hclust(o)
   expect_identical(class(hc), "hclust")
   expect_equal(hc$order, as.integer(get_order(o)), ignore_attr = TRUE)
-  expect_identical(class(as.hclust(o[[1]])), "hclust")
-  expect_equal(as.hclust(o[[1]])$merge, hc$merge)
+  expect_identical(class(get_hclust(o[[1]])), "hclust")
+  expect_equal(get_hclust(o[[1]])$merge, hc$merge)
   expect_no_error(plot(hc))
 
   # the results of the plot functions
   for (r in list(order_plot(x, order = "OLO"), profile_plot(x, order = "OLO"),
     order_plot(d, order = o), profile_plot(d, order = o))) {
-    h <- as.hclust(r)
+    h <- get_hclust(r)
     expect_s3_class(h, "hclust")
     expect_equal(as.integer(h$order), as.integer(get_order(r)))
   }
-  expect_equal(as.hclust(order_plot(d, order = o))$merge, hc$merge)
+  expect_equal(get_hclust(order_plot(d, order = o))$merge, hc$merge)
 
   # dissplot without clusters has the dendrogram, with clusters not
   ds <- dissplot(d, order = "GW", sample = NULL)
-  expect_s3_class(as.hclust(ds), "hclust")
-  expect_error(as.hclust(dissplot(d, cluster = rep(1:2, each = 20), sample = NULL)),
+  expect_s3_class(get_hclust(ds), "hclust")
+  expect_error(get_hclust(dissplot(d, cluster = rep(1:2, each = 20), sample = NULL)),
     "No dendrogram")
 
   # no dendrogram available
-  expect_error(as.hclust(seriate(d, "TSP")), "No dendrogram")
-  expect_error(as.hclust(seriate(d, "TSP")[[1]]), "TSP")
-  expect_error(as.hclust(order_plot(x, order = "TSP")), "No dendrogram")
-  expect_error(as.hclust(profile_plot(x, order = sample(40))), "No dendrogram")
-  expect_error(as.hclust(ser_permutation(sample(10))), "No dendrogram")
+  expect_error(get_hclust(seriate(d, "TSP")), "No dendrogram")
+  expect_error(get_hclust(seriate(d, "TSP")[[1]]), "TSP")
+  expect_error(get_hclust(order_plot(x, order = "TSP")), "No dendrogram")
+  expect_error(get_hclust(profile_plot(x, order = sample(40))), "No dendrogram")
+  expect_error(get_hclust(ser_permutation(sample(10))), "No dendrogram")
 })
 
 test_that("get_order() works for the results of the plot functions", {
@@ -58,26 +58,39 @@ test_that("hclust objects have the call of seriate() and the seriation method", 
   x <- matrix(rnorm(80), ncol = 2)
   d <- dist(x)
 
-  hc <- as.hclust(seriate(d, "GW_single"))
+  hc <- get_hclust(seriate(d, "GW_single"))
   expect_identical(hc$method, "GW_single")
   expect_identical(deparse(hc$call), 'seriate(x = d, method = "GW_single")')
   expect_identical(hc$dist.method, "euclidean")
-  expect_identical(as.hclust(seriate(d, "OLO"))$method, "OLO")
+  expect_identical(get_hclust(seriate(d, "OLO"))$method, "OLO")
 
   # heatmap seriation of a matrix
   hm <- seriate(x, "Heatmap")
-  expect_identical(deparse(as.hclust(hm)$call), 'seriate(x = x, method = "Heatmap")')
-  expect_identical(as.hclust(hm)$method, "OLO_complete")
-  expect_identical(as.hclust(hm, dim = 2)$method, "OLO_complete")
+  expect_identical(deparse(get_hclust(hm)$call), 'seriate(x = x, method = "Heatmap")')
+  expect_identical(get_hclust(hm)$method, "OLO_complete")
+  expect_identical(get_hclust(hm, dim = 2)$method, "OLO_complete")
 
   # a user supplied dendrogram is not changed
   my <- hclust(d, "single")
   o <- seriate(d, "GW", hclust = my)
-  expect_identical(as.hclust(o)$call, my$call)
-  expect_identical(as.hclust(o)$method, "single")
+  expect_identical(get_hclust(o)$call, my$call)
+  expect_identical(get_hclust(o)$method, "single")
 
   # the labels of plot() come from the call
   pdf(NULL); on.exit(dev.off())
   expect_no_error(plot(hc))
   expect_output(print(hc), "seriate")
+})
+
+test_that("get_hclust() works for matrices (dim) and has a default error", {
+  data("Wood")
+  o <- seriate(Wood, "Heatmap")
+  h1 <- get_hclust(o)
+  h2 <- get_hclust(o, dim = 2)
+  expect_s3_class(h1, "hclust")
+  expect_s3_class(h2, "hclust")
+  expect_length(h1$order, nrow(Wood))
+  expect_length(h2$order, ncol(Wood))
+  expect_equal(as.integer(h2$order), as.integer(get_order(o, 2)))
+  expect_error(get_hclust(1:10), "No dendrogram accessor")
 })

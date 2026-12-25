@@ -14,7 +14,7 @@
 * __Order plots:__ New `order_plot()` and `ggorder_plot()` show an order on the data projected
   to 2D (symbol areas are proportional to the sample weights). New `profile_plot()`,
   `ggprofile_plot()` and `profile_values()` show the seriation profile (1D) of an order.
-* New `as.hclust()` methods extract the dendrogram from a seriation (`ser_permutation`, `ser_permutation_vector`).
+* New `get_hclust()` extracts the dendrogram from a seriation (`ser_permutation`, `ser_permutation_vector`; use `dim` for matrices).
   `get_order()` also works for the results of these plot functions.
 * `dissplot()` returns the order as a `ser_permutation` (like `seriate()`), which contains the
   dendrogram if the matrix is reordered by a hierarchical method.

@@ -30,9 +30,7 @@ many seriation methods have a time complexity of $O(n^2)$ or $O(n^3)$.
 This makes it impractical to seriate (or to visualize) very large data
 sets directly. This vignette shows how the package **seriation**
 [@seriation:Hahsler+Hornik:2008] uses a *sample* of the objects to reduce the
-problem size. The idea was introduced for visual cluster tendency
-assessment of large data sets in scalable VAT [@seriation:Hathaway:2006] and
-clusiVAT [@seriation:Kumar:2013]. We will
+problem size. The typical workflow is:
 
 1. compare the sampling methods,
 2. seriate a sample,

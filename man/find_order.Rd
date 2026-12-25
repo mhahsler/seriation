@@ -75,7 +75,7 @@ find_order(d, sample(20))
 }
 \seealso{
 Other permutation:
-\code{\link{as_hclust}},
+\code{\link[=get_hclust]{get_hclust()}},
 \code{\link[=get_order]{get_order()}},
 \code{\link[=permutation_vector2matrix]{permutation_vector2matrix()}},
 \code{\link[=permute]{permute()}},

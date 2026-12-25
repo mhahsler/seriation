@@ -90,7 +90,6 @@ Collate:
     'VAT.R'
     'Wood.R'
     'Zoo.R'
-    'as_hclust.R'
     'bertinplot.R'
     'criterion.R'
     'criterion.array.R'
@@ -99,6 +98,7 @@ Collate:
     'dissplot.R'
     'extend_order.R'
     'find_order.R'
+    'get_hclust.R'
     'get_order.R'
     'ggVAT.R'
     'ggbertinplot.R'
@@ -162,4 +162,4 @@ Collate:
     'seriate_reverse.R'
     'seriate_spectral.R'
     'uniscale.R'
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2

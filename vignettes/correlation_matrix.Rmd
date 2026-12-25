@@ -18,8 +18,6 @@ A correlation matrix is a square, symmetric matrix that shows the pairwise corre
 - `pimage()`
 - `ggpimage()`
 
-To cite the **seriation** package, please use @seriation:Hahsler+Hornik:2008.
-
 ## Prepare the data
 
 As an example, we use the `mtcars` dataset which contains data about fuel consumption and 10 aspects of automobile design and performance for 32 automobiles (1973-74 models).

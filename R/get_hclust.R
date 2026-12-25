@@ -22,8 +22,10 @@
 #' `"OLO"` or `"HC"`) also create a dendrogram. It is stored with the
 #' permutation in the result of [seriate()]. The plot functions [dissplot()],
 #' [order_plot()] and [profile_plot()] return this information as part of the
-#' order they used. `as.hclust()` extracts the dendrogram as an [hclust]
-#' object.
+#' order they used. `get_hclust()` extracts the dendrogram as an [hclust]
+#' object. It works like [get_order()]: for seriations of matrices
+#' (class [ser_permutation]) the dimension is selected with `dim`
+#' (1 = rows, 2 = columns).
 #'
 #' The methods work for objects of class [ser_permutation_vector],
 #' [ser_permutation] (the dendrogram of the permutation for dimension `dim`) and
@@ -56,19 +58,29 @@
 #' plot(x, col = attr(x, "id"))
 #' d <- dist(x)
 #'
-#' # seriation
+#' # seriation of a dissimilarity matrix
 #' o <- seriate(d, "GW_single")
-#' hc <- as.hclust(o)
+#' hc <- get_hclust(o)
 #' hc
 #' plot(hc, labels = FALSE)
 #'
+#' # seriation of a data matrix has a dendrogram for rows and columns
+#' data("Wood")
+#' o <- seriate(Wood, "Heatmap")
+#' plot(get_hclust(o, dim = 1), labels = FALSE)
+#' plot(get_hclust(o, dim = 2))
+#'
 #' # the result of a plot
 #' r <- profile_plot(d, order = "OLO_single")
-#' as.hclust(r)
-#' @name as_hclust
-#' @aliases as.hclust.ser_permutation_vector as.hclust.ser_permutation as.hclust.plot_order as.hclust.reordered_cluster_dissimilarity_matrix
-#' @importFrom stats as.hclust
-NULL
+#' get_hclust(r)
+#' @export
+get_hclust <- function(x, ...)
+  UseMethod("get_hclust")
+
+#' @export
+get_hclust.default <- function(x, ...)
+  stop(gettextf("No dendrogram accessor implemented for class '%s'. ",
+    class(x)[1L]), call. = FALSE)
 
 ## the dendrogram of a ser_permutation_vector or an error
 .dendrogram_of <- function(x) {
@@ -101,22 +113,22 @@ NULL
   .dendrogram_of(o)
 }
 
-#' @rdname as_hclust
+#' @rdname get_hclust
 #' @export
-as.hclust.ser_permutation_vector <- function(x, ...)
+get_hclust.ser_permutation_vector <- function(x, ...)
   .dendrogram_of(x)
 
-#' @rdname as_hclust
+#' @rdname get_hclust
 #' @export
-as.hclust.ser_permutation <- function(x, dim = 1L, ...)
+get_hclust.ser_permutation <- function(x, dim = 1L, ...)
   .dendrogram_of(x[[dim]])
 
-#' @rdname as_hclust
+#' @rdname get_hclust
 #' @export
-as.hclust.plot_order <- function(x, dim = 1L, ...)
+get_hclust.plot_order <- function(x, dim = 1L, ...)
   .dendrogram_of_result(x, dim)
 
-#' @rdname as_hclust
+#' @rdname get_hclust
 #' @export
-as.hclust.reordered_cluster_dissimilarity_matrix <- function(x, dim = 1L, ...)
+get_hclust.reordered_cluster_dissimilarity_matrix <- function(x, dim = 1L, ...)
   .dendrogram_of_result(x, dim)
