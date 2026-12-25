@@ -1,0 +1,52 @@
+# Reverse dependency checks. Runs only when started manually
+# (GitHub -> Actions -> revdep -> Run workflow).
+on:
+  workflow_dispatch:
+    inputs:
+      num_workers:
+        description: "Number of parallel workers"
+        default: "4"
+        required: false
+
+name: revdep
+
+permissions: read-all
+
+jobs:
+  revdep:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      R_REMOTES_NO_ERRORS_FROM_WARNINGS: true
+      _R_CHECK_FORCE_SUGGESTS_: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: r-lib/actions/setup-pandoc@v2
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: any::devtools, r-lib/revdepcheck
+          needs: check
+
+      - name: Run reverse dependency checks
+        run: revdepcheck::revdep_check(num_workers = ${{ inputs.num_workers }}, quiet = FALSE)
+        shell: Rscript {0}
+
+      - name: Summarize results
+        if: always()
+        run: |
+          revdepcheck::revdep_report_summary()
+          revdepcheck::revdep_report()
+        shell: Rscript {0}
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: revdep
+          path: revdep/
