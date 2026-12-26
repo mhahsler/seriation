@@ -18,7 +18,8 @@ knitr::opts_chunk$set(
   comment = "#>",
   fig.align = "center",
   fig.width = 6,
-  fig.height = 5
+  fig.height = 5,
+  dpi = 72
 )
 ```
 
@@ -60,7 +61,7 @@ plot(x, col = id + 1, pch = 16, cex = .5, asp = 1,
 
 The distance matrix of all objects already needs a considerable amount of
 memory, and the time complexity of most seriation methods
-(see the vignette on [implemented methods](seriation_methods_dist.html)) grows
+(see the vignette on [implemented methods](https://michael.hahsler.net/seriation/articles/seriation_methods_dist.html)) grows
 quickly with the number of objects. The `complexity` field of the methods
 gives the worst-case time complexity.
 
@@ -156,8 +157,9 @@ it, and visualize the result with `pimage()`.
 ```{r seriate_sample}
 #| fig-asp: 1
 #| fig-show: hold
-#| out-width: 33%
-#| layout-ncol: 3
+#| out-width: 49%
+#| fig-align: default
+#| layout-ncol: 2
 d <- dist(x[s, ])
 o <- seriate(d, method = "GW")
 o
@@ -277,7 +279,8 @@ plot the extended orders using all objects (`sample = NULL`).
 ```{r extended_order_plot, fig.width=8, fig.height=4.5}
 #| fig-asp: 1
 #| fig-show: hold
-#| out-width: 33%
+#| out-width: 32%
+#| fig-align: default
 #| layout-ncol: 3
 order_plot(x, order = o_dist, sample = NULL, mark_jumps = 5,
   main = "Extended order (distance)")
@@ -292,7 +295,8 @@ all objects. Long jumps between groups are visible as peaks.
 
 ```{r extended_profile, fig.height=4}
 #| fig-show: hold
-#| out-width: 50%
+#| out-width: 49%
+#| fig-align: default
 #| layout-ncol: 2
 profile_plot(x, order = o_dist, sample = NULL, main = "distance")
 profile_plot(x, order = o_seriate_tsp, sample = NULL, main = "seriate with TSP")

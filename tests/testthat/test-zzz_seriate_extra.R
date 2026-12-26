@@ -62,25 +62,6 @@ test_that("GA seriation returns an order", {
   expect_length(o[[1]], 4L)
 })
 
-test_that("VAE seriation returns orders", {
-  # This produces many messages, and Python leaves temporary files that upset
-  # CRAN checks. Only run 10 epochs if the test is enabled manually.
-  skip("Automatic VAE test is disabled. Run it manually.")
-  skip_if_not_installed("keras")
-
-  suppressMessages({
-    register_vae()
-    o <- seriate(d, "VAE", epochs = 10)
-  })
-
-  expect_equal(length(o[[1]]), 4L)
-
-  o <- seriate(x, "VAE", epochs = 10)
-  expect_equal(length(o[[1L]]), 4L)
-  expect_equal(length(o[[2L]]), 5L)
-})
-
-
 test_that("methods from optional packages have a time complexity", {
   for (r in c("register_DendSer", "register_GA", "register_smacof", "register_vegan",
     "register_optics", "register_tsne", "register_umap"))

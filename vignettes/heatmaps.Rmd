@@ -24,13 +24,17 @@ A [Heatmap](https://en.wikipedia.org/wiki/Heat_map) uses colored tiles to repres
 
 As an example, we use the `Wood` dataset with the normalized gene expression data (a sample of 136 genes) for wood formation in poplar trees in 6 locations. In case the data already has some order, we randomly reorder rows and columns for this example.
 
+```{r dpi_setup, include=FALSE}
+knitr::opts_chunk$set(dpi = 72)
+```
+
 ```{r}
 library("seriation")
 data("Wood")
 Wood <- Wood[sample(nrow(Wood)), sample(ncol(Wood))]
 dim(Wood)
 
-DT::datatable(round(Wood, 2))
+head(round(Wood, 2))
 ```
 
 Here is a simple heatmap without reordering. No structure is visible.
@@ -207,7 +211,11 @@ heatmap(Wood, Rowv =  get_rank(o, 1), Colv =  get_rank(o, 2))
 
 The package creates interactive heatmaps. It already uses the package `seriation` for parameter `seriate` and supports the `OLO` and `GW` methods.
 
-```{r}
+The examples create self-contained `plotly` HTML widgets which are very large,
+so we do not run the code here. Copy-and-paste the code to create the 
+interactive plots.
+
+```{r, eval = FALSE}
 #| fig-asp: 1
 #| fig-show: hold
 #| out-width: 50%
@@ -220,7 +228,7 @@ heatmaply(Wood, seriate = "OLO", main = "OLO")
 
 Any dendrogram-based seriation method from `seriation` can be supplied.
 
-```{r}
+```{r, eval = FALSE}
 #| fig-asp: 1
 #| fig-show: hold
 #| out-width: 50%

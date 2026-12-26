@@ -227,7 +227,7 @@ structure, or the chosen dissimilarity measure or ordering method
 may not suit it.
 }
 
-The vignette \href{https://michael.hahsler.net/seriation/articles/visual_patterns.html}{Visual Inspection of Seriation Patterns}
+The vignette \href{https://michael.hahsler.net/seriation/articles/visual_patterns.html}{Identifying Seriation Patterns}
 shows examples of these patterns.
 }
 

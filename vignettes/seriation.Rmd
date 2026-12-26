@@ -16,7 +16,8 @@ link-citations: yes
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
-  fig.align = "center"
+  fig.align = "center",
+  dpi = 72
 )
 library(seriation)
 set.seed(1234)
@@ -237,7 +238,7 @@ To choose a suitable criterion and seriation method, consult [vignettes supplied
 A comprehensive comparison of different seriation methods can also be found in
 the paper 
 [An experimental comparison of seriation methods for one-mode two-way data](http://dx.doi.org/10.1016/j.ejor.2016.08.066)
-([open-access preprint](http://michael.hahsler.net/research/paper/EJOR_seriation_2016.pdf)).
+([open-access preprint](https://michael.hahsler.net/research/paper/EJOR_seriation_2016.pdf)).
 Useful starting points are:
 
 - `"Spectral"` and `"QAP_2SUM"` for general dissimilarity data,
@@ -265,11 +266,11 @@ directly through `...`.
 
 The package includes more focused guides:
 
-- [Seriation methods for dissimilarity data](seriation_methods_dist.html) and
-  [Seriation methods for data matrices](seriation_methods_array.html) list
+- [Seriation methods for dissimilarity data](https://michael.hahsler.net/seriation/articles/seriation_methods_dist.html) and
+  [Seriation methods for data matrices](https://michael.hahsler.net/seriation/articles/seriation_methods_array.html) list
   the available algorithms and their control parameters.
-- [Seriation criteria for dissimilarity data](seriation_criteria_dist.html) and
-  [Seriation criteria for data matrices](seriation_criteria_array.html) describe
+- [Seriation criteria for dissimilarity data](https://michael.hahsler.net/seriation/articles/seriation_criteria_dist.html) and
+  [Seriation criteria for data matrices](https://michael.hahsler.net/seriation/articles/seriation_criteria_array.html) describe
   measures for evaluating an order.
 - [Heatmaps](heatmaps.html) covers `pimage()`, `hmap()`, and `gghmap()`.
 - [Correlation matrices](correlation_matrix.html) shows methods designed for

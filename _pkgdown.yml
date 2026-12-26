@@ -8,13 +8,13 @@ toc:
 
 articles:
 - title: Implemented Seriation Methods
-  contents: [seriation_methods_dist, seriation_methods_array]
+  contents: [articles/seriation_methods_dist, articles/seriation_methods_array]
 - title: Implemented Seriation Criteria
-  contents: [seriation_criteria_dist, seriation_criteria_array]
+  contents: [articles/seriation_criteria_dist, articles/seriation_criteria_array]
 - title: About Seriation Methods
-  contents: [comparison_dist, comparison_array, visual_patterns]
+  contents: [articles/visual_patterns, articles/comparison_dist, articles/comparison_array]
 - title: How-to Guides
-  contents: [sampling, heatmaps, correlation_matrix, tpPL]
+  contents: [sampling, heatmaps, correlation_matrix, articles/tpPL]
 
 reference:
 - title: Seriation Methods

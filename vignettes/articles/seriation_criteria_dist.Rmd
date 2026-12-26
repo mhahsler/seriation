@@ -4,11 +4,7 @@ author: "Michael Hahsler"
 output:
   rmarkdown::html_vignette:
     toc: true
-vignette: >
-    %\VignetteIndexEntry{Seriation Criteria for Dissimilarity Data (dist)}
-    %\VignetteEngine{knitr::rmarkdown}
-    %\VignetteEncoding{UTF-8}  
-bibliography: seriation.bib
+bibliography: ../seriation.bib
 link-citations: yes
 nocite: |
   @seriation:Barnard:1993, @seriation:Caraux:2005, @seriation:Chen:2002, @seriation:Earle:2015, @hahsler:Hahsler2016d, @seriation:Hubert:1976, @seriation:Hubert:2001, @seriation:McCormick:1972, @seriation:Niermann:2005, @seriation:Robinson:1951, @seriation:Tien:2008
@@ -17,6 +13,10 @@ nocite: |
 This document contains the seriation criteria for judging the quality of permutations of dissimilarity data (`dist` objects) implemented in the R package **seriation** [@seriation:Hahsler+Hornik:2008]. The criteria for data matrices, tables and data.frames are listed in [Seriation Criteria for Data Matrices](seriation_criteria_array.html).
 
 This list was created for the following version of seriation:
+
+```{r dpi_setup, include=FALSE}
+knitr::opts_chunk$set(dpi = 72)
+```
 
 ```{r}
 library("seriation")

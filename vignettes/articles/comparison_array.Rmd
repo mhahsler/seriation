@@ -3,11 +3,7 @@ title: "A Comparison of Seriation Methods for Data Matrices"
 author: "Michael Hahsler"
 output:
   rmarkdown::html_vignette
-vignette: >
-    %\VignetteIndexEntry{A Comparison of Seriation Methods for Data Matrices}
-    %\VignetteEngine{knitr::rmarkdown}
-    %\VignetteEncoding{UTF-8}  
-bibliography: seriation.bib
+bibliography: ../seriation.bib
 link-citations: yes
 ---
 
@@ -30,6 +26,10 @@ results will give some general idea about how the methods compare in practice.
 Note that also just the flowers can be seriated using a distance matrix. 
 The comparison of the methods for dissimilarity data can be found in
 [A Comparison of Seriation Methods for Dissimilarity Data](comparison_dist.html).
+
+```{r dpi_setup, include=FALSE}
+knitr::opts_chunk$set(dpi = 72)
+```
 
 ```{r}
 set.seed(1234)

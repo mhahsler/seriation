@@ -1,13 +1,9 @@
 ---
-title: "  Visual Inspection of Seriation Patterns"
+title: "Identifying Seriation Patterns"
 author: "Michael Hahsler"
 output:
   rmarkdown::html_vignette
-vignette: >
-    %\VignetteIndexEntry{Visual Inspection of Seriation Patterns}
-    %\VignetteEngine{knitr::rmarkdown}
-    %\VignetteEncoding{UTF-8}
-bibliography: seriation.bib
+bibliography: ../seriation.bib
 link-citations: yes
 ---
 
@@ -27,6 +23,10 @@ package **seriation** [@seriation:Hahsler+Hornik:2008].
 
 
 ## Data creation
+
+```{r dpi_setup, include=FALSE}
+knitr::opts_chunk$set(dpi = 72)
+```
 
 ```{r setup, message=FALSE, warning=FALSE}
 library("seriation")

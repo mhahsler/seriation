@@ -20,3 +20,5 @@ revdep
 ^\.claude$
 ^Rplots\.pdf$
 ^figure$
+^vignettes/articles$
+/\.claude$

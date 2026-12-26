@@ -55,7 +55,7 @@
 #'   structure, or the chosen dissimilarity measure or ordering method 
 #'   may not suit it. 
 #' 
-#' The vignette [Visual Inspection of Seriation Patterns](https://michael.hahsler.net/seriation/articles/visual_patterns.html)
+#' The vignette [Identifying Seriation Patterns](https://michael.hahsler.net/seriation/articles/visual_patterns.html)
 #' shows examples of these patterns.
 #' 
 #' 

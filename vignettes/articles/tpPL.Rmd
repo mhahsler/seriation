@@ -3,11 +3,7 @@ title: "How to use Tree-Penalized Path Length Criterion with Package seriation"
 author: "Michael Hahsler"
 output:
   rmarkdown::html_vignette
-vignette: >
-    %\VignetteIndexEntry{How to use Tree-Penalized Path Length Criterion with Package seriation}
-    %\VignetteEngine{knitr::rmarkdown}
-    %\VignetteEncoding{UTF-8} 
-bibliography: seriation.bib
+bibliography: ../seriation.bib
 link-citations: yes
 ---
 
@@ -24,6 +20,10 @@ $$T = D * \beta P$$ where $P$ contains the cophenetic distances for a hierarchic
 ## Numeric Example
 
 We use a sample of the Chameleon data set 7 which comes with the seriation package and has a cluster structure.
+
+```{r dpi_setup, include=FALSE}
+knitr::opts_chunk$set(dpi = 72)
+```
 
 ```{r}
 library("seriation")

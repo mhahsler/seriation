@@ -22,13 +22,17 @@ A correlation matrix is a square, symmetric matrix that shows the pairwise corre
 
 As an example, we use the `mtcars` dataset which contains data about fuel consumption and 10 aspects of automobile design and performance for 32 automobiles (1973-74 models).
 
+```{r dpi_setup, include=FALSE}
+knitr::opts_chunk$set(dpi = 72)
+```
+
 ```{r}
 if (!require("seriation")) install.packages("seriation")
 
 library("seriation")
 data("mtcars")
 
-DT::datatable(mtcars)
+head(mtcars)
 ```
 
 We calculate a correlation matrix.

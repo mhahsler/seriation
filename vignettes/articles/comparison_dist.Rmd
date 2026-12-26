@@ -3,11 +3,7 @@ title: "A Comparison of Seriation Methods for Dissimilarity Data (dist)"
 author: "Michael Hahsler"
 output:
   rmarkdown::html_vignette
-vignette: >
-    %\VignetteIndexEntry{A Comparison of Seriation Methods for Dissimilarity Data (dist)}
-    %\VignetteEngine{knitr::rmarkdown}
-    %\VignetteEncoding{UTF-8}  
-bibliography: seriation.bib
+bibliography: ../seriation.bib
 link-citations: yes
 ---
 
@@ -25,6 +21,10 @@ While this comparison only uses a single data set, the
 results will give some general idea about how the methods compare in practice.
 A detailed comparison of 
 several popular methods for distance matrices can be found in @hahsler:Hahsler2016d.
+
+```{r dpi_setup, include=FALSE}
+knitr::opts_chunk$set(dpi = 72)
+```
 
 ```{r}
 set.seed(1234)

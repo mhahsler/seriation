@@ -3,11 +3,7 @@ title: "Seriation Methods for Data Matrices, Tables and Data Frames"
 output:
   rmarkdown::html_vignette:
       toc: true
-vignette: >
-    %\VignetteIndexEntry{Seriation Methods for Data Matrices, Tables and Data Frames}
-    %\VignetteEngine{knitr::rmarkdown}
-    %\VignetteEncoding{UTF-8}  
-bibliography: seriation.bib
+bibliography: ../seriation.bib
 link-citations: yes
 nocite: |
   @seriation:Arabie:1990, @seriation:Bar-Joseph:2001, @seriation:Brower:1988, @seriation:Friendly:2002, @seriation:Friendly:2023, @seriation:Lenstra:1974, @seriation:McCormick:1972, @seriation:McInnes:2018, @seriation:vanderMaaten:2008
@@ -16,6 +12,10 @@ nocite: |
 This document contains the seriation methods for data matrices, tables and data.frames (two-way data) currently implemented in the R package **seriation** [@seriation:Hahsler+Hornik:2008]. The methods for dissimilarity data (`dist` objects) are listed in [Seriation Methods for Dissimilarity Data](seriation_methods_dist.html). Many of them can also be used for the rows and columns of a matrix (see the group "Seriating rows and columns separately using dissimilarities").
 
 This list was created for the following version of seriation:
+
+```{r dpi_setup, include=FALSE}
+knitr::opts_chunk$set(dpi = 72)
+```
 
 ```{r}
 library("seriation")
