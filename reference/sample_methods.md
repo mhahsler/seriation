@@ -306,7 +306,7 @@ samples.
 Hathaway, R.J., Bezdek, J.C., and Huband, J.M. (2006): Scalable visual
 assessment of cluster tendency for large data sets. *Pattern
 Recognition,* **39**(7), 1315–1324.
-<https://doi.org/10.1016/j.patcog.2006.02.011>
+[doi:10.1016/j.patcog.2006.02.011](https://doi.org/10.1016/j.patcog.2006.02.011)
 
 Kumar, D., M. Palaniswami, S. Rajasegarar, C. Leckie, J.C. Bezdek and
 T.C. Havens (2013): clusiVAT: A Mixed Visual/Numerical Clustering

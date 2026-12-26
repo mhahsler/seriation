@@ -327,7 +327,7 @@ relative cluster sizes. Some patterns are less clear-cut:
   cluster structure, or the chosen dissimilarity measure or ordering
   method may not suit it.
 
-The vignette [Visual Inspection of Seriation
+The vignette [Identifying Seriation
 Patterns](https://michael.hahsler.net/seriation/articles/visual_patterns.html)
 shows examples of these patterns.
 

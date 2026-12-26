@@ -110,10 +110,10 @@ contains the cluster of each object (0 is an outlier). Note: We only use
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, col <span class="op">=</span> <span class="va">id</span> <span class="op">+</span> <span class="fl">1</span>, pch <span class="op">=</span> <span class="fl">16</span>, cex <span class="op">=</span> <span class="fl">.5</span>, asp <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  main <span class="op">=</span> <span class="st">"Data (outliers are black)"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="sampling_files/figure-html/data-1.png" class="r-plt" alt="" width="576" style="display: block; margin: auto;"></p>
+<p><img src="sampling_files/figure-html/data-1.png" class="r-plt" alt="" width="432" style="display: block; margin: auto;"></p>
 <p>The distance matrix of all objects already needs a considerable
 amount of memory, and the time complexity of most seriation methods (see
-the vignette on <a href="seriation_methods_dist.html">implemented
+the vignette on <a href="https://michael.hahsler.net/seriation/articles/seriation_methods_dist.html">implemented
 methods</a>) grows quickly with the number of objects. The
 <code>complexity</code> field of the methods gives the worst-case time
 complexity.</p>
@@ -188,7 +188,7 @@ from all leaders becomes a new leader, so every object is within
 <span>    xlab <span class="op">=</span> <span class="st">""</span>, ylab <span class="op">=</span> <span class="st">""</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/graphics/points.html" class="external-link">points</a></span><span class="op">(</span><span class="va">x</span><span class="op">[</span><span class="va">samples</span><span class="op">[[</span><span class="va">n</span><span class="op">]</span><span class="op">]</span>, <span class="op">]</span>, col <span class="op">=</span> <span class="st">"red"</span>, pch <span class="op">=</span> <span class="fl">16</span>, cex <span class="op">=</span> <span class="fl">.6</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>
-<p><img src="sampling_files/figure-html/samplers-1.png" class="r-plt" alt="" width="768" style="display: block; margin: auto;"></p>
+<p><img src="sampling_files/figure-html/samplers-1.png" class="r-plt" alt="" width="576" style="display: block; margin: auto;"></p>
 <p>Random sampling reflects the density of the data, but misses the
 small cluster and the outliers. The other methods spread the sample over
 the data and are much more likely to represent small clusters and
@@ -241,7 +241,7 @@ result with <code><a href="../reference/pimage.html">pimage()</a></code>.</p>
 <span></span>
 <span><span class="fu"><a href="../reference/pimage.html">pimage</a></span><span class="op">(</span><span class="va">d</span>, <span class="va">o</span>, main <span class="op">=</span> <span class="st">"Sample of 100 objects (GW)"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/pimage.html">pimage</a></span><span class="op">(</span><span class="va">d</span>, <span class="va">o</span>, main <span class="op">=</span> <span class="st">"Sample of 100 objects (GW, weighted)"</span>, weight <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">s</span>, <span class="st">"weight"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="sampling_files/figure-html/seriate_sample-1.png" class="r-plt" alt="" width="33%" style="display: block; margin: auto;"><img src="sampling_files/figure-html/seriate_sample-2.png" class="r-plt" alt="" width="33%" style="display: block; margin: auto;"></p>
+<p><img src="sampling_files/figure-html/seriate_sample-1.png" class="r-plt" alt="" width="49%"><img src="sampling_files/figure-html/seriate_sample-2.png" class="r-plt" alt="" width="49%"></p>
 <p>The small cluster and the outliers are part of the sample, so they
 are visible in the ordered dissimilarity matrix. The weighted version
 makes the outliers almost disappear since they only represent a single
@@ -260,7 +260,7 @@ calculated. The result of a sampling function can also be used.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1234</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="st">"GW_single"</span>, sample <span class="op">=</span> \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="../reference/sample_methods.html">sample_mmrs</a></span><span class="op">(</span><span class="va">x</span>, <span class="fl">100</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Using a maximin random (MMRS) sample of 100 of 10000 objects. Use 'sample = NULL' to plot all objects.</span></span></code></pre></div>
-<p><img src="sampling_files/figure-html/dissplot-1.png" class="r-plt" alt="" width="576" style="display: block; margin: auto;"></p>
+<p><img src="sampling_files/figure-html/dissplot-1.png" class="r-plt" alt="" width="432" style="display: block; margin: auto;"></p>
 <p><code><a href="../reference/dissplot.html">dissplot()</a></code> draws each sampled object with a width and
 height proportional to its weight, so the sizes of the clusters in the
 plot represent the sizes in the data. The order plot shows the order as
@@ -271,7 +271,7 @@ proportional to the weight.</p>
 <span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/order_plot.html">order_plot</a></span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="st">"GW_single"</span>, sample <span class="op">=</span> \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="../reference/sample_methods.html">sample_mmrs</a></span><span class="op">(</span><span class="va">x</span>, <span class="fl">100</span><span class="op">)</span>,</span>
 <span>  mark_jumps <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Using a maximin random (MMRS) sample of 100 of 10000 objects. Use 'sample = NULL' to plot all objects.</span></span></code></pre></div>
-<p><img src="sampling_files/figure-html/order_plot-1.png" class="r-plt" alt="" width="576" style="display: block; margin: auto;"></p>
+<p><img src="sampling_files/figure-html/order_plot-1.png" class="r-plt" alt="" width="432" style="display: block; margin: auto;"></p>
 <p>The plot functions return the order that was used together with the
 sample and the weights.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
@@ -292,14 +292,14 @@ sampled objects.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/profile_plot.html">profile_plot</a></span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="va">o</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Using a maximin random (MMRS) sample of 100 of 10000 objects. Use 'sample = NULL' to plot all objects.</span></span></code></pre></div>
-<p><img src="sampling_files/figure-html/profile_plot-1.png" class="r-plt" alt="" width="576" style="display: block; margin: auto;"></p>
+<p><img src="sampling_files/figure-html/profile_plot-1.png" class="r-plt" alt="" width="432" style="display: block; margin: auto;"></p>
 <p>For comparison, the default random sample (1000 objects) misses most
 of the outliers and the small cluster, even with the much larger sample
 size.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">o_random</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/order_plot.html">order_plot</a></span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="st">"GW"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Using a random sample of 1000 of 10000 objects. Use 'sample = NULL' to plot all objects.</span></span></code></pre></div>
-<p><img src="sampling_files/figure-html/default_sample-1.png" class="r-plt" alt="" width="576" style="display: block; margin: auto;"></p>
+<p><img src="sampling_files/figure-html/default_sample-1.png" class="r-plt" alt="" width="432" style="display: block; margin: auto;"></p>
 </div>
 <div class="section level2">
 <h2 id="extending-the-order-to-all-objects">Extending the order to all objects<a class="anchor" aria-label="anchor" href="#extending-the-order-to-all-objects"></a>
@@ -377,13 +377,13 @@ using all objects (<code>sample = NULL</code>).</p>
 <span>  main <span class="op">=</span> <span class="st">"Extended order (seriate)"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/order_plot.html">order_plot</a></span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="va">o_seriate_tsp</span>, sample <span class="op">=</span> <span class="cn">NULL</span>, mark_jumps <span class="op">=</span> <span class="fl">5</span>,</span>
 <span>  main <span class="op">=</span> <span class="st">"Extended order (seriate with TSP)"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="sampling_files/figure-html/extended_order_plot-1.png" class="r-plt" alt="" width="33%" style="display: block; margin: auto;"><img src="sampling_files/figure-html/extended_order_plot-2.png" class="r-plt" alt="" width="33%" style="display: block; margin: auto;"><img src="sampling_files/figure-html/extended_order_plot-3.png" class="r-plt" alt="" width="33%" style="display: block; margin: auto;"></p>
+<p><img src="sampling_files/figure-html/extended_order_plot-1.png" class="r-plt" alt="" width="32%"><img src="sampling_files/figure-html/extended_order_plot-2.png" class="r-plt" alt="" width="32%"><img src="sampling_files/figure-html/extended_order_plot-3.png" class="r-plt" alt="" width="32%"></p>
 <p>The seriation profile of an extended order shows the transitions
 between all objects. Long jumps between groups are visible as peaks.</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/profile_plot.html">profile_plot</a></span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="va">o_dist</span>, sample <span class="op">=</span> <span class="cn">NULL</span>, main <span class="op">=</span> <span class="st">"distance"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/profile_plot.html">profile_plot</a></span><span class="op">(</span><span class="va">x</span>, order <span class="op">=</span> <span class="va">o_seriate_tsp</span>, sample <span class="op">=</span> <span class="cn">NULL</span>, main <span class="op">=</span> <span class="st">"seriate with TSP"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="sampling_files/figure-html/extended_profile-1.png" class="r-plt" alt="" width="50%" style="display: block; margin: auto;"><img src="sampling_files/figure-html/extended_profile-2.png" class="r-plt" alt="" width="50%" style="display: block; margin: auto;"></p>
+<p><img src="sampling_files/figure-html/extended_profile-1.png" class="r-plt" alt="" width="49%"><img src="sampling_files/figure-html/extended_profile-2.png" class="r-plt" alt="" width="49%"></p>
 <p>We compare the orders by the length of the path through all objects
 (the sum of the distances between consecutive objects; smaller is
 better). A random order is shown for reference.</p>

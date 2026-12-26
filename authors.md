@@ -27,7 +27,7 @@
 Source:
 [`inst/CITATION`](https://github.com/mhahsler/seriation/blob/master/inst/CITATION)
 
-Hahsler M, Buchta C, Hornik K (????). *seriation: Infrastructure for
+Hahsler M, Buchta C, Hornik K (2026). *seriation: Infrastructure for
 Ordering Objects Using Seriation*.
 [doi:10.32614/CRAN.package.seriation](https://doi.org/10.32614/CRAN.package.seriation).
 R package version 1.6.1, <https://CRAN.R-project.org/package=seriation>.
@@ -35,6 +35,7 @@ R package version 1.6.1, <https://CRAN.R-project.org/package=seriation>.
     @Manual{,
       title = {seriation: Infrastructure for Ordering Objects Using Seriation},
       author = {Michael Hahsler and Christian Buchta and Kurt Hornik},
+      year = {2026},
       note = {R package version 1.6.1},
       url = {https://CRAN.R-project.org/package=seriation},
       doi = {10.32614/CRAN.package.seriation},

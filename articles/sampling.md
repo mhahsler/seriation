@@ -48,7 +48,7 @@ plot(x, col = id + 1, pch = 16, cex = .5, asp = 1,
 The distance matrix of all objects already needs a considerable amount
 of memory, and the time complexity of most seriation methods (see the
 vignette on [implemented
-methods](https://michael.hahsler.net/seriation/articles/seriation_methods_dist.md))
+methods](https://michael.hahsler.net/seriation/articles/seriation_methods_dist.html))
 grows quickly with the number of objects. The `complexity` field of the
 methods gives the worst-case time complexity.
 

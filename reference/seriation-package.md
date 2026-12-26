@@ -3,9 +3,8 @@
 Infrastructure for ordering objects with an implementation of several
 seriation/sequencing/ordination techniques to reorder matrices,
 dissimilarity matrices, and dendrograms. Also provides (optimally)
-reordered heatmaps, color images and clustering visualizations like
-dissimilarity plots, and visual assessment of cluster tendency plots
-(VAT and iVAT). Hahsler et al (2008)
+reordered heatmaps, color images and the clustering visualization
+dissimilarity plots. Hahsler et al (2008)
 [doi:10.18637/jss.v025.i03](https://doi.org/10.18637/jss.v025.i03) .
 
 ## Key functions

@@ -16,12 +16,12 @@
 
 ### About Seriation Methods
 
+- [Identifying Seriation
+  Patterns](https://michael.hahsler.net/seriation/articles/visual_patterns.md):
 - [A Comparison of Seriation Methods for Dissimilarity Data
   (dist)](https://michael.hahsler.net/seriation/articles/comparison_dist.md):
 - [A Comparison of Seriation Methods for Data
   Matrices](https://michael.hahsler.net/seriation/articles/comparison_array.md):
-- [Visual Inspection of Seriation
-  Patterns](https://michael.hahsler.net/seriation/articles/visual_patterns.md):
 
 ### How-to Guides
 

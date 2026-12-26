@@ -60,17 +60,17 @@ for (m in methods) {
 }
 ```
 
-    ## BEA took 0.032 sec.
-    ## BEA_TSP took 0.009 sec.
+    ## BEA took 0.034 sec.
+    ## BEA_TSP took 0.01 sec.
     ## CA took 0.004 sec.
-    ## Heatmap took 0.005 sec.
+    ## Heatmap took 0.006 sec.
     ## Identity took 0.002 sec.
-    ## LLE took 0.059 sec.
+    ## LLE took 0.072 sec.
     ## Mean took 0.012 sec.
     ## PCA took 0.003 sec.
     ## PCA_angle took 0.003 sec.
     ## Random took 0.002 sec.
-    ## Reverse took 0.001 sec.
+    ## Reverse took 0.002 sec.
 
 ``` r
 

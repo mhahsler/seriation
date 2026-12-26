@@ -68,7 +68,7 @@ For an experimental comparison of seriation methods, see Hahsler
 ([2017](#ref-hahsler:Hahsler2016d)) (read the
 [preprint](https://michael.hahsler.net/research/paper/EJOR_seriation_2016.pdf))
 and the vignette [A Comparison of Seriation Methods for Dissimilarity
-Data](https://michael.hahsler.net/seriation/articles/comparison_dist.md).
+Data](https://michael.hahsler.net/seriation/articles/comparison_dist.html).
 
 Seriation methods for dissimilarity data reorder the set of objects in
 the data. The methods fall into several groups based on the criteria

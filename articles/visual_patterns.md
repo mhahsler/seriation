@@ -1,4 +1,4 @@
-# Visual Inspection of Seriation Patterns
+# Identifying Seriation Patterns
 
 ## Introduction
 

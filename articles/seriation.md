@@ -202,14 +202,14 @@ o <- seriate_best(d, criterion = "AR_deviations")
 #> 
 #> Results (first was chosen):
 #>        method criterion  secs
-#> 1    spectral   0.06412 0.015
-#> 3    QAP_2SUM   0.06412 0.022
-#> 5      QAP_LS   0.06412 0.022
-#> 6 QAP_Inertia   0.06412 0.023
-#> 4     QAP_BAR   0.06619 0.022
-#> 7         TSP   0.06619 0.027
-#> 8 OLO_average   0.06619 0.004
-#> 2         MDS   0.08761 0.005
+#> 1    spectral   0.06412 0.016
+#> 3    QAP_2SUM   0.06412 0.029
+#> 5      QAP_LS   0.06412 0.028
+#> 6 QAP_Inertia   0.06412 0.028
+#> 4     QAP_BAR   0.06619 0.027
+#> 7         TSP   0.06619 0.033
+#> 8 OLO_average   0.06619 0.006
+#> 2         MDS   0.08761 0.006
 o
 #> object of class 'ser_permutation', 'list'
 #> contains permutation vectors for 1-mode data
@@ -381,7 +381,7 @@ comprehensive comparison of different seriation methods can also be
 found in the paper [An experimental comparison of seriation methods for
 one-mode two-way data](http://dx.doi.org/10.1016/j.ejor.2016.08.066)
 ([open-access
-preprint](http://michael.hahsler.net/research/paper/EJOR_seriation_2016.pdf)).
+preprint](https://michael.hahsler.net/research/paper/EJOR_seriation_2016.pdf)).
 Useful starting points are:
 
 - `"Spectral"` and `"QAP_2SUM"` for general dissimilarity data,
@@ -425,14 +425,14 @@ in `control` or directly through `...`.
 The package includes more focused guides:
 
 - [Seriation methods for dissimilarity
-  data](https://michael.hahsler.net/seriation/articles/seriation_methods_dist.md)
+  data](https://michael.hahsler.net/seriation/articles/seriation_methods_dist.html)
   and [Seriation methods for data
-  matrices](https://michael.hahsler.net/seriation/articles/seriation_methods_array.md)
+  matrices](https://michael.hahsler.net/seriation/articles/seriation_methods_array.html)
   list the available algorithms and their control parameters.
 - [Seriation criteria for dissimilarity
-  data](https://michael.hahsler.net/seriation/articles/seriation_criteria_dist.md)
+  data](https://michael.hahsler.net/seriation/articles/seriation_criteria_dist.html)
   and [Seriation criteria for data
-  matrices](https://michael.hahsler.net/seriation/articles/seriation_criteria_array.md)
+  matrices](https://michael.hahsler.net/seriation/articles/seriation_criteria_array.html)
   describe measures for evaluating an order.
 - [Heatmaps](https://michael.hahsler.net/seriation/articles/heatmaps.md)
   covers

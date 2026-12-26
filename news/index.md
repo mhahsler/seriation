@@ -1,15 +1,11 @@
 # Changelog
 
-## seriation 1.6.1 (unreleased)
+## seriation 1.6.1 (12/26/2026)
 
 ### New Features
 
-- **Seriation methods:** New method `"MST"` (the order used by VAT and
-  OPTICS)
-- **Seriation methods:** `"TSP"` and `"Spectral"` can fix the first and
-  last object of the order with the new control arguments `start` and
-  `end`.
-- **Sampling:** New
+- New method `"MST"` (the order used by VAT and OPTICS)
+- New
   [`sample_random()`](https://michael.hahsler.net/seriation/reference/sample_methods.md)
   (supports stratification by a clustering, `outliers` and
   `remove_small_clusters`),
@@ -28,10 +24,12 @@
   [`extend_order()`](https://michael.hahsler.net/seriation/reference/extend_order.md)
   extends the order of a sample to all objects (methods distance and
   seriate; TSP fixes the end points of each group).
-- **Data:** New data creation function
+- New data creation function
   [`create_mixture_data()`](https://michael.hahsler.net/seriation/reference/create_lines_data.md)
   (Gaussian mixture with different cluster sizes and outliers).
-- **Order plots:** New
+- `"TSP"` and `"Spectral"` can fix the first and last object of the
+  order with the new control arguments `start` and `end`.
+- New
   [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
   and
   [`ggorder_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
@@ -53,7 +51,7 @@
   [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)),
   which contains the dendrogram if the matrix is reordered by a
   hierarchical method.
-- **Heatmap seriation:**
+- Heatmap seriation:
   [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)
   for matrices and the argument `order` of
   [`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md),
@@ -73,9 +71,9 @@
   the argument `method` was renamed to `order`. It can now also be a
   seriation result (e.g., from
   [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)).
-- **[`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
+- [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
   and
-  [`ggdissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md):**
+  [`ggdissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md):
   default to the faster `"GW_single"` method. The argument `labels` was
   renamed to `cluster` (`labels` is deprecated). Random sampling is
   stratified by `cluster`; new arguments `outliers` and
@@ -90,11 +88,10 @@
   were moved to `options`
   [`ggdissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md)
   has gained `options`.
-- **Unknown arguments:** Plot, seriation and criterion functions now
-  ignore unknown arguments in `...` (and in `options` and `control`
-  lists) with a consistent warning that names the function and the
-  arguments.
-- **Aspect ratio:** The argument `prop` of
+- Plot, seriation and criterion functions now ignore unknown arguments
+  in `...` (and in `options` and `control` lists) with a consistent
+  warning that names the function and the arguments.
+- Aspect ratio: The argument `prop` of
   [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
   [`pimage_grid()`](https://michael.hahsler.net/seriation/reference/pimage.md),
   [`ggpimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
@@ -107,14 +104,12 @@
   deprecated.
   [`order_plot()`](https://michael.hahsler.net/seriation/reference/order_plot.md)
   uses `asp = 1` by default.
-- **Plot appearance:**
-  [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
+- [`pimage()`](https://michael.hahsler.net/seriation/reference/pimage.md),
   [`dissplot()`](https://michael.hahsler.net/seriation/reference/dissplot.md),
   the VAT plots and
   [`hmap()`](https://michael.hahsler.net/seriation/reference/hmap.md)
   now draw with base R instead of grid.
-- **Speed:**
-  [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)
+- [`seriate()`](https://michael.hahsler.net/seriation/reference/seriate.md)
   is faster (no garbage collection for timing). `"SPIN_NH"` and
   `"SPIN_STS"` algorithms were reimplemented to increase speed.
 - The Supreme Court data is now also available as a dist object.
