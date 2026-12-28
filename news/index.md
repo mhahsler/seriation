@@ -2,6 +2,8 @@
 
 ## seriation 1.6.1 (12/26/2026)
 
+CRAN release: 2026-12-28
+
 ### New Features
 
 - New method `"MST"` (the order used by VAT and OPTICS)
