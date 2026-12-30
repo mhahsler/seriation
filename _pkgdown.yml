@@ -7,6 +7,10 @@ toc:
   depth: 3
 
 articles:
+- title: Introduction
+  desc: >
+    [Package introduction vignette (PDF)](https://cran.r-project.org/web/packages/seriation/vignettes/seriation_vignette.pdf)
+  contents: [seriation]
 - title: Implemented Seriation Methods
   contents: [articles/seriation_methods_dist, articles/seriation_methods_array]
 - title: Implemented Seriation Criteria

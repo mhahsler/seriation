@@ -103,7 +103,7 @@ The sampling functions (see `?sample_methods`) share the interface
 
 We draw a sample of 100 objects using each of the methods.
 
-```{r samplers, fig.width=8, fig.height=5.5}
+```{r samplers, fig.width=9, fig.height=6}
 samplers <- list(
   random = sample_random,
   mmrs = sample_mmrs,
@@ -116,7 +116,7 @@ samples <- lapply(samplers, function(f) f(x, 100))
 
 par(mfrow = c(2, 3), mar = c(2, 2, 2, 1))
 for (n in names(samples)) {
-  plot(x, col = "gray80", pch = 16, cex = .4, asp = 1, main = n,
+  plot(x, col = "gray80", pch = 16, cex = 0.6, asp = 1, main = n,
     xlab = "", ylab = "")
   points(x[samples[[n]], ], col = "red", pch = 16, cex = .6)
 }
@@ -155,11 +155,10 @@ The sample is used like any other data. We calculate the distance matrix for the
 it, and visualize the result with `pimage()`.
 
 ```{r seriate_sample}
-#| fig-asp: 1
-#| fig-show: hold
-#| out-width: 49%
-#| fig-align: default
-#| layout-ncol: 2
+#| fig.asp: 1
+#| fig.show: hold
+#| out.width: 47%
+#| fig.align: default
 d <- dist(x[s, ])
 o <- seriate(d, method = "GW")
 o
@@ -276,12 +275,11 @@ permutation vector contains the representative of each object.
 The extended order can be used in all plots and for `permute()`. Here, we
 plot the extended orders using all objects (`sample = NULL`).
 
-```{r extended_order_plot, fig.width=8, fig.height=4.5}
-#| fig-asp: 1
-#| fig-show: hold
-#| out-width: 32%
-#| fig-align: default
-#| layout-ncol: 3
+```{r extended_order_plot, fig.width=5, fig.height=5}
+#| fig.asp: 1
+#| fig.show: hold
+#| out.width: 30%
+#| fig.align: default
 order_plot(x, order = o_dist, sample = NULL, mark_jumps = 5,
   main = "Extended order (distance)")
 order_plot(x, order = o_seriate, sample = NULL, mark_jumps = 5,
@@ -294,10 +292,9 @@ The seriation profile of an extended order shows the transitions between
 all objects. Long jumps between groups are visible as peaks.
 
 ```{r extended_profile, fig.height=4}
-#| fig-show: hold
-#| out-width: 49%
-#| fig-align: default
-#| layout-ncol: 2
+#| fig.show: hold
+#| out.width: 47%
+#| fig.align: default
 profile_plot(x, order = o_dist, sample = NULL, main = "distance")
 profile_plot(x, order = o_seriate_tsp, sample = NULL, main = "seriate with TSP")
 ```

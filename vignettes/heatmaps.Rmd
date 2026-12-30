@@ -40,9 +40,9 @@ head(round(Wood, 2))
 Here is a simple heatmap without reordering. No structure is visible.
 
 ```{r}
-#| fig-asp: 1
-#| out-width: 50%
-#| fig-align: "center"
+#| fig.asp: 1
+#| out.width: 47%
+#| fig.align: "center"
 pimage(Wood)
 ```
 
@@ -62,10 +62,9 @@ dendrograms for rows and columns and then plots the heatmap. The order method ca
 be supplied.
 
 ```{r}
-#| fig-asp: 1
-#| fig-show: hold
-#| out-width: 50%
-#| layout-ncol: 2 
+#| fig.asp: 1
+#| fig.show: hold
+#| out.width: 47%
 hmap_dendrogram(Wood, main = "Wood")
 hmap_dendrogram(Wood, order = "HC_mean", main = "Wood")
 hmap_dendrogram(Wood, order = "HC_complete", main = "Wood")
@@ -100,10 +99,9 @@ get_order(o, 2)
 ```
 
 ```{r}
-#| fig-asp: 1
-#| fig-show: hold
-#| out-width: 50%
-#| layout-ncol: 2 
+#| fig.asp: 1
+#| fig.show: hold
+#| out.width: 47%
 plot(get_hclust(o, 2))
 
 hmap_dendrogram(Wood, order = o, main = "Wood")
@@ -114,9 +112,9 @@ hmap_dendrogram(Wood, order = o, main = "Wood")
 Package `DendSer` offers more dendrogram seriation methods. These methods can be registered using `register_DendSer()`.
 
 ```{r}
-#| fig-asp: 1
-#| out-width: 50%
-#| fig-align: "center"
+#| fig.asp: 1
+#| out.width: 47%
+#| fig.align: "center"
 register_DendSer()
 
 hmap_dendrogram(Wood, order = "DendSer_BAR", main = "Wood (Banded anti-Robinson)")
@@ -127,19 +125,18 @@ hmap_dendrogram(Wood, order = "DendSer_BAR", main = "Wood (Banded anti-Robinson)
 Instead of dendrograms, also reordered distance matrices can be displayed in the margins. This follows the matrix visualization approach of @seriation:Legat:2005, which shows the data matrix together with the proximity matrices of the rows and the columns, all permuted by the same seriation orders.
 
 ```{r}
-#| fig-asp: 1
-#| out-width: "50%"
-#| fig-align: "center"
+#| fig.asp: 1
+#| out.width: 47%
+#| fig.align: "center"
 hmap_dist(Wood, order = "HC_complete", main = "Wood")
 ```
 
 Also non-dendrogram-based reordering methods can be used. These methods reorder rows and columns. Instead of the dendrograms, reordered distance matrices are shown.
 
 ```{r}
-#| fig-asp: 1
-#| fig-show: hold
-#| out-width: 50%
-#| layout-ncol: 2 
+#| fig.asp: 1
+#| fig.show: hold
+#| out.width: 47%
 hmap_dist(Wood, order = "MDS", main = "Wood")
 hmap_dist(Wood, order = "MDS_angle", main = "Wood")
 hmap_dist(Wood, order = "R2E", main = "Wood")
@@ -152,10 +149,9 @@ Colors can be specified consistently for heatmaps.
 
 
 ```{r}
-#| fig-asp: 1
-#| fig-show: hold
-#| out-width: 50%
-#| layout-ncol: 2 
+#| fig.asp: 1
+#| fig.show: hold
+#| out.width: 47%
 pimage(Wood, col = grays())
 hmap_dendrogram(Wood, col = greenred())
 
@@ -172,9 +168,9 @@ There are many other packages to create color palettes in R like `RColorBrewer` 
 `gghmap()` currently does not support dendrograms or distances.
 
 ```{r}
-#| fig-asp: 1
-#| out-width: "50%"
-#| fig-align: "center"
+#| fig.asp: 1
+#| out.width: 47%
+#| fig.align: "center"
 if (!require("ggplot2")) install.packages("ggplot2")
 
 library(ggplot2)
@@ -190,9 +186,9 @@ The package `seriation` can be used to compute reordering for other heatmap pack
 This is R's standard heatmap function. `seriate()` can be used to supply the reordered dendrogram.
 
 ```{r}
-#| fig-asp: 1
-#| out-width: "50%"
-#| fig-align: "center"
+#| fig.asp: 1
+#| out.width: 47%
+#| fig.align: "center"
 o <- seriate(Wood, method = "OLO")
 heatmap(Wood, Rowv = as.dendrogram(o[[1]]), Colv = as.dendrogram(o[[2]]))
 ```
@@ -200,9 +196,9 @@ heatmap(Wood, Rowv = as.dendrogram(o[[1]]), Colv = as.dendrogram(o[[2]]))
 We can also supply the rank order for any seriation method as weights and the dendrogram will be reordered as close as possible to the seriation order.
 
 ```{r}
-#| fig-asp: 1
-#| out-width: "50%"
-#| fig-align: "center"
+#| fig.asp: 1
+#| out.width: 47%
+#| fig.align: "center"
 o <- seriate(Wood, method = "Spectral")
 heatmap(Wood, Rowv =  get_rank(o, 1), Colv =  get_rank(o, 2))
 ```
@@ -216,10 +212,9 @@ so we do not run the code here. Copy-and-paste the code to create the
 interactive plots.
 
 ```{r, eval = FALSE}
-#| fig-asp: 1
-#| fig-show: hold
-#| out-width: 50%
-#| layout-ncol: 2 
+#| fig.asp: 1
+#| fig.show: hold
+#| out.width: 47%
 if (!suppressMessages(require("heatmaply"))) install.packages("heatmaply")
 
 library("heatmaply")
@@ -229,10 +224,9 @@ heatmaply(Wood, seriate = "OLO", main = "OLO")
 Any dendrogram-based seriation method from `seriation` can be supplied.
 
 ```{r, eval = FALSE}
-#| fig-asp: 1
-#| fig-show: hold
-#| out-width: 50%
-#| layout-ncol: 2 
+#| fig.asp: 1
+#| fig.show: hold
+#| out.width: 47%
 o <- seriate(Wood, method = "Heatmap", seriation_method = "OLO_ward")
 heatmaply(Wood, Rowv = o[[1]], Colv = o[[2]], main = "OLO (Ward)")
 ```

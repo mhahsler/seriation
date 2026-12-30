@@ -45,10 +45,9 @@ round(m, 2)
 We first visualize the matrix without reordering and then use the order method `"AOE"`. AOE stands for angle of eigenvectors and was proposed for correlation matrices by @seriation:Friendly:2002.
 
 ```{r}
-#| fig-asp: 1
-#| fig-show: hold
-#| out-width: 50%
-#| layout-ncol: 2 
+#| fig.asp: 1
+#| fig.show: hold
+#| out.width: 47%
 pimage(m)
 pimage(m, order = "AOE")
 ```
@@ -60,10 +59,9 @@ The reordering clearly shows that there are two groups of highly correlated vari
 Here are some options. Many packages represent high correlations as blue and low correlations as red. We can set the colors that way or use other colors.
 
 ```{r}
-#| fig-asp: 1
-#| fig-show: hold
-#| out-width: 50%
-#| layout-ncol: 2 
+#| fig.asp: 1
+#| fig.show: hold
+#| out.width: 47%
 pimage(m, order = "AOE", col = rev(bluered()), diag = FALSE, upper_tri = FALSE)
 pimage(m, order = "AOE", col = colorRampPalette(c("red", "white", "darkgreen"))(100))
 ```
@@ -71,10 +69,9 @@ pimage(m, order = "AOE", col = colorRampPalette(c("red", "white", "darkgreen"))(
 The plots are also available in `ggplot2` versions.
 
 ```{r}
-#| fig-asp: 1
-#| fig-show: hold
-#| out-width: 50%
-#| layout-ncol: 2 
+#| fig.asp: 1
+#| fig.show: hold
+#| out.width: 47%
 library("ggplot2")
 
 red_blue <- scale_fill_gradient2(
@@ -94,10 +91,9 @@ ggpimage(m, order = "AOE") + scale_fill_gradient2(low = "red", high = "darkgreen
 We can apply any seriation method for distances to create an order. First, we convert the correlation matrix into a distance matrix using $d_{ij} = \sqrt{1 - m_{ij}}$. Then we can use the distances for seriation and use the resulting order to rearrange the rows and columns of the correlation matrix.
 
 ```{r}
-#| fig-asp: 1
-#| fig-show: hold
-#| out-width: 50%
-#| layout-ncol: 2 
+#| fig.asp: 1
+#| fig.show: hold
+#| out.width: 47%
 d <- as.dist(sqrt(1 - m))
 
 o <- seriate(d, "MDS")
@@ -122,10 +118,9 @@ Several other packages can be used to visualize and explore correlation structur
 The order argument in [corrgram](https://kwstat.github.io/corrgram/) accepts methods from package seriation.
 
 ```{r}
-#| fig-asp: 1
-#| fig-show: hold
-#| out-width: 50%
-#| layout-ncol: 2 
+#| fig.asp: 1
+#| fig.show: hold
+#| out.width: 47%
 if (!require("corrgram")) install.packages("corrgram")
 library("corrgram")
 
@@ -138,9 +133,9 @@ corrgram(m, order = "OLO", lower.panel=panel.shade, upper.panel=panel.pie)
 The function `rearrange()` in package [corrr](https://corrr.tidymodels.org/) accepts some methods from seriation. Here is a complete example that uses method `"R2E"`.
 
 ```{r}
-#| fig-asp: 1
-#| out-width: 50%
-#| fig-align: "center"
+#| fig.asp: 1
+#| out.width: 47%
+#| fig.align: "center"
 if (!require("corrr")) install.packages("corrr")
 library("corrr")
 
@@ -158,9 +153,9 @@ rplot(x)
 Package [corrplot](https://github.com/taiyun/corrplot) offers many visualization methods. Orders from package seriation can be used by permuting the correlation matrix before it is passed to `corrplot()`.
 
 ```{r}
-#| fig-asp: 1
-#| out-width: 50%
-#| fig-align: "center"
+#| fig.asp: 1
+#| out.width: 47%
+#| fig.align: "center"
 if (!require("corrplot")) install.packages("corrplot")
 library("corrplot")
 

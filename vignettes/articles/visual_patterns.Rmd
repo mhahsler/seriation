@@ -85,10 +85,9 @@ pairwise dissimilarities form a dark square on the diagonal. We create two
 compact Gaussian clusters that are well separated.
 
 ```{r block}
-#| fig-asp: 1
-#| fig-show: hold
-#| out-width: 50%
-#| layout-nrow: 1
+#| fig.asp: 1
+#| fig.show: hold
+#| out.width: 47%
 x <- shuffle(rbind(gauss(75, c(0, 0), .5), gauss(75, c(5, 5), .5)))
 
 plot(x, pch = 19, col = rgb(0, 0, 0, .5), asp = 1)
@@ -124,10 +123,9 @@ band instead of a block. We create a compact Gaussian cluster and an elongated
 cluster that follows a curve.
 
 ```{r band}
-#| fig-asp: 1
-#| fig-show: hold
-#| out-width: 50%
-#| layout-nrow: 1
+#| fig.asp: 1
+#| fig.show: hold
+#| out.width: 47%
 t <- runif(150, 0, pi)
 chain <- cbind(x = 4 * cos(t) + 6, y = 4 * sin(t)) + rnorm(300, sd = .2)
 x <- shuffle(rbind(chain, gauss(75, c(6, 7), .4)))
@@ -152,10 +150,9 @@ blocks. Here we create two clusters, and each consists of two smaller
 sub-clusters that are close together.
 
 ```{r nested}
-#| fig-asp: 1
-#| fig-show: hold
-#| out-width: 50%
-#| layout-nrow: 1
+#| fig.asp: 1
+#| fig.show: hold
+#| out.width: 47%
 x <- shuffle(rbind(
   gauss(50, c(0, 0), .25), gauss(50, c(2.5, 0), .25),
   gauss(50, c(10, 10), .25), gauss(50, c(10, 12.5), .25)
@@ -184,10 +181,9 @@ cut open somewhere, and the similarity between its two ends shows up in the
 corners of the matrix, away from the diagonal. We create a ring-shaped cluster.
 
 ```{r offdiag}
-#| fig-asp: 1
-#| fig-show: hold
-#| out-width: 50%
-#| layout-nrow: 1
+#| fig.asp: 1
+#| fig.show: hold
+#| out.width: 47%
 x <- shuffle(ring(300, c(0, 0), 3, .15))
 
 plot(x, pch = 19, col = rgb(0, 0, 0, .5), asp = 1)
@@ -212,10 +208,9 @@ object is large, so its row and its column are light across the whole matrix.
 We add five outliers to two compact clusters.
 
 ```{r outliers}
-#| fig-asp: 1
-#| fig-show: hold
-#| out-width: 50%
-#| layout-nrow: 1
+#| fig.asp: 1
+#| fig.show: hold
+#| out.width: 47%
 outliers <- rbind(c(-8, 10), c(14, -6), c(15, 14), c(-6, -8), c(5, -12))
 x <- shuffle(rbind(gauss(75, c(0, 0), .5), gauss(75, c(5, 5), .5), outliers))
 
@@ -255,10 +250,9 @@ If the objects are spread out evenly, there are no groups. We create uniform
 random data.
 
 ```{r uniform}
-#| fig-asp: 1
-#| fig-show: hold
-#| out-width: 50%
-#| layout-nrow: 1
+#| fig.asp: 1
+#| fig.show: hold
+#| out.width: 47%
 set.seed(1000)
 x <- noise(300, c(0, 0), c(10, 10))
 

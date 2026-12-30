@@ -21,7 +21,7 @@ Description: Infrastructure for ordering objects with an implementation of sever
     matrices, and dendrograms. Also provides (optimally) reordered heatmaps,
     color images and the clustering visualization dissimilarity plots. Hahsler et al (2008) <doi:10.18637/jss.v025.i03>.
 Classification/ACM: G.1.6, G.2.1, G.4
-URL: https://github.com/mhahsler/seriation, https://michael.hahsler.net/seriation/
+URL: https://michael.hahsler.net/seriation/
 BugReports: https://github.com/mhahsler/seriation/issues
 Depends: R (>= 4.3.0)
 Imports: ca,

@@ -156,8 +156,8 @@ clusters and outliers. Other samplers (e.g., `sample_mmrs()`) can be
 used by providing a function as the `sample` argument. 
 
 ```{r sampling}
-#| fig-width: 5
-#| fig-height: 5
+#| fig.width: 5
+#| fig.height: 5
 x <- rbind(matrix(rnorm(4000), ncol = 2), matrix(rnorm(4000, 8), ncol = 2),
   matrix(rnorm(20, 4), ncol = 2))
 
@@ -197,7 +197,7 @@ get_order(o_matrix, dim = 2)
 The same object can reorder both dimensions with `permute()` or can be passed
 directly to `pimage()`.
 
-```{r matrix-images, fig.show="hold", out.width="49%", fig.width=5, fig.height=5}
+```{r matrix-images, fig.show="hold", out.width="47%", fig.width=5, fig.height=5}
 pimage(Wood, main = "Original order")
 pimage(Wood, order = o_matrix, main = "Seriated rows and columns")
 ```

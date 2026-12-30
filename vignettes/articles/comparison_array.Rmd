@@ -83,10 +83,9 @@ best_to_worse <- names(orders)[order(criterion[["Moore_stress"]], decreasing = F
 ```
 
 ```{r}
-#| fig-asp: 1
-#| fig-show: hold
-#| out-width: 30%
-#| layout-ncol: 3 
+#| fig.asp: 1
+#| fig.show: hold
+#| out.width: 30%
 for (n in best_to_worse) {
   pimage(x, orders[[n]], main = n , key = FALSE)
   order_plot(x, orders[[n]], main = n)
