@@ -66,7 +66,7 @@
 Hahsler</h4>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/mhahsler/seriation/blob/seriation_1.6.1/vignettes/heatmaps.Rmd" class="external-link"><code>vignettes/heatmaps.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mhahsler/seriation/blob/master/vignettes/heatmaps.Rmd" class="external-link"><code>vignettes/heatmaps.Rmd</code></a></small>
       <div class="d-none name"><code>heatmaps.Rmd</code></div>
     </div>
 
@@ -102,7 +102,7 @@ normalized gene expression data (a sample of 136 genes) for wood
 formation in poplar trees in 6 locations. In case the data already has
 some order, we randomly reorder rows and columns for this example.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st"><a href="https://github.com/mhahsler/seriation" class="external-link">"seriation"</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st"><a href="https://michael.hahsler.net/seriation/">"seriation"</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"Wood"</span><span class="op">)</span></span>
 <span><span class="va">Wood</span> <span class="op">&lt;-</span> <span class="va">Wood</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">Wood</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="va">Wood</span><span class="op">)</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">Wood</span><span class="op">)</span></span></code></pre></div>
@@ -120,7 +120,7 @@ some order, we randomly reorder rows and columns for this example.</p>
 visible.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/pimage.html">pimage</a></span><span class="op">(</span><span class="va">Wood</span><span class="op">)</span></span></code></pre></div>
-<p><img src="heatmaps_files/figure-html/unnamed-chunk-2-1.png" class="r-plt" alt="" width="50%" style="display: block; margin: auto;"></p>
+<p><img src="heatmaps_files/figure-html/unnamed-chunk-2-1.png" class="r-plt" alt="" width="47%" style="display: block; margin: auto;"></p>
 </div>
 <div class="section level2">
 <h2 id="reordering-in-seriation">Reordering in seriation<a class="anchor" aria-label="anchor" href="#reordering-in-seriation"></a>
@@ -148,7 +148,7 @@ heatmap. The order method can be supplied.</p>
 <pre><code><span><span class="co">## Registered S3 method overwritten by 'gclus':</span></span>
 <span><span class="co">##   method         from     </span></span>
 <span><span class="co">##   reorder.hclust seriation</span></span></code></pre>
-<p><img src="heatmaps_files/figure-html/unnamed-chunk-3-1.png" class="r-plt" alt="" width="50%"><img src="heatmaps_files/figure-html/unnamed-chunk-3-2.png" class="r-plt" alt="" width="50%"><img src="heatmaps_files/figure-html/unnamed-chunk-3-3.png" class="r-plt" alt="" width="50%"><img src="heatmaps_files/figure-html/unnamed-chunk-3-4.png" class="r-plt" alt="" width="50%"></p>
+<p><img src="heatmaps_files/figure-html/unnamed-chunk-3-1.png" class="r-plt" alt="" width="47%"><img src="heatmaps_files/figure-html/unnamed-chunk-3-2.png" class="r-plt" alt="" width="47%"><img src="heatmaps_files/figure-html/unnamed-chunk-3-3.png" class="r-plt" alt="" width="47%"><img src="heatmaps_files/figure-html/unnamed-chunk-3-4.png" class="r-plt" alt="" width="47%"></p>
 <p>Here are the manual steps. To reorder data matrices,
 <code><a href="../reference/seriate.html">seriate()</a></code> accepts a seriation method for dissimilarities
 (used for rows and columns) or a vector with two methods (for rows and
@@ -188,7 +188,7 @@ and the reordered dendrogram and a reordered image can be plotted.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="../reference/get_hclust.html">get_hclust</a></span><span class="op">(</span><span class="va">o</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/hmap.html">hmap_dendrogram</a></span><span class="op">(</span><span class="va">Wood</span>, order <span class="op">=</span> <span class="va">o</span>, main <span class="op">=</span> <span class="st">"Wood"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="heatmaps_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="" width="50%"><img src="heatmaps_files/figure-html/unnamed-chunk-7-2.png" class="r-plt" alt="" width="50%"></p>
+<p><img src="heatmaps_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="" width="47%"><img src="heatmaps_files/figure-html/unnamed-chunk-7-2.png" class="r-plt" alt="" width="47%"></p>
 <p>Package <code>DendSer</code> offers more dendrogram seriation
 methods. These methods can be registered using
 <code><a href="../reference/register_DendSer.html">register_DendSer()</a></code>.</p>
@@ -202,7 +202,7 @@ methods. These methods can be registered using
 <pre><code><span><span class="co">## Registering new seriation criterion 'ARc' for 'dist' using register_DendSer()</span></span></code></pre>
 <div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/hmap.html">hmap_dendrogram</a></span><span class="op">(</span><span class="va">Wood</span>, order <span class="op">=</span> <span class="st">"DendSer_BAR"</span>, main <span class="op">=</span> <span class="st">"Wood (Banded anti-Robinson)"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="heatmaps_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="" width="50%" style="display: block; margin: auto;"></p>
+<p><img src="heatmaps_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="" width="47%" style="display: block; margin: auto;"></p>
 </div>
 <div class="section level2">
 <h2 id="heatmaps-with-distance-matrices">Heatmaps with distance matrices<a class="anchor" aria-label="anchor" href="#heatmaps-with-distance-matrices"></a>
@@ -214,7 +214,7 @@ matrix together with the proximity matrices of the rows and the columns,
 all permuted by the same seriation orders.</p>
 <div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/hmap.html">hmap_dist</a></span><span class="op">(</span><span class="va">Wood</span>, order <span class="op">=</span> <span class="st">"HC_complete"</span>, main <span class="op">=</span> <span class="st">"Wood"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="heatmaps_files/figure-html/unnamed-chunk-9-1.png" class="r-plt" alt="" width="50%" style="display: block; margin: auto;"></p>
+<p><img src="heatmaps_files/figure-html/unnamed-chunk-9-1.png" class="r-plt" alt="" width="47%" style="display: block; margin: auto;"></p>
 <p>Also non-dendrogram-based reordering methods can be used. These
 methods reorder rows and columns. Instead of the dendrograms, reordered
 distance matrices are shown.</p>
@@ -223,7 +223,7 @@ distance matrices are shown.</p>
 <span><span class="fu"><a href="../reference/hmap.html">hmap_dist</a></span><span class="op">(</span><span class="va">Wood</span>, order <span class="op">=</span> <span class="st">"MDS_angle"</span>, main <span class="op">=</span> <span class="st">"Wood"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/hmap.html">hmap_dist</a></span><span class="op">(</span><span class="va">Wood</span>, order <span class="op">=</span> <span class="st">"R2E"</span>, main <span class="op">=</span> <span class="st">"Wood"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/hmap.html">hmap_dist</a></span><span class="op">(</span><span class="va">Wood</span>, order <span class="op">=</span> <span class="st">"TSP"</span>, main <span class="op">=</span> <span class="st">"Wood"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="heatmaps_files/figure-html/unnamed-chunk-10-1.png" class="r-plt" alt="" width="50%"><img src="heatmaps_files/figure-html/unnamed-chunk-10-2.png" class="r-plt" alt="" width="50%"><img src="heatmaps_files/figure-html/unnamed-chunk-10-3.png" class="r-plt" alt="" width="50%"><img src="heatmaps_files/figure-html/unnamed-chunk-10-4.png" class="r-plt" alt="" width="50%"></p>
+<p><img src="heatmaps_files/figure-html/unnamed-chunk-10-1.png" class="r-plt" alt="" width="47%"><img src="heatmaps_files/figure-html/unnamed-chunk-10-2.png" class="r-plt" alt="" width="47%"><img src="heatmaps_files/figure-html/unnamed-chunk-10-3.png" class="r-plt" alt="" width="47%"><img src="heatmaps_files/figure-html/unnamed-chunk-10-4.png" class="r-plt" alt="" width="47%"></p>
 <div class="section level3">
 <h3 id="colors-with-pimage-and-hmap">Colors with pimage and hmap<a class="anchor" aria-label="anchor" href="#colors-with-pimage-and-hmap"></a>
 </h3>
@@ -236,7 +236,7 @@ distance matrices are shown.</p>
 <span></span>
 <span><span class="fu"><a href="../reference/hmap.html">hmap_dist</a></span><span class="op">(</span><span class="va">Wood</span>, col <span class="op">=</span> <span class="fu">viridis</span><span class="fu">::</span><span class="fu"><a href="https://sjmgarnier.github.io/viridisLite/reference/viridis.html" class="external-link">viridis</a></span><span class="op">(</span><span class="fl">100</span><span class="op">)</span>, </span>
 <span>          margin_parameter <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>col <span class="op">=</span> <span class="fu">viridis</span><span class="fu">::</span><span class="fu"><a href="https://sjmgarnier.github.io/viridisLite/reference/viridis.html" class="external-link">viridis</a></span><span class="op">(</span><span class="fl">100</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="heatmaps_files/figure-html/unnamed-chunk-11-1.png" class="r-plt" alt="" width="50%"><img src="heatmaps_files/figure-html/unnamed-chunk-11-2.png" class="r-plt" alt="" width="50%"><img src="heatmaps_files/figure-html/unnamed-chunk-11-3.png" class="r-plt" alt="" width="50%"><img src="heatmaps_files/figure-html/unnamed-chunk-11-4.png" class="r-plt" alt="" width="50%"></p>
+<p><img src="heatmaps_files/figure-html/unnamed-chunk-11-1.png" class="r-plt" alt="" width="47%"><img src="heatmaps_files/figure-html/unnamed-chunk-11-2.png" class="r-plt" alt="" width="47%"><img src="heatmaps_files/figure-html/unnamed-chunk-11-3.png" class="r-plt" alt="" width="47%"><img src="heatmaps_files/figure-html/unnamed-chunk-11-4.png" class="r-plt" alt="" width="47%"></p>
 <p>There are many other packages to create color palettes in R like
 <code>RColorBrewer</code> or <code>colorspaces</code>.</p>
 </div>
@@ -252,7 +252,7 @@ distances.</p>
 <div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/hmap.html">gghmap</a></span><span class="op">(</span><span class="va">Wood</span>, order <span class="op">=</span> <span class="st">"OLO"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="heatmaps_files/figure-html/unnamed-chunk-12-1.png" class="r-plt" alt="" width="50%" style="display: block; margin: auto;"></p>
+<p><img src="heatmaps_files/figure-html/unnamed-chunk-12-1.png" class="r-plt" alt="" width="47%" style="display: block; margin: auto;"></p>
 </div>
 <div class="section level2">
 <h2 id="using-seriation-with-other-packages">Using seriation with other packages<a class="anchor" aria-label="anchor" href="#using-seriation-with-other-packages"></a>
@@ -267,14 +267,14 @@ used to supply the reordered dendrogram.</p>
 <div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/seriate.html">seriate</a></span><span class="op">(</span><span class="va">Wood</span>, method <span class="op">=</span> <span class="st">"OLO"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/heatmap.html" class="external-link">heatmap</a></span><span class="op">(</span><span class="va">Wood</span>, Rowv <span class="op">=</span> <span class="fu">as.dendrogram</span><span class="op">(</span><span class="va">o</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, Colv <span class="op">=</span> <span class="fu">as.dendrogram</span><span class="op">(</span><span class="va">o</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="heatmaps_files/figure-html/unnamed-chunk-13-1.png" class="r-plt" alt="" width="50%" style="display: block; margin: auto;"></p>
+<p><img src="heatmaps_files/figure-html/unnamed-chunk-13-1.png" class="r-plt" alt="" width="47%" style="display: block; margin: auto;"></p>
 <p>We can also supply the rank order for any seriation method as weights
 and the dendrogram will be reordered as close as possible to the
 seriation order.</p>
 <div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/seriate.html">seriate</a></span><span class="op">(</span><span class="va">Wood</span>, method <span class="op">=</span> <span class="st">"Spectral"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/heatmap.html" class="external-link">heatmap</a></span><span class="op">(</span><span class="va">Wood</span>, Rowv <span class="op">=</span>  <span class="fu"><a href="../reference/get_order.html">get_rank</a></span><span class="op">(</span><span class="va">o</span>, <span class="fl">1</span><span class="op">)</span>, Colv <span class="op">=</span>  <span class="fu"><a href="../reference/get_order.html">get_rank</a></span><span class="op">(</span><span class="va">o</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="heatmaps_files/figure-html/unnamed-chunk-14-1.png" class="r-plt" alt="" width="50%" style="display: block; margin: auto;"></p>
+<p><img src="heatmaps_files/figure-html/unnamed-chunk-14-1.png" class="r-plt" alt="" width="47%" style="display: block; margin: auto;"></p>
 </div>
 <div class="section level3">
 <h3 id="package-heatmaply">Package heatmaply<a class="anchor" aria-label="anchor" href="#package-heatmaply"></a>

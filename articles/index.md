@@ -1,5 +1,13 @@
 # Articles
 
+### Introduction
+
+[Package introduction vignette
+(PDF)](https://cran.r-project.org/web/packages/seriation/vignettes/seriation_vignette.pdf)
+
+- [Getting started with
+  seriation](https://michael.hahsler.net/seriation/articles/seriation.md):
+
 ### Implemented Seriation Methods
 
 - [Seriation Methods for Dissimilarity Data

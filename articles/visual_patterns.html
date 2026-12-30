@@ -66,7 +66,7 @@
 Hahsler</h4>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/mhahsler/seriation/blob/seriation_1.6.1/vignettes/articles/visual_patterns.Rmd" class="external-link"><code>vignettes/articles/visual_patterns.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mhahsler/seriation/blob/master/vignettes/articles/visual_patterns.Rmd" class="external-link"><code>vignettes/articles/visual_patterns.Rmd</code></a></small>
       <div class="d-none name"><code>visual_patterns.Rmd</code></div>
     </div>
 
@@ -93,7 +93,7 @@ et al. 2008</a>)</span>.</p>
 <h2 id="data-creation">Data creation<a class="anchor" aria-label="anchor" href="#data-creation"></a>
 </h2>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st"><a href="https://github.com/mhahsler/seriation" class="external-link">"seriation"</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st"><a href="https://michael.hahsler.net/seriation/">"seriation"</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1234</span><span class="op">)</span></span></code></pre></div>
 <p>Helper functions create the data. <code>gauss()</code> creates a 2D
@@ -193,7 +193,7 @@ create two compact Gaussian clusters that are well separated.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/order_plot.html">order_plot</a></span><span class="op">(</span><span class="va">x</span>, mark_jumps <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/profile_plot.html">profile_plot</a></span><span class="op">(</span><span class="va">x</span>, mark_jumps <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></code></pre></div>
-<p><img src="visual_patterns_files/figure-html/block-1.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/block-2.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/block-3.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/block-4.png" class="r-plt" alt="" width="50%"></p>
+<p><img src="visual_patterns_files/figure-html/block-1.png" class="r-plt" alt="" width="47%"><img src="visual_patterns_files/figure-html/block-2.png" class="r-plt" alt="" width="47%"><img src="visual_patterns_files/figure-html/block-3.png" class="r-plt" alt="" width="47%"><img src="visual_patterns_files/figure-html/block-4.png" class="r-plt" alt="" width="47%"></p>
 <p>The dissplot shows two dark squares along the diagonal, one for each
 cluster. The squares are uniform and have sharp edges, which means all
 objects in a cluster are similar to each other. The region outside the
@@ -227,7 +227,7 @@ Gaussian cluster and an elongated cluster that follows a curve.</p>
 <span><span class="fu"><a href="../reference/dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/order_plot.html">order_plot</a></span><span class="op">(</span><span class="va">x</span>, mark_jumps <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/profile_plot.html">profile_plot</a></span><span class="op">(</span><span class="va">x</span>, mark_jumps <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></code></pre></div>
-<p><img src="visual_patterns_files/figure-html/band-1.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/band-2.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/band-3.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/band-4.png" class="r-plt" alt="" width="50%"></p>
+<p><img src="visual_patterns_files/figure-html/band-1.png" class="r-plt" alt="" width="47%"><img src="visual_patterns_files/figure-html/band-2.png" class="r-plt" alt="" width="47%"><img src="visual_patterns_files/figure-html/band-3.png" class="r-plt" alt="" width="47%"><img src="visual_patterns_files/figure-html/band-4.png" class="r-plt" alt="" width="47%"></p>
 <p>The compact cluster is again a dark block. The elongated cluster is a
 band around the diagonal that fades to light toward the corners of its
 region, because its two ends are far from each other. The band is the
@@ -251,7 +251,7 @@ two smaller sub-clusters that are close together.</p>
 <span><span class="fu"><a href="../reference/dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/order_plot.html">order_plot</a></span><span class="op">(</span><span class="va">x</span>, mark_jumps <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/profile_plot.html">profile_plot</a></span><span class="op">(</span><span class="va">x</span>, mark_jumps <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
-<p><img src="visual_patterns_files/figure-html/nested-1.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/nested-2.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/nested-3.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/nested-4.png" class="r-plt" alt="" width="50%"></p>
+<p><img src="visual_patterns_files/figure-html/nested-1.png" class="r-plt" alt="" width="47%"><img src="visual_patterns_files/figure-html/nested-2.png" class="r-plt" alt="" width="47%"><img src="visual_patterns_files/figure-html/nested-3.png" class="r-plt" alt="" width="47%"><img src="visual_patterns_files/figure-html/nested-4.png" class="r-plt" alt="" width="47%"></p>
 <p>The plot has two large dark blocks on the diagonal. Each of them
 contains two smaller and slightly darker blocks. The darker color shows
 that dissimilarities within a sub-cluster are smaller than
@@ -276,7 +276,7 @@ the diagonal. We create a ring-shaped cluster.</p>
 <span><span class="fu"><a href="../reference/dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/order_plot.html">order_plot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/profile_plot.html">profile_plot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
-<p><img src="visual_patterns_files/figure-html/offdiag-1.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/offdiag-2.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/offdiag-3.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/offdiag-4.png" class="r-plt" alt="" width="50%"></p>
+<p><img src="visual_patterns_files/figure-html/offdiag-1.png" class="r-plt" alt="" width="47%"><img src="visual_patterns_files/figure-html/offdiag-2.png" class="r-plt" alt="" width="47%"><img src="visual_patterns_files/figure-html/offdiag-3.png" class="r-plt" alt="" width="47%"><img src="visual_patterns_files/figure-html/offdiag-4.png" class="r-plt" alt="" width="47%"></p>
 <p>The ring appears as a band around the diagonal, as in the previous
 example. In the lower-left and upper-right corners, the dissimilarity
 gets darker again instead of continuing to grow lighter. These corners
@@ -303,7 +303,7 @@ whole matrix. We add five outliers to two compact clusters.</p>
 <span><span class="fu"><a href="../reference/dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">x</span>, options <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>zlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>,<span class="fl">10</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/order_plot.html">order_plot</a></span><span class="op">(</span><span class="va">x</span>, mark_jumps <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/profile_plot.html">profile_plot</a></span><span class="op">(</span><span class="va">x</span>, mark_jumps <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></code></pre></div>
-<p><img src="visual_patterns_files/figure-html/outliers-1.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/outliers-2.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/outliers-3.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/outliers-4.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/outliers-5.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/outliers-6.png" class="r-plt" alt="" width="50%"></p>
+<p><img src="visual_patterns_files/figure-html/outliers-1.png" class="r-plt" alt="" width="47%"><img src="visual_patterns_files/figure-html/outliers-2.png" class="r-plt" alt="" width="47%"><img src="visual_patterns_files/figure-html/outliers-3.png" class="r-plt" alt="" width="47%"><img src="visual_patterns_files/figure-html/outliers-4.png" class="r-plt" alt="" width="47%"><img src="visual_patterns_files/figure-html/outliers-5.png" class="r-plt" alt="" width="47%"><img src="visual_patterns_files/figure-html/outliers-6.png" class="r-plt" alt="" width="47%"></p>
 <p>The first dissimilarity plot uses the default color scale. The two
 clusters are visible as dark blocks, but the outliers are hard to see.
 They appear only as very thin, slightly lighter lines at the border of
@@ -343,7 +343,7 @@ uniform random data.</p>
 <span><span class="fu"><a href="../reference/dissplot.html">dissplot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/order_plot.html">order_plot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/profile_plot.html">profile_plot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
-<p><img src="visual_patterns_files/figure-html/uniform-1.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/uniform-2.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/uniform-3.png" class="r-plt" alt="" width="50%"><img src="visual_patterns_files/figure-html/uniform-4.png" class="r-plt" alt="" width="50%"></p>
+<p><img src="visual_patterns_files/figure-html/uniform-1.png" class="r-plt" alt="" width="47%"><img src="visual_patterns_files/figure-html/uniform-2.png" class="r-plt" alt="" width="47%"><img src="visual_patterns_files/figure-html/uniform-3.png" class="r-plt" alt="" width="47%"><img src="visual_patterns_files/figure-html/uniform-4.png" class="r-plt" alt="" width="47%"></p>
 <p>The plot has no clear blocks or bands. It shows an irregular
 checkerboard of small light and dark patches, and it is darkest along
 the diagonal, where seriation puts the nearest neighbors. The patches

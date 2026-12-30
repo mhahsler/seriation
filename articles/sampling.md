@@ -125,7 +125,7 @@ samples <- lapply(samplers, function(f) f(x, 100))
 
 par(mfrow = c(2, 3), mar = c(2, 2, 2, 1))
 for (n in names(samples)) {
-  plot(x, col = "gray80", pch = 16, cex = .4, asp = 1, main = n,
+  plot(x, col = "gray80", pch = 16, cex = 0.6, asp = 1, main = n,
     xlab = "", ylab = "")
   points(x[samples[[n]], ], col = "red", pch = 16, cex = .6)
 }

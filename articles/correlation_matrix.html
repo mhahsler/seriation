@@ -66,7 +66,7 @@
 Hahsler</h4>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/mhahsler/seriation/blob/seriation_1.6.1/vignettes/correlation_matrix.Rmd" class="external-link"><code>vignettes/correlation_matrix.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mhahsler/seriation/blob/master/vignettes/correlation_matrix.Rmd" class="external-link"><code>vignettes/correlation_matrix.Rmd</code></a></small>
       <div class="d-none name"><code>correlation_matrix.Rmd</code></div>
     </div>
 
@@ -95,10 +95,10 @@ to display reordered matrices:</p>
 data about fuel consumption and 10 aspects of automobile design and
 performance for 32 automobiles (1973-74 models).</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">require</a></span><span class="op">(</span><span class="st"><a href="https://github.com/mhahsler/seriation" class="external-link">"seriation"</a></span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"seriation"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">require</a></span><span class="op">(</span><span class="st"><a href="https://michael.hahsler.net/seriation/">"seriation"</a></span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"seriation"</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## Loading required package: seriation</span></span></code></pre>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st"><a href="https://github.com/mhahsler/seriation" class="external-link">"seriation"</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st"><a href="https://michael.hahsler.net/seriation/">"seriation"</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"mtcars"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">mtcars</span><span class="op">)</span></span></code></pre></div>
@@ -131,7 +131,7 @@ and was proposed for correlation matrices by <span class="citation">Friendly (<a
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/pimage.html">pimage</a></span><span class="op">(</span><span class="va">m</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/pimage.html">pimage</a></span><span class="op">(</span><span class="va">m</span>, order <span class="op">=</span> <span class="st">"AOE"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="correlation_matrix_files/figure-html/unnamed-chunk-3-1.png" class="r-plt" alt="" width="50%"><img src="correlation_matrix_files/figure-html/unnamed-chunk-3-2.png" class="r-plt" alt="" width="50%"></p>
+<p><img src="correlation_matrix_files/figure-html/unnamed-chunk-3-1.png" class="r-plt" alt="" width="47%"><img src="correlation_matrix_files/figure-html/unnamed-chunk-3-2.png" class="r-plt" alt="" width="47%"></p>
 <p>The reordering clearly shows that there are two groups of highly
 correlated variables and these two groups have a strong negative
 correlation with each other.</p>
@@ -145,7 +145,7 @@ other colors.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/pimage.html">pimage</a></span><span class="op">(</span><span class="va">m</span>, order <span class="op">=</span> <span class="st">"AOE"</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rev.html" class="external-link">rev</a></span><span class="op">(</span><span class="fu"><a href="../reference/palette.html">bluered</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span>, diag <span class="op">=</span> <span class="cn">FALSE</span>, upper_tri <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/pimage.html">pimage</a></span><span class="op">(</span><span class="va">m</span>, order <span class="op">=</span> <span class="st">"AOE"</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/colorRamp.html" class="external-link">colorRampPalette</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"red"</span>, <span class="st">"white"</span>, <span class="st">"darkgreen"</span><span class="op">)</span><span class="op">)</span><span class="op">(</span><span class="fl">100</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="correlation_matrix_files/figure-html/unnamed-chunk-4-1.png" class="r-plt" alt="" width="50%"><img src="correlation_matrix_files/figure-html/unnamed-chunk-4-2.png" class="r-plt" alt="" width="50%"></p>
+<p><img src="correlation_matrix_files/figure-html/unnamed-chunk-4-1.png" class="r-plt" alt="" width="47%"><img src="correlation_matrix_files/figure-html/unnamed-chunk-4-2.png" class="r-plt" alt="" width="47%"></p>
 <p>The plots are also available in <code>ggplot2</code> versions.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st"><a href="https://ggplot2.tidyverse.org" class="external-link">"ggplot2"</a></span><span class="op">)</span></span>
@@ -164,7 +164,7 @@ other colors.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/pimage.html">ggpimage</a></span><span class="op">(</span><span class="va">m</span>, order <span class="op">=</span> <span class="st">"AOE"</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_gradient.html" class="external-link">scale_fill_gradient2</a></span><span class="op">(</span>low <span class="op">=</span> <span class="st">"red"</span>, high <span class="op">=</span> <span class="st">"darkgreen"</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## Scale for <span style="color: #00BB00;">fill</span> is already present.</span></span>
 <span><span class="co">## Adding another scale for <span style="color: #00BB00;">fill</span>, which will replace the existing scale.</span></span></code></pre>
-<p><img src="correlation_matrix_files/figure-html/unnamed-chunk-5-1.png" class="r-plt" alt="" width="50%"><img src="correlation_matrix_files/figure-html/unnamed-chunk-5-2.png" class="r-plt" alt="" width="50%"></p>
+<p><img src="correlation_matrix_files/figure-html/unnamed-chunk-5-1.png" class="r-plt" alt="" width="47%"><img src="correlation_matrix_files/figure-html/unnamed-chunk-5-2.png" class="r-plt" alt="" width="47%"></p>
 </div>
 <div class="section level3">
 <h3 id="using-other-seriation-methods">Using other seriation methods<a class="anchor" aria-label="anchor" href="#using-other-seriation-methods"></a>
@@ -188,7 +188,7 @@ rearrange the rows and columns of the correlation matrix.</p>
 <span></span>
 <span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/seriate.html">seriate</a></span><span class="op">(</span><span class="va">d</span>, <span class="st">"R2E"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/pimage.html">pimage</a></span><span class="op">(</span><span class="va">m</span> , order <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">o</span>, <span class="va">o</span><span class="op">)</span>, main <span class="op">=</span> <span class="st">"R2E"</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rev.html" class="external-link">rev</a></span><span class="op">(</span><span class="fu"><a href="../reference/palette.html">bluered</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="correlation_matrix_files/figure-html/unnamed-chunk-6-1.png" class="r-plt" alt="" width="50%"><img src="correlation_matrix_files/figure-html/unnamed-chunk-6-2.png" class="r-plt" alt="" width="50%"><img src="correlation_matrix_files/figure-html/unnamed-chunk-6-3.png" class="r-plt" alt="" width="50%"><img src="correlation_matrix_files/figure-html/unnamed-chunk-6-4.png" class="r-plt" alt="" width="50%"></p>
+<p><img src="correlation_matrix_files/figure-html/unnamed-chunk-6-1.png" class="r-plt" alt="" width="47%"><img src="correlation_matrix_files/figure-html/unnamed-chunk-6-2.png" class="r-plt" alt="" width="47%"><img src="correlation_matrix_files/figure-html/unnamed-chunk-6-3.png" class="r-plt" alt="" width="47%"><img src="correlation_matrix_files/figure-html/unnamed-chunk-6-4.png" class="r-plt" alt="" width="47%"></p>
 </div>
 <div class="section level3">
 <h3 id="other-packages">Other packages<a class="anchor" aria-label="anchor" href="#other-packages"></a>
@@ -209,7 +209,7 @@ from package seriation.</p>
 <span></span>
 <span><span class="fu"><a href="http://kwstat.github.io/corrgram/reference/corrgram.html" class="external-link">corrgram</a></span><span class="op">(</span><span class="va">m</span>, order <span class="op">=</span> <span class="st">"OLO"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="http://kwstat.github.io/corrgram/reference/corrgram.html" class="external-link">corrgram</a></span><span class="op">(</span><span class="va">m</span>, order <span class="op">=</span> <span class="st">"OLO"</span>, lower.panel<span class="op">=</span><span class="va">panel.shade</span>, upper.panel<span class="op">=</span><span class="va">panel.pie</span><span class="op">)</span></span></code></pre></div>
-<p><img src="correlation_matrix_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="" width="50%"><img src="correlation_matrix_files/figure-html/unnamed-chunk-7-2.png" class="r-plt" alt="" width="50%"></p>
+<p><img src="correlation_matrix_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="" width="47%"><img src="correlation_matrix_files/figure-html/unnamed-chunk-7-2.png" class="r-plt" alt="" width="47%"></p>
 </div>
 <div class="section level4">
 <h4 id="package-corrr">Package corrr<a class="anchor" aria-label="anchor" href="#package-corrr"></a>
@@ -241,7 +241,7 @@ seriation. Here is a complete example that uses method
 <span><span class="co">## <span style="color: #555555;">This warning is displayed once per session.</span></span></span>
 <span><span class="co">## <span style="color: #555555;">Call `lifecycle::last_lifecycle_warnings()` to see where this warning was</span></span></span>
 <span><span class="co">## <span style="color: #555555;">generated.</span></span></span></code></pre>
-<p><img src="correlation_matrix_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="" width="50%" style="display: block; margin: auto;"></p>
+<p><img src="correlation_matrix_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="" width="47%" style="display: block; margin: auto;"></p>
 </div>
 <div class="section level4">
 <h4 id="package-corrplot">Package corrplot<a class="anchor" aria-label="anchor" href="#package-corrplot"></a>
@@ -262,7 +262,7 @@ used by permuting the correlation matrix before it is passed to
 <span><span class="va">m_R2E</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/permute.html">permute</a></span><span class="op">(</span><span class="va">m</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">o</span>,<span class="va">o</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/pkg/corrplot/man/corrplot.html" class="external-link">corrplot</a></span><span class="op">(</span><span class="va">m_R2E</span> , order <span class="op">=</span> <span class="st">"original"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="correlation_matrix_files/figure-html/unnamed-chunk-9-1.png" class="r-plt" alt="" width="50%" style="display: block; margin: auto;"></p>
+<p><img src="correlation_matrix_files/figure-html/unnamed-chunk-9-1.png" class="r-plt" alt="" width="47%" style="display: block; margin: auto;"></p>
 </div>
 </div>
 <div class="section level3">
